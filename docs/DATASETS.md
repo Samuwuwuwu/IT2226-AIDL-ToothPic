@@ -18,7 +18,7 @@ The dataset contains 4,375 images in six classes:
 ### 1. Caries-Spectra (Run 6 contrast experiment — removed from shared Drive)
 - **Source:** *Caries-Spectra: A dataset of Enamel Caries* (Mendeley Data, DOI: `10.17632/9jnf2jvghy.2`), **CC BY 4.0**.
 - **Subset tested:** `AdvanceEnamel_Caries` (`800` raw `224×224` macro crops → `261` flip/rot-unique → `240` train / `20` `external_test`, `1` near-dup dropped). Excluded `EarlyStageEnamel_Caries` and `NoEnamel_Caries`.
-- **Outcome & status:** Kept `v1/test` `caries` F1 nearly flat (`75.00% → 75.68%`, Macro-F1 `92.15% → 90.88%`) due to tight single-tooth macro-crop framing vs. `v1` full-mouth shots. Removed `dataset/external_raw.zip` from shared Drive after Run 6 while retaining the run in `04_member_4.ipynb` as a documented domain-mismatch ablation.
+- **Outcome & status:** Kept `v1/test` `caries` F1 nearly flat (`75.00% → 75.68%`, Macro-F1 `92.15% → 90.88%`) due to tight single-tooth macro-crop framing vs. `v1` full-mouth shots. Removed `dataset/external_raw.zip` from shared Drive after Run 6 while retaining the run in `ml/notebooks/01_Htet Aung_Custom CNN.ipynb` (Drive: `04_member_4.ipynb`) as a documented domain-mismatch ablation.
 
 ### 2. HI BOGI AI — ICDAS Dental Caries (Run 7 wide-mouth candidate)
 - **Source:** Roboflow Universe `research-ncd8x/deteksi-dini-karies-icdas` (mirrored on Hugging Face `Frallex/Caries_Bounding_Box`), **CC BY 4.0** (`3,221` un-augmented `640×640` clinical/smartphone intraoral RGB photos with COCO `D0–D6` bounding boxes).
