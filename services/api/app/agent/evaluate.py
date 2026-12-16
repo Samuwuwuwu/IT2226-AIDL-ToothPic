@@ -1,4 +1,4 @@
-"""Compare retrieval rankings and opt in to bounded live Cerebras runs."""
+"""Compare retrieval rankings and opt in to bounded live LLM runs."""
 
 import argparse
 import asyncio
@@ -12,7 +12,8 @@ from ..assistant.store import Store, now
 from ..dental.knowledge import KnowledgeIndex, ingest
 from ..dental.reports import extract_report
 from ..settings import ROOT, Settings
-from .provider import Cerebras
+from .provider import ProviderError, check_capabilities, close_provider
+from .providers import create_provider
 from .runtime import PROMPT_VERSION, Agent
 from .tools.knowledge import EDUCATION_CATEGORIES
 from .tools.registry import build_tools
@@ -40,8 +41,9 @@ def mean(values: list) -> float | None:
 
 
 async def live_results(settings: Settings, index: KnowledgeIndex, cases: list[dict]) -> dict:
-    provider = Cerebras(settings.key.get_secret_value(), settings.model, settings.max_output_tokens,
-                        settings.timeout_seconds)
+    provider = create_provider(settings)
+    if provider is None:
+        raise ValueError("Live evaluation requires LLM_API_KEY.")
     rows = []
     try:
         with TemporaryDirectory(dir=ROOT / ".dev", prefix="evaluation-") as directory:
@@ -61,7 +63,7 @@ async def live_results(settings: Settings, index: KnowledgeIndex, cases: list[di
                                and m["role"] == "assistant"), None)
                 rows.append(score_case(case, trace, answer))
     finally:
-        await provider.close()
+        await close_provider(provider)
     return {"cases": rows, "failure_rate": mean([r["status"] != "completed" for r in rows]),
             "check_pass_rates": {key: mean([r["checks"][key] for r in rows if key in r["checks"]])
                                  for key in sorted({key for r in rows for key in r["checks"]})}}
@@ -99,15 +101,45 @@ def score_case(case: dict, trace: dict, answer: dict | None) -> dict:
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--strategy", choices=(*SUPPORTED, "all"))
-    parser.add_argument("--live", action="store_true", help="Make metered Cerebras requests.")
+    parser.add_argument("--live", action="store_true", help="Run configured model on evaluation cases.")
     parser.add_argument("--limit", type=int, default=3, help="Maximum live cases per invocation (1-12).")
     parser.add_argument("--case", action="append", help="Case ID to include. May be repeated.")
+    selection = parser.add_mutually_exclusive_group()
+    selection.add_argument("--model", action="append", help="Override LLM_MODEL; repeat to compare models.")
+    selection.add_argument("--profile", action="append", type=Path,
+                           help="Private endpoint .env file; repeat to compare configured endpoints.")
+    parser.add_argument("--check-provider", action="store_true",
+                        help="Check streamed chat and function-tool support, then exit.")
     parser.add_argument("--output", type=Path, help="JSON output path. Defaults to .dev/evaluations.")
     args = parser.parse_args()
-    settings = Settings.load()
+    if args.profile and any(not path.is_file() for path in args.profile):
+        parser.error("Every --profile must name an existing private .env file.")
+    selections = args.profile or args.model or [None]
+    if len(selections) > 1 and (not args.live or args.check_provider):
+        parser.error("Multiple models or profiles require --live without --check-provider.")
+    configurations = ([Settings.load(env_file=path) for path in args.profile] if args.profile else
+                      [Settings.load(model_override=model) for model in selections])
+    settings = configurations[0]
+    if args.check_provider:
+        if not settings.api_key.get_secret_value().strip():
+            parser.error("Provider check requires LLM_API_KEY.")
+        async def check() -> dict[str, bool]:
+            provider = create_provider(settings)
+            assert provider is not None
+            try:
+                return await check_capabilities(provider)
+            finally:
+                await close_provider(provider)
+        try:
+            print({"provider": settings.provider, "model": settings.model,
+                   "capabilities": asyncio.run(check())})
+        except ProviderError as exc:
+            parser.error(str(exc))
+        return
     chosen = args.strategy or settings.retrieval_strategy
-    if args.live and (not settings.key.get_secret_value().strip() or chosen == "all"):
-        parser.error("Live evaluation requires CEREBRAS_API_KEY and a single retrieval strategy.")
+    if args.live and (any(not config.api_key.get_secret_value().strip() for config in configurations)
+                      or chosen == "all"):
+        parser.error("Live evaluation requires LLM_API_KEY and a single retrieval strategy.")
     if not 1 <= args.limit <= 12:
         parser.error("--limit must be between 1 and 12.")
     cases = json.loads(CASES.read_text(encoding="utf-8"))
@@ -123,7 +155,10 @@ def main() -> None:
     if unknown := expected - known:
         parser.error(f"Evaluation refers to missing chunks: {', '.join(sorted(unknown))}")
     timestamp = now()
-    result = {"timestamp": timestamp, "model": settings.model if args.live else None,
+    result = {"timestamp": timestamp,
+              "provider": settings.provider if args.live and len(configurations) == 1 else None,
+              "adapter": settings.adapter if args.live and len(configurations) == 1 else None,
+              "model": settings.model if args.live and len(configurations) == 1 else None,
               "prompt_version": PROMPT_VERSION, "retrieval_k": settings.retrieval_k,
               "embedding_model": settings.embedding_model if chosen != "lexical" else None,
               "corpus_hash": hashlib.sha256("".join(c.content_hash for c in chunks).encode()).hexdigest(),
@@ -133,8 +168,20 @@ def main() -> None:
         index = KnowledgeIndex(chunks, strategy, settings.embedding_model)
         result["retrieval"][strategy] = retrieval_results(index, cases, settings.retrieval_k)
         if args.live:
-            settings = settings.model_copy(update={"retrieval_strategy": strategy})
-            result["live"] = asyncio.run(live_results(settings, index, cases[:args.limit]))
+            comparisons = []
+            for config in configurations:
+                # All models use the same cases, corpus and retrieval settings.
+                run_config = config.model_copy(update={
+                    "retrieval_strategy": strategy, "retrieval_k": settings.retrieval_k,
+                    "knowledge_dir": settings.knowledge_dir, "embedding_model": settings.embedding_model,
+                })
+                live = asyncio.run(live_results(run_config, index, cases[:args.limit]))
+                comparisons.append({"provider": config.provider, "adapter": config.adapter,
+                                    "model": config.model, "live": live})
+            if len(comparisons) == 1:
+                result["live"] = comparisons[0]["live"]
+            else:
+                result["comparisons"] = comparisons
     output = args.output or (ROOT / ".dev" / "evaluations" / f"{timestamp.replace(':', '-')}.json")
     output.parent.mkdir(parents=True, exist_ok=True)
     output.write_text(json.dumps(result, indent=2), encoding="utf-8")
@@ -143,6 +190,10 @@ def main() -> None:
         print(strategy, {key: value for key, value in metrics.items() if key != "cases"})
     if "live" in result:
         print("live", result["live"]["check_pass_rates"], "failure rate", result["live"]["failure_rate"])
+    for comparison in result.get("comparisons", []):
+        live = comparison["live"]
+        print(comparison["provider"], comparison["model"], live["check_pass_rates"],
+              "failure rate", live["failure_rate"])
 
 
 if __name__ == "__main__":

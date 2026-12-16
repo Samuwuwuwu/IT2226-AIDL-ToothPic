@@ -12,9 +12,9 @@ copy .env.example .env
 start-dev.bat
 ```
 
-Set `CEREBRAS_API_KEY` in the root `.env` before starting to send messages. `CEREBRAS_MODEL` defaults to `gpt-oss-120b` and can be set to a model available to your Cerebras project that supports tools and streaming. With no key you can still manage conversations and attach reports. The API stays bound to localhost. Open [ToothPic](http://localhost:5173) or check [API health](http://127.0.0.1:8000/api/v1/health). Ctrl+C stops both dev servers.
+The root `.env.example` selects Cerebras by default. Set `LLM_API_KEY` and the matching `LLM_PROVIDER`, `LLM_BASE_URL` and `LLM_MODEL` to use another OpenAI-compatible endpoint. With no key you can still manage conversations and attach reports. The API stays bound to localhost. Open [ToothPic](http://localhost:5173) or check [API health](http://127.0.0.1:8000/api/v1/health). Ctrl+C stops both dev servers.
 
-Use synthetic or de-identified example documents. Selected report findings and conversation messages may be sent to Cerebras during a run. The local development database is `.dev/toothpic.sqlite3`. Deleting a conversation removes its messages, active report findings and run trace from the app. Removing a report removes the active attachment, while earlier messages and traces retain their evidence until the conversation is deleted.
+Use synthetic or de-identified example documents. Selected report findings and conversation messages are sent to the configured LLM endpoint during a run. The local development database is `.dev/toothpic.sqlite3`. Deleting a conversation removes its messages, active report findings and run trace from the app. Removing a report removes the active attachment, while earlier messages and traces retain their evidence until the conversation is deleted.
 
 ## Import knowledge
 
@@ -30,7 +30,9 @@ services\api\.venv\Scripts\python.exe -m app.agent.evaluate --strategy all
 services\api\.venv\Scripts\python.exe -m app.agent.evaluate --live --limit 1 --case report-explanation
 ```
 
-The `dense` extra runs CPU embeddings. It downloads public weights on first use and caches them under `.dev/embeddings/`. Set `AGENT_RETRIEVAL_STRATEGY` to `dense` or `hybrid` to use it in the app. Only `--live` makes metered LLM calls. It requires a key and runs at most the specified number of cases. Results go to `.dev/evaluations/` unless `--output` is passed.
+The `dense` extra runs CPU embeddings. It downloads public weights on first use and caches them under `.dev/embeddings/`. Set `AGENT_RETRIEVAL_STRATEGY` to `dense` or `hybrid` to use it in the app. Only `--live` makes LLM calls. It requires a key and runs at most the specified number of cases. Use `--model` to compare models against the same cases, or `--check-provider` to verify streaming tool support. Results go to `.dev/evaluations/` unless `--output` is passed.
+
+See [LLM provider setup](docs/LLM_PROVIDERS.md) for local Ollama and the authenticated Colab Qwen serving notebook.
 
 ## Lecturer demonstration
 

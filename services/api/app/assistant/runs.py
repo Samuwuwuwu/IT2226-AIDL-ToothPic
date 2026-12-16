@@ -43,9 +43,11 @@ class Runs:
 
     def start(self, session_id: str, text: str) -> LiveRun:
         if self.agent is None:
-            raise ProviderError("provider_unconfigured", "Set CEREBRAS_API_KEY to send messages.")
+            raise ProviderError("provider_unconfigured", "Set LLM_API_KEY to send messages.")
         run_id, history, report = self.store.begin_run(session_id, text, {
-            "model": self.settings.model, "prompt_version": PROMPT_VERSION,
+            "provider": self.settings.provider, "adapter": self.settings.adapter,
+            "model": self.settings.model,
+            "prompt_version": PROMPT_VERSION,
             "retrieval": self.settings.retrieval_strategy, "retrieval_k": self.settings.retrieval_k,
             "embedding_model": (self.settings.embedding_model
                                 if self.settings.retrieval_strategy != "lexical" else None),

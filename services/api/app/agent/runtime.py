@@ -73,10 +73,10 @@ class Agent:
                     raise ProviderError("incomplete_response", "The answer ended before completion.")
                 if not response.calls:
                     if not response.text.strip():
-                        raise ProviderError("empty_response", "Cerebras returned no answer.")
+                        raise ProviderError("empty_response", "The configured model returned no answer.")
                     answer = validate_citations(response.text, evidence, emit)
                     if not answer.text:
-                        raise ProviderError("empty_response", "Cerebras returned no usable answer.")
+                        raise ProviderError("empty_response", "The configured model returned no usable answer.")
                     return answer
                 emit("response.reset", {})
                 if not allow_tools:

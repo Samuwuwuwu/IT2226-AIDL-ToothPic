@@ -14,7 +14,8 @@ services/api/app/
     api.py, service.py        HTTP adapter and feature startup/shutdown
     runs.py, store.py         Run cancellation, event persistence and SQLite
   agent/                      Model execution and tool contracts
-    runtime.py, provider.py   Bounded loop and Cerebras adapter
+    runtime.py, provider.py   Bounded loop and provider contract
+    providers/                Provider adapters and registry
     tools/                    Typed implementations and explicit registry
     evaluate.py               Retrieval comparison and opt-in live checks
   dental/                     Dental logic usable outside the assistant
@@ -28,7 +29,7 @@ Other ToothPic features can mount their own FastAPI routers and call dental serv
 
 ## Conversation and evidence flow
 
-`POST /api/v1/sessions/{id}/messages` saves the user message and opens an SSE response. The runtime passes the latest completed messages and attachment state to Cerebras. The model can request one or more tools, inspect typed results, request another tool or finish. The runtime validates each call, runs tools sequentially, and sends back a `tool` message with the matching call ID. It reuses duplicate requests within the run and reserves the last model call for a final answer. The browser consumes POST streaming via `fetch`. Visible text deltas are transient. The final answer is saved after citation validation. Model reasoning fields are ignored.
+`POST /api/v1/sessions/{id}/messages` saves the user message and opens an SSE response. The runtime passes the latest completed messages and attachment state to the configured OpenAI-compatible endpoint. The model can request one or more tools, inspect typed results, request another tool or finish. The runtime validates each call, runs tools sequentially, and sends back a `tool` message with the matching call ID. It reuses duplicate requests within the run and reserves the last model call for a final answer. The browser consumes POST streaming via `fetch`. Visible text deltas are transient. The final answer is saved after citation validation. Model reasoning fields are ignored.
 
 The event envelope contains `run_id`, `type`, `timestamp` and `payload`. The run inspector reads persisted user-visible tool data, errors and metrics. Provider latency and any reported token counts are retained for each call. Run cost is only estimated when all calls report usage and both prices plus their verified source are configured. A stop request or stream disconnect cancels the run. On restart, interrupted runs become failed. SQLite permits one active run per conversation and commits each terminal state with its event and any assistant message. The dev server is intended for one local API process.
 
