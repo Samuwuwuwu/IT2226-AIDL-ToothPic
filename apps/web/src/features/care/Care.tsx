@@ -2,7 +2,7 @@ import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { ActionIcon, Button, Drawer, Menu, Modal, Textarea } from '@mantine/core';
 import { useMutation, useQueryClient } from '@tanstack/react-query';
 import { IconArchive, IconArrowUp, IconChevronRight, IconDots, IconFileDescription, IconListDetails, IconPaperclip, IconPlus, IconSquare, IconTrash } from '@tabler/icons-react';
-import { Link, useNavigate, useParams } from 'react-router';
+import { Link, useLocation, useNavigate, useParams } from 'react-router';
 import ReactMarkdown from 'react-markdown';
 import { fromApp, ScreenHeader } from '../../app/AppShell';
 import { keyboardPunctuation } from '../../styles/copy';
@@ -23,6 +23,7 @@ export default function Care() {
   const key = sessionId ?? 'new';
   const query = useQueryClient();
   const navigate = useNavigate();
+  const location = useLocation();
   const sessionQuery = useSession(sessionId);
   const session = sessionQuery.data;
   const report = session?.report;
@@ -85,8 +86,8 @@ export default function Care() {
   }, [draft, liveStatus, session?.messages]);
 
   return <section ref={screen} className={'page reading-page ' + styles.care}>
-    <ScreenHeader title="Care"
-      left={<ActionIcon component={Link} to="/records" aria-label="Conversation history" className="icon-button press">
+    <ScreenHeader title="Ask ToothPic" back={location.state?.fromApp ? '/' : undefined}
+      left={<ActionIcon component={Link} to="/records?kind=conversations" aria-label="Conversation history" className="icon-button press">
         <IconArchive size={22} stroke={1.7} />
       </ActionIcon>}
       right={session && <Menu position="bottom-end" width={194} shadow="md">

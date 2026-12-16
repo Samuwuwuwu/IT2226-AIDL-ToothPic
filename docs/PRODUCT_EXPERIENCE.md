@@ -21,7 +21,7 @@ Keep the finding, its source, and the user's selected context connected across s
 
 ## Home
 
-Show a small set of actions based on the user's circumstances. Keep Home focused on the next useful action and retain the four destinations Home, Scan, Care, and Records.
+Show a small set of actions based on the user's circumstances. Keep Home focused on the next useful action. The bottom navigation contains Home, Explore, a raised Camera action, Records, and Me.
 
 | First-time user | Returning user |
 | --- | --- |
@@ -32,7 +32,7 @@ Show a small set of actions based on the user's circumstances. Keep Home focused
 
 Only show returning-user actions when the corresponding saved information exists. Make the screening action clear about what the user will check. Keep report and question entry directly available.
 
-## Scan
+## Camera workflow
 
 1. **Prepare** - Show an acceptable dental photo with short instructions. Compare visible teeth and surrounding tissue with an example where teeth are obscured or lack detail.
 2. **Capture or upload** - Offer camera capture and selection of an existing photo. Provide a way to retake or replace it.
@@ -41,9 +41,9 @@ Only show returning-user actions when the corresponding saved information exists
 5. **Understand the result** - Show the screening observation, its source and limitations, and relevant next actions. A prediction of normal does not establish oral health.
 6. **Continue to care** - Carry the screening context into education, treatment options, cost estimation, and clinic discovery.
 
-## Care
+## Explore and contextual assistance
 
-On entry, show **How can we help?** with direct actions.
+Organise working services around patient intentions. Offer these direct actions as their workflows become available.
 
 | Action | Opens |
 | --- | --- |
@@ -52,7 +52,7 @@ On entry, show **How can we help?** with direct actions.
 | Find dental care | Location-aware clinic results |
 | Improve my oral care | Relevant routines and oral-care aids |
 
-Keep **Or ask your own question...** available with the conversation composer. Attach the relevant finding or report context when a user enters Care from another screen. Show actual response progress and allow cancellation.
+Offer conversation from Home, Explore and relevant health records. Carry the selected finding or report into the conversation. Show actual response progress and allow cancellation.
 
 ### Answer presentation
 

@@ -38,7 +38,7 @@ See [LLM provider setup](docs/LLM_PROVIDERS.md) for local Ollama and the authent
 
 ## Lecturer demonstration
 
-1. Open **Care**, ask `Why do my gums bleed when brushing?` and open the answer's sources.
+1. Choose **Ask a question** on Home, ask `Why do my gums bleed when brushing?` and open the answer's sources.
 2. Choose **Explain a report** on Home and upload the `T02_` sample from `resources/samples/`. Open the gum recession finding and send the drafted question. Use **Conversation options** > **Run inspector** to compare the page-numbered finding with the retrieved evidence.
 3. Start another conversation, return to the first through **Records** and reopen its run. Delete the demonstration conversations after use.
 

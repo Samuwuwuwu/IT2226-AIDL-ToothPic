@@ -3,6 +3,8 @@ import type { RouteObject } from 'react-router';
 import { AppShell } from './AppShell';
 import { Home, Scan } from '../features/home/Home';
 import { Records } from '../features/records/Records';
+import { Explore } from '../features/explore/Explore';
+import { Me } from '../features/me/Me';
 import { ReportDetail, ReportUpload } from '../features/reports/Reports';
 import { lazy, Suspense } from 'react';
 
@@ -22,10 +24,12 @@ export const router = createBrowserRouter([{
   Component: AppShell,
   children: [
     { index: true, Component: Home },
-    { path: 'scan', Component: Scan },
+    { path: 'scan', Component: Scan, handle: { focused: true } },
+    { path: 'explore', Component: Explore },
+    { path: 'me', Component: Me },
     {
       path: 'care/:sessionId?',
-      element: <Suspense fallback={<p role="status" className="page status">Loading Care...</p>}><Care /></Suspense>,
+      element: <Suspense fallback={<p role="status" className="page status">Loading conversation...</p>}><Care /></Suspense>,
     },
     { path: 'records', Component: Records },
     { path: 'reports/upload', Component: ReportUpload, handle: { focused: true } },

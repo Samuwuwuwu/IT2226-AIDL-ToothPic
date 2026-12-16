@@ -63,7 +63,9 @@ export function useWorkspace() {
         updateResponse({ sessionId: currentId });
         setDraft(currentId, text);
         setDraft('new', '');
-        if (path.current.replace(/\/$/, '') === '/care') void navigate('/care/' + currentId, { replace: true });
+        if (path.current.replace(/\/$/, '') === '/care') {
+          void navigate('/care/' + currentId, { replace: true, state: location.state });
+        }
       }
       const id = currentId;
       await query.cancelQueries({ queryKey: sessionKey(id), exact: true });

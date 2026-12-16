@@ -4,7 +4,7 @@ import { useMutation, useQueryClient } from '@tanstack/react-query';
 import { IconChevronRight, IconFileDescription, IconMessageCircle, IconTrash, IconUpload } from '@tabler/icons-react';
 import { motion, useReducedMotion } from 'motion/react';
 import { Link, useLocation, useNavigate, useParams, useSearchParams } from 'react-router';
-import { ScreenHeader, useBack } from '../../app/AppShell';
+import { fromApp, ScreenHeader, useBack } from '../../app/AppShell';
 import * as api from '../../services/api';
 import { createConversation, errorText, sessionKey, sessionsKey, useSession } from '../care/queries';
 import { useCareWorkspace } from '../care/useWorkspace';
@@ -20,6 +20,7 @@ export function ReportUpload() {
   const mounted = useRef(false);
   const query = useQueryClient();
   const navigate = useNavigate();
+  const reduce = useReducedMotion();
   const { response } = useCareWorkspace();
   const id = params.get('session') ?? undefined;
   const existing = useSession(id);
@@ -46,7 +47,8 @@ export function ReportUpload() {
   return <section className="page reading-page">
     <ScreenHeader title={replacing ? 'Replace report' : 'Upload report'} back={id ? '/care/' + id : '/'} />
     <div className={styles.upload}>
-      <div className={styles.paper} aria-hidden><IconFileDescription size={70} stroke={1.25} /></div>
+      <motion.div className={styles.paper} layoutId={reduce ? undefined : 'report-upload'}
+        transition={objectTransition} aria-hidden><IconFileDescription size={70} stroke={1.25} /></motion.div>
       <FileButton resetRef={resetFile} accept="application/pdf,.pdf" onChange={(file) => {
         if (!file) return;
         resetFile.current?.();
@@ -109,7 +111,7 @@ export function ReportDetail() {
         <div className={styles.findings}>
           <div className={styles.findingsHeader}>
             <h2>Findings</h2>
-            <Button component={Link} to={carePath} variant="light" size="sm" className="press"
+            <Button component={Link} to={carePath} state={fromApp} variant="light" size="sm" className="press"
               leftSection={<IconMessageCircle size={18} stroke={1.7} />}>Open conversation</Button>
           </div>
           {report.findings.length === 0 && <p className="status">No findings extracted.</p>}
@@ -122,7 +124,7 @@ export function ReportDetail() {
               className="icon-button press" disabled={Boolean(response)} onClick={() => {
                 setDraft(sessionId!, keyboardPunctuation('Explain this finding from my attached report (page ' +
                   finding.page + ', ' + finding.section + '): "' + finding.text + '"'));
-                void navigate(carePath);
+                void navigate(carePath, { state: fromApp });
               }}>
               <IconChevronRight size={21} stroke={1.65} />
             </ActionIcon>
