@@ -1,40 +1,41 @@
-# IT2226 AIDL - Group 7
+# ToothPic
 
-Dental-health project for Singapore: guided photo capture, image screening, understandable explanations, indicative treatment costs/subsidies, and clinic finding.
+ToothPic is a local IT2226 dental-health prototype for Singapore. Its conversation assistant looks up the team's oral-health materials and explains supported findings from an attached text-based PDF. Conversations, sources and run traces can be reopened and deleted. The supervised-model experiments remain in `ml/`.
 
-**Current stage: initial scaffold.** The group dataset is in shared Drive; model training, agent tools, clinical collaborator and product name are not confirmed or implemented.
-
-## Windows quick start
+## Start on Windows
 
 Requires Python 3.11+ and Node.js 22+.
 
 ```bat
 setup-dev.bat
+copy .env.example .env
 start-dev.bat
 ```
 
-Web: http://localhost:5173
-API health: http://127.0.0.1:8000/api/v1/health. Ctrl+C stops both. Run `validate-local.bat` for local checks. No CI/GitHub Actions.
+Set `CEREBRAS_API_KEY` in the root `.env` before starting to send messages. `CEREBRAS_MODEL` defaults to `gpt-oss-120b` and can be set to a model available to your Cerebras project that supports tools and streaming. With no key you can still manage conversations and attach reports. The API stays bound to localhost. Open [ToothPic](http://localhost:5173) or check [API health](http://127.0.0.1:8000/api/v1/health). Ctrl+C stops both dev servers.
 
-## Layout
+Use synthetic or de-identified example documents. Selected report findings and conversation messages may be sent to Cerebras during a run. The local development database is `.dev/toothpic.sqlite3`. Deleting a conversation removes its messages, active report findings and run trace from the app. Removing a report removes the active attachment, while earlier messages and traces retain their evidence until the conversation is deleted.
 
-```text
-apps/web/            React, TypeScript, Vite
-services/api/        FastAPI and API tests
-ml/notebooks/        Colab entry points
-ml/src/aidl_ml/      Shared ML code (Colab)
-data/                Local images (ignored by Git)
-docs/                Architecture, dataset register, contribution evidence
-scripts/dev.py       Managed frontend/API launcher
-setup-dev.bat        Install development dependencies
-start-dev.bat        Run both hot-reload servers
-validate-local.bat   Explicit local tests/build
-audit-data.bat       Count image-folder classes
-AGENTS.md            Coding and commit conventions
+## Import knowledge
+
+The five supplied documents in `resources/knowledge/` are indexed at API startup. For another copy, set `AGENT_KNOWLEDGE_DIR` in `.env` to that directory, retain the original document names and chunk markers or headings, and restart. The importer accepts one `.md` or `.txt` per document. Details and configuration are in the [architecture guide](docs/ARCHITECTURE.md).
+
+## Validate and evaluate
+
+```bat
+validate-local.bat
+services\api\.venv\Scripts\python.exe -m app.agent.evaluate --strategy lexical
+services\api\.venv\Scripts\python.exe -m pip install -e "services/api[dense]"
+services\api\.venv\Scripts\python.exe -m app.agent.evaluate --strategy all
+services\api\.venv\Scripts\python.exe -m app.agent.evaluate --live --limit 1 --case report-explanation
 ```
 
-See [ML setup](ml/README.md), [architecture](docs/ARCHITECTURE.md), [dataset register](docs/DATASETS.md), and [team contributions](docs/CONTRIBUTING.md).
+The `dense` extra runs CPU embeddings. It downloads public weights on first use and caches them under `.dev/embeddings/`. Set `AGENT_RETRIEVAL_STRATEGY` to `dense` or `hybrid` to use it in the app. Only `--live` makes metered LLM calls. It requires a key and runs at most the specified number of cases. Results go to `.dev/evaluations/` unless `--output` is passed.
 
-Training data is kept in the group Google Drive; image datasets and model checkpoints are not committed to Git. Teammates log substantive AI assistance in their own commits.
+## Lecturer demonstration
 
-Current backend contains a real health endpoint; the frontend only displays the planned features and actual API connection. It does not pretend screening or tools exist yet. The assignment documents conflict on assessment weeks; confirm with the lecturer.
+1. Ask `Why do my gums bleed when brushing?` and open the answer's sources.
+2. Attach the `T02_` sample from `resources/samples/` and ask `What does the gum recession in my report mean?`. Open **Inspect run** and compare the page-numbered finding with the educational evidence the agent retrieved.
+3. Create another conversation, return to the first from the sidebar and reopen a run. Delete the demonstration conversation after use.
+
+The repository also includes [architecture and extension instructions](docs/ARCHITECTURE.md), [proposed decisions](docs/ASSISTANT_DECISIONS.md), the [dataset register](docs/DATASETS.md), [ML notes](ml/README.md) and [contribution guidance](docs/CONTRIBUTING.md).

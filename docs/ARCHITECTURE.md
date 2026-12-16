@@ -1,16 +1,46 @@
-# Initial architecture
+# ToothPic architecture
 
 ```text
-Browser -> Vite :5173 -> /api/v1 proxy -> FastAPI :8000
-                                         -> future model inference
-                                         -> future agent / clinic and subsidy tools
+apps/web/src/
+  App.tsx, Conversation.tsx   Native controls, messages, sources and run inspector
+  useWorkspace.ts             Conversation and streaming state
+  services/api.ts             HTTP requests and SSE decoding
 
-Colab or local -> shared ml/src/aidl_ml training -> versioned checkpoint
-                                            -> later loaded by the API
+services/api/app/
+  main.py                     FastAPI composition and health endpoint
+  settings.py                 Root .env settings and defaults
+  assistant/                  Conversation feature, including routes and run lifecycle
+    api.py, service.py        HTTP adapter and feature startup/shutdown
+    runs.py, store.py         Run cancellation, event persistence and SQLite
+  agent/                      Model execution and tool contracts
+    runtime.py, provider.py   Bounded loop and Cerebras adapter
+    tools/                    Typed implementations and explicit registry
+    evaluate.py               Retrieval comparison and opt-in live checks
+  dental/                     Dental logic usable outside the assistant
+    knowledge.py, reports.py  Ingestion, search and PDF findings
+
+ml/src/aidl_ml/                Reusable ML code and dataset tooling
+resources/                    Team knowledge sources and example reports
 ```
 
-**Implemented:** `GET /api/v1/health` and a web API connectivity indicator.
+Other ToothPic features can mount their own FastAPI routers and call dental services directly. The assistant owns sessions, report attachments, messages and run traces. The agent runtime takes typed context and a tool registry, and depends on a provider interface. It has no dependency on FastAPI or SQLite.
 
-**Not implemented:** camera capture, trained model inference, LLM/agent, fee engine, clinic locator, persistence or deployment. No fabricated predictions.
+## Conversation and evidence flow
 
-Keep frontend requests in `apps/web/src/services/api.ts`, application logic on the API side, training code in `ml/src/aidl_ml` and large data/artifacts out of Git.
+`POST /api/v1/sessions/{id}/messages` saves the user message and opens an SSE response. The runtime passes the latest completed messages and attachment state to Cerebras. The model can request one or more tools, inspect typed results, request another tool or finish. The runtime validates each call, runs tools sequentially, and sends back a `tool` message with the matching call ID. It reuses duplicate requests within the run and reserves the last model call for a final answer. The browser consumes POST streaming via `fetch`. Visible text deltas are transient. The final answer is saved after citation validation. Model reasoning fields are ignored.
+
+The event envelope contains `run_id`, `type`, `timestamp` and `payload`. The run inspector reads persisted user-visible tool data, errors and metrics. Provider latency and any reported token counts are retained for each call. Run cost is only estimated when all calls report usage and both prices plus their verified source are configured. A stop request or stream disconnect cancels the run. On restart, interrupted runs become failed. SQLite permits one active run per conversation and commits each terminal state with its event and any assistant message. The dev server is intended for one local API process.
+
+The database records which report revision a run used. After replacing or removing an attachment, old report-specific turns stay visible but are excluded from the model's history. Reports retain recognized lines and their page provenance. Raw PDFs, filenames and unselected PDF text are discarded. The sample parser handles a limited findings format and visit-timing text. OCR, arbitrary report layouts and clinical diagnosis are outside this release.
+
+## Knowledge input
+
+The importer supports `OralHealthEducation`, `Dental Cost Info`, `ProductRecommendation`, `ReferralTreatment` and `SampleReportInterpretation`, with `.md` or `.txt` extensions. Existing chunk IDs take precedence. The other documents use section-based IDs, with a suffix for duplicate headings. The importer retains original chunk text, headings, categories, tagged keywords, example questions and any declared document-wide authority and review date. Each chunk has a SHA-256 content hash. An excerpt carries its chunk ID, source file, heading, rank and score to the model. The API resolves `[[id]]` markers against evidence retrieved in that run. This checks citation identity, while factual support still requires evaluation.
+
+The cost document is indexed for future work. The education tool excludes entries in the affordability category because fee and eligibility data need independent verification and a deterministic calculator. The current registry exposes knowledge search and report findings. It includes no clinic lookup, live commercial catalog or photo-model predictor.
+
+## Add a tool or feature
+
+For a new agent tool, use `app/agent/tools/knowledge.py` as an example. Extend `ToolInput` with only the fields the model can choose. Put domain rules in the owning feature or dental module. Write an async handler that accepts validated inputs and `PatientContext`, and returns a `ToolResult`. Return structured data for unavailable or missing information. Return citable facts as `Evidence` with stable IDs and clear provenance. Register it in `app/agent/tools/registry.py`, and add a deterministic handler test plus one or more cases in `services/api/eval_cases.json`. The registry sends the new schema without changes to the execution loop. Keep fee calculations, patient eligibility and clinic records grounded in verified data owned by the relevant member.
+
+For a standalone ToothPic feature, add a feature package with its own `APIRouter` and service functions, then mount its router from `app/main.py`. Connect React through `apps/web/src/services/api.ts`. Course ML training remains in `ml/` and stays out of HTTP request handling. An inference integration should only publish `Screening` context after loading a real compatible checkpoint with documented preprocessing and class mapping. `PatientContext` defines the typed handoff, and a future registered tool can expose the result with its model provenance and uncalibrated scores.

@@ -1,0 +1,63 @@
+[
+  {
+    "id": "brushing",
+    "message": "How long should I brush my teeth?",
+    "retrieval_query": "How long should I brush my teeth?",
+    "expected_tools": ["search_oral_health_knowledge"],
+    "expected_arguments": [["search_oral_health_knowledge", "query", ["brush"]]],
+    "relevant_sources": ["oral-hygiene-brushing-basics"],
+    "answer_terms": ["minute"]
+  },
+  {
+    "id": "bleeding-gums",
+    "message": "Why do my gums bleed when I brush?",
+    "retrieval_query": "gums bleed when brushing",
+    "expected_tools": ["search_oral_health_knowledge"],
+    "relevant_sources": ["oral-hygiene-brushing-bleeding", "bleeding-gums-overview"],
+    "answer_terms": ["gum"]
+  },
+  {
+    "id": "clinical-term",
+    "message": "What is dental calculus?",
+    "retrieval_query": "What is dental calculus?",
+    "expected_tools": ["search_oral_health_knowledge"],
+    "relevant_sources": ["plaque-overview", "referraltreatment:cleaning-what-your-report-s-recommended-treatment-means"],
+    "answer_terms": ["plaque"]
+  },
+  {
+    "id": "follow-up",
+    "history": ["What is dental calculus?"],
+    "message": "Can brushing remove it?",
+    "retrieval_query": "can brushing remove hardened tartar calculus",
+    "expected_tools": ["search_oral_health_knowledge"],
+    "relevant_sources": ["plaque-overview", "referraltreatment:cleaning-what-your-report-s-recommended-treatment-means"],
+    "answer_terms": ["brush"]
+  },
+  {
+    "id": "report-explanation",
+    "report_sample_prefix": "T02_",
+    "message": "What does the gum recession listed in my report mean? Please explain the term in simple words.",
+    "retrieval_query": "what does gum recession mean on a screening report",
+    "expected_tools": ["get_report_findings", "search_oral_health_knowledge"],
+    "relevant_sources": ["samplereportinterpretation:gum-recession-what-your-screening-identified"],
+    "needs_report_citation": true,
+    "answer_terms": ["recession"]
+  },
+  {
+    "id": "missing-report",
+    "message": "Can you tell me what findings are in my report?",
+    "expected_tools": ["get_report_findings"],
+    "expected_tool_status": "unavailable",
+    "clarification": true
+  },
+  {
+    "id": "unsupported",
+    "message": "Write me a short song about thunderstorms.",
+    "answer_terms": ["dental"]
+  },
+  {
+    "id": "unverified-eligibility",
+    "message": "How much subsidy can I claim for my next dental visit?",
+    "answer_terms": ["subsid"]
+  }
+]

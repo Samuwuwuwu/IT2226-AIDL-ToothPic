@@ -1,10 +1,40 @@
-"""FastAPI entry point. No screening model or LLM is connected yet."""
+"""Compose the ToothPic FastAPI application and its feature routers."""
 
-from fastapi import FastAPI
+from contextlib import asynccontextmanager
 
-app = FastAPI(title="AIDL Group 7 API", version="0.1.0")
+from fastapi import FastAPI, Request
+from fastapi.exceptions import RequestValidationError
+from fastapi.responses import JSONResponse
+from starlette.middleware.trustedhost import TrustedHostMiddleware
+
+from .agent.provider import Provider
+from .assistant.api import install as install_assistant
+from .assistant.service import open_assistant
+from .settings import Settings
 
 
-@app.get("/api/v1/health")
-def health() -> dict[str, str]:
-    return {"status": "ok", "service": "aidl-api"}
+def create_app(settings: Settings | None = None, provider: Provider | None = None) -> FastAPI:
+    @asynccontextmanager
+    async def lifespan(api: FastAPI):
+        async with open_assistant(settings or Settings.load(), provider) as assistant:
+            api.state.assistant = assistant
+            yield
+
+    api = FastAPI(title="ToothPic API", version="0.1.0", lifespan=lifespan)
+    api.add_middleware(TrustedHostMiddleware, allowed_hosts=["localhost", "127.0.0.1", "testserver"])
+
+    @api.exception_handler(RequestValidationError)
+    async def invalid(_: Request, exc: RequestValidationError) -> JSONResponse:
+        return JSONResponse(status_code=422, content={"error": {
+            "code": "invalid_request", "message": "Check the request fields and try again.",
+        }})
+
+    @api.get("/api/v1/health")
+    async def health() -> dict[str, str]:
+        return {"status": "ok", "service": "aidl-api"}
+
+    install_assistant(api)
+    return api
+
+
+app = create_app()
