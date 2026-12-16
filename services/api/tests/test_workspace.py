@@ -149,7 +149,7 @@ def test_retrieval_preserves_structure_and_stays_reproducible():
 
 def test_pdf_extraction_page_provenance_and_ignores_arbitrary_document_text():
     report = extract_report(SAMPLES[0].read_bytes(), "sample")
-    assert any(f.page == 2 and f.text == "Gum recession · Left side" for f in report.findings)
+    assert any(f.page == 2 and f.text == "Gum recession \u00b7 Left side" for f in report.findings)
     assert all("Sample photo" not in f.text for f in report.findings)
     with pytest.raises(ReportError, match="Choose a PDF"):
         extract_report(b"not a valid PDF", "invalid")

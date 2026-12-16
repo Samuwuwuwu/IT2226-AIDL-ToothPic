@@ -97,15 +97,16 @@ class Hit:
             -len(keywords.intersection(terms(item[1]))), item[0]))
         chosen = []
         remaining = limit
+        separator = "\n\n[...]\n\n"
         for index, paragraph in ranked:
             if remaining < 120:
                 break
             fragment = paragraph[:remaining - 10]
             if len(fragment) < len(paragraph):
-                fragment = fragment.rsplit(" ", 1)[0] + " …"
+                fragment = fragment.rsplit(" ", 1)[0] + " ..."
             chosen.append((index, fragment))
-            remaining -= len(fragment) + 7
-        return "\n\n[…]\n\n".join(part for _, part in sorted(chosen))
+            remaining -= len(fragment) + len(separator)
+        return separator.join(part for _, part in sorted(chosen))
 
 
 class KnowledgeIndex:

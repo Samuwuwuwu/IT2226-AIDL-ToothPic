@@ -1,0 +1,60 @@
+:root {
+  --canvas: #f0f6fb;
+  --canvas-deep: #e6f0f7;
+  --surface: #f8fbfe;
+  --raised: #ffffff;
+  --recessed: #dde7ef;
+  --ink: #293541;
+  --secondary: #4f6475;
+  --muted: #546b7b;
+  --line: #cbd9e3;
+  --accent: #15717d;
+  --accent-soft: #d8f0f2;
+  --lavender: #e5e7f5;
+  --danger: #9c3942;
+  --shadow-raised: inset 0 1px 0 #ffffffd9, 0 4px 10px #3b587419, 0 12px 24px #3b58740e;
+  --shadow-floating: 0 12px 28px #36557125, 0 2px 6px #36557118;
+  --focus: #15717d;
+  --nav-height: calc(66px + env(safe-area-inset-bottom));
+  --page-gutter: clamp(16px, 4vw, 28px);
+  --press-time: 110ms;
+  color-scheme: light;
+}
+
+html { min-width: 320px; scrollbar-color: #9eafbe transparent; }
+body {
+  min-height: 100dvh;
+  color: var(--ink);
+  background: linear-gradient(162deg, #f9fcff 0, var(--canvas) 45%, var(--canvas-deep) 100%) fixed;
+  caret-color: var(--accent);
+}
+::selection { background: #b6e1e6; color: var(--ink); }
+:focus-visible { outline: 2px solid var(--focus); outline-offset: 3px; }
+button, a { -webkit-tap-highlight-color: transparent; }
+a { color: var(--accent); text-underline-offset: 0.18em; }
+h1, h2, h3, p { margin: 0; }
+button:disabled { cursor: default; }
+
+.page { max-width: 900px; margin-inline: auto; padding-inline: var(--page-gutter); }
+.reading-page { max-width: 680px; }
+.icon-button.mantine-ActionIcon-root { color: var(--ink); }
+.icon-button.mantine-ActionIcon-root[data-disabled] { color: var(--muted); background: transparent; opacity: .6; }
+.press { transition: transform var(--press-time) ease-out, background-color var(--press-time) linear; }
+.press:active { transform: scale(.98); }
+.status { color: var(--secondary); font-size: .875rem; line-height: 1.5; }
+.error { color: var(--danger); overflow-wrap: anywhere; }
+.empty {
+  display: grid; justify-items: center; gap: 12px; padding-block: 64px;
+  color: var(--secondary); text-align: center;
+}
+.empty > svg { color: var(--accent); }
+.empty h2 { color: var(--ink); font-size: 1.25rem; }
+.sheet .mantine-Drawer-content { max-width: 700px; margin-inline: auto; background: var(--surface); }
+.sheet .mantine-Drawer-header { background: var(--surface); }
+.sheet .mantine-Drawer-title { font-weight: 680; }
+.sheet .mantine-Drawer-close, .mantine-Modal-close { min-width: 44px; min-height: 44px; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; transition-duration: .01ms !important; }
+  .press:active { transform: none; }
+}

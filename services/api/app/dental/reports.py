@@ -13,10 +13,10 @@ CONDITIONS = (
     r"calculus|tartar|gingivitis|periodontitis|discolou?ration|tooth wear|fracture"
 )
 FINDING = re.compile(
-    rf"^(?:[●•]\s*)?((?:{CONDITIONS})(?:\s*[·•:\-]\s*(?:left side|right side|upper|lower|"
+    rf"^(?:[\u25cf\u2022]\s*)?((?:{CONDITIONS})(?:\s*[\u00b7\u2022:\-]\s*(?:left side|right side|upper|lower|"
     r"front|back|medium|higher|low|moderate|high|initial|advanced))?)\s*$", re.IGNORECASE,
 )
-RISK = re.compile(r"\boverall risk\s*[:\-–—]?\s*(high|moderate|low)\b", re.IGNORECASE)
+RISK = re.compile(r"\boverall risk\s*[:\-\u2013\u2014]?\s*(high|moderate|low)\b", re.IGNORECASE)
 TIMING = re.compile(
     r"^When to see a dentist:\s*(Routine check-up in \d+(?:\s+to\s+\d+)? months?|"
     r"Schedule a visit within (?:a few|\d+) (?:days|weeks|months))\s*$", re.IGNORECASE,

@@ -12,8 +12,15 @@
     "preview": "vite preview"
   },
   "dependencies": {
+    "@mantine/core": "^9.9.1",
+    "@mantine/hooks": "^9.9.1",
+    "@tabler/icons-react": "^3.59.0",
+    "@tanstack/react-query": "^5.108.7",
+    "motion": "^15.0.3",
     "react": "19.2.8",
-    "react-dom": "19.2.8"
+    "react-dom": "19.2.8",
+    "react-markdown": "^10.1.0",
+    "react-router": "^8.5.4"
   },
   "devDependencies": {
     "@types/react": "^19.1.0",

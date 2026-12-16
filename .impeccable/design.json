@@ -1,0 +1,364 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-16T06:20:13Z",
+  "title": "Design System: ToothPic",
+  "extensions": {
+    "colorMeta": {
+      "accent": {
+        "role": "primary",
+        "displayName": "Lake Turquoise",
+        "tonalRamp": [
+          "#104c55",
+          "#105e69",
+          "#15717d",
+          "#258894",
+          "#61b8bf",
+          "#8acdd2",
+          "#d8f0f2",
+          "#eaf8f8"
+        ]
+      },
+      "accent-hover": {
+        "role": "primary",
+        "displayName": "Deep Lake Turquoise",
+        "tonalRamp": [
+          "#104c55",
+          "#105e69",
+          "#15717d",
+          "#258894",
+          "#61b8bf",
+          "#8acdd2",
+          "#d8f0f2",
+          "#eaf8f8"
+        ]
+      },
+      "accent-soft": {
+        "role": "primary",
+        "displayName": "Pale Cyan",
+        "tonalRamp": [
+          "#104c55",
+          "#105e69",
+          "#15717d",
+          "#258894",
+          "#61b8bf",
+          "#8acdd2",
+          "#d8f0f2",
+          "#eaf8f8"
+        ]
+      },
+      "lavender": {
+        "role": "secondary",
+        "displayName": "Quiet Lavender",
+        "tonalRamp": [
+          "oklch(15% 0.004 279.5)",
+          "oklch(26% 0.010 279.5)",
+          "oklch(37% 0.015 279.5)",
+          "oklch(48% 0.018 279.5)",
+          "oklch(61% 0.019 279.5)",
+          "oklch(73% 0.015 279.5)",
+          "oklch(85% 0.009 279.5)",
+          "oklch(95% 0.004 279.5)"
+        ]
+      },
+      "canvas": {
+        "role": "neutral",
+        "displayName": "Blue-White Canvas",
+        "tonalRamp": [
+          "oklch(15% 0.002 242.8)",
+          "oklch(26% 0.005 242.8)",
+          "oklch(37% 0.007 242.8)",
+          "oklch(48% 0.009 242.8)",
+          "oklch(61% 0.009 242.8)",
+          "oklch(73% 0.007 242.8)",
+          "oklch(85% 0.004 242.8)",
+          "oklch(95% 0.002 242.8)"
+        ]
+      },
+      "canvas-deep": {
+        "role": "neutral",
+        "displayName": "Cool Canvas End",
+        "tonalRamp": [
+          "oklch(15% 0.003 238.0)",
+          "oklch(26% 0.008 238.0)",
+          "oklch(37% 0.011 238.0)",
+          "oklch(48% 0.014 238.0)",
+          "oklch(61% 0.014 238.0)",
+          "oklch(73% 0.011 238.0)",
+          "oklch(85% 0.007 238.0)",
+          "oklch(95% 0.003 238.0)"
+        ]
+      },
+      "surface": {
+        "role": "neutral",
+        "displayName": "Blue-Tinted Surface",
+        "tonalRamp": [
+          "oklch(15% 0.001 247.9)",
+          "oklch(26% 0.003 247.9)",
+          "oklch(37% 0.004 247.9)",
+          "oklch(48% 0.005 247.9)",
+          "oklch(61% 0.005 247.9)",
+          "oklch(73% 0.004 247.9)",
+          "oklch(85% 0.002 247.9)",
+          "oklch(95% 0.001 247.9)"
+        ]
+      },
+      "raised": {
+        "role": "neutral",
+        "displayName": "Raised White",
+        "tonalRamp": [
+          "oklch(15% 0.000 0.0)",
+          "oklch(26% 0.000 0.0)",
+          "oklch(37% 0.000 0.0)",
+          "oklch(48% 0.000 0.0)",
+          "oklch(61% 0.000 0.0)",
+          "oklch(73% 0.000 0.0)",
+          "oklch(85% 0.000 0.0)",
+          "oklch(95% 0.000 0.0)"
+        ]
+      },
+      "recessed": {
+        "role": "neutral",
+        "displayName": "Recessed Blue Gray",
+        "tonalRamp": [
+          "oklch(15% 0.004 241.8)",
+          "oklch(26% 0.008 241.8)",
+          "oklch(37% 0.012 241.8)",
+          "oklch(48% 0.015 241.8)",
+          "oklch(61% 0.015 241.8)",
+          "oklch(73% 0.012 241.8)",
+          "oklch(85% 0.007 241.8)",
+          "oklch(95% 0.003 241.8)"
+        ]
+      },
+      "ink": {
+        "role": "neutral",
+        "displayName": "Dark Slate Ink",
+        "tonalRamp": [
+          "oklch(15% 0.006 248.7)",
+          "oklch(26% 0.014 248.7)",
+          "oklch(37% 0.021 248.7)",
+          "oklch(48% 0.026 248.7)",
+          "oklch(61% 0.027 248.7)",
+          "oklch(73% 0.021 248.7)",
+          "oklch(85% 0.012 248.7)",
+          "oklch(95% 0.005 248.7)"
+        ]
+      },
+      "secondary": {
+        "role": "neutral",
+        "displayName": "Secondary Slate",
+        "tonalRamp": [
+          "oklch(15% 0.009 243.0)",
+          "oklch(26% 0.020 243.0)",
+          "oklch(37% 0.029 243.0)",
+          "oklch(48% 0.036 243.0)",
+          "oklch(61% 0.037 243.0)",
+          "oklch(73% 0.029 243.0)",
+          "oklch(85% 0.017 243.0)",
+          "oklch(95% 0.007 243.0)"
+        ]
+      },
+      "muted": {
+        "role": "neutral",
+        "displayName": "Muted Slate",
+        "tonalRamp": [
+          "oklch(15% 0.009 238.8)",
+          "oklch(26% 0.020 238.8)",
+          "oklch(37% 0.029 238.8)",
+          "oklch(48% 0.036 238.8)",
+          "oklch(61% 0.037 238.8)",
+          "oklch(73% 0.029 238.8)",
+          "oklch(85% 0.017 238.8)",
+          "oklch(95% 0.007 238.8)"
+        ]
+      },
+      "line": {
+        "role": "neutral",
+        "displayName": "Cool Divider",
+        "tonalRamp": [
+          "oklch(15% 0.005 238.7)",
+          "oklch(26% 0.011 238.7)",
+          "oklch(37% 0.016 238.7)",
+          "oklch(48% 0.020 238.7)",
+          "oklch(61% 0.021 238.7)",
+          "oklch(73% 0.016 238.7)",
+          "oklch(85% 0.009 238.7)",
+          "oklch(95% 0.004 238.7)"
+        ]
+      },
+      "danger": {
+        "role": "tertiary",
+        "displayName": "Error Ink",
+        "tonalRamp": [
+          "oklch(15% 0.030 18.1)",
+          "oklch(26% 0.070 18.1)",
+          "oklch(37% 0.103 18.1)",
+          "oklch(48% 0.128 18.1)",
+          "oklch(61% 0.132 18.1)",
+          "oklch(73% 0.102 18.1)",
+          "oklch(85% 0.061 18.1)",
+          "oklch(95% 0.026 18.1)"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Wordmark",
+        "purpose": "Sets the ToothPic brand in the Home header."
+      },
+      "headline": {
+        "displayName": "Page title",
+        "purpose": "Centers screen names in the shared header."
+      },
+      "body": {
+        "displayName": "Reading text",
+        "purpose": "Keeps Care answers easy to scan."
+      },
+      "label": {
+        "displayName": "Action label",
+        "purpose": "Names the action on a tile."
+      },
+      "navigation": {
+        "displayName": "Navigation label",
+        "purpose": "Names each bottom navigation destination."
+      }
+    },
+    "shadows": [
+      {
+        "name": "raised",
+        "value": "inset 0 1px 0 #ffffffd9, 0 4px 10px #3b587419, 0 12px 24px #3b58740e",
+        "purpose": "Supports action tiles, the Records toolbar, and the Care composer."
+      },
+      {
+        "name": "floating",
+        "value": "0 12px 28px #36557125, 0 2px 6px #36557118",
+        "purpose": "Lifts the scan body and PDF object."
+      }
+    ],
+    "motion": [
+      {
+        "name": "press",
+        "value": "110ms ease-out",
+        "purpose": "Scales pressed controls to .98."
+      },
+      {
+        "name": "screen-transition",
+        "value": "200ms cubic-bezier(0.2, 0.75, 0.25, 1)",
+        "purpose": "Eases the route's slight rise and fade on entry."
+      },
+      {
+        "name": "object-transition",
+        "value": "spring(stiffness: 440, damping: 40)",
+        "purpose": "Carries shared objects between routes and adjusts animated record layouts."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "compact-home",
+        "value": "380px"
+      },
+      {
+        "name": "three-column-reports",
+        "value": "610px"
+      },
+      {
+        "name": "side-by-side-home",
+        "value": "680px"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "Filled Lake turquoise for the main action.",
+      "html": "<button type=\"button\" class=\"ds-button-primary\"><svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" width=\"19\" height=\"19\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.7\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2 -2v-2\"></path><path d=\"M7 9l5 -5l5 5\"></path><path d=\"M12 4l0 12\"></path></svg>Choose PDF</button>",
+      "css": ".ds-button-primary { display: inline-flex; align-items: center; justify-content: center; gap: 10px; min-height: 42px; padding: 0 22px 0 14.667px; border: 1px solid transparent; border-radius: 12px; font: 600 1rem/1 \"Segoe UI Variable\", \"Segoe UI\", system-ui, sans-serif; color: #fff; background: var(--accent, #15717d); } .ds-button-primary:hover { background: #105e69; } .ds-button-primary:focus-visible { outline: 2px solid var(--focus, #15717d); outline-offset: 3px; } .ds-button-primary { transition: transform var(--press-time, 110ms) ease-out, background-color var(--press-time, 110ms) linear; } .ds-button-primary:active { transform: scale(.98); } @media (prefers-reduced-motion: reduce) { .ds-button-primary { transition-duration: .01ms; } .ds-button-primary:active { transform: none; } }"
+    },
+    {
+      "name": "Light button",
+      "kind": "button",
+      "description": "A tinted action used for retry and supporting controls.",
+      "html": "<button type=\"button\" class=\"ds-button-light\">Retry</button>",
+      "css": ".ds-button-light { display: inline-flex; align-items: center; justify-content: center; gap: 10px; min-height: 42px; padding: 0 22px; border: 1px solid transparent; border-radius: 12px; font: 600 1rem/1 \"Segoe UI Variable\", \"Segoe UI\", system-ui, sans-serif; color: var(--accent, #15717d); background: #15717d1a; } .ds-button-light:hover { background: #15717d1f; } .ds-button-light:focus-visible { outline: 2px solid var(--focus, #15717d); outline-offset: 3px; } .ds-button-light:active { transform: translateY(1px); }"
+    },
+    {
+      "name": "Subtle button",
+      "kind": "button",
+      "description": "A low-emphasis action opens the sources sheet.",
+      "html": "<button type=\"button\" class=\"ds-button-subtle\"><svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" width=\"17\" height=\"17\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.7\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M13 5h8\"></path><path d=\"M13 9h5\"></path><path d=\"M13 15h8\"></path><path d=\"M13 19h5\"></path><path d=\"M3 5a1 1 0 0 1 1 -1h4a1 1 0 0 1 1 1v4a1 1 0 0 1 -1 1h-4a1 1 0 0 1 -1 -1l0 -4\"></path><path d=\"M3 15a1 1 0 0 1 1 -1h4a1 1 0 0 1 1 1v4a1 1 0 0 1 -1 1h-4a1 1 0 0 1 -1 -1l0 -4\"></path></svg>Sources (1)</button>",
+      "css": ".ds-button-subtle { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 44px; padding: 0 10px 0 4px; border: 1px solid transparent; border-radius: 12px; font: 600 .875rem/1 \"Segoe UI Variable\", \"Segoe UI\", system-ui, sans-serif; color: #258894; background: transparent; } .ds-button-subtle:hover { background: #105e691f; } .ds-button-subtle:focus-visible { outline: 2px solid var(--focus, #15717d); outline-offset: 3px; } .ds-button-subtle:active { transform: translateY(1px); }"
+    },
+    {
+      "name": "Neutral button",
+      "kind": "button",
+      "description": "A bordered cancellation action in confirmations.",
+      "html": "<button type=\"button\" class=\"ds-button-default\">Cancel</button>",
+      "css": ".ds-button-default { display: inline-flex; align-items: center; justify-content: center; gap: 10px; min-height: 42px; padding: 0 22px; border: 1px solid transparent; border-radius: 12px; font: 600 1rem/1 \"Segoe UI Variable\", \"Segoe UI\", system-ui, sans-serif; color: #000; background: #fff; border-color: #ced4da; } .ds-button-default:hover { background: #f8f9fa; } .ds-button-default:focus-visible { outline: 2px solid var(--focus, #15717d); outline-offset: 3px; } .ds-button-default:active { transform: translateY(1px); }"
+    },
+    {
+      "name": "Destructive button",
+      "kind": "button",
+      "description": "A red action confirms deletion or removal.",
+      "html": "<button type=\"button\" class=\"ds-button-danger\">Remove</button>",
+      "css": ".ds-button-danger { display: inline-flex; align-items: center; justify-content: center; gap: 10px; min-height: 42px; padding: 0 22px; border: 1px solid transparent; border-radius: 12px; font: 600 1rem/1 \"Segoe UI Variable\", \"Segoe UI\", system-ui, sans-serif; color: #fff; background: #e03131; } .ds-button-danger:hover { background: #c92a2a; } .ds-button-danger:focus-visible { outline: 2px solid var(--focus, #15717d); outline-offset: 3px; } .ds-button-danger:active { transform: translateY(1px); }"
+    },
+    {
+      "name": "Icon button",
+      "kind": "button",
+      "refersTo": "icon-button",
+      "description": "A 44px, named utility control.",
+      "html": "<button type=\"button\" aria-label=\"Back\" class=\"ds-icon-button\"><svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" width=\"23\" height=\"23\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.7\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M5 12l14 0\"></path><path d=\"M5 12l6 6\"></path><path d=\"M5 12l6 -6\"></path></svg></button>",
+      "css": ".ds-icon-button { display: inline-grid; place-items: center; width: 44px; height: 44px; padding: 0; border: 1px solid transparent; border-radius: 12px; background: transparent; color: var(--ink, #293541); } .ds-icon-button:hover { background: #15717d1f; } .ds-icon-button:focus-visible { outline: 2px solid var(--focus, #15717d); outline-offset: 3px; } .ds-icon-button { transition: transform var(--press-time, 110ms) ease-out, background-color var(--press-time, 110ms) linear; } .ds-icon-button:active { transform: scale(.98); } @media (prefers-reduced-motion: reduce) { .ds-icon-button { transition-duration: .01ms; } .ds-icon-button:active { transform: none; } }"
+    },
+    {
+      "name": "Records search",
+      "kind": "input",
+      "refersTo": "input-search",
+      "description": "A blue-white search field with a turquoise focus border.",
+      "html": "<input class=\"ds-search\" type=\"search\" aria-label=\"Search records\" placeholder=\"Search conversations\">",
+      "css": ".ds-search { appearance: none; display: block; min-height: 44px; width: min(100%, 320px); padding-inline: 11px; border: 1px solid #ced4da; border-radius: 12px; background: var(--surface, #f8fbfe); color: var(--ink, #293541); font-family: \"Segoe UI Variable\", \"Segoe UI\", system-ui, sans-serif; font-size: 1rem; } .ds-search::placeholder { color: var(--muted, #546b7b); } .ds-search:focus-visible { outline: none; border-color: var(--focus, #15717d); }"
+    },
+    {
+      "name": "Bottom navigation",
+      "kind": "nav",
+      "refersTo": "bottom-navigation",
+      "description": "Four equal destinations with a turquoise active indicator.",
+      "html": "<nav class=\"ds-navigation\" aria-label=\"Main navigation\"><a class=\"ds-destination\" href=\"#home\" aria-current=\"page\"><svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" width=\"24\" height=\"24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M5 12l-2 0l9 -9l9 9l-2 0\"></path><path d=\"M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2 -2v-7\"></path><path d=\"M9 21v-6a2 2 0 0 1 2 -2h2a2 2 0 0 1 2 2v6\"></path></svg><span>Home</span></a><a class=\"ds-destination\" href=\"#scan\"><svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" width=\"24\" height=\"24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.65\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M5 12h14\"></path><path d=\"M3 7v-2a2 2 0 0 1 2 -2h2\"></path><path d=\"M3 17v2a2 2 0 0 0 2 2h2\"></path><path d=\"M17 3h2a2 2 0 0 1 2 2v2\"></path><path d=\"M17 21h2a2 2 0 0 0 2 -2v-2\"></path></svg><span>Scan</span></a><a class=\"ds-destination\" href=\"#care\"><svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" width=\"24\" height=\"24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.65\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M3 20l1.3 -3.9c-2.324 -3.437 -1.426 -7.872 2.1 -10.374c3.526 -2.501 8.59 -2.296 11.845 .48c3.255 2.777 3.695 7.266 1.029 10.501c-2.666 3.235 -7.615 4.215 -11.574 2.293l-4.7 1\"></path></svg><span>Care</span></a><a class=\"ds-destination\" href=\"#records\"><svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" width=\"24\" height=\"24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.65\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M3 6a2 2 0 0 1 2 -2h14a2 2 0 0 1 2 2a2 2 0 0 1 -2 2h-14a2 2 0 0 1 -2 -2\"></path><path d=\"M5 8v10a2 2 0 0 0 2 2h10a2 2 0 0 0 2 -2v-10\"></path><path d=\"M10 12l4 0\"></path></svg><span>Records</span></a></nav>",
+      "css": ".ds-navigation { display: grid; grid-template-columns: repeat(4, minmax(44px, 1fr)); max-width: 496px; height: 66px; background: #f0f5f9; box-shadow: 0 -1px 0 #c9d8e3bb, 0 -5px 18px #4d68800c; } .ds-destination { position: relative; display: grid; justify-items: center; align-content: center; gap: 3px; color: var(--secondary, #4f6475); font: 580 .75rem/1.55 \"Segoe UI Variable\", \"Segoe UI\", system-ui, sans-serif; text-decoration: none; } .ds-destination:hover { background: #e5edf3; } .ds-destination[aria-current=\"page\"] { color: #125f6a; font-weight: 710; } .ds-destination[aria-current=\"page\"]::before { content: \"\"; position: absolute; top: 0; width: 24px; height: 2px; border-radius: 2px; background: var(--accent, #15717d); } .ds-destination:focus-visible { outline: 2px solid var(--focus, #15717d); outline-offset: -3px; }"
+    },
+    {
+      "name": "Report action tile",
+      "kind": "card",
+      "refersTo": "action-tile",
+      "description": "A lavender-tinted shortcut to PDF upload.",
+      "html": "<a class=\"ds-report-tile\" href=\"#upload\"><svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" width=\"35\" height=\"35\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.55\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M14 3v4a1 1 0 0 0 1 1h4\"></path><path d=\"M17 21h-10a2 2 0 0 1 -2 -2v-14a2 2 0 0 1 2 -2h7l5 5v11a2 2 0 0 1 -2 2\"></path><path d=\"M9 17h6\"></path><path d=\"M9 13h6\"></path></svg><span>Explain a report</span><svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" width=\"17\" height=\"17\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.7\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M9 6l6 6l-6 6\"></path></svg></a>",
+      "css": ".ds-report-tile { box-sizing: border-box; position: relative; display: grid; align-content: space-between; justify-items: start; gap: 15px; width: min(100%, 254px); min-height: 122px; padding: 14px 14px 12px; border-radius: 13px; background: linear-gradient(152deg, var(--lavender, #e5e7f5) 0 42%, var(--surface, #f8fbfe) 42.4%); box-shadow: var(--shadow-raised, inset 0 1px 0 #ffffffd9, 0 4px 10px #3b587419, 0 12px 24px #3b58740e); color: var(--ink, #293541); font: 660 .875rem/1.55 \"Segoe UI Variable\", \"Segoe UI\", system-ui, sans-serif; text-decoration: none; } .ds-report-tile > svg:first-child { color: #555d83; } .ds-report-tile > svg:last-child { position: absolute; bottom: 14px; right: 10px; color: var(--secondary, #4f6475); } .ds-report-tile > span { padding-right: 14px; } .ds-report-tile:focus-visible { outline: 2px solid var(--focus, #15717d); outline-offset: 3px; } .ds-report-tile { transition: transform var(--press-time, 110ms) ease-out, background-color var(--press-time, 110ms) linear; } .ds-report-tile:active { transform: scale(.98); } @media (prefers-reduced-motion: reduce) { .ds-report-tile { transition-duration: .01ms; } .ds-report-tile:active { transform: none; } }"
+    },
+    {
+      "name": "Scan frame",
+      "kind": "custom",
+      "refersTo": "scan-object",
+      "description": "A raised scan object with a recessed, cyan lens.",
+      "html": "<a class=\"ds-scan\" href=\"#scan\"><span class=\"ds-scan-lens\"><svg class=\"ds-scan-tooth\" xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" width=\"96\" height=\"96\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.25\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M12 5.5c-1.074 -.586 -2.583 -1.5 -4 -1.5c-2.1 0 -4 1.247 -4 5c0 4.899 1.056 8.41 2.671 10.537c.573 .756 1.97 .521 2.567 -.236c.398 -.505 .819 -1.439 1.262 -2.801c.292 -.771 .892 -1.504 1.5 -1.5c.602 0 1.21 .737 1.5 1.5c.443 1.362 .864 2.295 1.262 2.8c.597 .759 2 .993 2.567 .237c1.615 -2.127 2.671 -5.637 2.671 -10.537c0 -3.74 -1.908 -5 -4 -5c-1.423 0 -2.92 .911 -4 1.5\"></path><path d=\"M12 5.5l3 1.5\"></path></svg><span class=\"ds-scan-frame\" aria-hidden=\"true\"><i></i><i></i><i></i><i></i></span></span><span class=\"ds-scan-label\"><svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" width=\"20\" height=\"20\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.7\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M5 12h14\"></path><path d=\"M3 7v-2a2 2 0 0 1 2 -2h2\"></path><path d=\"M3 17v2a2 2 0 0 0 2 2h2\"></path><path d=\"M17 3h2a2 2 0 0 1 2 2v2\"></path><path d=\"M17 21h2a2 2 0 0 0 2 -2v-2\"></path></svg> Scan <svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" width=\"17\" height=\"17\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M5 12l14 0\"></path><path d=\"M13 18l6 -6\"></path><path d=\"M13 6l6 6\"></path></svg></span></a>",
+      "css": ".ds-scan { box-sizing: border-box; display: grid; justify-items: center; gap: 14px; width: min(100%, 280px); padding: 14px 14px 11px; border-radius: 24px; background: linear-gradient(160deg, #fafdff 20%, #d9e5ec 100%); box-shadow: inset 0 1px 1px #fff, inset 0 -2px 0 #a2b8c766, var(--shadow-floating, 0 12px 28px #36557125, 0 2px 6px #36557118); color: var(--ink, #293541); text-decoration: none; } .ds-scan-lens { position: relative; display: grid; place-items: center; width: 100%; aspect-ratio: 1.33; isolation: isolate; overflow: hidden; border-radius: 15px; background: linear-gradient(145deg, #e1f7f7, #bfe5e8); box-shadow: inset 0 2px 7px #486e8045, inset 0 -1px 0 #fcffffb3; } .ds-scan-lens::before { content: \"\"; position: absolute; z-index: -1; width: 77%; aspect-ratio: 1; border-radius: 50%; border: 1px solid #f6ffffa6; box-shadow: 0 0 0 14px #f6ffff35, 0 0 0 31px #efffff38; } .ds-scan-tooth { max-width: 100%; color: #356974; fill: #f1f9fa; filter: drop-shadow(0 6px 5px #446e802c); } .ds-scan-frame { position: absolute; inset: 17px; display: grid; grid-template: 1fr 1fr / 1fr 1fr; } .ds-scan-frame i { width: 19px; height: 19px; border: 0 solid #4f8390; } .ds-scan-frame i:nth-child(1) { border-width: 1px 0 0 1px; border-top-left-radius: 6px; } .ds-scan-frame i:nth-child(2) { justify-self: end; border-width: 1px 1px 0 0; border-top-right-radius: 6px; } .ds-scan-frame i:nth-child(3) { align-self: end; border-width: 0 0 1px 1px; border-bottom-left-radius: 6px; } .ds-scan-frame i:nth-child(4) { place-self: end; border-width: 0 1px 1px 0; border-bottom-right-radius: 6px; } .ds-scan-label { min-height: 44px; display: flex; align-items: center; gap: 9px; font: 710 .95rem/1.55 \"Segoe UI Variable\", \"Segoe UI\", system-ui, sans-serif; } .ds-scan-label svg:last-child { margin-left: 4px; color: var(--secondary, #4f6475); } .ds-scan:focus-visible { outline: 2px solid var(--focus, #15717d); outline-offset: 3px; } .ds-scan { transition: transform var(--press-time, 110ms) ease-out, background-color var(--press-time, 110ms) linear; } .ds-scan:active { transform: scale(.98); } @media (prefers-reduced-motion: reduce) { .ds-scan { transition-duration: .01ms; } .ds-scan:active { transform: none; } }"
+    }
+  ],
+  "narrative": {
+    "northStar": "Soft dimensional minimalism",
+    "overview": "ToothPic uses cool blue-white surfaces, dark slate text, and turquoise controls. Soft depth gives the scan frame and other interactive objects a tactile shape. Clinical text and record lists sit on quieter surfaces.",
+    "keyCharacteristics": [
+      "Cool blue-white canvas, turquoise accents, and lavender report graphics.",
+      "Recessed wells, soft shadows, and crisp line icons.",
+      "Short functional labels and readable long-form answers."
+    ],
+    "rules": [],
+    "dos": [
+      "Keep authored interface copy to labels, actions, necessary instructions, status, and feedback.",
+      "Use keyboard ASCII for authored interface text, including straight quotes and apostrophes, hyphens, and three periods for an ellipsis.",
+      "State photo screening availability plainly and show source or page references where the app provides them."
+    ],
+    "donts": []
+  }
+}

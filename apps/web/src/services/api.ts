@@ -19,7 +19,7 @@ export type Message = {
   sources: Evidence[];
 };
 
-export type SessionSummary = { id: string; title: string };
+export type SessionSummary = { id: string; title: string; updated_at: string };
 export type Report = {
   id: string;
   pages: number;

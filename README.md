@@ -34,8 +34,8 @@ The `dense` extra runs CPU embeddings. It downloads public weights on first use 
 
 ## Lecturer demonstration
 
-1. Ask `Why do my gums bleed when brushing?` and open the answer's sources.
-2. Attach the `T02_` sample from `resources/samples/` and ask `What does the gum recession in my report mean?`. Open **Inspect run** and compare the page-numbered finding with the educational evidence the agent retrieved.
-3. Create another conversation, return to the first from the sidebar and reopen a run. Delete the demonstration conversation after use.
+1. Open **Care**, ask `Why do my gums bleed when brushing?` and open the answer's sources.
+2. Choose **Explain a report** on Home and upload the `T02_` sample from `resources/samples/`. Open the gum recession finding and send the drafted question. Use **Conversation options** > **Run inspector** to compare the page-numbered finding with the retrieved evidence.
+3. Start another conversation, return to the first through **Records** and reopen its run. Delete the demonstration conversations after use.
 
-The repository also includes [architecture and extension instructions](docs/ARCHITECTURE.md), [proposed decisions](docs/ASSISTANT_DECISIONS.md), the [dataset register](docs/DATASETS.md), [ML notes](ml/README.md) and [contribution guidance](docs/CONTRIBUTING.md).
+The repository also includes [frontend notes](apps/web/README.md), [architecture and extension instructions](docs/ARCHITECTURE.md), [proposed decisions](docs/ASSISTANT_DECISIONS.md), the [dataset register](docs/DATASETS.md), [ML notes](ml/README.md) and [contribution guidance](docs/CONTRIBUTING.md).

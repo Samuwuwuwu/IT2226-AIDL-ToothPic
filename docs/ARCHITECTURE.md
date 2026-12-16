@@ -2,8 +2,9 @@
 
 ```text
 apps/web/src/
-  App.tsx, Conversation.tsx   Native controls, messages, sources and run inspector
-  useWorkspace.ts             Conversation and streaming state
+  app/                        Route definitions, shell and Mantine theme
+  features/                   Home, Scan, Care, Records, reports and development inspector
+    care/                     Conversation queries and live response state
   services/api.ts             HTTP requests and SSE decoding
 
 services/api/app/

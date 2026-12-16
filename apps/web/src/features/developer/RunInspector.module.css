@@ -1,0 +1,11 @@
+.inspector { padding-bottom: calc(24px + env(safe-area-inset-bottom)); }
+.metrics {
+  display: grid; grid-template-columns: minmax(110px, max-content) minmax(0, 1fr); gap: 4px 12px;
+  padding: 12px; background: var(--surface); border-radius: 8px; font-size: .875rem; font-variant-numeric: tabular-nums;
+}
+.metrics dt { color: var(--secondary); }
+.metrics dd { margin: 0; overflow-wrap: anywhere; }
+.trace { list-style: none; margin: 14px 0 0; padding: 0; }
+.trace li { border-bottom: 1px solid var(--line); }
+.trace summary { min-height: 44px; padding: 11px 0; cursor: pointer; overflow-wrap: anywhere; }
+.trace pre { padding: 12px; white-space: pre-wrap; overflow-wrap: anywhere; background: var(--surface); border-radius: 8px; }

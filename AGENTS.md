@@ -1,13 +1,13 @@
-# IT2226 AIDL Group 7 — coding-agent guide
+# IT2226 AIDL Group 7 - coding-agent guide
 
 Four-person assessed prototype. Prefer a small, explainable, complete user flow over speculative infrastructure. Product naming, model choice and datasets remain provisional.
 
 ## Read first
-- `README.md` — setup and actual implementation status.
-- `docs/ARCHITECTURE.md` — responsibility boundaries.
-- `docs/DATASETS.md` — what data is genuinely available.
-- `ml/README.md` — Colab and local execution.
-- `docs/CONTRIBUTING.md` — individual contributions.
+- `README.md` - setup and actual implementation status.
+- `docs/ARCHITECTURE.md` - responsibility boundaries.
+- `docs/DATASETS.md` - what data is genuinely available.
+- `ml/README.md` - Colab and local execution.
+- `docs/CONTRIBUTING.md` - individual contributions.
 
 ## Source of truth
 - `apps/web/`: React/Vite UI, camera interactions. Browser network requests stay in `src/services/api.ts`.
@@ -18,6 +18,7 @@ Four-person assessed prototype. Prefer a small, explainable, complete user flow 
 - Keep ML GPU dependencies out of the FastAPI environment. No model training on HTTP requests.
 
 ## Practical constraints
+- Write user-facing copy with keyboard ASCII characters only. Use straight quotes and apostrophes, hyphens, and three periods for an ellipsis. Keep interface copy to labels, actions, and necessary instructions or feedback. Omit editorial headings, witty phrasing, redundant explanations, and developer metadata from patient screens.
 - No Docker/Kubernetes, CI, GitHub Actions, speculative microservices or MLOps platform. **Do not create `.github/workflows/`.**
 - Use `setup-dev.bat`, `start-dev.bat` and `validate-local.bat` for local work.
 - Never commit `.env`, keys, private dental images, downloaded checkpoints or large generated reports.
