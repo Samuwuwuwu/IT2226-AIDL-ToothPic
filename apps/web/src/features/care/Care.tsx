@@ -148,7 +148,7 @@ export default function Care() {
         <Button variant="light" onClick={() => void sessionQuery.refetch()}>Retry</Button>
       </div>}
       {!missingSession && !sessionQuery.isError && !streaming && !session?.messages.length &&
-        <div className={'empty ' + styles.emptyThread}><EmptyStateIcon kind="chats" /><p>Ask a question</p></div>}
+        <div className={'empty ' + styles.emptyThread}><EmptyStateIcon kind="chats" /><p>No messages yet</p></div>}
       <ol className={styles.messages}>
         {session?.messages.map((message) => <li key={message.run_id + message.role}
           className={message.role === 'user' ? styles.user : styles.assistant}>

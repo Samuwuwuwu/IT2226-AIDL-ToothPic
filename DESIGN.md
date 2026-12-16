@@ -88,7 +88,7 @@ components:
 
 ## Type and layout
 
-Use Source Sans 3 across the app. Use 400 for reading, 500 for supporting labels, 600 for control labels and selected navigation, and 700 for headings. Keep reading text at 1rem with a line height of 1.58. Larger reading size scales rem units by 12.5%, including Mantine controls and portal content.
+Use Onest across the app. Use 400 for reading, 500 for supporting labels, 600 for control labels and selected navigation, and 700 for headings. Keep reading text at 1rem with a line height of 1.58. Larger reading size scales rem units by 12.5%, including Mantine controls and portal content. Onest has an upright variable face. Browsers synthesize italics when needed.
 
 Center the main content at up to 48rem and reading views at up to 42rem, with 16-28px gutters. Let clinical and record text wrap. Keep patient-facing strings to labels, actions, necessary instructions, and feedback. Write them with keyboard ASCII.
 
