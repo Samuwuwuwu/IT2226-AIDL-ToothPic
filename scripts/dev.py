@@ -3,13 +3,13 @@
 from __future__ import annotations
 
 import os
-from pathlib import Path
 import signal
 import socket
 import subprocess
 import sys
 import threading
 import time
+from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 API_ROOT = ROOT / "services" / "api"
@@ -26,7 +26,8 @@ def check_port(port: int) -> None:
 def pipe_lines(name: str, process: subprocess.Popen[str]) -> None:
     assert process.stdout is not None
     for line in process.stdout:
-        print(f"[{name}] {line.rstrip()}", flush=True)
+        line = line.rstrip().replace("\u279c", "->")
+        print(f"[{name}] {line}", flush=True)
 
 
 def stop_tree(process: subprocess.Popen[str]) -> None:
@@ -64,6 +65,9 @@ def main() -> int:
         "stdout": subprocess.PIPE,
         "stderr": subprocess.STDOUT,
         "text": True,
+        "encoding": "utf-8",
+        "errors": "replace",
+        "env": {**os.environ, "PYTHONIOENCODING": "utf-8"},
         "bufsize": 1,
     }
     if os.name == "nt":

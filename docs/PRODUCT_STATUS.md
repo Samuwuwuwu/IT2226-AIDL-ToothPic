@@ -1,0 +1,15 @@
+# ToothPic capabilities and limitations
+
+Last checked on 2026-12-16 against the local implementation. The [product goal and main UX principle](../PRODUCT.md) describe the intended experience. This record describes the current prototype and should be updated when its capabilities change.
+
+| Area | Current capability and limitation |
+| --- | --- |
+| Detection | Scan shows that photo screening is unavailable. Training experiments live in `ml/`. The app has no photo capture, quality assessment, or model inference flow. |
+| Understanding | Care can answer questions using the team's educational sources and explain extracted findings from an attached PDF. The parser supports a limited set of text-based report layouts and recognized findings, visit timing, and risk text. Scanned PDFs and arbitrary layouts are unsupported. The report view shows findings and page references. Choosing a finding drafts a question for the user to send. |
+| Affordability | Cost information is indexed, but the education tool excludes affordability entries. There is no fee calculator, verified subsidy eligibility calculation, or itemised estimate. |
+| Access to care | Educational material can cover treatment categories. Clinic search, verified clinic details, directions, and appointment actions are unavailable. |
+| Care and records | Conversations support streaming, cancellation, source references, and reopening. Records lists conversations and reports attached to them. Reports are stored with a conversation. Removing a report leaves earlier messages and run evidence until the conversation is deleted. Independent health records, saved scans, and estimates are unavailable. |
+| Home care | Educational material covers home-care product categories. The app has no verified product catalog, prices, or comparison workflow. |
+| Accessibility and privacy | The interface includes keyboard controls, labelled actions, mobile layouts, and reduced motion support. Adjustable reading size, multilingual assistance, and preference controls are not implemented. Selected report findings and messages are sent to the configured LLM endpoint. Raw PDFs and filenames are not retained. |
+
+See the [target user experience](PRODUCT_EXPERIENCE.md) for the proposed screens and delivery priorities. The audit is a heuristic review. It records no task-based user study or physical mobile-device testing.

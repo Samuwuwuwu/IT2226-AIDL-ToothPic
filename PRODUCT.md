@@ -8,18 +8,32 @@ web
 
 ## Users
 
-ToothPic is an IT2226 dental-health prototype for Singapore. On mobile, a user can ask an oral-health question or get help reading a supported dental report. A separate development view supports the team's lecturer demonstration and agent inspection.
+ToothPic is an IT2226 dental-health prototype for people in Singapore, including older adults. It is designed for someone who notices a dental concern, receives a report, or is deciding how to access care.
 
-## Product Purpose
+## Product Goal
 
-Connect answers to the team's oral-health materials and the findings extracted from the user's attached PDF. Let users return to the same conversations and attached findings through Records.
+Help people move from a dental concern to an informed care decision. The intended journey covers four needs
 
-## Capabilities and Constraints
+- **Detection** - Understand what a dental photo may show and when a new photo is needed.
+- **Understanding** - Make sense of findings, uncertainty, and appropriate next steps in plain language.
+- **Affordability** - Explore sourced treatment cost estimates and potential Singapore subsidy support.
+- **Access to care** - Find suitable dental care and act on a next step.
 
-- Care supports conversation history, streamed answers, cancellation, and source references.
-- Report interpretation supports the project's text-based PDF format and retains extracted findings with page references.
-- Scan stays in primary navigation and shows the current availability of photo screening.
-- Clinic lookup and financial estimates depend on backend support.
+The goal is to help users understand and access care while keeping clinical decisions with dental professionals. See the [current capabilities and limitations](docs/PRODUCT_STATUS.md) for what the prototype supports today.
+
+The [target user experience](docs/PRODUCT_EXPERIENCE.md) specifies the proposed screens, actions, timeline, and journeys.
+
+## Main UX Principle
+
+**Carry the user's concern forward to a clear, manageable next step.**
+
+Start from the photo, report, or question the user provides. Keep its context and source connected as the user explores findings, education, treatment options, costs, and care. Give users direct actions for common tasks and offer conversation when it helps. Avoid asking them to repeat information already provided.
+
+Apply the principle by showing the main finding or summary first, with detail and evidence available on demand. Use plain language, readable controls, and predictable navigation. Separate uncertainty from urgency, explain what is known, and avoid presenting a screening prediction as a diagnosis or a normal result as proof of oral health.
+
+## Success Criteria
+
+Evaluate the journey with task-based usability sessions, including older adults. Observe whether users can complete the task independently, explain the result and next step, recover from an unsuitable photo or failed upload, and find prior information. Record completion, time, navigation mistakes, assistance needed, and comprehension.
 
 ## Brand Commitments
 

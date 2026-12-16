@@ -2,6 +2,8 @@
 
 ToothPic is a local IT2226 dental-health prototype for Singapore. Its conversation assistant looks up the team's oral-health materials and explains supported findings from an attached text-based PDF. Conversations, sources and run traces can be reopened and deleted. The supervised-model experiments remain in `ml/`.
 
+Read the [product goal and main UX principle](PRODUCT.md), [target user experience](docs/PRODUCT_EXPERIENCE.md), and [dated capability and limitations register](docs/PRODUCT_STATUS.md).
+
 ## Start on Windows
 
 Requires Python 3.11+ and Node.js 22+.
