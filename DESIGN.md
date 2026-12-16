@@ -1,133 +1,108 @@
 ---
 name: ToothPic
-description: A cool blue-white design system for a dental-health prototype.
+description: Soft Dimensional Minimalism for a dental-health prototype.
 colors:
   accent: "#15717d"
-  accent-hover: "#105e69"
-  accent-soft: "#d8f0f2"
-  lavender: "#e5e7f5"
-  canvas: "#f0f6fb"
-  canvas-deep: "#e6f0f7"
-  surface: "#f8fbfe"
-  raised: "#ffffff"
-  recessed: "#dde7ef"
-  ink: "#293541"
-  secondary: "#4f6475"
-  muted: "#546b7b"
-  line: "#cbd9e3"
-  danger: "#9c3942"
+  cyan: "#19bddb"
+  mint: "#00c6a6"
+  on-accent: "#ffffff"
+  accent-deep: "#115762"
+  accent-soft: "#d9eeec"
+  lavender: "#e5e9f5"
+  canvas: "#eaf3f8"
+  canvas-deep: "#e4eff5"
+  surface: "#f8fcff"
+  recessed: "#e0ebf1"
+  ink: "#263946"
+  secondary: "#465f6e"
+  muted: "#536b79"
+  line: "#ccdde5"
+  danger: "#943841"
 typography:
   display:
-    fontSize: "1.375rem"
-    fontWeight: 710
-    letterSpacing: "-.035em"
+    fontSize: "1.625rem"
+    fontWeight: 700
+    letterSpacing: "-.036em"
   headline:
-    fontSize: "1.2rem"
-    fontWeight: 690
-    lineHeight: 1.25
+    fontSize: "1.25rem"
+    fontWeight: 600
+    lineHeight: 1.2
   body:
-    fontFamily: '"Segoe UI Variable", "Segoe UI", system-ui, sans-serif'
-    fontSize: ".95rem"
-    lineHeight: 1.62
+    fontSize: "1rem"
+    lineHeight: 1.58
   label:
-    fontSize: ".875rem"
-    fontWeight: 660
+    fontSize: ".9375rem"
+    fontWeight: 600
   navigation:
-    fontSize: ".75rem"
-    fontWeight: 580
+    fontSize: ".8125rem"
+    fontWeight: 500
 rounded:
   xs: "6px"
-  sm: "8px"
-  md: "12px"
-  lg: "16px"
-  xl: "24px"
-  tile: "13px"
-  inset: "15px"
+  sm: "10px"
+  md: "14px"
+  lg: "18px"
+  xl: "28px"
+  capsule: "999px"
 spacing:
   compact: "8px"
   regular: "12px"
-  section: "16px"
+  section: "24px"
   gutter: "clamp(16px, 4vw, 28px)"
 components:
   button-primary:
-    backgroundColor: "{colors.accent}"
-    textColor: "{colors.raised}"
-    rounded: "{rounded.md}"
-    height: "2.625rem"
-  button-primary-hover:
-    backgroundColor: "{colors.accent-hover}"
+    backgroundColor: "{colors.cyan}"
+    textColor: "{colors.on-accent}"
+    rounded: "{rounded.capsule}"
+    height: "max(44px, 2.75rem)"
   icon-button:
-    rounded: "{rounded.md}"
-    size: "44px"
+    rounded: "{rounded.capsule}"
+    size: "max(44px, 2.75rem)"
   input-search:
-    backgroundColor: "{colors.surface}"
+    backgroundColor: "{colors.recessed}"
     textColor: "{colors.ink}"
     rounded: "{rounded.md}"
-    height: "44px"
+    height: "max(44px, 2.75rem)"
   bottom-navigation:
     textColor: "{colors.secondary}"
     typography: "{typography.navigation}"
-    height: "66px"
-  action-tile:
-    textColor: "{colors.ink}"
-    typography: "{typography.label}"
-    rounded: "{rounded.tile}"
-    height: "122px"
-    padding: "14px 14px 12px"
-  scan-object:
-    textColor: "{colors.ink}"
-    rounded: "{rounded.xl}"
-    padding: "14px 14px 11px"
+    height: "max(76px, 4.5rem)"
 ---
 
-# Design System: ToothPic
+# ToothPic design system
 
-## Overview
+**Soft Dimensional Minimalism** uses luminous blue-white surfaces, dark slate text, and controlled cyan, mint, and teal accents. Apply depth where it explains how to interact. Use spacing, type, and grouping to organize dense reading.
 
-**Creative North Star: "Soft dimensional minimalism"**
+## Surfaces
 
-ToothPic uses cool blue-white surfaces, dark slate text, and turquoise controls. Soft depth gives the scan frame and other interactive objects a tactile shape. Clinical text and record lists sit on quieter surfaces.
+- **Flat** for findings, chat answers, settings descriptions, and lists. A single blue-grey divider can mark the boundary between adjacent rows.
+- **Recessed** for fields, the composer, the segmented control track, and the camera cradle. Inset shadow and a faint lower edge suggest containment.
+- **Raised** for primary actions and the selected segment. The upper-left edge catches light and a small blur toward the lower right establishes separation.
+- **Floating** for dropdowns, confirmations, and source sheets. Use an opaque blue-white face with a soft shadow. Use a light slate scrim and subtle background blur when a task needs protected focus.
+- Use soft directional gradients for the PDF and scan illustrations. Reserve lavender for reports. Primary actions use a bright cyan-to-mint face, a 4px light rim, and white text. Deep teal carries functional text and icon accents.
 
-**Key Characteristics:**
+## Type and layout
 
-- Cool blue-white canvas, turquoise accents, and lavender report graphics.
-- Recessed wells, soft shadows, and crisp line icons.
-- Short functional labels and readable long-form answers.
+Use Source Sans 3 across the app. Use 400 for reading, 500 for supporting labels, 600 for control labels and selected navigation, and 700 for headings. Keep reading text at 1rem with a line height of 1.58. Larger reading size scales rem units by 12.5%, including Mantine controls and portal content.
 
-## Colors
+Center the main content at up to 48rem and reading views at up to 42rem, with 16-28px gutters. Let clinical and record text wrap. Keep patient-facing strings to labels, actions, necessary instructions, and feedback. Write them with keyboard ASCII.
 
-- Use the Lake turquoise accent for primary actions, current navigation, links, and focus. Use pale cyan for the scan lens and light action surfaces.
-- Reserve quiet lavender for report artwork and tiles. Use the danger ink for error text and the red button variant in destructive confirmations.
-- Set slate ink on the blue-white canvas. Use secondary and muted slate for supporting text and placeholders. Use the muted blue line for dividers and borders.
+The bottom navigation reserves its own space and pairs icons with labels. The current destination fills its icon in place with the label on the same baseline. The Camera sits in a curved recess, with space above the bar to clear the chat composer and space below the dial before its label. Focused screens use a back control. The conversation scrolls independently of its composer. The composer follows the visual viewport when a mobile keyboard opens.
 
-## Typography
+## Controls and states
 
-Use Segoe UI Variable with Segoe UI and system sans-serif fallbacks throughout. Keep the brand wordmark compact (1.375rem, 710), route titles centered (1.2rem, 690), and Care answers spacious (.95rem, 1.62 line height). Use smaller, medium-weight labels for navigation and actions.
+| Control | Use |
+| --- | --- |
+| Filled capsule | The primary action, such as choosing a PDF or sending a message. |
+| Neutral raised capsule or circle | A separate action such as Cancel or Back. |
+| Light or subtle | Inline and supporting actions such as Open conversation or Sources. Close, attachment, and menu controls use flat faces with visible hover and focus states. |
+| Destructive | Reserve the filled danger button for the confirmation. Put initial entry points and error text in their local context. |
+| Dropdowns | Use Mantine Select for a choice and Menu for commands. Keep options easy to scan, selected values visible, and Escape and arrow keys predictable. |
+| Sheets and dialogs | Use the bottom sheet for sources and a centered dialog for confirmation. Keep the safer action first and restore focus to the trigger after dismissal. |
 
-## Layout
+Keep tap targets at least 44px and press feedback inside the control's footprint. Primary capsules have a minimum height of 64px, 16px vertical padding and responsive horizontal padding up to 40px at the standard reading size. Their rim and shadow follow the same visible contour. Raised buttons change elevation on hover and press. Flat icon actions change ink tone. Fields keep the same neutral surface on pointer focus and show an outline for keyboard focus. A chosen dropdown value uses semibold text and a checkmark. Keyboard movement within the menu uses a slim marker beside the option. The recessed segmented control retains its sliding thumb. Use reduced motion to remove control movement and shared object animation while preserving selection feedback.
 
-Center the shared page at up to 900px with 16-28px responsive gutters. Reading views cap at 680px and Records caps at 728px. Support mobile layouts from 360px. Home places action tiles below the scan frame on mobile and beside it from 680px. The report grid moves from two to three columns at 610px.
+Align control labels and icons in the same center line. Where supported, trim the label's outer font leading to the cap and baseline edges. Icon containers use block SVGs to remove inline baseline spacing. Pointer navigation crossfades the two icon states in place. Keyboard navigation changes state immediately.
 
-The 66px bottom navigation accounts for device safe areas and stays available across Home, Scan, Care, and Records. Focused report flows use a compact header with a back control. Care keeps the composer outside the scrolling thread.
+Use the spacing ramp for row heights, insets, icon gaps, and section breaks. Align dividers with row labels and center leading and trailing icons on the first text line. Use a neutral slate fill for selected text. In nested surfaces that follow the same contour, calculate the outer radius as the inner radius plus the inset. Dropdowns, the segmented control, report previews, and the scan housing use this relationship directly in CSS. Dropdown scrollbars overlay their viewport so both sides keep the same inset. Keep status areas, search, and sheet headers in place while their contents update. Use the shared Disclosure for source and trace rows.
 
-## Elevation & Depth
-
-Use the shared raised shadow on tiles, the Records toolbar, and the Care composer. Use the floating shadow for the scan body and PDF object. Inset highlights and a recessed cyan lens give the scan frame its depth. Use thin dividers between record rows and evidence items.
-
-## Shapes
-
-Use the Mantine 6-24px radius scale. Controls and report previews use the 12px default. The scan body uses 24px corners around a 15px lens, and action tiles use 13px corners. Keep icons simple with consistent outline strokes, then pair them with text or an accessible name.
-
-## Components
-
-- **Buttons and fields.** Use filled turquoise for the main action, light or subtle buttons for supporting actions, and the neutral button for cancellation. Keep 44px icon controls and search fields easy to reach and label them for assistive technology.
-- **Bottom navigation.** Pair each icon with its destination label. Mark the current route with a turquoise top line, stronger text, and an active page state.
-- **Scan frame and action tiles.** Use the framed tooth object for Scan and diagonally tinted surfaces for Care and PDF actions. Carry the scan frame between Home and Scan with a shared transition when motion is enabled.
-- **Care and Records.** Keep the message composer raised with attachment and send or stop controls. Use plain rows for conversations, soft lavender previews for reports, and a bottom sheet for sources.
-- **Interaction.** Use the turquoise keyboard focus ring and a short press response. Respect reduced motion for route and object transitions.
-
-## Do's and Don'ts
-
-- Keep authored interface copy to labels, actions, necessary instructions, status, and feedback.
-- Use keyboard ASCII for authored interface text, including straight quotes and apostrophes, hyphens, and three periods for an ellipsis.
-- State photo screening availability plainly and show source or page references where the app provides them.
+Define shared color, elevation, typography, and sizing in the frontend tokens. Use the Mantine Styles API in the app theme for shared variants and states. Apply local classes for layout when use cases differ. Preserve outline icon consistency and provide accessible names for icon-only actions.

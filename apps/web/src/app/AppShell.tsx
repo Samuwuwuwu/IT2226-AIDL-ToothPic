@@ -1,19 +1,12 @@
-import { Fragment, useEffect, useRef, useState } from 'react';
+import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import type { ReactNode } from 'react';
 import { ActionIcon } from '@mantine/core';
-import { IconArchive, IconArrowLeft, IconCamera, IconCompass, IconHome, IconUser } from '@tabler/icons-react';
-import { LayoutGroup, motion, useReducedMotion } from 'motion/react';
-import { Link, NavLink, Outlet, ScrollRestoration, useLocation, useMatches, useNavigate, useOutletContext } from 'react-router';
+import { IconArrowLeft } from '@tabler/icons-react';
+import { LayoutGroup } from 'motion/react';
+import { Outlet, ScrollRestoration, useLocation, useMatches, useNavigate, useOutletContext } from 'react-router';
 import { useWorkspace } from '../features/care/useWorkspace';
-import { screenTransition } from '../styles/motion';
+import { BottomNavigation } from './BottomNavigation';
 import styles from './Shell.module.css';
-
-const destinations = [
-  { path: '/', label: 'Home', icon: IconHome },
-  { path: '/explore', label: 'Explore', icon: IconCompass },
-  { path: '/records', label: 'Records', icon: IconArchive },
-  { path: '/me', label: 'Me', icon: IconUser },
-];
 
 type ReadingSize = 'standard' | 'large';
 type ReadingPreferences = { readingSize: ReadingSize; setReadingSize: (value: ReadingSize) => void };
@@ -29,43 +22,52 @@ export function AppShell() {
     try { return localStorage.getItem(readingSizeKey) === 'large' ? 'large' : 'standard'; }
     catch { return 'standard'; }
   });
-  const location = useLocation();
+  const matches = useMatches();
+  const route = matches.at(-1)?.id;
   const main = useRef<HTMLElement>(null);
-  const previousPath = useRef(location.pathname);
-  const focused = useMatches().some(({ handle }) => (handle as { focused?: boolean } | undefined)?.focused);
-  const reducedMotion = useReducedMotion();
+  const previousRoute = useRef(route);
+  const focused = matches.some(({ handle }) => (handle as { focused?: boolean } | undefined)?.focused);
+
+  useLayoutEffect(() => {
+    document.documentElement.dataset.readingSize = readingSize;
+    return () => { delete document.documentElement.dataset.readingSize; };
+  }, [readingSize]);
+
   useEffect(() => {
     try { localStorage.setItem(readingSizeKey, readingSize); } catch { /* Storage is optional. */ }
   }, [readingSize]);
   useEffect(() => {
-    if (previousPath.current !== location.pathname) main.current?.focus({ preventScroll: true });
-    previousPath.current = location.pathname;
-  }, [location.pathname]);
+    const root = document.documentElement;
+    const usePointer = () => { root.dataset.inputMode = 'pointer'; };
+    const useKeyboard = (event: KeyboardEvent) => {
+      const target = event.target;
+      const editing = target instanceof HTMLInputElement || target instanceof HTMLTextAreaElement ||
+        (target instanceof HTMLElement && target.isContentEditable);
+      if (event.key === 'Tab' || (!editing && (event.key === 'Enter' || event.key === ' '))) {
+        root.dataset.inputMode = 'keyboard';
+      }
+    };
+    root.addEventListener('pointerdown', usePointer, true);
+    root.addEventListener('keydown', useKeyboard, true);
+    return () => {
+      root.removeEventListener('pointerdown', usePointer, true);
+      root.removeEventListener('keydown', useKeyboard, true);
+      delete root.dataset.inputMode;
+    };
+  }, []);
+  useEffect(() => {
+    if (previousRoute.current !== route) main.current?.focus({ preventScroll: true });
+    previousRoute.current = route;
+  }, [route]);
 
   return <LayoutGroup>
     <a href="#content" className={styles.skip}>Skip to content</a>
-    <div className={[focused ? styles.focused : styles.shell, readingSize === 'large' ? styles.largeType : ''].join(' ')}>
-      <motion.main ref={main} id="content" tabIndex={-1} key={location.pathname}
-        initial={reducedMotion ? false : { opacity: 0.72, y: 4 }}
-        animate={{ opacity: 1, y: 0 }} transition={screenTransition}>
+    <div className={focused ? styles.focused : styles.shell}>
+      <main ref={main} id="content" tabIndex={-1}>
         <Outlet context={{ ...workspace, readingSize, setReadingSize }} />
-      </motion.main>
+      </main>
     </div>
-    {!focused && <nav className={styles.navigation} aria-label="Main navigation">
-      <div className={styles.navigationInner}>
-        {destinations.map(({ path, label, icon: Icon }) => <Fragment key={path}>
-          {path === '/records' && <div className={styles.cameraSlot}>
-            <Link to="/scan" state={fromApp} className={styles.cameraAction}>
-              <span className={'press ' + styles.cameraFace}><IconCamera aria-hidden size={28} stroke={1.8} /></span>
-              <span>Camera</span>
-            </Link>
-          </div>}
-          <NavLink className={styles.destination} to={path} end>
-            {({ isActive }) => <><Icon aria-hidden size={24} stroke={isActive ? 2 : 1.65} /><span>{label}</span></>}
-          </NavLink>
-        </Fragment>)}
-      </div>
-    </nav>}
+    {!focused && <BottomNavigation cameraState={fromApp} className={styles.navigation} />}
     <ScrollRestoration />
   </LayoutGroup>;
 }
@@ -83,10 +85,10 @@ export function ScreenHeader({ title, back, left, right }: {
 }) {
   const goBack = useBack(back ?? '/');
   return <header className={styles.header}>
-    <div>{back ? <ActionIcon className="icon-button press" aria-label="Back" onClick={goBack}>
-      <IconArrowLeft size={23} stroke={1.7} />
+    <div>{back ? <ActionIcon aria-label="Back" onClick={goBack}>
+      <IconArrowLeft size={22} stroke={1.7} />
     </ActionIcon> : left}</div>
-    <h1 title={title}>{title}</h1>
+    <h1>{title}</h1>
     <div>{right}</div>
   </header>;
 }

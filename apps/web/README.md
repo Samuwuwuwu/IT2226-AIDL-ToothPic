@@ -10,4 +10,6 @@ Run `start-dev.bat` from the repository root. The Vite development server proxie
 
 React Router owns paths and archive filters. TanStack Query owns saved data. The Care workspace handles live response state and cancellation. API requests and event decoding live in `src/services/api.ts`.
 
-The runtime palette and spacing are in `src/styles/global.css`. `src/app/theme.ts` configures Mantine. See the root `PRODUCT.md` and `DESIGN.md` for design context.
+Soft Dimensional Minimalism is documented in the root `DESIGN.md`. The neutral and spacing ramps and semantic control tokens live in `src/styles/tokens.css`. Shared row and disclosure layout lives in `src/styles/global.css`. Use `Disclosure` for expandable list rows. Source Sans 3 is served locally using the Latin variable fonts from Fontsource 5.2.9 with the included SIL Open Font License. The Mantine Styles API variants live in `src/app/theme.ts` and `src/app/Theme.module.css`. Use `ConfirmDialog` for destructive confirmations.
+
+Shared controls trim label leading where supported and center block SVGs. Pointer focus leaves fields unchanged. Keyboard focus remains visible through the input mode tracked by `AppShell`. Motion uses the shared press timing and overlay transitions, with reduced-motion variants.

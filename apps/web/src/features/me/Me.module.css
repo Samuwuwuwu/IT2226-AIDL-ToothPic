@@ -1,0 +1,21 @@
+.settings {
+  display: grid;
+  justify-items: start;
+  gap: 32px;
+  padding-block: 8px 32px;
+}
+
+.settings > :first-child { width: min(100%, 22rem); }
+
+.privacy {
+  display: grid;
+  justify-items: start;
+  gap: 10px;
+  width: 100%;
+  padding-top: 22px;
+  border-top: 1px solid var(--line);
+}
+
+.privacy h2 { font-size: 1.125rem; font-weight: var(--weight-bold); letter-spacing: -.015em; }
+.privacy p { max-width: 52ch; color: var(--secondary); }
+.privacy button { margin-top: 6px; }

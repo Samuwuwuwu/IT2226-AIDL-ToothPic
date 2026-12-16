@@ -1,10 +1,11 @@
 import { useEffect, useRef, useState } from 'react';
-import { ActionIcon, Button, FileButton, Modal } from '@mantine/core';
+import { ActionIcon, Button, FileButton } from '@mantine/core';
 import { useMutation, useQueryClient } from '@tanstack/react-query';
 import { IconChevronRight, IconFileDescription, IconMessageCircle, IconTrash, IconUpload } from '@tabler/icons-react';
 import { motion, useReducedMotion } from 'motion/react';
 import { Link, useLocation, useNavigate, useParams, useSearchParams } from 'react-router';
 import { fromApp, ScreenHeader, useBack } from '../../app/AppShell';
+import { ConfirmDialog } from '../../app/ConfirmDialog';
 import * as api from '../../services/api';
 import { createConversation, errorText, sessionKey, sessionsKey, useSession } from '../care/queries';
 import { useCareWorkspace } from '../care/useWorkspace';
@@ -58,17 +59,19 @@ export function ReportUpload() {
         else if (file.size > 5 * 1024 * 1024) setError('Choose a PDF under 5 MB.');
         else upload.mutate(file);
       }}>
-        {(props) => <Button {...props} loading={upload.isPending} className="press"
+        {(props) => <Button {...props} loading={upload.isPending} aria-busy={upload.isPending}
           disabled={Boolean(response) || Boolean(id && !existing.data)} leftSection={<IconUpload size={19} stroke={1.7} />}>
           Choose PDF
         </Button>}
       </FileButton>
-      {upload.isPending && <p className="status" role="status">Reading report...</p>}
-      {response && <p className="status" role="status">Wait for the response to finish.</p>}
-      {id && existing.isPending && <p className="status" role="status">Loading conversation...</p>}
-      {(error || upload.isError || existing.isError) &&
-        <p className="status error" role="alert">{error || errorText(upload.error ?? existing.error)}</p>}
-      {existing.isError && <Button variant="light" onClick={() => void existing.refetch()}>Retry</Button>}
+      <div className={styles.uploadFeedback}>
+        {upload.isPending && <p className="status" role="status">Reading report...</p>}
+        {response && <p className="status" role="status">Wait for the response to finish.</p>}
+        {id && existing.isPending && <p className="status" role="status">Loading conversation...</p>}
+        {(error || upload.isError || existing.isError) &&
+          <p className="status error" role="alert">{error || errorText(upload.error ?? existing.error)}</p>}
+        {existing.isError && <Button variant="light" onClick={() => void existing.refetch()}>Retry</Button>}
+      </div>
     </div>
   </section>;
 }
@@ -81,7 +84,6 @@ export function ReportDetail() {
   const [confirm, setConfirm] = useState(false);
   const session = useSession(sessionId);
   const report = session.data?.report;
-  const reduce = useReducedMotion();
   const goBack = useBack('/records?kind=reports');
   const remove = useMutation({
     mutationFn: api.removeReport,
@@ -96,8 +98,8 @@ export function ReportDetail() {
 
   return <section className={'page reading-page ' + styles.detail}>
     <ScreenHeader title="Dental report" back="/records?kind=reports"
-      right={present && <ActionIcon className="icon-button press" aria-label="Remove report"
-        disabled={Boolean(response)} onClick={() => setConfirm(true)}><IconTrash size={22} stroke={1.65} /></ActionIcon>} />
+      right={present && <ActionIcon variant="subtle" aria-label="Remove report"
+        disabled={Boolean(response)} onClick={() => { remove.reset(); setConfirm(true); }}><IconTrash size={22} stroke={1.65} /></ActionIcon>} />
     {session.isPending ? <p className="empty status" role="status">Loading report...</p>
       : session.isError ? <div className="empty">
         <p className="status error" role="alert">{errorText(session.error)}</p>
@@ -105,13 +107,13 @@ export function ReportDetail() {
       </div>
       : !present ? <p className="empty status">Report unavailable.</p>
       : <>
-        <motion.div className={styles.documentStage} layoutId={reduce ? undefined : 'report-' + report.id} transition={objectTransition}>
-          <div className={styles.paper}><IconFileDescription size={78} stroke={1.25} aria-hidden /></div>
-        </motion.div>
+        <div className={styles.documentStage} aria-hidden>
+          <div className={styles.paper}><IconFileDescription size={55} stroke={1.35} /></div>
+        </div>
         <div className={styles.findings}>
           <div className={styles.findingsHeader}>
             <h2>Findings</h2>
-            <Button component={Link} to={carePath} state={fromApp} variant="light" size="sm" className="press"
+            <Button component={Link} to={carePath} state={fromApp} variant="light" size="sm"
               leftSection={<IconMessageCircle size={18} stroke={1.7} />}>Open conversation</Button>
           </div>
           {report.findings.length === 0 && <p className="status">No findings extracted.</p>}
@@ -121,7 +123,7 @@ export function ReportDetail() {
               <span className="status">Page {finding.page}</span>
             </div>
             <ActionIcon aria-label={'Explain finding ' + (index + 1)} title="Explain finding"
-              className="icon-button press" disabled={Boolean(response)} onClick={() => {
+              variant="subtle" disabled={Boolean(response)} onClick={() => {
                 setDraft(sessionId!, keyboardPunctuation('Explain this finding from my attached report (page ' +
                   finding.page + ', ' + finding.section + '): "' + finding.text + '"'));
                 void navigate(carePath, { state: fromApp });
@@ -131,14 +133,8 @@ export function ReportDetail() {
           </li>)}</ul>
         </div>
       </>}
-    <Modal opened={confirm} onClose={() => !remove.isPending && setConfirm(false)} title="Remove report?"
-      closeButtonProps={{ 'aria-label': 'Close confirmation' }}>
-      <p className="status">Earlier messages keep their sources.</p>
-      {remove.isError && <p role="alert" className="status error">{errorText(remove.error)}</p>}
-      <div className={styles.confirmActions}>
-        <Button variant="default" onClick={() => setConfirm(false)} disabled={remove.isPending}>Cancel</Button>
-        <Button color="red.8" loading={remove.isPending} onClick={() => sessionId && remove.mutate(sessionId)}>Remove</Button>
-      </div>
-    </Modal>
+    <ConfirmDialog opened={confirm} title="Remove report?" description="Earlier messages keep their sources."
+      action="Remove" pending={remove.isPending} error={remove.isError ? errorText(remove.error) : undefined}
+      onClose={() => setConfirm(false)} onConfirm={() => { if (sessionId) remove.mutate(sessionId); }} />
   </section>;
 }

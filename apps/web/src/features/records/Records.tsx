@@ -1,13 +1,11 @@
-import { ActionIcon, Button, SegmentedControl, TextInput } from '@mantine/core';
+import { ActionIcon, Button, CloseButton, SegmentedControl, TextInput } from '@mantine/core';
 import { useQueries } from '@tanstack/react-query';
 import { IconArchive, IconChevronRight, IconFileDescription, IconMessageCircle, IconPlus, IconSearch, IconSortAscending, IconSortDescending } from '@tabler/icons-react';
-import { motion, useReducedMotion } from 'motion/react';
-import { useState } from 'react';
+import { useRef } from 'react';
 import { Link, useSearchParams } from 'react-router';
 import { fromApp, ScreenHeader } from '../../app/AppShell';
 import { errorText, sessionQuery, useSessions } from '../care/queries';
 import { keyboardPunctuation } from '../../styles/copy';
-import { objectTransition } from '../../styles/motion';
 import styles from './Records.module.css';
 
 export function Records() {
@@ -18,15 +16,14 @@ export function Records() {
   const all = !reports && kind !== 'conversations';
   const oldest = params.get('sort') === 'oldest';
   const search = params.get('q') ?? '';
-  const [showSearch, setShowSearch] = useState(Boolean(search));
-  const reduce = useReducedMotion();
+  const searchInput = useRef<HTMLInputElement>(null);
   const sorted = [...(sessions.data ?? [])].sort((first, second) => {
     const order = (second.updated_at ?? '').localeCompare(first.updated_at ?? '');
     return oldest ? -order : order;
   });
   const details = useQueries({ queries: reports || all ? sorted.map(({ id }) => sessionQuery(id)) : [] });
   const reportRecords = details.flatMap(({ data }) => data?.report ? [{ session: data, report: data.report }] : []);
-  const reportLoading = details.some((item) => item.isPending);
+  const loading = sessions.isPending || details.some((item) => item.isPending);
   const reportErrors = details.filter((item) => item.isError);
   const needle = search.trim().toLocaleLowerCase();
   const emptySessions = new Set(details.flatMap(({ data }) => data && !data.messages.length ? [data.id] : []));
@@ -47,71 +44,81 @@ export function Records() {
   }
 
   return <section className={'page ' + styles.records}>
-    <ScreenHeader title="Records" right={<ActionIcon component={Link} className="icon-button press"
+    <ScreenHeader title="Records" right={<ActionIcon component={Link} variant="subtle"
       to={reports || all ? '/reports/upload' : '/care'} state={fromApp}
       aria-label={reports || all ? 'Upload report' : 'New conversation'}>
       <IconPlus size={23} stroke={1.75} />
     </ActionIcon>} />
+    <SegmentedControl aria-label="Record category" value={all ? 'all' : reports ? 'reports' : 'conversations'}
+      onChange={(value) => update('kind', value === 'all' ? '' : value)}
+      data={[{ label: 'All', value: 'all' }, { label: 'Reports', value: 'reports' }, { label: 'Chats', value: 'conversations' }]} />
     <div className={styles.toolbar}>
-      <SegmentedControl aria-label="Record category" value={all ? 'all' : reports ? 'reports' : 'conversations'}
-        onChange={(value) => update('kind', value === 'all' ? '' : value)}
-        data={[{ label: 'All', value: 'all' }, { label: 'Reports', value: 'reports' }, { label: 'Chats', value: 'conversations' }]} />
-      <ActionIcon className="icon-button press" aria-label="Search records" aria-expanded={showSearch}
-        onClick={() => { if (showSearch) update('q', ''); setShowSearch(!showSearch); }}>
-        <IconSearch size={21} stroke={1.7} />
-      </ActionIcon>
-      <ActionIcon className="icon-button press" aria-label={oldest ? 'Sort newest first' : 'Sort oldest first'}
+      <TextInput ref={searchInput} type="search" aria-label="Search records" classNames={{ input: styles.search }}
+        leftSection={<IconSearch size={18} stroke={1.65} aria-hidden />}
+        rightSectionWidth="var(--touch-size)"
+        rightSection={search && <CloseButton aria-label="Clear search" onClick={() => {
+          update('q', '');
+          searchInput.current?.focus();
+        }} />}
+        onKeyDown={(event) => {
+          if (event.key === 'Escape' && search) {
+            event.preventDefault();
+            update('q', '');
+          }
+        }}
+        placeholder={all ? 'Search records' : reports ? 'Search reports' : 'Search conversations'} value={search}
+        onChange={(event) => update('q', event.currentTarget.value)} />
+      <ActionIcon variant="subtle" aria-label={oldest ? 'Sort newest first' : 'Sort oldest first'}
         title={oldest ? 'Oldest first' : 'Newest first'} onClick={() => update('sort', oldest ? '' : 'oldest')}>
         {oldest ? <IconSortAscending size={21} stroke={1.7} /> : <IconSortDescending size={21} stroke={1.7} />}
       </ActionIcon>
     </div>
-    {showSearch && <TextInput className={styles.search} autoFocus type="search" aria-label="Search records"
-      placeholder={all ? 'Search records' : reports ? 'Search reports' : 'Search conversations'} value={search}
-      onChange={(event) => update('q', event.currentTarget.value)} />}
-
-    {(sessions.isPending || reportLoading) && <p className={'status ' + styles.count} role="status">Loading records...</p>}
+    <p className={'status ' + styles.count} role="status">
+      {loading ? 'Loading records...' : count > 0 ? count + ' ' + label + (count === 1 ? '' : 's') : ''}
+    </p>
     {sessions.isError && <div className="empty">
       <p role="alert" className="status error">{errorText(sessions.error)}</p>
       <Button variant="light" onClick={() => void sessions.refetch()}>Retry</Button>
     </div>}
     {reportErrors.length > 0 && <div className={styles.loadError}>
       <p className="status error" role="alert">Some reports could not load.</p>
-      <Button variant="light" size="compact-md" onClick={() => reportErrors.forEach((item) => void item.refetch())}>Retry</Button>
+      <Button variant="light" size="sm" onClick={() => reportErrors.forEach((item) => void item.refetch())}>Retry</Button>
     </div>}
-    {!sessions.isPending && !sessions.isError && !reportLoading && reportErrors.length === 0 &&
-      (count > 0 ? <p className={'status ' + styles.count} aria-live="polite">{count} {label}{count === 1 ? '' : 's'}</p>
-      : <div className="empty"><IconArchive size={43} stroke={1.35} aria-hidden />
+    {!loading && !sessions.isError && reportErrors.length === 0 && count === 0 &&
+      <div className="empty"><IconArchive size={42} stroke={1.45} aria-hidden />
         <h2>{needle ? 'No matching records' : 'No ' + label + 's'}</h2>
-        {!needle && (all || reports) && <Button component={Link} to="/reports/upload" state={fromApp} variant="light">Upload report</Button>}
-      </div>)}
-
-    {(reports || all) && filteredReports.length > 0 && <section aria-label="Reports">
-      {all && <h2 className={'status ' + styles.count}>Reports</h2>}
-      <ul className={all ? styles.list : styles.grid}>
+        {!needle && (all || reports) && <Button component={Link} to="/reports/upload" state={fromApp}>Upload report</Button>}
+      </div>}
+    {!loading && (reports || all) && filteredReports.length > 0 && <section aria-label="Reports">
+      {all && <h2 className={styles.groupHeading}>Reports</h2>}
+      <ul className={all ? "item-list" : styles.grid}>
         {filteredReports.map(({ session, report }) => {
           const finding = report.findings.find(({ section }) => section === 'Findings');
-          return <motion.li key={report.id} layout={reduce ? false : 'position'} transition={objectTransition}>
-            <Link className={all ? undefined : styles.report + ' press'} to={'/reports/' + session.id + '/' + report.id} state={fromApp}>
+          return <li key={report.id}>
+            <Link className={all ? "item-row press" : styles.report + " press"} to={'/reports/' + session.id + '/' + report.id} state={fromApp}>
               {all ? <IconFileDescription size={21} stroke={1.65} aria-hidden /> :
-                <motion.span className={styles.reportPreview} layoutId={reduce ? undefined : 'report-' + report.id} transition={objectTransition}>
-                  <IconFileDescription size={44} stroke={1.35} aria-hidden />
-                </motion.span>}
-              <span>{finding ? 'Dental report - ' + keyboardPunctuation(finding.text) : 'Dental report'}</span>
+                <span className={styles.reportPreview}>
+                  <IconFileDescription size={38} stroke={1.45} aria-hidden />
+                </span>}
+              <span className={styles.reportLabel}>
+                Dental report
+                {finding && <span>{keyboardPunctuation(finding.text)}</span>}
+              </span>
               {all && <IconChevronRight size={17} stroke={1.7} aria-hidden />}
             </Link>
-          </motion.li>;
+          </li>;
         })}
       </ul>
     </section>}
-    {!reports && conversations.length > 0 && <section aria-label="Conversations">
-      {all && <h2 className={'status ' + styles.count}>Chats</h2>}
-      <ul className={styles.list}>
-        {conversations.map(({ id, title }) => <motion.li key={id} layout={reduce ? false : 'position'} transition={objectTransition}>
-          <Link to={'/care/' + id} state={fromApp}>
+    {!loading && !reports && conversations.length > 0 && <section aria-label="Conversations">
+      {all && <h2 className={styles.groupHeading}>Chats</h2>}
+      <ul className="item-list">
+        {conversations.map(({ id, title }) => <li key={id}>
+          <Link className="item-row press" to={'/care/' + id} state={fromApp}>
             <IconMessageCircle size={21} stroke={1.65} aria-hidden /><span>{keyboardPunctuation(title)}</span>
             <IconChevronRight size={17} stroke={1.7} aria-hidden />
           </Link>
-        </motion.li>)}
+        </li>)}
       </ul>
     </section>}
   </section>;

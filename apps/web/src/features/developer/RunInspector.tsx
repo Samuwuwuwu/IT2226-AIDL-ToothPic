@@ -2,6 +2,7 @@ import { Button, Select } from '@mantine/core';
 import { useQuery } from '@tanstack/react-query';
 import { useLocation, useNavigate, useParams } from 'react-router';
 import { ScreenHeader } from '../../app/AppShell';
+import { Disclosure } from '../../app/Disclosure';
 import * as api from '../../services/api';
 import { errorText, useSession } from '../care/queries';
 import styles from './RunInspector.module.css';
@@ -23,10 +24,10 @@ export default function RunInspector() {
 
   return <section className={'page reading-page ' + styles.inspector}>
     <ScreenHeader title="Run inspector" back={carePath} />
-    {runs.length > 0 && <Select label="Run" value={runId} allowDeselect={false}
+    {runs.length > 0 && <Select label="Run" value={runId}
       data={runs.map((message) => ({ label: message.content, value: message.run_id }))}
       onChange={(value) => {
-        if (value) void navigate('/dev/runs/' + sessionId + '/' + value, { replace: true, state: location.state });
+        if (value) void navigate('/dev/runs/' + sessionId + '/' + value, { replace: true, state: location.state, preventScrollReset: true });
       }} />}
     {trace.isPending && <p className="empty status" role="status">Loading run...</p>}
     {trace.isError && <div className="empty">
@@ -48,11 +49,10 @@ export default function RunInspector() {
         </>}
       </dl>
       {run.error && <p className="status error" role="alert">{run.error.message}</p>}
-      <ol className={styles.trace}>{run.events.map((event, index) => <li key={index}>
-        <details>
-          <summary>{event.type}{event.payload.name ? ' / ' + event.payload.name : ''}</summary>
+      <ol className={'item-list ' + styles.trace}>{run.events.map((event, index) => <li key={index}>
+        <Disclosure label={event.type + (event.payload.name ? ' / ' + event.payload.name : '')}>
           <pre>{JSON.stringify(event.payload, null, 2)}</pre>
-        </details>
+        </Disclosure>
       </li>)}</ol>
     </>}
   </section>;

@@ -2,6 +2,7 @@ import { IconArrowRight, IconCameraOff, IconChevronRight, IconDental, IconFileDe
 import { motion, useReducedMotion } from 'motion/react';
 import { Link } from 'react-router';
 import { fromApp, ScreenHeader } from '../../app/AppShell';
+import themeStyles from '../../app/Theme.module.css';
 import { useSession, useSessions } from '../care/queries';
 import { keyboardPunctuation } from '../../styles/copy';
 import { objectTransition } from '../../styles/motion';
@@ -25,28 +26,26 @@ export function Home() {
   const reduce = useReducedMotion();
   return <div className={'page ' + styles.home}>
     <header className={styles.brandRow}>
-      <h1><span className={styles.mark}><IconDental size={20} stroke={1.7} /></span>ToothPic</h1>
+      <h1><span className={styles.mark} aria-hidden="true"><IconDental size={20} stroke={1.7} /></span>ToothPic</h1>
     </header>
 
     <div className={styles.composition}>
-      <div className={styles.stage}>
-        <Link to="/reports/upload" state={fromApp} className={styles.reportEntry + ' press'}>
-          <motion.span className={reportStyles.paper} layoutId={reduce ? undefined : 'report-upload'}
-            transition={objectTransition} aria-hidden><IconFileDescription size={60} stroke={1.3} /></motion.span>
-          <span className={styles.reportLabel}>Explain a report <IconArrowRight size={17} stroke={1.8} aria-hidden /></span>
-        </Link>
-      </div>
-      <section className={styles.tiles} aria-label="Quick actions">
-        <Link to="/care" state={fromApp} className={styles.tile + ' press'}>
-          <IconMessageCircle2 size={35} stroke={1.55} aria-hidden />
-          <span>Ask a question</span><IconChevronRight size={17} stroke={1.7} aria-hidden />
-        </Link>
-      </section>
+      <Link to="/reports/upload" state={fromApp} className={'press ' + styles.reportEntry}>
+        <motion.span className={reportStyles.paper} layoutId={reduce ? undefined : 'report-upload'}
+          transition={objectTransition} aria-hidden><IconFileDescription size={59} stroke={1.35} /></motion.span>
+        <span className={styles.reportLabel + ' ' + themeStyles.primaryFace + ' ' + themeStyles.primaryCapsule}>
+          <span className="control-text">Explain a report</span><IconArrowRight size={19} stroke={1.7} aria-hidden />
+        </span>
+      </Link>
+      <Link to="/care" state={fromApp} className={'press ' + styles.questionEntry}>
+        <span className={styles.questionIcon}><IconMessageCircle2 size={25} stroke={1.65} aria-hidden /></span>
+        <span>Ask a question</span><IconChevronRight size={19} stroke={1.65} aria-hidden />
+      </Link>
     </div>
 
     {detail && recent && (report || detail.messages.length > 0) && <section className={styles.recent}>
       <h2>Recent</h2>
-      <Link to={report ? '/reports/' + recent.id + '/' + report.id : '/care/' + recent.id} state={fromApp}>
+      <Link className="item-row press" to={report ? '/reports/' + recent.id + '/' + report.id : '/care/' + recent.id} state={fromApp}>
         {report ? <IconFileDescription size={20} stroke={1.65} aria-hidden /> :
           <IconMessageCircle2 size={20} stroke={1.65} aria-hidden />}
         <span>{report ? 'Dental report' : keyboardPunctuation(recent.title)}</span><IconArrowRight size={17} stroke={1.7} aria-hidden />

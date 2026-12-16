@@ -2,7 +2,6 @@ import { IconActivity, IconBrush, IconChevronRight, IconDental, IconFileDescript
 import { Link } from 'react-router';
 import { fromApp, ScreenHeader } from '../../app/AppShell';
 import { useCareWorkspace } from '../care/useWorkspace';
-import styles from '../records/Records.module.css';
 
 const tasks = [
   { label: 'Understand a dental concern', question: 'What can cause bleeding gums?', icon: IconActivity },
@@ -12,21 +11,21 @@ const tasks = [
 
 export function Explore() {
   const { setDraft } = useCareWorkspace();
-  return <section className={'page reading-page ' + styles.records}>
+  return <section className="page reading-page">
     <ScreenHeader title="Explore" />
-    <ul className={styles.list}>
-      <li><Link to="/records?kind=reports">
+    <ul className="item-list">
+      <li><Link className="item-row press" to="/records?kind=reports">
         <IconFileDescription size={22} stroke={1.65} aria-hidden />
-        <span>Understand a report</span><IconChevronRight size={18} aria-hidden />
+        <span>Understand a report</span><IconChevronRight size={18} stroke={1.65} aria-hidden />
       </Link></li>
       {tasks.map(({ label, question, icon: Icon }) => <li key={label}>
-        <Link to="/care" state={fromApp} onClick={(event) => {
+        <Link className="item-row press" to="/care" state={fromApp} onClick={(event) => {
           if (event.button === 0 && !event.metaKey && !event.ctrlKey && !event.shiftKey && !event.altKey) {
             setDraft('new', question);
           }
         }}>
           <Icon size={22} stroke={1.65} aria-hidden />
-          <span>{label}</span><IconChevronRight size={18} aria-hidden />
+          <span>{label}</span><IconChevronRight size={18} stroke={1.65} aria-hidden />
         </Link>
       </li>)}
     </ul>

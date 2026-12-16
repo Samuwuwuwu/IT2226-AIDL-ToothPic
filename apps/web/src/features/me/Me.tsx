@@ -1,10 +1,17 @@
-import { Button, Modal, NativeSelect, Stack, Title } from '@mantine/core';
+import { Button, Select } from '@mantine/core';
 import { useMutation, useQueryClient } from '@tanstack/react-query';
 import { useState } from 'react';
 import { ScreenHeader, useReadingPreferences } from '../../app/AppShell';
+import { ConfirmDialog } from '../../app/ConfirmDialog';
 import { deleteSession, listSessions } from '../../services/api';
 import { errorText, sessionKey, sessionsKey } from '../care/queries';
 import { useCareWorkspace } from '../care/useWorkspace';
+import styles from './Me.module.css';
+
+const readingSizes = [
+  { label: 'Standard', value: 'standard' },
+  { label: 'Large', value: 'large' },
+];
 
 export function Me() {
   const { readingSize, setReadingSize } = useReadingPreferences();
@@ -30,27 +37,21 @@ export function Me() {
 
   return <section className="page reading-page">
     <ScreenHeader title="Me" />
-    <Stack gap="xl" pb="xl">
-      <NativeSelect label="Reading size" value={readingSize}
-        data={[{ label: 'Standard', value: 'standard' }, { label: 'Large', value: 'large' }]}
-        onChange={(event) => setReadingSize(event.currentTarget.value === 'large' ? 'large' : 'standard')} />
-      <Stack component="section" gap="xs">
-        <Title order={2} size="h4">Privacy and data</Title>
-        <p className="status">When you send a question, its text and any selected report findings can be sent to the configured AI provider.</p>
-        <div><Button variant="default" disabled={Boolean(response)} onClick={() => {
+    <div className={styles.settings}>
+      <Select label="Reading size" value={readingSize} data={readingSizes}
+        onChange={(value) => { if (value === 'standard' || value === 'large') setReadingSize(value); }} />
+      <section className={styles.privacy}>
+        <h2>Privacy and data</h2>
+        <p>When you send a question, its text and any selected report findings can be sent to the configured AI provider.</p>
+        <Button variant="default" disabled={Boolean(response)} onClick={() => {
           remove.reset();
           setConfirm(true);
-        }}>Delete local history</Button></div>
-      </Stack>
-    </Stack>
-    <Modal opened={confirm} onClose={() => !remove.isPending && setConfirm(false)}
-      title="Delete local history?" closeButtonProps={{ 'aria-label': 'Close confirmation' }}>
-      <Stack gap="sm">
-        <p className="status">This deletes all conversations and attached reports from ToothPic on this server.</p>
-        {remove.isError && <p role="alert" className="status error">{errorText(remove.error)}</p>}
-        <Button variant="default" disabled={remove.isPending} onClick={() => setConfirm(false)}>Cancel</Button>
-        <Button color="red.8" loading={remove.isPending} onClick={() => remove.mutate()}>Delete</Button>
-      </Stack>
-    </Modal>
+        }}>Delete local history</Button>
+      </section>
+    </div>
+    <ConfirmDialog opened={confirm} title="Delete local history?"
+      description="This deletes all conversations and attached reports from ToothPic on this server."
+      action="Delete" pending={remove.isPending} error={remove.isError ? errorText(remove.error) : undefined}
+      onClose={() => setConfirm(false)} onConfirm={() => remove.mutate()} />
   </section>;
 }

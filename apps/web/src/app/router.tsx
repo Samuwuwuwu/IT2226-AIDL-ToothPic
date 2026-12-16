@@ -1,3 +1,4 @@
+import { Button } from '@mantine/core';
 import { createBrowserRouter, Link } from 'react-router';
 import type { RouteObject } from 'react-router';
 import { AppShell } from './AppShell';
@@ -16,7 +17,7 @@ if (import.meta.env.DEV) {
   developerRoutes.push({
     path: 'dev/runs/:sessionId/:runId',
     handle: { focused: true },
-    element: <Suspense fallback={<p role="status" className="page status">Loading run...</p>}><RunInspector /></Suspense>,
+    element: <Suspense fallback={<p role="status" className="page empty status">Loading run...</p>}><RunInspector /></Suspense>,
   });
 }
 
@@ -29,12 +30,12 @@ export const router = createBrowserRouter([{
     { path: 'me', Component: Me },
     {
       path: 'care/:sessionId?',
-      element: <Suspense fallback={<p role="status" className="page status">Loading conversation...</p>}><Care /></Suspense>,
+      element: <Suspense fallback={<p role="status" className="page empty status">Loading conversation...</p>}><Care /></Suspense>,
     },
     { path: 'records', Component: Records },
     { path: 'reports/upload', Component: ReportUpload, handle: { focused: true } },
     { path: 'reports/:sessionId/:reportId', Component: ReportDetail, handle: { focused: true } },
     ...developerRoutes,
-    { path: '*', element: <section className="page empty"><h1>Page not found</h1><Link to="/">Home</Link></section> },
+    { path: '*', element: <section className="page empty"><h1>Page not found</h1><Button component={Link} to="/" variant="light">Home</Button></section> },
   ],
 }]);
