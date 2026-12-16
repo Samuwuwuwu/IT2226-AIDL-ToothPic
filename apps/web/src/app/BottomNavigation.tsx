@@ -19,14 +19,17 @@ export function BottomNavigation({ cameraState, className }: {
     <div className={styles.material} aria-hidden="true" />
     <div className={styles.inner}>
       {destinations.map(({ path, label, icon: Icon, activeIcon: ActiveIcon }) => <Fragment key={path}>
-        {path === '/records' && <Link to="/scan" state={cameraState} className={styles.camera}>
-          <span className={styles.cameraFace + ' ' + themeStyles.primaryFace}><IconCamera aria-hidden size={25} stroke={1.8} /></span>
-          <span>Camera</span>
-        </Link>}
+        {path === '/records' && <>
+          <span className={styles.cameraSlot} aria-hidden="true" />
+          <Link to="/scan" state={cameraState} className={styles.camera}>
+            <span className={styles.cameraFace + ' ' + themeStyles.accentFace}><IconCamera aria-hidden size={25} stroke={1.8} /></span>
+            <span>Camera</span>
+          </Link>
+        </>}
         <NavLink className={styles.destination} to={path} end>
           <span className={styles.destinationLabel}>
-            <span className={styles.destinationIcons} aria-hidden="true">
-              <Icon size={22} stroke={1.7} /><ActiveIcon size={22} stroke={1.7} />
+            <span className={styles.destinationIcons + ' icon-dimensional'} aria-hidden="true">
+              <Icon size="var(--navigation-icon-size)" stroke={1.75} /><ActiveIcon className="icon-filled" size="var(--navigation-icon-size)" stroke={1.75} />
             </span>
             <span>{label}</span>
           </span>

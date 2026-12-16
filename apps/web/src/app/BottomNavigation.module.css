@@ -1,9 +1,12 @@
 .navigation {
   --cradle-width: 108px;
+  --cradle-depth: 36px;
+  --camera-size: 50px;
+  --camera-center-offset: 5px;
   position: fixed;
   z-index: 10;
   inset: auto 0 0;
-  padding-inline: max(var(--space-2), env(safe-area-inset-left), env(safe-area-inset-right));
+  padding-inline: max(var(--mantine-spacing-xs), env(safe-area-inset-left), env(safe-area-inset-right));
   padding-bottom: env(safe-area-inset-bottom);
 }
 
@@ -21,14 +24,13 @@
   background: linear-gradient(var(--nav-edge), var(--nav-surface) 7px);
   /* One continuous edge, including the shoulders and the bottom of the camera recess. */
   mask-image: linear-gradient(#000 0 0), url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='108' height='36' viewBox='0 0 108 36'%3E%3Cpath d='M0 0h108C95 0 88 5 82 16C75 28 66 36 54 36S33 28 26 16C20 5 13 0 0 0Z'/%3E%3C/svg%3E");
-  mask-size: 100% 100%, var(--cradle-width) 36px;
+  mask-size: 100% 100%, var(--cradle-width) var(--cradle-depth);
   mask-position: center, center top;
   mask-repeat: no-repeat;
   mask-composite: exclude;
 }
 
 .inner {
-  position: relative;
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr)) minmax(70px, 1.1fr) repeat(2, minmax(0, 1fr));
   height: var(--nav-bar);
@@ -40,25 +42,25 @@
   position: relative;
   display: grid;
   justify-items: center;
-  min-width: 44px;
+  min-width: var(--touch-size);
   border-radius: var(--radius-control);
   color: var(--secondary);
-  font-size: .8125rem;
+  font-size: var(--navigation-size);
   line-height: 1.2;
   font-weight: var(--weight-medium);
   text-decoration: none;
   touch-action: manipulation;
-  transition: color var(--press-time) ease-out;
+  transition: color var(--press-time) var(--ease-out);
 }
 
-.destination { align-content: end; padding-bottom: var(--space-3); }
+.destination { align-content: end; padding-bottom: var(--mantine-spacing-sm); }
 .destination:focus-visible, .camera:focus-visible { outline-offset: -4px; }
 .destination[aria-current='page'] { color: var(--accent-deep); }
 .destinationLabel {
   display: grid;
   justify-items: center;
-  gap: var(--space-1);
-  transition: opacity var(--press-time) ease-out;
+  gap: var(--inset-tight);
+  transition: transform var(--press-time) var(--ease-out);
 }
 .destinationIcons { display: grid; place-items: center; }
 .destinationIcons > svg {
@@ -69,40 +71,40 @@
 .destinationIcons > svg:last-child { opacity: 0; }
 .destination[aria-current='page'] .destinationIcons > svg:first-child { opacity: 0; }
 .destination[aria-current='page'] .destinationIcons > svg:last-child { opacity: 1; }
-html[data-input-mode='keyboard'] .destinationIcons > svg { transition: none; }
+html[data-input-mode='keyboard'] :is(.destination, .destinationLabel, .destinationIcons > svg) { transition: none; }
 .destination[aria-current='page'] .destinationLabel > span { font-weight: var(--weight-semibold); }
-.destination:active .destinationLabel { opacity: .72; }
+.destination:active .destinationLabel { transform: translateY(var(--press-shift)); }
 
 .camera {
-  height: calc(100% + var(--nav-overhang));
-  margin-top: calc(-1 * var(--nav-overhang));
+  position: absolute;
+  top: calc(-1 * var(--nav-overhang));
+  left: 50%;
+  transform: translateX(-50%);
+  width: max(var(--touch-size), 3.5rem);
+  height: calc(var(--nav-bar) + var(--nav-overhang));
   align-content: end;
-  padding-bottom: var(--space-3);
+  padding-bottom: var(--mantine-spacing-sm);
   font-weight: var(--weight-semibold);
 }
+.cameraSlot { grid-column: 3; pointer-events: none; }
 
 .cameraFace {
   position: absolute;
-  top: 2px;
+  top: calc(var(--nav-overhang) + var(--camera-center-offset) - var(--camera-size) / 2);
+  inset-inline: 0;
+  margin-inline: auto;
   display: grid;
   place-items: center;
-  width: 50px;
-  height: 50px;
+  width: var(--camera-size);
+  height: var(--camera-size);
   border-radius: 50%;
-  transition: transform var(--press-time) var(--ease-out), box-shadow var(--press-time) ease-out;
 }
 .cameraFace > svg { display: block; }
-.camera:active .cameraFace {
-  transform: translateY(1px) scale(.96);
-  box-shadow: var(--shadow-action-pressed);
-}
 
 @media (hover: hover) and (pointer: fine) {
   .destination:hover { color: var(--accent-deep); }
-  .camera:hover:not(:active) .cameraFace { box-shadow: var(--shadow-action-hover); }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .camera:active .cameraFace { transform: none; }
-  .destinationIcons > svg, .cameraFace { transition: none; }
+  .destinationIcons > svg { transition: none; }
 }

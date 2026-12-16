@@ -1,10 +1,10 @@
-.home { max-width: 44rem; padding-bottom: 28px; }
+.home { max-width: 44rem; padding-bottom: var(--mantine-spacing-lg); }
 .brandRow { display: flex; align-items: center; min-height: 86px; }
 .brandRow h1 {
   display: flex;
   align-items: center;
-  gap: 11px;
-  font-size: 1.625rem;
+  gap: var(--mantine-spacing-sm);
+  font-size: var(--brand-size);
   font-weight: var(--weight-bold);
   letter-spacing: -.036em;
 }
@@ -18,87 +18,42 @@
   background: var(--face);
   box-shadow: var(--shadow-raised);
 }
-.composition { display: grid; gap: 14px; }
+.composition { display: grid; gap: var(--mantine-spacing-md); }
 .reportEntry {
-  position: relative;
   display: grid;
   grid-template-columns: minmax(0, 1fr);
   justify-items: center;
   align-content: center;
   min-height: clamp(14.5rem, 38dvh, 19rem);
-  gap: 18px;
-  padding: 24px 16px 20px;
-  border-radius: 24px;
-  color: var(--ink);
+  gap: var(--mantine-spacing-md);
+  padding: var(--mantine-spacing-lg) var(--mantine-spacing-md);
+  border-radius: var(--radius-sheet);
   background: var(--report-entry);
   box-shadow: var(--shadow-recessed);
   text-decoration: none;
 }
-.reportEntry:active, .questionEntry:active { box-shadow: var(--shadow-pressed); }
-.reportLabel {
-  display: flex;
-  align-items: center;
-  gap: var(--space-3);
-  border-radius: var(--radius-pill);
-  font-weight: var(--weight-semibold);
-  transition: box-shadow var(--press-time) var(--ease-out);
-}
-.reportLabel > svg { display: block; flex: none; }
-.reportLabel > * { transition: transform var(--press-time) var(--ease-out); }
-.reportEntry:active .reportLabel > * { transform: translateY(var(--press-shift)); }
-.questionEntry {
-  display: grid;
-  grid-template-columns: auto minmax(0, 1fr) auto;
-  gap: var(--space-3);
-  align-items: center;
-  min-height: calc(var(--touch-size) + 2 * var(--space-3));
-  padding: var(--space-3) var(--space-4) var(--space-3) var(--space-3);
-  border-radius: calc(var(--touch-size) / 2 + var(--space-3));
-  color: var(--ink);
-  background: var(--face);
-  box-shadow: var(--shadow-raised);
-  font-weight: var(--weight-semibold);
-  text-decoration: none;
-}
-.questionEntry > svg { color: var(--secondary); }
-.questionIcon {
-  display: grid;
-  place-items: center;
-  width: var(--touch-size);
-  height: var(--touch-size);
-  border-radius: 50%;
-  color: var(--accent-deep);
-  background: var(--accent-soft);
-  box-shadow: var(--shadow-recessed);
-}
-.reportEntry:active .reportLabel { box-shadow: var(--shadow-action-pressed); }
-@media (hover: hover) and (pointer: fine) {
-  .reportEntry:hover:not(:active) .reportLabel { box-shadow: var(--shadow-action-hover); }
-  .questionEntry:hover:not(:active) { box-shadow: var(--shadow-raised-hover); }
-}
-@media (prefers-reduced-motion: reduce) {
-  .reportLabel > * { transition: none; }
-}
-.recent { margin-top: 28px; }
-.recent h2 { margin-bottom: 3px; font-size: 1.125rem; font-weight: var(--weight-bold); letter-spacing: -.015em; }
+.questionLabel { flex: 1; text-align: start; }
 
-.scanPage { padding-bottom: max(24px, env(safe-area-inset-bottom)); }
-.scanStatus { display: grid; justify-items: center; gap: 27px; padding-top: clamp(24px, 8dvh, 70px); }
+.recent { margin-top: var(--mantine-spacing-lg); }
+.recent h2 { margin-bottom: var(--inset-tight); font-size: var(--mantine-font-size-lg); font-weight: var(--weight-bold); letter-spacing: -.015em; }
+
+.scanPage { padding-bottom: max(var(--mantine-spacing-lg), env(safe-area-inset-bottom)); }
+.scanStatus { display: grid; justify-items: center; gap: var(--mantine-spacing-lg); padding-top: clamp(var(--mantine-spacing-lg), 8dvh, 70px); }
 .scanDisplay { width: min(85%, 280px); }
 .scanStatus h2 {
   display: flex;
   align-items: center;
-  gap: 9px;
+  gap: var(--mantine-spacing-xs);
   color: var(--secondary);
   text-align: center;
-  font-size: 1rem;
+  font-size: var(--mantine-font-size-md);
   font-weight: var(--weight-medium);
 }
 .scanStatus h2 svg { flex: none; }
 .object {
   display: grid;
-  padding: var(--space-3);
-  border-radius: calc(var(--radius-control) + var(--space-3));
+  padding: var(--mantine-spacing-sm);
+  border-radius: calc(var(--radius-control) + var(--mantine-spacing-sm));
   background: var(--face);
   box-shadow: var(--shadow-floating);
 }

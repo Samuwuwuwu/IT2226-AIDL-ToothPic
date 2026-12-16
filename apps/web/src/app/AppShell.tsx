@@ -1,16 +1,28 @@
-import { useEffect, useLayoutEffect, useRef, useState } from 'react';
+import { forwardRef, useEffect, useLayoutEffect, useRef, useState } from 'react';
 import type { ReactNode } from 'react';
 import { ActionIcon } from '@mantine/core';
 import { IconArrowLeft } from '@tabler/icons-react';
-import { LayoutGroup } from 'motion/react';
-import { Outlet, ScrollRestoration, useLocation, useMatches, useNavigate, useOutletContext } from 'react-router';
+import { AnimatePresence, LayoutGroup, motion, useIsPresent, useReducedMotion } from 'motion/react';
+import { ScrollRestoration, useLocation, useMatches, useNavigate, useNavigationType, useOutlet, useOutletContext } from 'react-router';
 import { useWorkspace } from '../features/care/useWorkspace';
+import { routeVariants } from '../styles/motion';
+import type { RouteMotion } from '../styles/motion';
 import { BottomNavigation } from './BottomNavigation';
+import { IconMaterials } from './IconMaterials';
 import styles from './Shell.module.css';
 
 type ReadingSize = 'standard' | 'large';
 type ReadingPreferences = { readingSize: ReadingSize; setReadingSize: (value: ReadingSize) => void };
 const readingSizeKey = 'toothpic-reading-size';
+
+const RouteView = forwardRef<HTMLDivElement, { children: ReactNode; mode: RouteMotion }>(function RouteView({ children, mode }, ref) {
+  const present = useIsPresent();
+  return <motion.div ref={ref} className={styles.routeView} data-route-view
+    inert={!present} aria-hidden={!present || undefined} custom={mode}
+    variants={routeVariants} initial={mode === 'instant' ? false : 'enter'} animate="shown" exit="leave">
+    {children}
+  </motion.div>;
+});
 
 export function useReadingPreferences() {
   return useOutletContext<ReadingPreferences>();
@@ -24,9 +36,46 @@ export function AppShell() {
   });
   const matches = useMatches();
   const route = matches.at(-1)?.id;
+  const conversationViewport = matches.some(({ handle }) => (handle as { conversationViewport?: boolean } | undefined)?.conversationViewport);
+  const frame = useRef<HTMLDivElement>(null);
   const main = useRef<HTMLElement>(null);
   const previousRoute = useRef(route);
   const focused = matches.some(({ handle }) => (handle as { focused?: boolean } | undefined)?.focused);
+  const previousFocused = useRef(focused);
+  const navigationType = useNavigationType();
+  const reducedMotion = useReducedMotion();
+  const previousMotion = useRef<RouteMotion>('fade');
+  const mode: RouteMotion = previousRoute.current === route ? previousMotion.current
+    : document.documentElement.dataset.inputMode === 'keyboard' ? 'instant'
+    : reducedMotion ? 'reduce'
+    : focused || previousFocused.current ? navigationType === 'POP' ? 'back' : 'forward'
+    : 'fade';
+  const outlet = useOutlet({ ...workspace, readingSize, setReadingSize });
+
+  useLayoutEffect(() => {
+    const element = frame.current;
+    const viewport = window.visualViewport;
+    if (!conversationViewport || !element || !viewport) return;
+    function updateViewport() {
+      if (!element || !viewport) return;
+      if (viewport.scale !== 1) {
+        element.style.removeProperty('--visual-viewport-height');
+        element.removeAttribute('data-keyboard-open');
+        return;
+      }
+      element.style.setProperty('--visual-viewport-height', viewport.height + 'px');
+      element.toggleAttribute('data-keyboard-open', document.documentElement.clientHeight - viewport.height > 120);
+    }
+    updateViewport();
+    viewport.addEventListener('resize', updateViewport);
+    window.addEventListener('resize', updateViewport);
+    return () => {
+      viewport.removeEventListener('resize', updateViewport);
+      window.removeEventListener('resize', updateViewport);
+      element.style.removeProperty('--visual-viewport-height');
+      element.removeAttribute('data-keyboard-open');
+    };
+  }, [conversationViewport]);
 
   useLayoutEffect(() => {
     document.documentElement.dataset.readingSize = readingSize;
@@ -41,9 +90,12 @@ export function AppShell() {
     const usePointer = () => { root.dataset.inputMode = 'pointer'; };
     const useKeyboard = (event: KeyboardEvent) => {
       const target = event.target;
-      const editing = target instanceof HTMLInputElement || target instanceof HTMLTextAreaElement ||
+      const editing = (target instanceof HTMLInputElement && !target.readOnly &&
+        !['radio', 'checkbox', 'button', 'submit', 'reset', 'range', 'color', 'file'].includes(target.type)) ||
+        target instanceof HTMLTextAreaElement ||
         (target instanceof HTMLElement && target.isContentEditable);
-      if (event.key === 'Tab' || (!editing && (event.key === 'Enter' || event.key === ' '))) {
+      if (event.key === 'Tab' || (!editing && (event.key === 'Enter' || event.key === ' ' ||
+        event.key === 'Escape' || event.key.startsWith('Arrow')))) {
         root.dataset.inputMode = 'keyboard';
       }
     };
@@ -55,19 +107,26 @@ export function AppShell() {
       delete root.dataset.inputMode;
     };
   }, []);
-  useEffect(() => {
+  useLayoutEffect(() => {
     if (previousRoute.current !== route) main.current?.focus({ preventScroll: true });
     previousRoute.current = route;
-  }, [route]);
+    previousFocused.current = focused;
+    previousMotion.current = mode;
+  }, [route, focused, mode]);
 
   return <LayoutGroup>
+    <IconMaterials />
     <a href="#content" className={styles.skip}>Skip to content</a>
-    <div className={focused ? styles.focused : styles.shell}>
-      <main ref={main} id="content" tabIndex={-1}>
-        <Outlet context={{ ...workspace, readingSize, setReadingSize }} />
-      </main>
+    <div className={styles.frame} ref={frame}>
+      <div className={focused ? styles.focused : styles.shell}>
+        <main ref={main} id="content" tabIndex={-1}>
+          <AnimatePresence initial={false} mode="popLayout" custom={mode}>
+            <RouteView key={route} mode={mode}>{outlet}</RouteView>
+          </AnimatePresence>
+        </main>
+      </div>
+      {!focused && <BottomNavigation cameraState={fromApp} className={styles.navigation} />}
     </div>
-    {!focused && <BottomNavigation cameraState={fromApp} className={styles.navigation} />}
     <ScrollRestoration />
   </LayoutGroup>;
 }

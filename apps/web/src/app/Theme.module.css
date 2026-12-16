@@ -1,20 +1,35 @@
-.button, .action, .close {
+.button, .action, .close, .raised, .hero, .heroFace {
   touch-action: manipulation;
-  transition: box-shadow var(--press-time) var(--ease-out), color var(--press-time) ease-out,
-    background-color var(--press-time) ease-out;
+  transition: box-shadow var(--press-time) var(--ease-out), color var(--press-time) var(--ease-out),
+    background-color var(--press-time) var(--ease-out);
 }
-.button:active, .action:active, .close:active { transform: none; }
 
 .button {
-  min-height: var(--touch-size);
+  min-height: max(var(--touch-size), var(--button-height));
   height: auto;
   max-width: 100%;
-  padding-block: var(--space-2);
+  padding: var(--mantine-spacing-xs) var(--button-padding-x);
   border: 0;
+  border-radius: var(--radius-pill);
+  font-size: var(--button-fz);
+  font-weight: var(--weight-semibold);
+  line-height: 1.25;
+}
+.button.hero, .heroFace {
+  min-height: var(--hero-height);
+  padding: var(--mantine-spacing-md) var(--hero-padding-inline);
+  font-size: var(--mantine-font-size-xl);
+}
+.heroFace {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--mantine-spacing-sm);
   border-radius: var(--radius-pill);
   font-weight: var(--weight-semibold);
   line-height: 1.25;
 }
+.heroFace > svg { flex: none; }
 .buttonInner { align-items: center; }
 .buttonLabel { white-space: normal; overflow: visible; }
 .buttonSection, .inputSection { line-height: 0; }
@@ -40,62 +55,42 @@
 .actionIcon > svg, .close > svg { display: block; }
 .close { width: var(--touch-size); height: var(--touch-size); }
 
-.primaryFace, .button:where(:not([data-variant]), [data-variant='filled']), .action[data-variant='filled'] {
+.filled, .hero, .heroFace, .accentFace {
   --button-color: var(--on-accent);
   --ai-color: var(--on-accent);
   color: var(--on-accent);
   background: var(--action-face);
-  box-shadow: var(--shadow-action);
+  box-shadow: var(--shadow-control);
 }
-.primaryCapsule, .button:where(:not([data-variant]), [data-variant='filled']) {
-  max-width: 100%;
-  min-height: var(--action-capsule-height);
-  padding: var(--action-capsule-padding-block) var(--action-capsule-padding-inline);
-  font-size: var(--action-capsule-size);
+.hero, .heroFace, .accentFace {
+  transition: box-shadow var(--press-time) var(--ease-out), transform var(--press-time) var(--ease-out);
 }
-.button:where(:not([data-variant]), [data-variant='filled']), .action[data-variant='filled'] {
-  transition: box-shadow var(--press-time) var(--ease-out);
-}
-.button[data-variant='default'], .action[data-variant='default'] {
-  color: var(--ink);
-  background: var(--face);
-  box-shadow: var(--shadow-raised);
-}
-:is(.button, .action)[data-variant='light'] {
-  color: var(--accent-deep);
-  background-color: var(--light-action);
-}
-.button[data-variant='subtle'], .action[data-variant='subtle'], .close {
-  color: var(--secondary);
-  background: transparent;
-  box-shadow: none;
-}
-
-.button[data-variant='danger'] {
+.raised { color: var(--ink); background: var(--face); box-shadow: var(--shadow-control); }
+.raised .buttonSection { color: var(--secondary); }
+.light { color: var(--accent-deep); background: var(--light-action); box-shadow: none; }
+.subtle { color: var(--secondary); background: transparent; box-shadow: none; }
+.danger {
   --button-color: var(--on-danger);
   color: var(--on-danger);
   background: var(--danger-face);
   box-shadow: var(--shadow-danger);
 }
-.action[aria-expanded='true'], .action[aria-pressed='true'] { color: var(--accent-deep); }
 
 @media (hover: hover) and (pointer: fine) {
-  .button:where(:not([data-variant]), [data-variant='filled']):hover,
-  .action[data-variant='filled']:hover { box-shadow: var(--shadow-action-hover); }
-  :is(.button, .action)[data-variant='default']:hover { box-shadow: var(--shadow-raised-hover); }
-  :is(.button, .action)[data-variant='light']:hover { background-color: var(--light-action-hover); }
-  .button[data-variant='subtle']:hover, .action[data-variant='subtle']:hover, .close:hover { color: var(--ink); }
-  .button[data-variant='danger']:hover { box-shadow: var(--shadow-danger-hover); }
+  :is(.filled, .hero, .raised):hover:not(:disabled, [data-disabled], [data-loading]),
+  :where(a:hover) > :is(.heroFace, .accentFace) { box-shadow: var(--shadow-control-hover); }
+  .raised:hover:not(:disabled, [data-disabled], [data-loading]) { color: var(--accent-deep); }
+  .raised:hover .buttonSection { color: inherit; }
+  .light:hover:not(:disabled, [data-disabled], [data-loading]) { color: var(--ink); background: var(--light-action-hover); }
+  .subtle:hover:not(:disabled, [data-disabled], [data-loading]) { color: var(--ink); background: var(--interaction-hover); }
+  .danger:hover:not(:disabled, [data-disabled], [data-loading]) { box-shadow: var(--shadow-danger-hover); }
 }
-:is(.button, .action)[data-variant='default']:active:not(:disabled, [data-loading]) { box-shadow: var(--shadow-pressed); }
-.button:where(:not([data-variant]), [data-variant='filled']):active:not(:disabled, [data-loading]),
-.action[data-variant='filled']:active:not(:disabled, [data-loading]) { box-shadow: var(--shadow-action-pressed); }
-.button[data-variant='danger']:active:not(:disabled, [data-loading]) { box-shadow: var(--shadow-danger-pressed); }
-:is(.button, .action)[data-variant='light']:active:not(:disabled, [data-loading]) { background-color: var(--light-action-pressed); }
-:is(.button[data-variant='subtle'], .action[data-variant='subtle'], .close):active:not(:disabled, [data-loading]) {
-  color: var(--accent-deep);
-  background: transparent;
-}
+:is(.filled, .hero, .raised):active:not(:disabled, [data-disabled], [data-loading]) { box-shadow: var(--shadow-pressed); }
+:where(a:active) > :is(.heroFace, .accentFace) { box-shadow: var(--shadow-pressed); transform: translateY(var(--press-shift)); }
+.raised:active:not(:disabled, [data-disabled], [data-loading]) { color: var(--accent-deep); }
+.danger:active:not(:disabled, [data-disabled], [data-loading]) { box-shadow: var(--shadow-danger-pressed); }
+.light:active:not(:disabled, [data-disabled], [data-loading]) { color: var(--ink); background: var(--light-action-pressed); }
+.subtle:active:not(:disabled, [data-disabled], [data-loading]) { color: var(--accent-deep); background: var(--interaction-pressed); }
 :is(.button, .action, .close):is(:disabled, [data-disabled]):not([data-loading]) {
   color: var(--disabled-ink);
   background: var(--disabled);
@@ -113,6 +108,7 @@
   font-size: var(--body-size);
   background: var(--recessed);
   box-shadow: var(--shadow-recessed);
+  transition: background-color var(--press-time) var(--ease-out);
 }
 .field::placeholder { color: var(--muted); opacity: 1; }
 .field:is(:focus, :focus-visible, [aria-expanded='true']) {
@@ -122,16 +118,19 @@
 }
 .field[data-error] { border-color: var(--danger); }
 .field:disabled { color: var(--disabled-ink); opacity: 1; }
+@media (hover: hover) and (pointer: fine) {
+  .field:hover:not(:focus, :disabled, [data-error]) { background-color: var(--interaction-hover); }
+}
 html:not([data-input-mode='pointer']) .field:focus-visible {
   outline: var(--focus-width) solid var(--focus);
   outline-offset: var(--focus-gap);
 }
 .field[role='combobox'] { padding-inline-start: var(--row-inset); text-overflow: ellipsis; }
 .inputSection { color: var(--muted); }
-.label { margin-bottom: var(--space-1); font-size: .9375rem; font-weight: var(--weight-semibold); }
+.label { margin-bottom: var(--inset-tight); font-size: var(--label-size); font-weight: var(--weight-semibold); }
 
 .dropdown {
-  max-width: calc(100vw - var(--space-6));
+  max-width: calc(100vw - var(--mantine-spacing-lg));
   padding: var(--popup-inset);
   border: 0;
   border-radius: calc(var(--radius-row) + var(--popup-inset));
@@ -145,7 +144,7 @@ html:not([data-input-mode='pointer']) .field:focus-visible {
   align-items: center;
   gap: var(--row-gap);
   min-height: var(--row-height);
-  padding: var(--space-2) var(--popup-row-inset);
+  padding: var(--mantine-spacing-xs) var(--popup-row-inset);
   border-radius: var(--radius-row);
   color: var(--ink);
   background: transparent;
@@ -153,7 +152,7 @@ html:not([data-input-mode='pointer']) .field:focus-visible {
   line-height: 1.36;
   white-space: normal;
   overflow-wrap: anywhere;
-  transition: color var(--press-time) ease-out, background-color var(--press-time) ease-out;
+  transition: color var(--press-time) var(--ease-out), background-color var(--press-time) var(--ease-out);
 }
 .option [data-position='left'], .option [data-position='right'] { margin: 0; }
 .option[aria-selected='true'] { color: var(--accent-deep); font-weight: var(--weight-semibold); }
@@ -164,6 +163,9 @@ html:not([data-input-mode='pointer']) .field:focus-visible {
     background-color: var(--interaction-hover);
   }
 }
+.option:active:not([aria-disabled='true'], [data-disabled], [data-combobox-disabled]) {
+  background-color: var(--interaction-pressed);
+}
 .option:is([data-combobox-selected], [data-menu-active], :focus-visible) {
   color: var(--accent-deep);
   outline: none;
@@ -171,18 +173,18 @@ html:not([data-input-mode='pointer']) .field:focus-visible {
 .option:is([data-combobox-selected], [data-menu-active], :focus-visible)::before {
   content: '';
   position: absolute;
-  inset-block: var(--space-3);
+  inset-block: var(--mantine-spacing-sm);
   inset-inline-start: 0;
   width: 2px;
   background-color: var(--focus-line);
   border-radius: var(--radius-pill);
 }
 
-.option:is([aria-disabled='true'], [data-disabled]) { color: var(--disabled-ink); }
+.option:is([aria-disabled='true'], [data-disabled], [data-combobox-disabled]) { color: var(--disabled-ink); }
 .option[data-danger]:not([data-disabled]) { color: var(--danger); }
 .menuDivider {
   border-color: var(--row-divider);
-  margin-block: var(--space-1);
+  margin-block: var(--inset-tight);
   margin-inline: calc(var(--popup-row-inset) + var(--menu-icon-size) + var(--row-gap)) var(--popup-row-inset);
 }
 
@@ -201,27 +203,32 @@ html:not([data-input-mode='pointer']) .field:focus-visible {
   min-height: var(--touch-size);
   display: grid;
   place-items: center;
-  padding: var(--space-1) var(--space-2);
+  padding: var(--inset-tight) var(--mantine-spacing-xs);
   border-radius: var(--segment-radius);
   color: var(--secondary);
-  font-size: .9375rem;
+  font-size: var(--label-size);
   font-weight: var(--weight-semibold);
+  transition: color var(--press-time) var(--ease-out);
 }
 .segmentLabel[data-active], .segmentLabel:active { color: var(--accent-deep); }
+@media (hover: hover) and (pointer: fine) {
+  .segmentLabel:not([data-active]):hover { color: var(--ink); }
+}
 .segmentControl :is(input:focus-visible + label, label:focus-visible) {
   outline: var(--focus-width) solid var(--focus);
   outline-offset: -3px;
 }
+:global(html[data-input-mode='keyboard']) .segmentIndicator { transition-duration: 0ms; }
 .overlayContent, .sheetContent {
   color: var(--ink);
   background: var(--surface);
   box-shadow: var(--shadow-floating);
 }
-.overlayHeader { background: var(--surface); gap: var(--space-3); }
-.overlayTitle { font-size: 1.25rem; font-weight: var(--weight-bold); line-height: 1.2; letter-spacing: -.012em; }
+.overlayHeader { background: var(--surface); gap: var(--mantine-spacing-sm); }
+.overlayTitle { font-size: var(--mantine-font-size-xl); font-weight: var(--weight-bold); line-height: 1.2; letter-spacing: -.012em; }
 .sheetContent {
   max-width: min(100%, 42rem);
-  max-height: calc(100dvh - var(--space-5));
+  max-height: calc(100dvh - var(--mantine-spacing-lg));
   margin-inline: auto;
   border-radius: var(--radius-sheet) var(--radius-sheet) 0 0;
   overscroll-behavior: contain;
@@ -233,7 +240,7 @@ html:not([data-input-mode='pointer']) .field:focus-visible {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .segmented { --sc-transition-duration: 0ms !important; }
+  .segmentControl, .segmentLabel, .segmentIndicator { transition-duration: 0ms; }
   .buttonInner, .actionIcon, .close > svg { transition: none; }
 }
 

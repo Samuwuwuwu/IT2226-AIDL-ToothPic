@@ -14,12 +14,12 @@ export function Explore() {
   return <section className="page reading-page">
     <ScreenHeader title="Explore" />
     <ul className="item-list">
-      <li><Link className="item-row press" to="/records?kind=reports">
+      <li><Link className="item-row" to="/records?kind=reports">
         <IconFileDescription size={22} stroke={1.65} aria-hidden />
         <span>Understand a report</span><IconChevronRight size={18} stroke={1.65} aria-hidden />
       </Link></li>
       {tasks.map(({ label, question, icon: Icon }) => <li key={label}>
-        <Link className="item-row press" to="/care" state={fromApp} onClick={(event) => {
+        <Link className="item-row" to="/care" state={fromApp} onClick={(event) => {
           if (event.button === 0 && !event.metaKey && !event.ctrlKey && !event.shiftKey && !event.altKey) {
             setDraft('new', question);
           }

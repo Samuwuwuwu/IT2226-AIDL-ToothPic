@@ -1,4 +1,5 @@
 import { Button, Modal } from '@mantine/core';
+import { useIsPresent } from 'motion/react';
 
 export function ConfirmDialog({ opened, title, description, action, pending, error, onClose, onConfirm }: {
   opened: boolean;
@@ -10,7 +11,8 @@ export function ConfirmDialog({ opened, title, description, action, pending, err
   onClose: () => void;
   onConfirm: () => void;
 }) {
-  return <Modal opened={opened} onClose={onClose} title={title}
+  const present = useIsPresent();
+  return <Modal opened={opened && present} onClose={onClose} title={title}
     closeOnEscape={!pending} closeOnClickOutside={!pending}
     closeButtonProps={{ 'aria-label': 'Close confirmation', disabled: pending }}>
     <p>{description}</p>

@@ -12,4 +12,8 @@ React Router owns paths and archive filters. TanStack Query owns saved data. The
 
 Soft Dimensional Minimalism is documented in the root `DESIGN.md`. The neutral and spacing ramps and semantic control tokens live in `src/styles/tokens.css`. Shared row and disclosure layout lives in `src/styles/global.css`. Use `Disclosure` for expandable list rows. Source Sans 3 is served locally using the Latin variable fonts from Fontsource 5.2.9 with the included SIL Open Font License. The Mantine Styles API variants live in `src/app/theme.ts` and `src/app/Theme.module.css`. Use `ConfirmDialog` for destructive confirmations.
 
-Shared controls trim label leading where supported and center block SVGs. Pointer focus leaves fields unchanged. Keyboard focus remains visible through the input mode tracked by `AppShell`. Motion uses the shared press timing and overlay transitions, with reduced-motion variants.
+Use Mantine's `xs`, `sm`, `md`, `lg` and `xl` size and spacing ramps. Shared button variants are `filled`, `hero`, `default`, `light`, `subtle` and `danger`. The `filled` and `hero` variants share the bright face and white text. Reserve `hero` for large entry actions. The Styles API maps variants to classes in the theme.
+
+Shared controls trim label leading where supported and center block SVGs. Pointer focus leaves fields unchanged. Keyboard focus remains visible through the input mode tracked by `AppShell`. Motion uses shared press timing and overlay transitions, with reduced-motion support. The app shell coordinates the conversation viewport and navigation space while the keyboard is open.
+
+Keep feature CSS focused on layout and unique illustrations. Use the theme for control appearance and states, and the shared list and disclosure styles for repeated rows. Record current visual checks and limitations in `docs/FRONTEND_AUDIT.md`.

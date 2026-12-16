@@ -43,7 +43,7 @@ export function Me() {
       <section className={styles.privacy}>
         <h2>Privacy and data</h2>
         <p>When you send a question, its text and any selected report findings can be sent to the configured AI provider.</p>
-        <Button variant="default" disabled={Boolean(response)} onClick={() => {
+        <Button variant="subtle" px={0} disabled={Boolean(response)} onClick={() => {
           remove.reset();
           setConfirm(true);
         }}>Delete local history</Button>

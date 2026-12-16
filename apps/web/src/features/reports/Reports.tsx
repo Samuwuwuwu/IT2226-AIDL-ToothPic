@@ -6,6 +6,7 @@ import { motion, useReducedMotion } from 'motion/react';
 import { Link, useLocation, useNavigate, useParams, useSearchParams } from 'react-router';
 import { fromApp, ScreenHeader, useBack } from '../../app/AppShell';
 import { ConfirmDialog } from '../../app/ConfirmDialog';
+import { EmptyStateIcon } from '../../app/EmptyStateIcon';
 import * as api from '../../services/api';
 import { createConversation, errorText, sessionKey, sessionsKey, useSession } from '../care/queries';
 import { useCareWorkspace } from '../care/useWorkspace';
@@ -49,7 +50,7 @@ export function ReportUpload() {
     <ScreenHeader title={replacing ? 'Replace report' : 'Upload report'} back={id ? '/care/' + id : '/'} />
     <div className={styles.upload}>
       <motion.div className={styles.paper} layoutId={reduce ? undefined : 'report-upload'}
-        transition={objectTransition} aria-hidden><IconFileDescription size={70} stroke={1.25} /></motion.div>
+        transition={objectTransition} aria-hidden><IconFileDescription className="feature-icon report-icon" size={70} stroke={1.25} /></motion.div>
       <FileButton resetRef={resetFile} accept="application/pdf,.pdf" onChange={(file) => {
         if (!file) return;
         resetFile.current?.();
@@ -59,7 +60,7 @@ export function ReportUpload() {
         else if (file.size > 5 * 1024 * 1024) setError('Choose a PDF under 5 MB.');
         else upload.mutate(file);
       }}>
-        {(props) => <Button {...props} loading={upload.isPending} aria-busy={upload.isPending}
+        {(props) => <Button {...props} variant="hero" size="xl" loading={upload.isPending} aria-busy={upload.isPending}
           disabled={Boolean(response) || Boolean(id && !existing.data)} leftSection={<IconUpload size={19} stroke={1.7} />}>
           Choose PDF
         </Button>}
@@ -105,10 +106,10 @@ export function ReportDetail() {
         <p className="status error" role="alert">{errorText(session.error)}</p>
         <Button variant="light" onClick={() => void session.refetch()}>Retry</Button>
       </div>
-      : !present ? <p className="empty status">Report unavailable.</p>
+      : !present ? <div className="empty"><EmptyStateIcon kind="reports" /><p className="status">Report unavailable.</p></div>
       : <>
         <div className={styles.documentStage} aria-hidden>
-          <div className={styles.paper}><IconFileDescription size={55} stroke={1.35} /></div>
+          <div className={styles.paper}><IconFileDescription className="feature-icon report-icon" size={55} stroke={1.35} /></div>
         </div>
         <div className={styles.findings}>
           <div className={styles.findingsHeader}>

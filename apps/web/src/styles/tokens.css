@@ -5,8 +5,14 @@
   --weight-medium: 500;
   --weight-semibold: 600;
   --weight-bold: 700;
-  --body-size: 1rem;
+  --body-size: var(--mantine-font-size-md);
   --body-leading: 1.58;
+  --label-size: .9375rem;
+  --navigation-size: .8125rem;
+  --navigation-icon-size: max(24px, 1.5rem);
+  --empty-icon-size: 6rem;
+  --screen-title-size: 1.375rem;
+  --brand-size: 1.625rem;
 
   --slate-25: #f8fcff;
   --slate-50: #f2f8fb;
@@ -16,7 +22,6 @@
   --slate-150: #dbe8ee;
   --slate-175: #d7e6eb;
   --slate-200: #ccdde5;
-  --slate-500: #6f8491;
   --slate-650: #536b79;
   --slate-750: #465f6e;
   --slate-900: #263946;
@@ -33,17 +38,17 @@
   --mint-400: #00c6a6;
   --accent: var(--mantine-color-lake-7);
   --accent-deep: var(--mantine-color-lake-9);
-  --accent-soft: #d9eeec;
   --on-accent: #fff;
   --on-danger: #fff;
   --lavender: #e5e9f5;
   --report-ink: #505b80;
+  --report-icon-light: #8996b5;
   --danger: #943841;
   --danger-deep: #802b36;
   --danger-face: linear-gradient(148deg, var(--danger), var(--danger-deep));
   --disabled: #dce6ed;
   --disabled-ink: #617585;
-  --interaction-hover: var(--slate-50);
+  --interaction-hover: var(--slate-150);
   --interaction-pressed: var(--slate-175);
   --selection-text: var(--slate-200);
   --light-action: #e0efec;
@@ -69,46 +74,47 @@
   --scan-frame: #4f8390;
   --scan-tooth-shadow: 0 5px 4px #446e8033;
   --action-face: linear-gradient(117deg, var(--cyan-400), var(--mint-400));
-  --action-rim-width: 4px;
-  --action-capsule-height: max(64px, 4rem);
-  --action-capsule-padding-block: var(--space-4);
-  --action-capsule-padding-inline: clamp(var(--space-6), 10vw, var(--space-10));
-  --action-capsule-size: 1.25rem;
-  --action-rim: inset 0 0 0 var(--action-rim-width) var(--surface);
+  --hero-height: max(64px, 4rem);
+  --hero-padding-inline: clamp(var(--mantine-spacing-lg), 10vw, var(--mantine-spacing-xl));
   --shadow-raised: inset 0 1px 0 #fff, 1px 3px 5px #26495d20, 3px 7px 14px #31556c22;
   --shadow-raised-hover: inset 0 1px 0 #fff, 1px 4px 6px #26495d24, 3px 9px 17px #31556c29;
   --shadow-floating: inset 0 1px 0 #fff, 1px 6px 12px #2f526b20, 4px 16px 32px #31586e37;
   --shadow-recessed: inset 1px 2px 5px #38596d24, inset 0 -1px 0 #ffffffbc;
   --shadow-segment: inset 0 1px 0 #fff, 0 1px 3px #204c5b27, 1px 4px 9px #2e506720;
   --shadow-pressed: inset 0 2px 5px #27485d25, 0 1px 2px #47698318;
-  --shadow-action: var(--action-rim), inset 0 3px 5px transparent, 0 2px 4px #24556422, 0 6px 13px #24556438;
-  --shadow-action-hover: var(--action-rim), inset 0 3px 5px transparent, 0 3px 5px #24556428, 0 8px 16px #24556444;
-  --shadow-action-pressed: var(--action-rim), inset 0 3px 5px #07485a30, 0 1px 4px #24556436, 0 6px 13px transparent;
+  --shadow-control: 0 3px 6px #26495d26, 1px 9px 18px #31556c2b;
+  --shadow-control-hover: 0 4px 7px #26495d2a, 1px 11px 20px #31556c32;
+  --icon-edge: #f8fcffcc;
+  --icon-neutral-light: #718a99;
+  --icon-neutral-dark: #425c6c;
+  --icon-accent-light: #338e98;
+  --icon-accent-dark: #116472;
+  --icon-inset-dark: #116472;
+  --icon-inset-light: #338e98;
+  --icon-inset-shadow: #164958;
+  --icon-rim: #f8fcff;
+  --icon-relief-shadow: #426275;
+  --empty-icon-inset: #087c85;
+  --shadow-icon: .5px 1px 1px #29495955;
   --shadow-danger: inset 0 1px 0 #ffffff55, 0 4px 8px #72262a28;
   --shadow-danger-hover: inset 0 1px 0 #ffffff55, 0 6px 12px #72262a38;
   --shadow-danger-pressed: inset 0 2px 6px #55162155, 0 1px 3px #72262a35;
 
-  --space-1: .25rem;
-  --space-2: .5rem;
-  --space-3: .75rem;
-  --space-4: 1rem;
-  --space-5: 1.25rem;
-  --space-6: 1.5rem;
-  --space-10: 2.5rem;
-  --row-inset: var(--space-3);
-  --row-leading-size: 22px;
+  --inset-tight: .25rem;
+  --row-inset: var(--mantine-spacing-sm);
+  --row-leading-size: var(--mantine-font-size-xl);
   --row-trailing-size: 18px;
   --menu-icon-size: 18px;
-  --row-gap: var(--space-3);
+  --row-gap: var(--mantine-spacing-sm);
   --popup-inset: .375rem;
   --popup-row-inset: calc(var(--row-inset) - var(--popup-inset));
-  --segment-inset: var(--space-1);
+  --segment-inset: var(--inset-tight);
   --segment-radius: calc(var(--touch-size) / 2);
   --row-height: max(48px, 3rem);
-  --radius-row: 9px;
-  --radius-control: 14px;
-  --radius-panel: 18px;
-  --radius-sheet: 24px;
+  --radius-row: var(--mantine-radius-sm);
+  --radius-control: var(--mantine-radius-md);
+  --radius-panel: var(--mantine-radius-lg);
+  --radius-sheet: 1.5rem;
   --radius-pill: 999px;
   --touch-size: max(44px, 2.75rem);
   --nav-bar: max(76px, 4.5rem);
@@ -123,9 +129,13 @@
   --overlay-padding: clamp(16px, 5vw, 24px);
   --press-time: 120ms;
   --press-shift: 1px;
+  --popup-travel: .25rem;
+  --popup-start-scale: .98;
   --ease-out: cubic-bezier(.16, 1, .3, 1);
 }
 
 @media (prefers-reduced-motion: reduce) {
   :root { --press-time: 0ms; --press-shift: 0px; }
 }
+
+html[data-input-mode='keyboard'] { --press-time: 0ms; --press-shift: 0px; }

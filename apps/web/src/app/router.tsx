@@ -30,6 +30,7 @@ export const router = createBrowserRouter([{
     { path: 'me', Component: Me },
     {
       path: 'care/:sessionId?',
+      handle: { conversationViewport: true },
       element: <Suspense fallback={<p role="status" className="page empty status">Loading conversation...</p>}><Care /></Suspense>,
     },
     { path: 'records', Component: Records },

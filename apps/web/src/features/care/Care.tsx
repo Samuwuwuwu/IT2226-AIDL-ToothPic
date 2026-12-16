@@ -1,4 +1,5 @@
 import { useEffect, useLayoutEffect, useRef, useState } from 'react';
+import { useIsPresent } from 'motion/react';
 import { ActionIcon, Button, Drawer, Menu, Textarea } from '@mantine/core';
 import { useMutation, useQueryClient } from '@tanstack/react-query';
 import { IconArchive, IconArrowUp, IconChevronRight, IconDots, IconFileDescription, IconListDetails, IconPaperclip, IconPlus, IconSquare, IconTrash } from '@tabler/icons-react';
@@ -7,6 +8,7 @@ import ReactMarkdown from 'react-markdown';
 import type { Components } from 'react-markdown';
 import { fromApp, ScreenHeader } from '../../app/AppShell';
 import { ConfirmDialog } from '../../app/ConfirmDialog';
+import { EmptyStateIcon } from '../../app/EmptyStateIcon';
 import { Disclosure } from '../../app/Disclosure';
 import { keyboardPunctuation } from '../../styles/copy';
 import type { Evidence } from '../../services/api';
@@ -24,6 +26,7 @@ function Answer({ text }: { text: string }) {
 }
 
 export default function Care() {
+  const present = useIsPresent();
   const { sessionId } = useParams();
   const key = sessionId ?? 'new';
   const query = useQueryClient();
@@ -33,7 +36,6 @@ export default function Care() {
   const session = sessionQuery.data;
   const report = session?.report;
   const { drafts, setDraft, notices, response, send, stop, threadPositions } = useCareWorkspace();
-  const screen = useRef<HTMLElement>(null);
   const thread = useRef<HTMLDivElement>(null);
   const options = useRef<HTMLButtonElement>(null);
   const shouldFollow = useRef(true);
@@ -81,25 +83,6 @@ export default function Care() {
   const confirmationPending = remove.isPending || detach.isPending;
   const locked = Boolean(response) || remove.isPending || detach.isPending || missingSession;
 
-  useEffect(() => {
-    const viewport = window.visualViewport;
-    const container = screen.current;
-    if (!viewport || !container) return;
-    function resize() {
-      if (!viewport || !container || viewport.scale !== 1) return;
-      container.style.setProperty('--care-viewport', viewport.height + 'px');
-      const keyboardOpen = document.documentElement.clientHeight - viewport.height > 120;
-      container.toggleAttribute('data-keyboard-open', keyboardOpen);
-    }
-    resize();
-    viewport.addEventListener('resize', resize);
-    window.addEventListener('resize', resize);
-    return () => {
-      viewport.removeEventListener('resize', resize);
-      window.removeEventListener('resize', resize);
-    };
-  }, []);
-
   useLayoutEffect(() => {
     const viewport = thread.current;
     if (!viewport || !sessionReady) return;
@@ -123,7 +106,7 @@ export default function Care() {
     return () => observer.disconnect();
   }, []);
 
-  return <section ref={screen} className={'page reading-page ' + styles.care}>
+  return <section className={'page reading-page ' + styles.care}>
     <ScreenHeader title="Ask ToothPic" back={location.state?.fromApp ? '/' : undefined}
       left={<ActionIcon component={Link} variant="subtle" to="/records?kind=conversations" aria-label="Conversation history">
         <IconArchive size={22} stroke={1.7} />
@@ -147,7 +130,7 @@ export default function Care() {
       </Menu>}>
     </ScreenHeader>
 
-    {report && <Link className={'item-row press ' + styles.report} state={fromApp}
+    {report && <Link className={'item-row ' + styles.report} state={fromApp}
       to={'/reports/' + session.id + '/' + report.id}>
       <IconFileDescription size={21} stroke={1.7} aria-hidden /> <span>Attached report</span>
       <IconChevronRight size={17} aria-hidden />
@@ -164,6 +147,8 @@ export default function Care() {
         <p role="alert" className="status error">{errorText(sessionQuery.error)}</p>
         <Button variant="light" onClick={() => void sessionQuery.refetch()}>Retry</Button>
       </div>}
+      {!missingSession && !sessionQuery.isError && !streaming && !session?.messages.length &&
+        <div className={'empty ' + styles.emptyThread}><EmptyStateIcon kind="chats" /><p>Ask a question</p></div>}
       <ol className={styles.messages}>
         {session?.messages.map((message) => <li key={message.run_id + message.role}
           className={message.role === 'user' ? styles.user : styles.assistant}>
@@ -206,7 +191,7 @@ export default function Care() {
         </ActionIcon>}
     </form>
 
-    <Drawer opened={sources.opened} onClose={() => setSources((previous) => ({ ...previous, opened: false }))}
+    <Drawer opened={sources.opened && present} onClose={() => setSources((previous) => ({ ...previous, opened: false }))}
       position="bottom" size="min(47dvh, 24rem)" title="Sources" closeButtonProps={{ 'aria-label': 'Close sources' }}>
       <ul className="item-list">
         {sources.items.map((item) => <li key={item.id}>
