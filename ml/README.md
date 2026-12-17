@@ -1,5 +1,9 @@
 # ML and teacher annotations
 
+For the HI Bogi caries bounding-box benchmark, see
+[HI Bogi teacher evaluation](../docs/HIBOGI_TEACHER_EVALUATION.md). The notebook
+and local scripts share the same evaluation code.
+
 The existing six-class classification notebooks remain in `ml/notebooks/`. A
 classifier assigns an image-level label. A detector proposes a class and a
 bounding box for each visible region. One image can contain several findings.

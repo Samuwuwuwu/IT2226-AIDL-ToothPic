@@ -34,3 +34,7 @@ No Hibogi COCO annotations were present in this archive.
   - **Pool B (`80`):** `HIBOGI_AI_*` wide-mouth smartphone shots (`seed=42`) with `>= 3` severe cavitated boxes (`D5`/`D6`).
 - **Excluded subsets:** Hex/UUID-prefixed stems (visual audit flagged overlap with Kaggle/school `v1` photos) and `D0_only` (far-away child portraits / missing primary teeth colliding with `hypodontia`).
 - **Evaluation invariant:** `school_oral_training_v1/val` (`n=378`) and `school_oral_training_v1/test` (`n=382`) remain completely untouched; Run 7 applies strict flip/rotation-invariant `dHash <= 10` + SHA-256 screening against all of `v1/{train,val,test}` and holds out `20` images into `external_test`.
+
+The Drive ZIP contains images only. The matching public COCO export and the
+caries-box evaluation protocol are documented in
+[HI Bogi teacher evaluation](HIBOGI_TEACHER_EVALUATION.md).
