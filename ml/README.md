@@ -3,6 +3,8 @@
 For the HI Bogi caries bounding-box benchmark, see
 [HI Bogi teacher evaluation](../docs/HIBOGI_TEACHER_EVALUATION.md). The notebook
 and local scripts share the same evaluation code.
+The [crop and prompt experiment](../docs/HIBOGI_SPATIAL_EXPERIMENT.md) tests
+tooth regions, overlapping tiles and two-pass VLM zooming.
 
 The existing six-class classification notebooks remain in `ml/notebooks/`. A
 classifier assigns an image-level label. A detector proposes a class and a
