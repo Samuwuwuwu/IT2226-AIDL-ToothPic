@@ -1,20 +1,20 @@
-import { IconArrowRight, IconCameraOff, IconChevronRight, IconDental, IconFileDescription, IconMessageCircle2 } from '@tabler/icons-react';
+import { IconArrowRight, IconCameraOff, IconChevronRight, IconDental, IconMessageCircle2 } from '@tabler/icons-react';
 import { Button } from '@mantine/core';
-import { motion, useReducedMotion } from 'motion/react';
 import { Link } from 'react-router';
 import { fromApp, ScreenHeader } from '../../app/AppShell';
-import { useSession, useSessions } from '../care/queries';
+import { useSession, useSessions } from '../../services/sessionQueries';
 import { keyboardPunctuation } from '../../styles/copy';
-import { objectTransition } from '../../styles/motion';
-import reportStyles from '../reports/Reports.module.css';
-import themeStyles from '../../app/Theme.module.css';
+import { HeroAction } from '../../components/HeroAction';
+import { ReportArtwork } from '../../components/ReportArtwork';
+import { ReportLink } from '../../components/ReportLink';
+import { RowLink } from '../../components/Rows';
 import styles from './Home.module.css';
 
 function ScanObject() {
   return <div className={styles.object} aria-hidden="true">
     <div className={styles.lens}>
       <div className={styles.frame}><i /><i /><i /><i /></div>
-      <div className={styles.tooth}><IconDental className="feature-icon scan-icon" size={96} stroke={1.25} /></div>
+      <IconDental className={styles.tooth} size={96} stroke={1.25} />
     </div>
   </div>;
 }
@@ -24,20 +24,17 @@ export function Home() {
   const recent = sessions?.[0];
   const { data: detail } = useSession(recent?.id);
   const report = detail?.report;
-  const reduce = useReducedMotion();
   return <div className={'page ' + styles.home}>
     <header className={styles.brandRow}>
       <h1><span className={styles.mark} aria-hidden="true"><IconDental size={20} stroke={1.7} /></span>ToothPic</h1>
     </header>
 
     <div className={styles.composition}>
-      <Link className={styles.reportEntry} to="/reports/upload" state={fromApp}>
-        <motion.span className={reportStyles.paper} layoutId={reduce ? undefined : 'report-upload'}
-          transition={objectTransition} aria-hidden><IconFileDescription className="feature-icon report-icon" size={59} stroke={1.35} /></motion.span>
-        <span className={themeStyles.heroFace + ' control-text'}>
-          <span className="control-text">Explain a report</span><IconArrowRight size={19} stroke={1.7} aria-hidden />
-        </span>
-      </Link>
+      <HeroAction className={styles.reportEntry} to="/reports/upload" state={fromApp}
+        illustration={<ReportArtwork placement="home" />}
+        rightSection={<IconArrowRight size={19} stroke={1.7} aria-hidden />}>
+        Explain a report
+      </HeroAction>
       <Button component={Link} to="/care" state={fromApp} variant="default" size="lg" fullWidth
         classNames={{ label: styles.questionLabel }}
         leftSection={<IconMessageCircle2 size={25} stroke={1.65} aria-hidden />}
@@ -48,11 +45,10 @@ export function Home() {
 
     {detail && recent && (report || detail.messages.length > 0) && <section className={styles.recent}>
       <h2>Recent</h2>
-      <Link className="item-row" to={report ? '/reports/' + recent.id + '/' + report.id : '/care/' + recent.id} state={fromApp}>
-        {report ? <IconFileDescription size={20} stroke={1.65} aria-hidden /> :
-          <IconMessageCircle2 size={20} stroke={1.65} aria-hidden />}
-        <span>{report ? 'Dental report' : keyboardPunctuation(recent.title)}</span><IconArrowRight size={17} stroke={1.7} aria-hidden />
-      </Link>
+      {report ? <ReportLink sessionId={recent.id} reportId={report.id} state={fromApp} /> :
+        <RowLink icon={IconMessageCircle2} to={'/care/' + recent.id} state={fromApp}>
+          {keyboardPunctuation(recent.title)}
+        </RowLink>}
     </section>}
   </div>;
 }

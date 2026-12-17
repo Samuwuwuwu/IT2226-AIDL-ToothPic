@@ -2,18 +2,18 @@ import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { useIsPresent } from 'motion/react';
 import { ActionIcon, Button, Drawer, Menu, Textarea } from '@mantine/core';
 import { useMutation, useQueryClient } from '@tanstack/react-query';
-import { IconArchive, IconArrowUp, IconChevronRight, IconDots, IconFileDescription, IconListDetails, IconPaperclip, IconPlus, IconSquare, IconTrash } from '@tabler/icons-react';
+import { IconArchive, IconArrowUp, IconDots, IconFileDescription, IconListDetails, IconPaperclip, IconPlus, IconSquare, IconTrash } from '@tabler/icons-react';
 import { Link, useLocation, useNavigate, useParams } from 'react-router';
 import ReactMarkdown from 'react-markdown';
 import type { Components } from 'react-markdown';
 import { fromApp, ScreenHeader } from '../../app/AppShell';
-import { ConfirmDialog } from '../../app/ConfirmDialog';
-import { EmptyStateIcon } from '../../app/EmptyStateIcon';
-import { Disclosure } from '../../app/Disclosure';
+import { ConfirmDialog } from '../../components/ConfirmDialog';
+import { EmptyState } from '../../components/EmptyState';
+import { Disclosure, RowLink, RowList } from '../../components/Rows';
 import { keyboardPunctuation } from '../../styles/copy';
 import type { Evidence } from '../../services/api';
 import * as api from '../../services/api';
-import { errorText, sessionKey, sessionsKey, useSession } from './queries';
+import { errorText, sessionKey, sessionsKey, useSession } from '../../services/sessionQueries';
 import { useCareWorkspace } from './useWorkspace';
 import styles from './Care.module.css';
 
@@ -130,11 +130,8 @@ export default function Care() {
       </Menu>}>
     </ScreenHeader>
 
-    {report && <Link className={'item-row ' + styles.report} state={fromApp}
-      to={'/reports/' + session.id + '/' + report.id}>
-      <IconFileDescription size={21} stroke={1.7} aria-hidden /> <span>Attached report</span>
-      <IconChevronRight size={17} aria-hidden />
-    </Link>}
+    {report && <RowLink className={styles.report} icon={IconFileDescription} state={fromApp}
+      to={'/reports/' + session.id + '/' + report.id}>Attached report</RowLink>}
 
     <div className={styles.thread} ref={thread} role="region" aria-label="Conversation messages" tabIndex={0} onScroll={(event) => {
       const viewport = event.currentTarget;
@@ -142,13 +139,11 @@ export default function Care() {
       threadPositions.current.set(key, viewport.scrollTop);
       shouldFollow.current = viewport.scrollHeight - viewport.clientHeight - viewport.scrollTop < 80;
     }}>
-      {sessionId && sessionQuery.isPending && <p role="status" className="empty status">Loading conversation...</p>}
-      {sessionId && sessionQuery.isError && !session && <div className="empty">
-        <p role="alert" className="status error">{errorText(sessionQuery.error)}</p>
-        <Button variant="light" onClick={() => void sessionQuery.refetch()}>Retry</Button>
-      </div>}
+      {sessionId && sessionQuery.isPending && <EmptyState announcement="status" message="Loading conversation..." />}
+      {sessionId && sessionQuery.isError && !session && <EmptyState announcement="alert" message={errorText(sessionQuery.error)}
+        action={<Button variant="light" onClick={() => void sessionQuery.refetch()}>Retry</Button>} />}
       {!missingSession && !sessionQuery.isError && !streaming && !session?.messages.length &&
-        <div className={'empty ' + styles.emptyThread}><EmptyStateIcon kind="chats" /><p>No messages yet</p></div>}
+        <EmptyState className={styles.emptyThread} kind="chats" message="No messages yet" />}
       <ol className={styles.messages}>
         {session?.messages.map((message) => <li key={message.run_id + message.role}
           className={message.role === 'user' ? styles.user : styles.assistant}>
@@ -193,14 +188,14 @@ export default function Care() {
 
     <Drawer opened={sources.opened && present} onClose={() => setSources((previous) => ({ ...previous, opened: false }))}
       position="bottom" size="min(47dvh, 24rem)" title="Sources" closeButtonProps={{ 'aria-label': 'Close sources' }}>
-      <ul className="item-list">
+      <RowList>
         {sources.items.map((item) => <li key={item.id}>
           <Disclosure label={keyboardPunctuation(item.section) + (item.page ? ', page ' + item.page : '')}>
             <p className="status">{keyboardPunctuation(item.source)}</p>
             <p className={styles.excerpt}>{keyboardPunctuation(item.text)}</p>
           </Disclosure>
         </li>)}
-      </ul>
+      </RowList>
     </Drawer>
     <ConfirmDialog opened={confirmation.opened} onClose={closeConfirmation}
       title={confirmReport ? 'Remove report?' : 'Delete conversation?'}

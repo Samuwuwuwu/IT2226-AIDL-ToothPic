@@ -15,7 +15,7 @@
   scrollbar-width: thin;
 }
 .thread[data-scrolled]:not(:focus-visible) { mask-image: linear-gradient(transparent, black 12px); }
-.thread:focus-visible { outline-offset: -2px; border-radius: var(--radius-row); }
+.thread:focus-visible { outline-offset: -2px; border-radius: var(--mantine-radius-sm); }
 .emptyThread { min-height: 100%; align-content: center; }
 .messages {
   display: grid;
@@ -31,15 +31,15 @@
   max-width: min(88%, 48ch);
   padding: var(--mantine-spacing-xs) var(--mantine-spacing-sm);
   border-radius: var(--mantine-radius-lg) var(--mantine-radius-lg) var(--mantine-radius-xs) var(--mantine-radius-lg);
-  background: var(--message-surface);
+  background: var(--slate-150);
   white-space: pre-wrap;
-  font-size: var(--body-size);
+  font-size: var(--mantine-font-size-md);
   line-height: 1.5;
 }
 .assistant {
   width: 100%;
   max-width: 65ch;
-  font-size: var(--body-size);
+  font-size: var(--mantine-font-size-md);
   line-height: 1.65;
 }
 .answer :is(p, ul, ol, blockquote, pre) { margin-block: 0 .7em; }
@@ -66,7 +66,7 @@
 }
 .composer .messageInput {
   padding-block: max(var(--mantine-spacing-xs), calc((var(--touch-size) - 1lh) / 2 - 1px));
-  padding-inline: var(--row-inset);
+  padding-inline: var(--mantine-spacing-sm);
   line-height: 1.45;
 }
 .notice { flex: none; padding: var(--mantine-spacing-xs) var(--inset-tight); }

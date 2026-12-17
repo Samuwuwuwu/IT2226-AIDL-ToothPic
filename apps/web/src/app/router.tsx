@@ -2,6 +2,7 @@ import { Button } from '@mantine/core';
 import { createBrowserRouter, Link } from 'react-router';
 import type { RouteObject } from 'react-router';
 import { AppShell } from './AppShell';
+import { EmptyState } from '../components/EmptyState';
 import { Home, Scan } from '../features/home/Home';
 import { Records } from '../features/records/Records';
 import { Explore } from '../features/explore/Explore';
@@ -17,7 +18,7 @@ if (import.meta.env.DEV) {
   developerRoutes.push({
     path: 'dev/runs/:sessionId/:runId',
     handle: { focused: true },
-    element: <Suspense fallback={<p role="status" className="page empty status">Loading run...</p>}><RunInspector /></Suspense>,
+    element: <Suspense fallback={<EmptyState className="page" announcement="status" message="Loading run..." />}><RunInspector /></Suspense>,
   });
 }
 
@@ -31,12 +32,13 @@ export const router = createBrowserRouter([{
     {
       path: 'care/:sessionId?',
       handle: { conversationViewport: true },
-      element: <Suspense fallback={<p role="status" className="page empty status">Loading conversation...</p>}><Care /></Suspense>,
+      element: <Suspense fallback={<EmptyState className="page" announcement="status" message="Loading conversation..." />}><Care /></Suspense>,
     },
     { path: 'records', Component: Records },
     { path: 'reports/upload', Component: ReportUpload, handle: { focused: true } },
     { path: 'reports/:sessionId/:reportId', Component: ReportDetail, handle: { focused: true } },
     ...developerRoutes,
-    { path: '*', element: <section className="page empty"><h1>Page not found</h1><Button component={Link} to="/" variant="light">Home</Button></section> },
+    { path: '*', element: <EmptyState className="page" title="Page not found" titleAs="h1"
+      action={<Button component={Link} to="/" variant="light">Home</Button>} /> },
   ],
 }]);

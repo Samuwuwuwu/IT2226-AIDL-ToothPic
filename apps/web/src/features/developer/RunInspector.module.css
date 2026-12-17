@@ -19,5 +19,5 @@
   overflow-wrap: anywhere;
   background: var(--recessed);
   box-shadow: var(--shadow-recessed);
-  border-radius: var(--radius-row);
+  border-radius: var(--mantine-radius-sm);
 }

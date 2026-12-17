@@ -2,9 +2,9 @@ import { Button, Select } from '@mantine/core';
 import { useMutation, useQueryClient } from '@tanstack/react-query';
 import { useState } from 'react';
 import { ScreenHeader, useReadingPreferences } from '../../app/AppShell';
-import { ConfirmDialog } from '../../app/ConfirmDialog';
+import { ConfirmDialog } from '../../components/ConfirmDialog';
 import { deleteSession, listSessions } from '../../services/api';
-import { errorText, sessionKey, sessionsKey } from '../care/queries';
+import { errorText, sessionKey, sessionsKey } from '../../services/sessionQueries';
 import { useCareWorkspace } from '../care/useWorkspace';
 import styles from './Me.module.css';
 

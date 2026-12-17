@@ -1,0 +1,25 @@
+.paper, .preview {
+  display: grid;
+  place-items: center;
+  color: var(--report-ink);
+}
+.paper {
+  width: 112px;
+  height: 134px;
+  border-radius: var(--mantine-radius-md) var(--mantine-radius-lg) var(--mantine-radius-md) var(--mantine-radius-md);
+  background: linear-gradient(148deg, #fff 10%, #f6f8fd 55%, #e7ecf7);
+  box-shadow: inset 1px 1px 0 #fff, inset -2px -3px 0 #c0cadd66,
+    2px 4px 8px #536b8d1c, 4px 13px 22px #536b8d27;
+}
+.small { width: 90px; height: 111px; }
+.preview {
+  aspect-ratio: 1.65;
+  border-radius: var(--mantine-radius-sm);
+  background: var(--report-well);
+  box-shadow: var(--shadow-recessed);
+}
+.icon {
+  display: block;
+  stroke: url(#toothpic-icon-report) currentColor;
+  filter: url(#toothpic-icon-relief);
+}

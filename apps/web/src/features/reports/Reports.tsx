@@ -1,17 +1,17 @@
 import { useEffect, useRef, useState } from 'react';
 import { ActionIcon, Button, FileButton } from '@mantine/core';
 import { useMutation, useQueryClient } from '@tanstack/react-query';
-import { IconChevronRight, IconFileDescription, IconMessageCircle, IconTrash, IconUpload } from '@tabler/icons-react';
-import { motion, useReducedMotion } from 'motion/react';
+import { IconChevronRight, IconMessageCircle, IconTrash, IconUpload } from '@tabler/icons-react';
 import { Link, useLocation, useNavigate, useParams, useSearchParams } from 'react-router';
 import { fromApp, ScreenHeader, useBack } from '../../app/AppShell';
-import { ConfirmDialog } from '../../app/ConfirmDialog';
-import { EmptyStateIcon } from '../../app/EmptyStateIcon';
+import { ConfirmDialog } from '../../components/ConfirmDialog';
+import { EmptyState } from '../../components/EmptyState';
+import { HeroAction } from '../../components/HeroAction';
+import { ReportArtwork } from '../../components/ReportArtwork';
 import * as api from '../../services/api';
-import { createConversation, errorText, sessionKey, sessionsKey, useSession } from '../care/queries';
+import { createConversation, errorText, sessionKey, sessionsKey, useSession } from '../../services/sessionQueries';
 import { useCareWorkspace } from '../care/useWorkspace';
 import { keyboardPunctuation } from '../../styles/copy';
-import { objectTransition } from '../../styles/motion';
 import styles from './Reports.module.css';
 
 export function ReportUpload() {
@@ -22,7 +22,6 @@ export function ReportUpload() {
   const mounted = useRef(false);
   const query = useQueryClient();
   const navigate = useNavigate();
-  const reduce = useReducedMotion();
   const { response } = useCareWorkspace();
   const id = params.get('session') ?? undefined;
   const existing = useSession(id);
@@ -49,8 +48,7 @@ export function ReportUpload() {
   return <section className="page reading-page">
     <ScreenHeader title={replacing ? 'Replace report' : 'Upload report'} back={id ? '/care/' + id : '/'} />
     <div className={styles.upload}>
-      <motion.div className={styles.paper} layoutId={reduce ? undefined : 'report-upload'}
-        transition={objectTransition} aria-hidden><IconFileDescription className="feature-icon report-icon" size={70} stroke={1.25} /></motion.div>
+      <ReportArtwork placement="upload" className={styles.uploadArtwork} />
       <FileButton resetRef={resetFile} accept="application/pdf,.pdf" onChange={(file) => {
         if (!file) return;
         resetFile.current?.();
@@ -60,10 +58,10 @@ export function ReportUpload() {
         else if (file.size > 5 * 1024 * 1024) setError('Choose a PDF under 5 MB.');
         else upload.mutate(file);
       }}>
-        {(props) => <Button {...props} variant="hero" size="xl" loading={upload.isPending} aria-busy={upload.isPending}
-          disabled={Boolean(response) || Boolean(id && !existing.data)} leftSection={<IconUpload size={19} stroke={1.7} />}>
+        {(props) => <HeroAction onClick={props.onClick} loading={upload.isPending}
+          disabled={Boolean(response) || Boolean(id && !existing.data)} leftSection={<IconUpload size={19} stroke={1.7} aria-hidden />}>
           Choose PDF
-        </Button>}
+        </HeroAction>}
       </FileButton>
       <div className={styles.uploadFeedback}>
         {upload.isPending && <p className="status" role="status">Reading report...</p>}
@@ -101,15 +99,13 @@ export function ReportDetail() {
     <ScreenHeader title="Dental report" back="/records?kind=reports"
       right={present && <ActionIcon variant="subtle" aria-label="Remove report"
         disabled={Boolean(response)} onClick={() => { remove.reset(); setConfirm(true); }}><IconTrash size={22} stroke={1.65} /></ActionIcon>} />
-    {session.isPending ? <p className="empty status" role="status">Loading report...</p>
-      : session.isError ? <div className="empty">
-        <p className="status error" role="alert">{errorText(session.error)}</p>
-        <Button variant="light" onClick={() => void session.refetch()}>Retry</Button>
-      </div>
-      : !present ? <div className="empty"><EmptyStateIcon kind="reports" /><p className="status">Report unavailable.</p></div>
+    {session.isPending ? <EmptyState announcement="status" message="Loading report..." />
+      : session.isError ? <EmptyState announcement="alert" message={errorText(session.error)}
+        action={<Button variant="light" onClick={() => void session.refetch()}>Retry</Button>} />
+      : !present ? <EmptyState kind="reports" message="Report unavailable." />
       : <>
         <div className={styles.documentStage} aria-hidden>
-          <div className={styles.paper}><IconFileDescription className="feature-icon report-icon" size={55} stroke={1.35} /></div>
+          <ReportArtwork placement="detail" />
         </div>
         <div className={styles.findings}>
           <div className={styles.findingsHeader}>

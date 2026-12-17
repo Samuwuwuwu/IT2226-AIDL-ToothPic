@@ -1,14 +1,15 @@
 import { ActionIcon, Button, CloseButton, SegmentedControl, TextInput } from '@mantine/core';
 import { useQueries } from '@tanstack/react-query';
-import { IconChevronRight, IconFileDescription, IconMessageCircle, IconPlus, IconSearch, IconSortAscending, IconSortDescending } from '@tabler/icons-react';
+import { IconMessageCircle, IconPlus, IconSearch, IconSortAscending, IconSortDescending } from '@tabler/icons-react';
 import { useRef } from 'react';
 import { Link, useSearchParams } from 'react-router';
 import { fromApp, ScreenHeader } from '../../app/AppShell';
-import { EmptyStateIcon } from '../../app/EmptyStateIcon';
-import { errorText, sessionQuery, useSessions } from '../care/queries';
+import { EmptyState } from '../../components/EmptyState';
+import { ReportLink } from '../../components/ReportLink';
+import { RowLink, RowList } from '../../components/Rows';
+import { errorText, sessionQuery, useSessions } from '../../services/sessionQueries';
 import { keyboardPunctuation } from '../../styles/copy';
 import styles from './Records.module.css';
-import themeStyles from '../../app/Theme.module.css';
 
 export function Records() {
   const sessions = useSessions();
@@ -35,6 +36,11 @@ export function Records() {
     [session.title, 'Dental report', ...report.findings.map(({ text }) => text)].some((text) => text.toLocaleLowerCase().includes(needle)));
   const count = (reports || all ? filteredReports.length : 0) + (!reports ? conversations.length : 0);
   const label = all ? 'record' : reports ? 'report' : 'conversation';
+  const reportLinks = filteredReports.map(({ session, report }) => {
+    const finding = report.findings.find(({ section }) => section === 'Findings');
+    return <li key={report.id}><ReportLink sessionId={session.id} reportId={report.id} state={fromApp}
+      tile={!all} finding={finding && keyboardPunctuation(finding.text)} /></li>;
+  });
 
   function update(name: string, value: string) {
     setParams((current) => {
@@ -78,50 +84,27 @@ export function Records() {
     <p className={'status ' + styles.count} role="status">
       {loading ? 'Loading records...' : count > 0 ? count + ' ' + label + (count === 1 ? '' : 's') : ''}
     </p>
-    {sessions.isError && <div className="empty">
-      <p role="alert" className="status error">{errorText(sessions.error)}</p>
-      <Button variant="light" onClick={() => void sessions.refetch()}>Retry</Button>
-    </div>}
+    {sessions.isError && <EmptyState announcement="alert" message={errorText(sessions.error)}
+      action={<Button variant="light" onClick={() => void sessions.refetch()}>Retry</Button>} />}
     {reportErrors.length > 0 && <div className={styles.loadError}>
       <p className="status error" role="alert">Some reports could not load.</p>
       <Button variant="light" size="sm" onClick={() => reportErrors.forEach((item) => void item.refetch())}>Retry</Button>
     </div>}
     {!loading && !sessions.isError && reportErrors.length === 0 && count === 0 &&
-      <div className="empty"><EmptyStateIcon kind={needle ? 'search' : reports ? 'reports' : all ? 'records' : 'chats'} />
-        <h2>{needle ? 'No matching records' : 'No ' + label + 's'}</h2>
-        {!needle && (all || reports) && <Button component={Link} to="/reports/upload" state={fromApp}>Upload report</Button>}
-      </div>}
+      <EmptyState kind={needle ? 'search' : reports ? 'reports' : all ? 'records' : 'chats'}
+        title={needle ? 'No matching records' : 'No ' + label + 's'}
+        action={!needle && (all || reports) && <Button component={Link} to="/reports/upload" state={fromApp}>Upload report</Button>} />}
     {!loading && (reports || all) && filteredReports.length > 0 && <section aria-label="Reports">
       {all && <h2 className={styles.groupHeading}>Reports</h2>}
-      <ul className={all ? "item-list" : styles.grid}>
-        {filteredReports.map(({ session, report }) => {
-          const finding = report.findings.find(({ section }) => section === 'Findings');
-          return <li key={report.id}>
-            <Link className={all ? 'item-row' : styles.report + ' ' + themeStyles.raised} to={'/reports/' + session.id + '/' + report.id} state={fromApp}>
-              {all ? <IconFileDescription size={21} stroke={1.65} aria-hidden /> :
-                <span className={styles.reportPreview}>
-                  <IconFileDescription className="feature-icon report-icon" size={38} stroke={1.45} aria-hidden />
-                </span>}
-              <span className={styles.reportLabel}>
-                Dental report
-                {finding && <span>{keyboardPunctuation(finding.text)}</span>}
-              </span>
-              {all && <IconChevronRight size={17} stroke={1.7} aria-hidden />}
-            </Link>
-          </li>;
-        })}
-      </ul>
+      {all ? <RowList>{reportLinks}</RowList> : <ul className={styles.grid}>{reportLinks}</ul>}
     </section>}
     {!loading && !reports && conversations.length > 0 && <section aria-label="Conversations">
       {all && <h2 className={styles.groupHeading}>Chats</h2>}
-      <ul className="item-list">
+      <RowList>
         {conversations.map(({ id, title }) => <li key={id}>
-          <Link className="item-row" to={'/care/' + id} state={fromApp}>
-            <IconMessageCircle size={21} stroke={1.65} aria-hidden /><span>{keyboardPunctuation(title)}</span>
-            <IconChevronRight size={17} stroke={1.7} aria-hidden />
-          </Link>
+          <RowLink icon={IconMessageCircle} to={'/care/' + id} state={fromApp}>{keyboardPunctuation(title)}</RowLink>
         </li>)}
-      </ul>
+      </RowList>
     </section>}
   </section>;
 }

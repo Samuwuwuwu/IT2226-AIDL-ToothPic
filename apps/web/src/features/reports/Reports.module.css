@@ -4,17 +4,7 @@
   gap: var(--mantine-spacing-md);
   padding: clamp(var(--mantine-spacing-lg), 9dvh, calc(2 * var(--mantine-spacing-xl))) 0 var(--mantine-spacing-lg);
 }
-.paper {
-  display: grid;
-  place-items: center;
-  width: 112px;
-  height: 134px;
-  border-radius: var(--mantine-radius-md) var(--mantine-radius-lg) var(--mantine-radius-md) var(--mantine-radius-md);
-  color: var(--report-ink);
-  background: var(--report-paper);
-  box-shadow: var(--shadow-paper);
-}
-.upload .paper { margin-bottom: var(--mantine-spacing-xs); }
+.uploadArtwork { margin-bottom: var(--mantine-spacing-xs); }
 .uploadFeedback {
   display: grid;
   justify-items: center;
@@ -29,11 +19,10 @@
   min-height: 158px;
   margin-bottom: var(--mantine-spacing-lg);
   padding: var(--mantine-spacing-md);
-  border-radius: var(--radius-panel);
+  border-radius: var(--mantine-radius-lg);
   background: var(--report-well);
   box-shadow: var(--shadow-recessed);
 }
-.documentStage .paper { width: 90px; height: 111px; }
 .findingsHeader {
   display: flex;
   flex-wrap: wrap;
@@ -51,7 +40,7 @@
   align-items: center;
   padding-block: var(--mantine-spacing-sm);
   border-top: 1px solid var(--line);
-  font-size: var(--body-size);
+  font-size: var(--mantine-font-size-md);
   overflow-wrap: anywhere;
 }
 .findings li span { display: block; margin-top: var(--inset-tight); font-variant-numeric: tabular-nums; }

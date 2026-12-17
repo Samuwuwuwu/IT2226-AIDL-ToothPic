@@ -1,0 +1,47 @@
+.list { list-style: none; margin: 0; padding: 0; }
+.list > li + li::before {
+  content: '';
+  display: block;
+  margin-inline: var(--mantine-spacing-sm);
+  border-top: 1px solid var(--line);
+}
+.list > li:has(> .link) + li:has(> .link)::before {
+  margin-inline-start: calc(2 * var(--mantine-spacing-sm) + var(--mantine-font-size-xl));
+}
+.row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 18px;
+  align-items: start;
+  align-content: center;
+  gap: var(--mantine-spacing-sm);
+  min-height: var(--row-height);
+  padding: var(--mantine-spacing-xs) var(--mantine-spacing-sm);
+  border-radius: var(--mantine-radius-sm);
+  color: var(--ink);
+  text-decoration: none;
+  font-size: var(--mantine-font-size-md);
+  line-height: 1.4;
+  overflow-wrap: anywhere;
+  touch-action: manipulation;
+  transition: background-color var(--press-time) var(--ease-out), color var(--press-time) var(--ease-out);
+}
+.link { grid-template-columns: var(--mantine-font-size-xl) minmax(0, 1fr) 18px; }
+.leading, .trailing { display: block; }
+.leading {
+  width: var(--mantine-font-size-xl);
+  height: var(--mantine-font-size-xl);
+  margin-top: calc((1lh - var(--mantine-font-size-xl)) / 2);
+  color: var(--accent);
+}
+.trailing { width: 18px; height: 18px; margin-top: calc((1lh - 18px) / 2); color: var(--secondary); }
+.description { display: block; margin-top: .25rem; color: var(--secondary); font-size: var(--mantine-font-size-sm); }
+.row:active { background-color: var(--interaction-pressed); }
+.row:focus-visible { outline-offset: calc(-1 * var(--focus-width)); }
+.trigger { cursor: pointer; list-style: none; font-weight: var(--weight-semibold); }
+.trigger::-webkit-details-marker { display: none; }
+.trigger > svg { transition: transform var(--press-time) var(--ease-out); }
+.disclosure[open] > .trigger > svg { transform: rotate(180deg); }
+.content { padding: 0 var(--mantine-spacing-sm) var(--mantine-spacing-md); overflow-wrap: anywhere; }
+@media (hover: hover) and (pointer: fine) {
+  .row:hover:not(:active) { background-color: var(--interaction-hover); color: var(--accent-deep); }
+}

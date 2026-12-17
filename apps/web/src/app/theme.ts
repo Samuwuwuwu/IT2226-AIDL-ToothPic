@@ -1,7 +1,7 @@
 import { createElement } from 'react';
 import { IconChevronDown } from '@tabler/icons-react';
 import {
-  ActionIcon, Button, CloseButton, createTheme, Drawer, Input, Menu, Modal, Popover, SegmentedControl, Select,
+  ActionIcon, Button, CloseButton, createTheme, Drawer, Input, Menu, Modal, Popover, SegmentedControl, Select, UnstyledButton,
 } from '@mantine/core';
 import { dialogTransition, popupTransition, segmentTransition, sheetTransition } from '../styles/motion';
 import popupStyles from '../styles/popup-motion.module.css';
@@ -48,7 +48,10 @@ export const theme = createTheme({
     Button: Button.extend({
       defaultProps: { size: 'md', radius: 'var(--radius-pill)', variant: 'filled' },
       classNames: (_, props) => ({ root: [styles.button, actionVariant(props.variant, 'filled')].join(' '),
-        inner: styles.buttonInner, label: styles.buttonLabel + ' control-text', section: styles.buttonSection }),
+        inner: styles.buttonInner, label: styles.buttonLabel, section: styles.buttonSection }),
+    }),
+    UnstyledButton: UnstyledButton.extend({
+      classNames: (_, props) => props.variant === 'raised' ? { root: styles.raised } : {},
     }),
     ActionIcon: ActionIcon.extend({
       defaultProps: { size: 'var(--touch-size)', radius: 'var(--radius-pill)', variant: 'default' },

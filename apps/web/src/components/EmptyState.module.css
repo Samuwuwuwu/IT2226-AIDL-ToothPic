@@ -1,0 +1,17 @@
+.empty {
+  display: grid;
+  justify-items: center;
+  gap: var(--mantine-spacing-sm);
+  padding-block: clamp(var(--mantine-spacing-xl), 9vh, 2 * var(--mantine-spacing-xl));
+  color: var(--secondary);
+  text-align: center;
+}
+.icon {
+  width: 6rem;
+  height: 6rem;
+  stroke: url(#toothpic-icon-empty) currentColor;
+  color: var(--accent);
+  filter: url(#toothpic-icon-empty-inset);
+}
+.title:where(h2) { color: var(--ink); font-size: 1.125rem; font-weight: var(--weight-semibold); }
+.message:where([role='status']) { font-size: var(--mantine-font-size-sm); line-height: 1.55; }

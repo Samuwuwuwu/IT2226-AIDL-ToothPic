@@ -1,4 +1,4 @@
-.button, .action, .close, .raised, .hero, .heroFace {
+.button, .action, .close, .raised {
   touch-action: manipulation;
   transition: box-shadow var(--press-time) var(--ease-out), color var(--press-time) var(--ease-out),
     background-color var(--press-time) var(--ease-out);
@@ -15,23 +15,31 @@
   font-weight: var(--weight-semibold);
   line-height: 1.25;
 }
-.button.hero, .heroFace {
-  min-height: var(--hero-height);
-  padding: var(--mantine-spacing-md) var(--hero-padding-inline);
+.button.hero:not([data-illustrated]), .hero[data-illustrated] .buttonInner {
+  min-height: max(64px, 4rem);
+  padding: var(--mantine-spacing-md) clamp(var(--mantine-spacing-lg), 10vw, var(--mantine-spacing-xl));
   font-size: var(--mantine-font-size-xl);
 }
-.heroFace {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
+.hero:where([data-illustrated]) {
+  color: var(--ink);
+  background: transparent;
+  box-shadow: none;
+  transition: none;
+}
+.hero[data-illustrated] .buttonInner {
+  max-width: 100%;
+  height: auto;
   gap: var(--mantine-spacing-sm);
   border-radius: var(--radius-pill);
-  font-weight: var(--weight-semibold);
-  line-height: 1.25;
+  transition: box-shadow var(--press-time) var(--ease-out), transform var(--press-time) var(--ease-out);
 }
-.heroFace > svg { flex: none; }
+.hero[data-illustrated] .buttonSection { margin: 0; }
+.hero[data-illustrated]:active { transform: none; }
 .buttonInner { align-items: center; }
 .buttonLabel { white-space: normal; overflow: visible; }
+@supports (text-box: trim-both cap alphabetic) {
+  .buttonLabel { text-box: trim-both cap alphabetic; }
+}
 .buttonSection, .inputSection { line-height: 0; }
 .buttonSection > svg, .inputSection > svg { display: block; }
 .buttonInner, .actionIcon, .close > svg {
@@ -55,15 +63,12 @@
 .actionIcon > svg, .close > svg { display: block; }
 .close { width: var(--touch-size); height: var(--touch-size); }
 
-.filled, .hero, .heroFace, .accentFace {
+.filled, .hero:not([data-illustrated]), .hero[data-illustrated] .buttonInner {
   --button-color: var(--on-accent);
   --ai-color: var(--on-accent);
   color: var(--on-accent);
   background: var(--action-face);
   box-shadow: var(--shadow-control);
-}
-.hero, .heroFace, .accentFace {
-  transition: box-shadow var(--press-time) var(--ease-out), transform var(--press-time) var(--ease-out);
 }
 .raised { color: var(--ink); background: var(--face); box-shadow: var(--shadow-control); }
 .raised .buttonSection { color: var(--secondary); }
@@ -72,21 +77,21 @@
 .danger {
   --button-color: var(--on-danger);
   color: var(--on-danger);
-  background: var(--danger-face);
+  background: linear-gradient(148deg, var(--danger), var(--danger-deep));
   box-shadow: var(--shadow-danger);
 }
 
 @media (hover: hover) and (pointer: fine) {
-  :is(.filled, .hero, .raised):hover:not(:disabled, [data-disabled], [data-loading]),
-  :where(a:hover) > :is(.heroFace, .accentFace) { box-shadow: var(--shadow-control-hover); }
+  :is(.filled, .hero:not([data-illustrated]), .raised):hover:not(:disabled, [data-disabled], [data-loading]),
+  .hero[data-illustrated]:hover .buttonInner { box-shadow: var(--shadow-control-hover); }
   .raised:hover:not(:disabled, [data-disabled], [data-loading]) { color: var(--accent-deep); }
   .raised:hover .buttonSection { color: inherit; }
   .light:hover:not(:disabled, [data-disabled], [data-loading]) { color: var(--ink); background: var(--light-action-hover); }
   .subtle:hover:not(:disabled, [data-disabled], [data-loading]) { color: var(--ink); background: var(--interaction-hover); }
   .danger:hover:not(:disabled, [data-disabled], [data-loading]) { box-shadow: var(--shadow-danger-hover); }
 }
-:is(.filled, .hero, .raised):active:not(:disabled, [data-disabled], [data-loading]) { box-shadow: var(--shadow-pressed); }
-:where(a:active) > :is(.heroFace, .accentFace) { box-shadow: var(--shadow-pressed); transform: translateY(var(--press-shift)); }
+:is(.filled, .hero:not([data-illustrated]), .raised):active:not(:disabled, [data-disabled], [data-loading]),
+.hero[data-illustrated]:active .buttonInner { box-shadow: var(--shadow-pressed); }
 .raised:active:not(:disabled, [data-disabled], [data-loading]) { color: var(--accent-deep); }
 .danger:active:not(:disabled, [data-disabled], [data-loading]) { box-shadow: var(--shadow-danger-pressed); }
 .light:active:not(:disabled, [data-disabled], [data-loading]) { color: var(--ink); background: var(--light-action-pressed); }
@@ -103,9 +108,9 @@
 .field {
   min-height: var(--touch-size);
   border: 1px solid transparent;
-  border-radius: var(--radius-control);
+  border-radius: var(--mantine-radius-md);
   color: var(--ink);
-  font-size: var(--body-size);
+  font-size: var(--mantine-font-size-md);
   background: var(--recessed);
   box-shadow: var(--shadow-recessed);
   transition: background-color var(--press-time) var(--ease-out);
@@ -125,15 +130,17 @@ html:not([data-input-mode='pointer']) .field:focus-visible {
   outline: var(--focus-width) solid var(--focus);
   outline-offset: var(--focus-gap);
 }
-.field[role='combobox'] { padding-inline-start: var(--row-inset); text-overflow: ellipsis; }
+.field[role='combobox'] { padding-inline-start: var(--mantine-spacing-sm); text-overflow: ellipsis; }
 .inputSection { color: var(--muted); }
 .label { margin-bottom: var(--inset-tight); font-size: var(--label-size); font-weight: var(--weight-semibold); }
 
 .dropdown {
+  --dropdown-inset: .375rem;
+  --dropdown-item-inset: calc(var(--mantine-spacing-sm) - var(--dropdown-inset));
   max-width: calc(100vw - var(--mantine-spacing-lg));
-  padding: var(--popup-inset);
+  padding: var(--dropdown-inset);
   border: 0;
-  border-radius: calc(var(--radius-row) + var(--popup-inset));
+  border-radius: calc(var(--mantine-radius-sm) + var(--dropdown-inset));
   color: var(--ink);
   background: var(--surface);
   box-shadow: var(--shadow-floating);
@@ -142,13 +149,13 @@ html:not([data-input-mode='pointer']) .field:focus-visible {
   position: relative;
   display: flex;
   align-items: center;
-  gap: var(--row-gap);
+  gap: var(--mantine-spacing-sm);
   min-height: var(--row-height);
-  padding: var(--mantine-spacing-xs) var(--popup-row-inset);
-  border-radius: var(--radius-row);
+  padding: var(--mantine-spacing-xs) var(--dropdown-item-inset);
+  border-radius: var(--mantine-radius-sm);
   color: var(--ink);
   background: transparent;
-  font-size: var(--body-size);
+  font-size: var(--mantine-font-size-md);
   line-height: 1.36;
   white-space: normal;
   overflow-wrap: anywhere;
@@ -176,19 +183,21 @@ html:not([data-input-mode='pointer']) .field:focus-visible {
   inset-block: var(--mantine-spacing-sm);
   inset-inline-start: 0;
   width: 2px;
-  background-color: var(--focus-line);
+  background-color: #317d88;
   border-radius: var(--radius-pill);
 }
 
 .option:is([aria-disabled='true'], [data-disabled], [data-combobox-disabled]) { color: var(--disabled-ink); }
 .option[data-danger]:not([data-disabled]) { color: var(--danger); }
 .menuDivider {
-  border-color: var(--row-divider);
+  border-color: var(--line);
   margin-block: var(--inset-tight);
-  margin-inline: calc(var(--popup-row-inset) + var(--menu-icon-size) + var(--row-gap)) var(--popup-row-inset);
+  margin-inline: calc(var(--dropdown-item-inset) + 18px + var(--mantine-spacing-sm)) var(--dropdown-item-inset);
 }
 
 .segmented {
+  --segment-inset: .25rem;
+  --segment-radius: calc(var(--touch-size) / 2);
   min-width: 0;
   align-items: stretch;
   padding: var(--segment-inset);
@@ -235,7 +244,7 @@ html:not([data-input-mode='pointer']) .field:focus-visible {
   scrollbar-gutter: stable;
 }
 .sheetBody {
-  padding-inline: calc(var(--overlay-padding) - var(--row-inset));
+  padding-inline: calc(var(--overlay-padding) - var(--mantine-spacing-sm));
   padding-bottom: max(var(--overlay-padding), env(safe-area-inset-bottom));
 }
 
