@@ -79,6 +79,8 @@
   --radius-sheet: 1.5rem;
   --radius-pill: 999px;
   --touch-size: max(44px, 2.75rem);
+  --pointer-target-size: max(24px, 1.5rem);
+  --compact-control-size: max(var(--pointer-target-size), 2rem);
   --nav-bar: max(76px, 4.5rem);
   --nav-overhang: 22px;
   --nav-height: calc(var(--nav-bar) + var(--nav-overhang) + env(safe-area-inset-bottom));
@@ -87,6 +89,10 @@
   --press-time: 120ms;
   --press-shift: 1px;
   --ease-out: cubic-bezier(.16, 1, .3, 1);
+}
+
+@media (any-pointer: coarse) {
+  :root { --compact-control-size: var(--touch-size); }
 }
 
 @media (prefers-reduced-motion: reduce) {

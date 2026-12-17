@@ -3,6 +3,7 @@
 .shell, .focused { min-height: 100dvh; padding-top: env(safe-area-inset-top); }
 .shell { padding-bottom: var(--navigation-space); }
 .frame[data-keyboard-open] .shell { padding-bottom: 0; min-height: 0; }
+.frame[data-keyboard-open] .focused { min-height: 0; --chat-safe-bottom: 0px; }
 .frame[data-keyboard-open] .navigation { display: none; }
 .shell > main, .focused > main { position: relative; overflow-x: clip; }
 .shell > main:focus, .focused > main:focus { outline: none; }

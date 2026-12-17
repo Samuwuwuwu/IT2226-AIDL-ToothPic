@@ -47,7 +47,8 @@ export const theme = createTheme({
   components: {
     Button: Button.extend({
       defaultProps: { size: 'md', radius: 'var(--radius-pill)', variant: 'filled' },
-      classNames: (_, props) => ({ root: [styles.button, actionVariant(props.variant, 'filled')].join(' '),
+      classNames: (_, props) => ({ root: [styles.button, props.size === 'compact-sm' && styles.compactButton,
+          actionVariant(props.variant, 'filled')].filter(Boolean).join(' '),
         inner: styles.buttonInner, label: styles.buttonLabel, section: styles.buttonSection }),
     }),
     UnstyledButton: UnstyledButton.extend({

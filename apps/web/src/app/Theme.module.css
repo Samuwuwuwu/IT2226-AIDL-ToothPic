@@ -15,9 +15,13 @@
   font-weight: var(--weight-semibold);
   line-height: 1.25;
 }
+.compactButton {
+  min-height: var(--compact-control-size);
+  padding: var(--inset-tight) var(--mantine-spacing-xs);
+}
 .button.hero:not([data-illustrated]), .hero[data-illustrated] .buttonInner {
   min-height: max(64px, 4rem);
-  padding: var(--mantine-spacing-md) clamp(var(--mantine-spacing-lg), 10vw, var(--mantine-spacing-xl));
+  padding: var(--mantine-spacing-md) clamp(var(--mantine-spacing-sm), 5vw, var(--mantine-spacing-xl));
   font-size: var(--mantine-font-size-xl);
 }
 .hero:where([data-illustrated]) {
@@ -29,11 +33,11 @@
 .hero[data-illustrated] .buttonInner {
   max-width: 100%;
   height: auto;
-  gap: var(--mantine-spacing-sm);
   border-radius: var(--radius-pill);
   transition: box-shadow var(--press-time) var(--ease-out), transform var(--press-time) var(--ease-out);
 }
-.hero[data-illustrated] .buttonSection { margin: 0; }
+.hero .buttonInner { gap: var(--mantine-spacing-sm); }
+.hero .buttonSection { margin: 0; flex: none; }
 .hero[data-illustrated]:active { transform: none; }
 .buttonInner { align-items: center; }
 .buttonLabel { white-space: normal; overflow: visible; }
@@ -135,8 +139,10 @@ html:not([data-input-mode='pointer']) .field:focus-visible {
 .label { margin-bottom: var(--inset-tight); font-size: var(--label-size); font-weight: var(--weight-semibold); }
 
 .dropdown {
-  --dropdown-inset: .375rem;
-  --dropdown-item-inset: calc(var(--mantine-spacing-sm) - var(--dropdown-inset));
+  --dropdown-inset: var(--inset-tight);
+  --dropdown-item-inset: var(--mantine-spacing-sm);
+  --dropdown-item-gap: var(--mantine-spacing-xs);
+  --dropdown-icon-size: var(--mantine-font-size-md);
   max-width: calc(100vw - var(--mantine-spacing-lg));
   padding: var(--dropdown-inset);
   border: 0;
@@ -149,9 +155,9 @@ html:not([data-input-mode='pointer']) .field:focus-visible {
   position: relative;
   display: flex;
   align-items: center;
-  gap: var(--mantine-spacing-sm);
-  min-height: var(--row-height);
-  padding: var(--mantine-spacing-xs) var(--dropdown-item-inset);
+  gap: var(--dropdown-item-gap);
+  min-height: var(--touch-size);
+  padding: var(--inset-tight) var(--dropdown-item-inset);
   border-radius: var(--mantine-radius-sm);
   color: var(--ink);
   background: transparent;
@@ -162,6 +168,7 @@ html:not([data-input-mode='pointer']) .field:focus-visible {
   transition: color var(--press-time) var(--ease-out), background-color var(--press-time) var(--ease-out);
 }
 .option [data-position='left'], .option [data-position='right'] { margin: 0; }
+.option [data-position='left'] > svg { width: var(--dropdown-icon-size); height: var(--dropdown-icon-size); }
 .option[aria-selected='true'] { color: var(--accent-deep); font-weight: var(--weight-semibold); }
 .option[aria-selected='true'] > svg { opacity: 1; }
 
@@ -192,7 +199,7 @@ html:not([data-input-mode='pointer']) .field:focus-visible {
 .menuDivider {
   border-color: var(--line);
   margin-block: var(--inset-tight);
-  margin-inline: calc(var(--dropdown-item-inset) + 18px + var(--mantine-spacing-sm)) var(--dropdown-item-inset);
+  margin-inline: calc(var(--dropdown-item-inset) + var(--dropdown-icon-size) + var(--dropdown-item-gap)) var(--dropdown-item-inset);
 }
 
 .segmented {
