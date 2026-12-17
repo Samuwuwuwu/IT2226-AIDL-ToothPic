@@ -3,7 +3,7 @@ import { useQueryClient } from '@tanstack/react-query';
 import { useLocation, useNavigate, useOutletContext } from 'react-router';
 import * as api from '../../services/api';
 import type { Session } from '../../services/api';
-import { createConversation, errorText, refreshSession, sessionKey } from './queries';
+import { createConversation, errorText, refreshSession, sessionKey } from '../../services/sessionQueries';
 
 type ResponseState = {
   sessionId?: string;

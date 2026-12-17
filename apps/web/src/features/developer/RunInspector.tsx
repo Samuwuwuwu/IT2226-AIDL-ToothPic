@@ -2,9 +2,10 @@ import { Button, Select } from '@mantine/core';
 import { useQuery } from '@tanstack/react-query';
 import { useLocation, useNavigate, useParams } from 'react-router';
 import { ScreenHeader } from '../../app/AppShell';
-import { Disclosure } from '../../app/Disclosure';
+import { EmptyState } from '../../components/EmptyState';
+import { Disclosure, RowList } from '../../components/Rows';
 import * as api from '../../services/api';
-import { errorText, useSession } from '../care/queries';
+import { errorText, useSession } from '../../services/sessionQueries';
 import styles from './RunInspector.module.css';
 
 export default function RunInspector() {
@@ -29,11 +30,9 @@ export default function RunInspector() {
       onChange={(value) => {
         if (value) void navigate('/dev/runs/' + sessionId + '/' + value, { replace: true, state: location.state, preventScrollReset: true });
       }} />}
-    {trace.isPending && <p className="empty status" role="status">Loading run...</p>}
-    {trace.isError && <div className="empty">
-      <p className="status error" role="alert">{errorText(trace.error)}</p>
-      <Button variant="light" onClick={() => void trace.refetch()}>Retry</Button>
-    </div>}
+    {trace.isPending && <EmptyState announcement="status" message="Loading run..." />}
+    {trace.isError && <EmptyState announcement="alert" message={errorText(trace.error)}
+      action={<Button variant="light" onClick={() => void trace.refetch()}>Retry</Button>} />}
     {run && <>
       <dl className={styles.metrics}>
         <dt>Status</dt><dd>{run.status}</dd>
@@ -49,11 +48,11 @@ export default function RunInspector() {
         </>}
       </dl>
       {run.error && <p className="status error" role="alert">{run.error.message}</p>}
-      <ol className={'item-list ' + styles.trace}>{run.events.map((event, index) => <li key={index}>
+      <RowList ordered className={styles.trace}>{run.events.map((event, index) => <li key={index}>
         <Disclosure label={event.type + (event.payload.name ? ' / ' + event.payload.name : '')}>
           <pre>{JSON.stringify(event.payload, null, 2)}</pre>
         </Disclosure>
-      </li>)}</ol>
+      </li>)}</RowList>
     </>}
   </section>;
 }

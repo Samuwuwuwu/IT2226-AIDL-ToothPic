@@ -1,6 +1,6 @@
-import { IconActivity, IconBrush, IconChevronRight, IconDental, IconFileDescription } from '@tabler/icons-react';
-import { Link } from 'react-router';
+import { IconActivity, IconBrush, IconDental, IconFileDescription } from '@tabler/icons-react';
 import { fromApp, ScreenHeader } from '../../app/AppShell';
+import { RowLink, RowList } from '../../components/Rows';
 import { useCareWorkspace } from '../care/useWorkspace';
 
 const tasks = [
@@ -13,21 +13,17 @@ export function Explore() {
   const { setDraft } = useCareWorkspace();
   return <section className="page reading-page">
     <ScreenHeader title="Explore" />
-    <ul className="item-list">
-      <li><Link className="item-row press" to="/records?kind=reports">
-        <IconFileDescription size={22} stroke={1.65} aria-hidden />
-        <span>Understand a report</span><IconChevronRight size={18} stroke={1.65} aria-hidden />
-      </Link></li>
-      {tasks.map(({ label, question, icon: Icon }) => <li key={label}>
-        <Link className="item-row press" to="/care" state={fromApp} onClick={(event) => {
+    <RowList>
+      <li><RowLink icon={IconFileDescription} to="/records?kind=reports">Understand a report</RowLink></li>
+      {tasks.map(({ label, question, icon }) => <li key={label}>
+        <RowLink icon={icon} to="/care" state={fromApp} onClick={(event) => {
           if (event.button === 0 && !event.metaKey && !event.ctrlKey && !event.shiftKey && !event.altKey) {
             setDraft('new', question);
           }
         }}>
-          <Icon size={22} stroke={1.65} aria-hidden />
-          <span>{label}</span><IconChevronRight size={18} stroke={1.65} aria-hidden />
-        </Link>
+          {label}
+        </RowLink>
       </li>)}
-    </ul>
+    </RowList>
   </section>;
 }

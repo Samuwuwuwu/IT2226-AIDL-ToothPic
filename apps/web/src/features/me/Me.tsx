@@ -2,9 +2,9 @@ import { Button, Select } from '@mantine/core';
 import { useMutation, useQueryClient } from '@tanstack/react-query';
 import { useState } from 'react';
 import { ScreenHeader, useReadingPreferences } from '../../app/AppShell';
-import { ConfirmDialog } from '../../app/ConfirmDialog';
+import { ConfirmDialog } from '../../components/ConfirmDialog';
 import { deleteSession, listSessions } from '../../services/api';
-import { errorText, sessionKey, sessionsKey } from '../care/queries';
+import { errorText, sessionKey, sessionsKey } from '../../services/sessionQueries';
 import { useCareWorkspace } from '../care/useWorkspace';
 import styles from './Me.module.css';
 
@@ -43,7 +43,7 @@ export function Me() {
       <section className={styles.privacy}>
         <h2>Privacy and data</h2>
         <p>When you send a question, its text and any selected report findings can be sent to the configured AI provider.</p>
-        <Button variant="default" disabled={Boolean(response)} onClick={() => {
+        <Button variant="danger" disabled={Boolean(response)} onClick={() => {
           remove.reset();
           setConfirm(true);
         }}>Delete local history</Button>

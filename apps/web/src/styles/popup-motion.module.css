@@ -1,0 +1,41 @@
+/* Mantine supplies the resolved placement on Popover, Menu and Combobox dropdowns. */
+.popupMotion {
+  --popup-inline-start: left;
+  --popup-inline-end: right;
+  --popup-origin-x: center;
+  --popup-origin-y: top;
+  --popup-origin: var(--popup-origin-x) var(--popup-origin-y);
+  --popup-x: 0px;
+  --popup-y: -.25rem;
+  --popup-scale: .98;
+}
+
+.popupMotion:dir(rtl) { --popup-inline-start: right; --popup-inline-end: left; }
+.popupMotion[data-position^='top'] {
+  --popup-origin-y: bottom;
+  --popup-y: .25rem;
+}
+.popupMotion:is([data-position^='top'], [data-position^='bottom'])[data-position$='-start'] {
+  --popup-origin-x: var(--popup-inline-start);
+}
+.popupMotion:is([data-position^='top'], [data-position^='bottom'])[data-position$='-end'] {
+  --popup-origin-x: var(--popup-inline-end);
+}
+.popupMotion[data-position^='left'] {
+  --popup-origin-x: right;
+  --popup-origin-y: center;
+  --popup-x: .25rem;
+  --popup-y: 0px;
+}
+.popupMotion[data-position^='right'] {
+  --popup-origin-x: left;
+  --popup-origin-y: center;
+  --popup-x: -.25rem;
+  --popup-y: 0px;
+}
+.popupMotion:is([data-position^='left'], [data-position^='right'])[data-position$='-start'] {
+  --popup-origin-y: top;
+}
+.popupMotion:is([data-position^='left'], [data-position^='right'])[data-position$='-end'] {
+  --popup-origin-y: bottom;
+}

@@ -1,7 +1,7 @@
 import { queryOptions, useQuery } from '@tanstack/react-query';
 import type { QueryClient } from '@tanstack/react-query';
-import * as api from '../../services/api';
-import type { Session } from '../../services/api';
+import * as api from './api';
+import type { Session } from './api';
 
 export const sessionsKey = ['sessions'] as const;
 export const sessionKey = (id: string | undefined) => ['session', id] as const;
