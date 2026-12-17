@@ -13,6 +13,13 @@ The dataset contains 4,375 images in six classes:
 | normal | 286 |
 | tooth_discoloration | 1,058 |
 
+The local `data/dataset.zip` supplied for the annotation pilot contains these
+class folders under `oral dataset/` and has no train/validation/test split.
+It also contains unrelated documents, which the image loader ignores. Its
+images remain split-unspecified. The fixed coursework split used in the Colab
+notebooks must be sourced separately before held-out evaluation or training.
+No Hibogi COCO annotations were present in this archive.
+
 ## External training additions (Member 4)
 
 ### 1. Caries-Spectra (Run 6 contrast experiment — removed from shared Drive)

@@ -24,6 +24,13 @@ if errorlevel 1 (echo [FAIL] Python 3.11+ needed. & exit /b 1)
 "services\api\.venv\Scripts\python.exe" -m pip install -e "services\api[dev]"
 if errorlevel 1 (echo [FAIL] API dependency install failed. & exit /b 1)
 
+if not exist "ml\.venv\Scripts\python.exe" (
+  "services\api\.venv\Scripts\python.exe" -m venv "ml\.venv"
+  if errorlevel 1 (echo [FAIL] ML environment creation failed. & exit /b 1)
+)
+"ml\.venv\Scripts\python.exe" -m pip install -e "ml[annotation,test]"
+if errorlevel 1 (echo [FAIL] ML dependency install failed. & exit /b 1)
+
 pushd "apps\web"
 if exist package-lock.json (
   call npm ci

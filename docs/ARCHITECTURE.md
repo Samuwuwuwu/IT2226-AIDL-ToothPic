@@ -22,6 +22,8 @@ services/api/app/
     knowledge.py, reports.py  Ingestion, search and PDF findings
 
 ml/src/aidl_ml/                Reusable ML code and dataset tooling
+  annotation/                 Teacher adapters, proposals, review and matching
+  datasets/                   Image manifests and COCO/YOLO interchange
 resources/                    Team knowledge sources and example reports
 ```
 
@@ -34,6 +36,20 @@ Other ToothPic features can mount their own FastAPI routers and call dental serv
 The event envelope contains `run_id`, `type`, `timestamp` and `payload`. The run inspector reads persisted user-visible tool data, errors and metrics. Provider latency and any reported token counts are retained for each call. Run cost is only estimated when all calls report usage and both prices plus their verified source are configured. A stop request or stream disconnect cancels the run. On restart, interrupted runs become failed. SQLite permits one active run per conversation and commits each terminal state with its event and any assistant message. The dev server is intended for one local API process.
 
 The database records which report revision a run used. After replacing or removing an attachment, old report-specific turns stay visible but are excluded from the model's history. Reports retain recognized lines and their page provenance. Raw PDFs, filenames and unselected PDF text are discarded. The sample parser handles a limited findings format and visit-timing text. OCR, arbitrary report layouts and clinical diagnosis are outside this release.
+
+## Local annotation workflow
+
+The ML CLI reads folders or ZIPs into a manifest with source, split and
+image-level label. A local teacher produces pixel-space proposals. The shared
+pipeline maps phrases through the configured vocabulary and records model
+revision, prompts and settings. The output includes canonical JSON, COCO and
+optional review previews. Human review can mark an image complete before
+YOLO export. Original images and source splits remain unchanged.
+
+Grounding DINO and Florence-2 load lazily from optional dependencies in the
+ML environment. Neither adapter is exposed by the API. The existing
+classification experiments remain in the notebooks. See `ml/README.md` for
+installation, pilot observations and review instructions.
 
 ## Knowledge input
 
