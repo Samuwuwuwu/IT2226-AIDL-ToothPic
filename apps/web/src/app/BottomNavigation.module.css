@@ -14,7 +14,7 @@
   position: absolute;
   inset: 0;
   pointer-events: none;
-  filter: drop-shadow(0 -3px 7px var(--nav-shadow));
+  filter: drop-shadow(2px 3px 7px var(--nav-shadow));
 }
 
 .material::before {

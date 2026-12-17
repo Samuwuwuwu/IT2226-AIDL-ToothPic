@@ -68,11 +68,11 @@
   --report-entry: radial-gradient(ellipse at 42% 12%, #f9fdff 0, transparent 62%),
     linear-gradient(145deg, #e5f1f6, #d5e8ef);
   --scan-lens: radial-gradient(ellipse at 36% 24%, #e5faf9, #b7dce5);
-  --scan-lens-shadow: inset 0 2px 9px #486e8036, inset 0 -1px 0 #fcffffb3;
+  --scan-lens-shadow: inset 1px 2px 9px #486e8036, inset 0 -1px 0 #fcffffb3;
   --scan-ring-line: #f6ffffa6;
   --scan-ring-wash: #f6ffff35;
   --scan-frame: #4f8390;
-  --scan-tooth-shadow: 0 5px 4px #446e8033;
+  --scan-tooth-shadow: 3px 5px 4px #446e8033;
   --action-face: linear-gradient(117deg, var(--cyan-400), var(--mint-400));
   --hero-height: max(64px, 4rem);
   --hero-padding-inline: clamp(var(--mantine-spacing-lg), 10vw, var(--mantine-spacing-xl));
@@ -80,10 +80,10 @@
   --shadow-raised-hover: inset 0 1px 0 #fff, 1px 4px 6px #26495d24, 3px 9px 17px #31556c29;
   --shadow-floating: inset 0 1px 0 #fff, 1px 6px 12px #2f526b20, 4px 16px 32px #31586e37;
   --shadow-recessed: inset 1px 2px 5px #38596d24, inset 0 -1px 0 #ffffffbc;
-  --shadow-segment: inset 0 1px 0 #fff, 0 1px 3px #204c5b27, 1px 4px 9px #2e506720;
-  --shadow-pressed: inset 0 2px 5px #27485d25, 0 1px 2px #47698318;
-  --shadow-control: 0 3px 6px #26495d26, 1px 9px 18px #31556c2b;
-  --shadow-control-hover: 0 4px 7px #26495d2a, 1px 11px 20px #31556c32;
+  --shadow-segment: inset 0 1px 0 #fff, 1px 2px 3px #204c5b27, 3px 4px 9px #2e506720;
+  --shadow-pressed: inset 1px 2px 5px #27485d25, 1px 2px 2px #47698318;
+  --shadow-control: 2px 3px 6px #26495d26, 4px 9px 18px #31556c2b;
+  --shadow-control-hover: 2px 4px 7px #26495d2a, 5px 11px 20px #31556c32;
   --icon-edge: #f8fcffcc;
   --icon-neutral-light: #718a99;
   --icon-neutral-dark: #425c6c;
@@ -96,9 +96,9 @@
   --icon-relief-shadow: #426275;
   --empty-icon-inset: #087c85;
   --shadow-icon: .5px 1px 1px #29495955;
-  --shadow-danger: inset 0 1px 0 #ffffff55, 0 4px 8px #72262a28;
-  --shadow-danger-hover: inset 0 1px 0 #ffffff55, 0 6px 12px #72262a38;
-  --shadow-danger-pressed: inset 0 2px 6px #55162155, 0 1px 3px #72262a35;
+  --shadow-danger: inset 0 1px 0 #ffffff55, 2px 4px 8px #72262a28;
+  --shadow-danger-hover: inset 0 1px 0 #ffffff55, 3px 6px 12px #72262a38;
+  --shadow-danger-pressed: inset 1px 2px 6px #55162155, 1px 2px 3px #72262a35;
 
   --inset-tight: .25rem;
   --row-inset: var(--mantine-spacing-sm);

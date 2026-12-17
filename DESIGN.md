@@ -80,6 +80,8 @@ components:
 
 ## Surfaces
 
+Offset elevation shadows toward the bottom right. Keep surface highlights along the upper edge.
+
 - **Flat** for findings, chat answers, settings descriptions, and lists. A single blue-grey divider can mark the boundary between adjacent rows.
 - **Recessed** for fields, the composer, the segmented control track, and the camera cradle. Inset shadow and a faint lower edge suggest containment.
 - **Raised** for actions, the camera dial and the selected segment. A small blur establishes separation.
