@@ -75,6 +75,9 @@ counts of unmapped phrases, detection counts, score distributions, disagreements
 elapsed time and peak GPU memory. Use `--screen-duplicates` to report SHA-256
 and dHash neighbours across the input before sampling. This report never
 moves images or changes splits. Inspect near matches manually.
+Add `--record-raw` to save the original teacher phrases and clipped boxes before
+class filtering. Raw outputs are for local review and may contain unmapped or
+invalid predictions.
 
 ## Review and export
 
@@ -115,6 +118,9 @@ uses one-to-one, same-class IoU matching on completed references. Without
 verified boxes or Hibogi annotations.
 
 ## Observed pilot
+
+See [Local teacher study](../docs/TEACHER_STUDY.md) for visual review, prompt and
+threshold experiments, crop results and limitations.
 
 On this machine, the pinned DINO Base checkpoint ran in float32 on CUDA with
 seed 42 and thresholds 0.25/0.20. The sample had five images from each of

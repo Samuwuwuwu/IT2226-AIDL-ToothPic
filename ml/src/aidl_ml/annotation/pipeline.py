@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import math
 import time
 from collections import defaultdict
 from collections.abc import Callable
@@ -12,7 +13,7 @@ from aidl_ml.annotation.evaluation import summarize
 from aidl_ml.annotation.filtering import filter_predictions
 from aidl_ml.annotation.prompts import Labels
 from aidl_ml.annotation.runtime import LocalTeacher
-from aidl_ml.annotation.schemas import ImageRecord
+from aidl_ml.annotation.schemas import ImageRecord, clip_xyxy
 from aidl_ml.datasets.manifest import ImageStore
 
 
@@ -20,6 +21,7 @@ def annotate(
     records: list[ImageRecord], store: ImageStore, teacher: LocalTeacher, labels: Labels,
     *, mode: str, style: str = "combined",
     progress: Callable[[int, int], None] | None = None,
+    raw_predictions: list[dict[str, Any]] | None = None,
 ) -> tuple[list[ImageRecord], dict[str, Any]]:
     if getattr(teacher, "task", None) == "<OD>" and (mode != "open" or style != "combined"):
         raise ValueError("Florence <OD> requires open mode with combined prompts")
@@ -52,8 +54,17 @@ def annotate(
                     output = teacher.predict(images, query)
                     if len(output) != len(batch):
                         raise ValueError("Teacher returned a different batch size")
-                    for target, items in zip(predictions, output, strict=True):
+                    for record, target, items in zip(batch, predictions, output, strict=True):
                         target.extend(items)
+                        if raw_predictions is not None:
+                            for item in items:
+                                score = item.confidence
+                                raw_predictions.append({
+                                    "image_id": record.image_id, "query": query, "phrase": item.phrase,
+                                    "canonical_class": labels.resolve(item.phrase),
+                                    "box": clip_xyxy(item.box, record.width, record.height),
+                                    "confidence": score if score is not None and math.isfinite(score) else None,
+                                })
                 for record, items in zip(batch, predictions, strict=True):
                     findings, counts = filter_predictions(items, labels, record.width, record.height)
                     for name, count in counts.items():

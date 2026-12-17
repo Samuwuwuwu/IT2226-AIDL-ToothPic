@@ -24,6 +24,7 @@ from aidl_ml.annotation.schemas import (
     xywh_to_xyxy,
     xyxy_to_xywh,
 )
+from aidl_ml.annotation.tiling import corner_tiles, offset_finding, suppress_overlaps
 from aidl_ml.datasets.coco import export_coco, import_coco
 from aidl_ml.datasets.manifest import (
     ImageStore,
@@ -199,6 +200,46 @@ def test_pipeline_guided_open_and_empty_predictions(tmp_path, labels):
     assert all(r.findings[0].finding_class == "caries" for r in opened)
     assert summary["label_disagreement_images"] == 2
     assert all(not r.review_complete for r in opened)
+
+
+def test_pipeline_raw_predictions_preserve_filtered_phrases(tmp_path, labels):
+    folder = tmp_path / "caries"
+    folder.mkdir()
+    (folder / "a.png").write_bytes(image_bytes())
+
+    class RawTeacher(FakeTeacher):
+        def predict(self, images, query):
+            return [[Prediction("dental caries", (-5, 2, 20, 30), 0.6),
+                     Prediction("unmapped phrase", (2, 2, 10, 10), float("inf")),
+                     Prediction("tartar", (9, 2, 3, 10))] for _ in images]
+
+    raw = []
+    with ImageStore(tmp_path) as store:
+        annotated, summary = annotate(store.manifest("school"), store, RawTeacher(), labels,
+                                      mode="class-guided", raw_predictions=raw)
+    assert len(annotated[0].findings) == 1
+    assert summary["filtered_predictions"] == {"unknown_phrase": 1, "invalid_box_or_score": 1}
+    assert [item["canonical_class"] for item in raw] == ["caries", None, "calculus"]
+    assert raw[0]["box"] == (0, 2, 20, 30)
+    assert raw[1]["confidence"] is None
+    assert raw[2]["box"] is None
+    json.dumps(raw, allow_nan=False)
+
+
+def test_crop_coordinates_and_classwise_suppression():
+    assert corner_tiles(100, 80, 0.7) == [
+        (0, 0, 70, 56), (30, 0, 100, 56), (0, 24, 70, 80), (30, 24, 100, 80),
+    ]
+    assert corner_tiles(100, 80, 1) == [(0, 0, 100, 80)]
+    with pytest.raises(ValueError):
+        corner_tiles(100, 80, 0.4)
+    low = offset_finding(Finding("caries", (0, 0, 20, 20), 0.4), 30, 24)
+    high = Finding("caries", (30, 24, 50, 44), 0.8)
+    other = Finding("calculus", (30, 24, 50, 44), 0.7)
+    assert low.box == high.box
+    assert suppress_overlaps([low, high, other], 0.5) == [high, other]
+    with pytest.raises(ValueError):
+        suppress_overlaps([low], 0)
 
 
 class Tensor:

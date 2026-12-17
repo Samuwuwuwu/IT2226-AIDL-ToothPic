@@ -56,6 +56,8 @@ def main() -> None:
     ])
     parser.add_argument("--offline", action="store_true")
     parser.add_argument("--preview", action="store_true")
+    parser.add_argument("--record-raw", action="store_true",
+                        help="Save teacher phrases and boxes before canonical filtering for review")
     parser.add_argument("--preview-limit", type=int, default=12)
     args = parser.parse_args()
     try:
@@ -118,11 +120,13 @@ def main() -> None:
                     json.dumps(duplicates, indent=2) + "\n", encoding="utf-8"
                 )
             for mode in modes:
+                raw = [] if args.record_raw else None
                 def progress(done: int, total: int, current_mode: str = mode) -> None:
                     if done == total or done % 10 == 0:
                         print(f"{current_mode}: {done}/{total}", flush=True)
                 annotated, summary = annotate(
-                    records, store, teacher, labels, mode=mode, style=args.prompt_style, progress=progress
+                    records, store, teacher, labels, mode=mode, style=args.prompt_style,
+                    progress=progress, raw_predictions=raw,
                 )
                 summary.update({"seed": args.seed, "stratified": args.stratified,
                                 "model_load_seconds": load_seconds})
@@ -130,6 +134,10 @@ def main() -> None:
                 output.mkdir(parents=True, exist_ok=True)
                 save_annotations(output / "annotations.json", annotated)
                 export_coco(output / "coco.json", annotated, labels)
+                if raw is not None:
+                    (output / "raw_predictions.json").write_text(
+                        json.dumps(raw, indent=2, allow_nan=False) + "\n", encoding="utf-8"
+                    )
                 (output / "summary.json").write_text(
                     json.dumps(summary, indent=2, allow_nan=False) + "\n", encoding="utf-8"
                 )
