@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import json
 import math
+import re
 from dataclasses import asdict, dataclass, field
 from pathlib import Path
 from typing import Any
@@ -91,6 +92,8 @@ class ImageRecord:
     source_label: str | None = None
 
     def __post_init__(self) -> None:
+        if not re.fullmatch(r"[A-Za-z0-9_-]+", self.image_id):
+            raise ValueError("Image identifier must contain only letters, digits, underscores or hyphens")
         if self.width <= 0 or self.height <= 0:
             raise ValueError("Image dimensions must be positive")
         if self.review_complete and any(f.status == "proposed" for f in self.findings):

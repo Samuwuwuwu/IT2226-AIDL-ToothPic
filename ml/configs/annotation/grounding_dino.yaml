@@ -1,0 +1,8 @@
+model_id: IDEA-Research/grounding-dino-base
+revision: 12bdfa3120f3e7ec7b434d90674b3396eccf88eb
+device: auto
+precision: float32
+batch_size: 1
+box_threshold: 0.25
+text_threshold: 0.20
+local_files_only: false

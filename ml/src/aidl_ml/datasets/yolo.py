@@ -3,8 +3,9 @@
 from __future__ import annotations
 
 import json
-import shutil
-from pathlib import Path, PurePosixPath
+from pathlib import Path
+
+from PIL import Image
 
 from aidl_ml.annotation.prompts import Labels
 from aidl_ml.annotation.schemas import ImageRecord
@@ -34,10 +35,15 @@ def export_yolo(
         image_dir, label_dir = output / "images" / split, output / "labels" / split
         image_dir.mkdir(parents=True, exist_ok=True)
         label_dir.mkdir(parents=True, exist_ok=True)
-        suffix = PurePosixPath(image.relative_path).suffix.lower()
-        filename = image.image_id + suffix
-        with store.open(image.relative_path) as src, (image_dir / filename).open("wb") as dest:
-            shutil.copyfileobj(src, dest)
+        filename = image.image_id + ".png"
+        # Strip orientation metadata so image readers use the same stored raster
+        # that the teacher saw. Keep the source file unchanged.
+        with store.image(image.relative_path) as raster:
+            if raster.size != (image.width, image.height):
+                raise ValueError(f"Image dimensions differ from annotation: {image.relative_path}")
+            with Image.new("RGB", raster.size) as clean:
+                clean.paste(raster)
+                clean.save(image_dir / filename, format="PNG")
         rows = []
         for finding in findings:
             x1, y1, x2, y2 = finding.box
