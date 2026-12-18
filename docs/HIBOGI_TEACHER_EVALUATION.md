@@ -159,6 +159,9 @@ The contact sheets contain dental images and should remain local.
 
 ## Limits
 
+The [supervised dental detector study](HIBOGI_DENTAL_TEACHERS.md) compares
+YOLO11m and DINOv3 ToothVLM on the same benchmark.
+
 The selected Drive cohort is enriched for severe disease. The controls do not
 represent population prevalence. Source splits may share patients, and this
 experiment has no independent patient identifiers or newly verified clinical

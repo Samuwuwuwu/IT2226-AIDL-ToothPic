@@ -38,3 +38,6 @@ No Hibogi COCO annotations were present in this archive.
 The Drive ZIP contains images only. The matching public COCO export and the
 caries-box evaluation protocol are documented in
 [HI Bogi teacher evaluation](HIBOGI_TEACHER_EVALUATION.md).
+The [dental detector study](HIBOGI_DENTAL_TEACHERS.md) records the separate
+checkpoint sources and their training data. No additional data was added to the
+school training set.
