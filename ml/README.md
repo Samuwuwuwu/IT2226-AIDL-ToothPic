@@ -1,5 +1,8 @@
 # ML and teacher annotations
 
+The [full school teacher pipeline](../docs/SCHOOL_TEACHER_PIPELINE.md) runs
+independent media screening, detection and automated pseudo-label selection.
+
 For the HI Bogi caries bounding-box benchmark, see
 [HI Bogi teacher evaluation](../docs/HIBOGI_TEACHER_EVALUATION.md). The notebook
 and local scripts share the same evaluation code.
