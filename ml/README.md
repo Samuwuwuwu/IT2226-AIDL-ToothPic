@@ -5,6 +5,8 @@ For the HI Bogi caries bounding-box benchmark, see
 and local scripts share the same evaluation code.
 The [crop and prompt experiment](../docs/HIBOGI_SPATIAL_EXPERIMENT.md) tests
 tooth regions, overlapping tiles and two-pass VLM zooming.
+The [school dataset pilot](../docs/TOOTHVLM_SCHOOL_PILOT.md) reviews ToothVLM
+highlights and tests local Qwen oral-region screening on a stratified sample.
 
 The existing six-class classification notebooks remain in `ml/notebooks/`. A
 classifier assigns an image-level label. A detector proposes a class and a
