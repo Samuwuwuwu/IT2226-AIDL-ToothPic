@@ -7,6 +7,8 @@ The [crop and prompt experiment](../docs/HIBOGI_SPATIAL_EXPERIMENT.md) tests
 tooth regions, overlapping tiles and two-pass VLM zooming.
 The [school dataset pilot](../docs/TOOTHVLM_SCHOOL_PILOT.md) reviews ToothVLM
 highlights and tests local Qwen oral-region screening on a stratified sample.
+The [anatomy crop experiment](../docs/TOOTHVLM_ANATOMY_EXPERIMENT.md) compares
+cropped ToothVLM predictions with full-image predictions and HI Bogi references.
 
 The existing six-class classification notebooks remain in `ml/notebooks/`. A
 classifier assigns an image-level label. A detector proposes a class and a

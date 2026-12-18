@@ -43,7 +43,7 @@ def sha256(path: Path) -> str:
     return digest.hexdigest()
 
 
-def toothvlm_predictor(size: int, device: str):
+def load_toothvlm(device: str):
     """Load the matching source architecture with the published state dict."""
     sys.path.insert(0, str(CACHE / "dinov3_source"))
     sys.path.insert(0, str(CACHE / "toothvlm_source/new_dinoyolo_src"))
@@ -66,28 +66,49 @@ def toothvlm_predictor(size: int, device: str):
     # Recent Ultralytics versions require explicitly selecting the one-to-one head.
     model.detect_head.end2end = True
     model.eval().to(device)
+    return model
+
+
+def toothvlm_tensor(image, size, device):
+    from PIL import Image
+    from torchvision.transforms.functional import pil_to_tensor
+
+    if device.isdigit():
+        device = f"cuda:{device}"
+    ratio = min(size / image.width, size / image.height)
+    width, height = round(image.width * ratio), round(image.height * ratio)
+    pad_x, pad_y = (size - width) / 2, (size - height) / 2
+    with (image.resize((width, height), Image.Resampling.BILINEAR) as resized,
+          Image.new("RGB", (size, size), (114, 114, 114)) as canvas):
+        canvas.paste(resized, (round(pad_x), round(pad_y)))
+        tensor = pil_to_tensor(canvas).float().unsqueeze(0).to(device) / 255
+    return tensor
+
+
+def toothvlm_source_boxes(detections, image, size):
+    ratio = min(size / image.width, size / image.height)
+    pad_x = (size - round(image.width * ratio)) / 2
+    pad_y = (size - round(image.height * ratio)) / 2
+    result = []
+    for x1, y1, x2, y2, score, label in detections:
+        box = clip_xyxy(((x1 - pad_x) / ratio, (y1 - pad_y) / ratio,
+                         (x2 - pad_x) / ratio, (y2 - pad_y) / ratio), image.width, image.height)
+        if box is not None and int(label) in range(len(NAMES)):
+            name = NAMES[int(label)]
+            result.append({"box": box, "score": score, "phrase": name, "canonical_class": name})
+    return result
+
+
+def toothvlm_predictor(size: int, device: str):
+    import torch
+
+    model = load_toothvlm(device)
 
     def predict(image):
-        from PIL import Image
-        from torchvision.transforms.functional import pil_to_tensor
-
-        ratio = min(size / image.width, size / image.height)
-        width, height = round(image.width * ratio), round(image.height * ratio)
-        pad_x, pad_y = (size - width) / 2, (size - height) / 2
-        with (image.resize((width, height), Image.Resampling.BILINEAR) as resized,
-              Image.new("RGB", (size, size), (114, 114, 114)) as canvas):
-            canvas.paste(resized, (round(pad_x), round(pad_y)))
-            tensor = pil_to_tensor(canvas).float().unsqueeze(0).to(device) / 255
+        tensor = toothvlm_tensor(image, size, device)
         with torch.inference_mode():
             detections = model(tensor, conf_threshold=0.001)[0].cpu().tolist()
-        result = []
-        for x1, y1, x2, y2, score, label in detections:
-            box = clip_xyxy(((x1 - pad_x) / ratio, (y1 - pad_y) / ratio,
-                             (x2 - pad_x) / ratio, (y2 - pad_y) / ratio), image.width, image.height)
-            if box is not None and int(label) in range(len(NAMES)):
-                name = NAMES[int(label)]
-                result.append({"box": box, "score": score, "phrase": name, "canonical_class": name})
-        return result
+        return toothvlm_source_boxes(detections, image, size)
 
     return predict
 

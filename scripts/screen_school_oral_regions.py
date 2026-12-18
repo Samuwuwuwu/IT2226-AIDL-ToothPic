@@ -51,6 +51,22 @@ Mark unusable if no oral region is visible, detail is too degraded to inspect, o
 Mark uncertain if you cannot judge. Flag all visible quality issues. List only anatomy you can actually see.
 Give a short reason. Do not diagnose disease or infer unseen anatomy."""
 
+MEDIA_ISSUES = ("illustration", "render", "collage", "screenshot", "watermark", "text_overlay",
+                "stretch", "blur", "exposure", "no_oral_region", "other", "none")
+MEDIA_SCHEMA = {**SCHEMA, "properties": {**SCHEMA["properties"],
+    "issues": {"type": "array", "items": {"type": "string", "enum": list(MEDIA_ISSUES)}}}}
+MEDIA_PROMPT = """Screen this image for a dataset of single real clinical oral photographs.
+Look for drawings, cartoons, 3D renders, diagrams, collages, split panels, screenshots, watermarks,
+labels or arrows, and stretched images. Flag every visible problem even when a real mouth is also visible.
+Use illustration for a drawing or diagram, render for a computer-generated image, collage for multiple
+panels or pictures, screenshot for a visible screen or webpage, watermark for a logo or watermark,
+text_overlay for added text or arrows, and stretch for obvious geometric distortion.
+Oral regions include teeth, gums, tongue, inner lips or cheeks, and palate or throat. Teeth are optional.
+Use usable only for one clear real oral photo without these problems. Use limited for a real oral photo
+with overlays, collage, stretch, blur or poor exposure. Use unusable for only drawings or renders,
+no oral region, or detail too poor to inspect. Use uncertain when you cannot judge.
+List only visible anatomy and issues. Give a short reason. Do not diagnose disease."""
+
 
 def request_json(endpoint, payload=None, timeout=180):
     data = json.dumps(payload).encode() if payload is not None else None
@@ -69,22 +85,23 @@ def image_payload(image):
             return base64.b64encode(buffer.getvalue()).decode("ascii")
 
 
-def validate_result(result):
-    if not isinstance(result, dict) or set(result) != set(SCHEMA["required"]):
+def validate_result(result, schema=SCHEMA):
+    if not isinstance(result, dict) or set(result) != set(schema["required"]):
         raise ValueError("Invalid Qwen response fields")
     if result["status"] not in STATUS or not isinstance(result["reason"], str):
         raise ValueError("Invalid Qwen status or reason")
-    for key, allowed in (("visible_anatomy", ANATOMY), ("issues", ISSUES)):
+    for key in ("visible_anatomy", "issues"):
+        allowed = schema["properties"][key]["items"]["enum"]
         if not isinstance(result[key], list) or any(v not in allowed for v in result[key]):
             raise ValueError(f"Invalid Qwen {key}")
     return result
 
 
-def classify(image, model, prompt=PROMPT):
+def classify(image, model, prompt=PROMPT, schema=SCHEMA):
     response = request_json("/api/generate", {"model": model, "prompt": prompt, "images": [image_payload(image)],
-        "format": SCHEMA, "stream": False, "keep_alive": "5m",
+        "format": schema, "stream": False, "keep_alive": "5m",
         "options": {"temperature": 0, "seed": 42, "num_ctx": 4096, "num_predict": 180}})
-    return validate_result(json.loads(response["response"]))
+    return validate_result(json.loads(response["response"]), schema)
 
 
 def read_json(path):
@@ -127,9 +144,10 @@ def run(args):
         raise ValueError("Input ZIP differs from the pilot")
     if args.limit is not None and not 1 <= args.limit <= len(sample):
         raise ValueError("Limit must be within the sample size")
-    prompt = STRICT_PROMPT if args.policy == "strict" else PROMPT
+    prompt, schema = {"standard": (PROMPT, SCHEMA), "strict": (STRICT_PROMPT, SCHEMA),
+                      "media": (MEDIA_PROMPT, MEDIA_SCHEMA)}[args.policy]
     meta = {"model": model_metadata(args.model), "input_sha256": source["input_sha256"],
-            "sample_sha256": sha256(args.pilot / "sample.json"), "prompt": prompt, "schema": SCHEMA,
+            "sample_sha256": sha256(args.pilot / "sample.json"), "prompt": prompt, "schema": schema,
             "options": {"temperature": 0, "seed": 42, "num_ctx": 4096, "num_predict": 180},
             "max_image_side": 896, "scope": "School pilot sample only"}
     if args.numbers is not None:
@@ -153,7 +171,7 @@ def run(args):
         for index, row in enumerate(sample[len(prior):end], len(prior) + 1):
             with store.image(row["relative_path"]) as image:
                 start = time.perf_counter()
-                prediction = classify(image, args.model, prompt)
+                prediction = classify(image, args.model, prompt, schema)
                 seconds = time.perf_counter() - start
             out.write(json.dumps({"number": row["number"], "image_id": row["image_id"],
                                   "prediction": prediction, "seconds": seconds}, allow_nan=False) + "\n")
@@ -223,6 +241,47 @@ def check_review(args):
             report["runs"][name][rule] = {"review_examples": len(review), "review_flagged": sum(map(flagged, review)),
                 "review_missed_numbers": sorted(n for n in review if not flagged(n)), "clear_examples": len(clear),
                 "clear_flagged_numbers": sorted(n for n in clear if flagged(n))}
+    write_json(args.output, report)
+    print(json.dumps(report, indent=2), flush=True)
+
+
+def check_media(args):
+    manual = read_json(args.manual)
+    expected = {int(n): set(issues) for n, issues in manual["examples"].items()}
+    clear = set(manual["clear_photo_examples"])
+    media = set(MEDIA_ISSUES) - {"blur", "exposure", "no_oral_region", "other", "none"}
+    if not expected or not clear or set(expected) & clear or any(not v or not v <= media for v in expected.values()):
+        raise ValueError("Use distinct clear and media examples with valid media issue names")
+    if args.output.exists():
+        raise ValueError("Comparison output already exists")
+    report = {"note": "Selected subjective examples. Counts do not estimate population accuracy.", "runs": {}}
+    reference = None
+    for run in args.run:
+        name, sep, path = run.partition("=")
+        if not sep or not name or name in report["runs"]:
+            raise ValueError("Use unique NAME=PATH runs")
+        folder = Path(path)
+        metadata = read_json(folder / "meta.json")
+        settings = {key: metadata[key] for key in ("input_sha256", "sample_sha256", "model", "options")}
+        if reference is not None and settings != reference:
+            raise ValueError("Runs must use the same input, sample, model and options")
+        reference = settings
+        rows = [json.loads(line) for line in (folder / "results.jsonl").read_text(encoding="utf-8").splitlines()]
+        predictions = {r["number"]: r["prediction"] for r in rows}
+        if not (set(expected) | clear) <= set(predictions):
+            raise ValueError(f"Run {name} is missing manual examples")
+        def flagged(n, predictions=predictions):
+            return predictions[n]["status"] != "usable"
+
+        def matched(n, predictions=predictions):
+            return bool(set(predictions[n]["issues"]) & expected[n])
+
+        report["runs"][name] = {
+            "media_examples": len(expected), "status_flagged": sum(map(flagged, expected)),
+            "status_missed_numbers": sorted(n for n in expected if not flagged(n)),
+            "issue_matched": sum(map(matched, expected)),
+            "issue_missed_numbers": sorted(n for n in expected if not matched(n)),
+            "clear_examples": len(clear), "clear_status_flagged_numbers": sorted(n for n in clear if flagged(n))}
     write_json(args.output, report)
     print(json.dumps(report, indent=2), flush=True)
 
@@ -318,7 +377,7 @@ def main():
     sub = parser.add_subparsers(dest="command", required=True)
     execute = sub.add_parser("run")
     execute.add_argument("--model", default=MODEL)
-    execute.add_argument("--policy", choices=("standard", "strict"), default="standard")
+    execute.add_argument("--policy", choices=("standard", "strict", "media"), default="standard")
     execute.add_argument("--numbers", type=int, nargs="+", help="Select pilot sample numbers for a targeted probe")
     execute.add_argument("--limit", type=int, help="Stop after this many sample images")
     execute.add_argument("--resume", action="store_true")
@@ -331,6 +390,10 @@ def main():
     audit.add_argument("--manual", type=Path, required=True)
     audit.add_argument("--run", action="append", required=True, metavar="NAME=PATH")
     audit.add_argument("--output", type=Path, required=True)
+    media = sub.add_parser("check-media")
+    media.add_argument("--manual", type=Path, required=True)
+    media.add_argument("--run", action="append", required=True, metavar="NAME=PATH")
+    media.add_argument("--output", type=Path, required=True)
     control = sub.add_parser("controls")
     control.add_argument("--pilot", type=Path, default=PILOT)
     control.add_argument("--input", type=Path, default=ROOT / "data/dataset.zip")
@@ -345,7 +408,7 @@ def main():
     args = parser.parse_args()
     try:
         {"run": run, "report": report, "review": review, "compare": compare,
-         "check-review": check_review, "controls": controls}[args.command](args)
+         "check-review": check_review, "check-media": check_media, "controls": controls}[args.command](args)
     except (ValueError, OSError, urllib.error.URLError) as exc:
         parser.error(str(exc))
 

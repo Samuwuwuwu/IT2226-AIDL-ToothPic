@@ -1,5 +1,8 @@
 # School dataset ToothVLM pilot
 
+The [anatomy crop experiment](TOOTHVLM_ANATOMY_EXPERIMENT.md) compares DINO
+and ToothVLM crop proposals on caries and discoloration and checks HI Bogi boxes.
+
 The pilot uses `data/dataset.zip`, which contains 4,375 images with six
 image-level folder labels and no source splits or bounding boxes. It samples
 20 images per class with seed 42. The original archive remains unchanged.
@@ -82,6 +85,95 @@ Tooth-specific findings still need visible teeth, and image-level suitability
 does not validate any ToothVLM box. The full 4,375-image inference run has not
 been started. See the [strict Qwen sheets](../data/annotations/toothvlm_school_pilot_v1/qwen_oral_strict_v1/review/index.html).
 
+## Media screening and crop experiment
+
+The media-focused Qwen prompt explicitly asked for illustrations, renders,
+collages, screenshots, watermarks, text and stretching. It marked 91 images
+usable, 27 limited and 2 unusable. Both unusable examples (#10 and #118)
+were illustrations. It flagged the web composite #102 and the watermark #8.
+It passed several stretched examples, including #18 and #60, and missed the
+visible text on #66. Some reasons were unreliable. For example, it reported
+watermarks on the low-detail #104.
+
+On 25 selected, visually reviewed media examples, the strict prompt flagged
+15 and the media prompt flagged 20. The media prompt named at least one
+matching issue in 17/25. Both prompts passed 15 selected clear photos.
+These subjective, non-blinded examples do not estimate population accuracy.
+See the [media review sheets](../data/annotations/toothvlm_school_pilot_v1/qwen_media_v1/review/index.html)
+and local `manual_media_review.json` and `media_comparison_v2.json`.
+
+ToothVLM was also run on the same 120 images at 1280 pixels and on two
+overlapping 60% crops at 1024 pixels. Crop boxes were mapped back to source
+coordinates. All three variants use the same classwise NMS at IoU 0.5 and
+score threshold 0.4 in the table. Each cell counts images with a proposal
+matching the folder label out of 20.
+
+| Source folder | Full 1024 | Full 1280 | Two crops 1024 |
+| --- | ---: | ---: | ---: |
+| Calculus | 17 | 17 | 17 |
+| Caries | 16 | 15 | 17 |
+| Mouth ulcer | 18 | 17 | 20 |
+| Tooth discoloration | 8 | 7 | 8 |
+
+The two crops added same-label proposals in #28, #40 and #80 with no losses
+at this threshold. #28 also had a proposal near the finger, and #40 shows
+diffuse tissue, so these additions need review. In #54 and #78 the variants
+mostly proposed calculus for visibly altered teeth. In #102 all three put
+a caries box on the face. The higher resolution and crops did not resolve
+the discoloration issue. The crops increased images with proposals in the
+normal folder from 4/20 to 9/20. Other findings may coexist with a folder label.
+
+At score 0.1, the crop variant had a discoloration proposal in 9/20 images
+versus 8/20 at 0.4. Lower scores add proposals for review. None of these
+counts establish true positives or missed sites. The [variant sheets](../data/annotations/toothvlm_school_pilot_v1/variants_v1/review/index.html)
+show source images and the three sets of boxes. Up to eight highest-scoring
+boxes are displayed per image. The [discoloration-only sheets](../data/annotations/toothvlm_school_pilot_v1/variants_v1/review_tooth_discoloration/index.html)
+hide other classes to make those proposals easier to inspect.
+
+## Folder-guided discoloration experiment
+
+The 20 fixed discoloration images were rerun at 1024. The experiment selected
+the discoloration score from the one-to-one detection head before the global
+top-k ranking. It used the same score floor, per-class NMS at IoU 0.5 and
+thresholds as the comparison. This selects an existing class score. The
+folder label does not change the model's features or condition its inference.
+
+At 0.4, both methods returned discoloration boxes on 8/20 images. All 44 boxes
+matched one to one at IoU 0.5. The methods also agreed at 0.1, 0.25, 0.6 and
+0.8. On the other 12 images, the maximum raw discoloration score was below
+0.1. The forced top proposal in the [targeted review](../data/annotations/toothvlm_school_pilot_v1/targeted_discoloration_v2/review/index.html)
+is shown only for diagnosis of failures. A forced box can land on a face or
+other irrelevant area.
+
+An exploratory alternative pooled the global caries, calculus and discoloration
+boxes, suppressed overlaps across those classes at IoU 0.5 and assigned the
+folder label to the remaining candidates for review. At 0.4 this produced
+99 candidates on 18/20 images. Their scores belong to the original detector
+classes, and do not measure confidence in discoloration. Some candidates land
+on the face or cover unrelated teeth. The [candidate review](../data/annotations/toothvlm_school_pilot_v1/targeted_discoloration_v2/folder_candidates_v2/index.html)
+shows the original class and score on each candidate. The sheets display up to
+eight boxes per image. See the local `comparison.json` and
+`folder_candidates_v2/summary.json` for the counts.
+
+Qwen marked 10/20 images usable. At 0.4, targeted detection returned boxes
+on 6/10 usable images and 2/10 limited images. The pooled candidates covered
+10/10 and 8/10 respectively. Qwen's screening and folder membership cannot
+verify a lesion location. These are proposal counts, and the source has no
+verified boxes for precision, recall or mAP. Review the candidates against
+tooth-level annotations before treating any as training labels.
+
+To reproduce using the pilot and local checkpoint, run the following commands.
+The run and review commands require a fresh output directory. Use `--resume` on
+the run command to continue an interrupted run with matching settings.
+
+~~~powershell
+$py = 'ml/.venv/Scripts/python.exe'
+& $py scripts/experiment_toothvlm_targeted.py run --device 0
+& $py scripts/experiment_toothvlm_targeted.py report
+& $py scripts/experiment_toothvlm_targeted.py review
+& $py scripts/experiment_toothvlm_targeted.py folder-review
+~~~
+
 ## Findings and next steps
 
 ToothVLM produced plausible proposals for calculus, caries and mouth ulcers in
@@ -120,6 +212,12 @@ equivalent box recall. Higher thresholds may remove useful sites within an image
    strict Qwen screening about 2.9 hours. These estimates exclude loading and
    file handling and can vary with hardware load.
 
+For the next pilot, use the media prompt to queue review and audit passed
+images for missed composites. Consider two crops for caries and ulcers after
+reviewing the added boxes. For discoloration, collect verified tooth-level
+labels distinguishing staining from calculus and evaluate on held-out images
+before changing class mappings or thresholds.
+
 ## Reproduce
 
 Use the existing ML environment and the pinned ToothVLM assets described in
@@ -136,6 +234,14 @@ $pilot = 'data/annotations/toothvlm_school_pilot_v1'
 & $py scripts/screen_school_oral_regions.py run --policy strict --output "$pilot/qwen_oral_strict_v1"
 & $py scripts/screen_school_oral_regions.py report --output "$pilot/qwen_oral_strict_v1"
 & $py scripts/screen_school_oral_regions.py review --output "$pilot/qwen_oral_strict_v1"
+& $py scripts/screen_school_oral_regions.py run --policy media --output "$pilot/qwen_media_v1"
+& $py scripts/screen_school_oral_regions.py report --output "$pilot/qwen_media_v1"
+& $py scripts/screen_school_oral_regions.py review --output "$pilot/qwen_media_v1"
+& $py scripts/experiment_toothvlm_school.py run --variant full1280 --device 0
+& $py scripts/experiment_toothvlm_school.py run --variant halves1024 --device 0
+& $py scripts/experiment_toothvlm_school.py report
+& $py scripts/experiment_toothvlm_school.py review
+& $py scripts/experiment_toothvlm_school.py review --focus tooth_discoloration
 ~~~
 
 Use `--resume` with the same prediction settings to continue an interrupted
