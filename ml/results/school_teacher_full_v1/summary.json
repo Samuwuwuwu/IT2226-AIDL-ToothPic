@@ -1,0 +1,255 @@
+{
+  "by_source_label": {
+    "calculus": {
+      "anatomy": {
+        "gums": 1296,
+        "inner_lip_or_cheek": 651,
+        "palate": 6,
+        "teeth": 1296
+      },
+      "boxes_by_class": {
+        "calculus": 9155,
+        "caries": 229,
+        "tooth_discoloration": 291
+      },
+      "images": 1296,
+      "images_by_predicted_class": {
+        "calculus": 1224,
+        "caries": 152,
+        "tooth_discoloration": 99
+      },
+      "images_without_display_boxes": 48,
+      "media_issues": {
+        "blur": 7,
+        "collage": 122,
+        "exposure": 57,
+        "illustration": 3,
+        "render": 4,
+        "stretch": 101,
+        "text_overlay": 82,
+        "watermark": 112
+      },
+      "qwen_status": {
+        "limited": 239,
+        "uncertain": 1,
+        "unusable": 4,
+        "usable": 1052
+      }
+    },
+    "caries": {
+      "anatomy": {
+        "gums": 218,
+        "inner_lip_or_cheek": 134,
+        "palate": 3,
+        "teeth": 219,
+        "tongue": 27
+      },
+      "boxes_by_class": {
+        "calculus": 340,
+        "caries": 591,
+        "mouth_ulcer": 6,
+        "tooth_discoloration": 24
+      },
+      "images": 219,
+      "images_by_predicted_class": {
+        "calculus": 94,
+        "caries": 188,
+        "mouth_ulcer": 6,
+        "tooth_discoloration": 17
+      },
+      "images_without_display_boxes": 5,
+      "media_issues": {
+        "blur": 5,
+        "exposure": 2,
+        "illustration": 3,
+        "render": 3,
+        "stretch": 1,
+        "text_overlay": 21,
+        "watermark": 13
+      },
+      "qwen_status": {
+        "limited": 30,
+        "unusable": 5,
+        "usable": 184
+      }
+    },
+    "hypodontia": {
+      "anatomy": {
+        "gums": 1249,
+        "inner_lip_or_cheek": 1091,
+        "teeth": 1250,
+        "tongue": 58
+      },
+      "boxes_by_class": {
+        "calculus": 613,
+        "caries": 288,
+        "mouth_ulcer": 37,
+        "tooth_discoloration": 48
+      },
+      "images": 1251,
+      "images_by_predicted_class": {
+        "calculus": 189,
+        "caries": 163,
+        "mouth_ulcer": 35,
+        "tooth_discoloration": 28
+      },
+      "images_without_display_boxes": 908,
+      "media_issues": {
+        "blur": 157,
+        "exposure": 141,
+        "illustration": 17,
+        "render": 11,
+        "stretch": 207,
+        "text_overlay": 77,
+        "watermark": 87
+      },
+      "qwen_status": {
+        "limited": 331,
+        "uncertain": 2,
+        "unusable": 11,
+        "usable": 907
+      }
+    },
+    "mouth_ulcer": {
+      "anatomy": {
+        "gums": 189,
+        "inner_lip_or_cheek": 242,
+        "palate": 38,
+        "teeth": 185,
+        "throat": 3,
+        "tongue": 165
+      },
+      "boxes_by_class": {
+        "calculus": 16,
+        "caries": 26,
+        "mouth_ulcer": 337,
+        "tooth_discoloration": 2
+      },
+      "images": 265,
+      "images_by_predicted_class": {
+        "calculus": 7,
+        "caries": 16,
+        "mouth_ulcer": 218,
+        "tooth_discoloration": 2
+      },
+      "images_without_display_boxes": 40,
+      "media_issues": {
+        "blur": 2,
+        "collage": 8,
+        "illustration": 6,
+        "render": 1,
+        "screenshot": 1,
+        "stretch": 1,
+        "text_overlay": 38,
+        "watermark": 22
+      },
+      "qwen_status": {
+        "limited": 49,
+        "unusable": 2,
+        "usable": 214
+      }
+    },
+    "normal": {
+      "anatomy": {
+        "gums": 270,
+        "inner_lip_or_cheek": 279,
+        "palate": 59,
+        "teeth": 269,
+        "tongue": 254
+      },
+      "boxes_by_class": {
+        "calculus": 28,
+        "caries": 69
+      },
+      "images": 286,
+      "images_by_predicted_class": {
+        "calculus": 18,
+        "caries": 38
+      },
+      "images_without_display_boxes": 235,
+      "media_issues": {
+        "text_overlay": 1,
+        "watermark": 1
+      },
+      "qwen_status": {
+        "limited": 1,
+        "usable": 285
+      }
+    },
+    "tooth_discoloration": {
+      "anatomy": {
+        "gums": 1046,
+        "inner_lip_or_cheek": 386,
+        "teeth": 1054,
+        "tongue": 22
+      },
+      "boxes_by_class": {
+        "calculus": 2806,
+        "caries": 257,
+        "mouth_ulcer": 26,
+        "tooth_discoloration": 1812
+      },
+      "images": 1058,
+      "images_by_predicted_class": {
+        "calculus": 591,
+        "caries": 165,
+        "mouth_ulcer": 21,
+        "tooth_discoloration": 392
+      },
+      "images_without_display_boxes": 150,
+      "media_issues": {
+        "blur": 48,
+        "collage": 41,
+        "illustration": 11,
+        "no_oral_region": 3,
+        "render": 37,
+        "screenshot": 2,
+        "stretch": 125,
+        "text_overlay": 227,
+        "watermark": 180
+      },
+      "qwen_status": {
+        "limited": 389,
+        "uncertain": 5,
+        "unusable": 9,
+        "usable": 655
+      }
+    }
+  },
+  "note": "Counts are provisional model outputs. Source labels are image-level. No boxes does not mean healthy.",
+  "pseudo_acceptance": {
+    "by_class": {
+      "calculus": {
+        "accepted": 9068,
+        "raw": 15404,
+        "rejected": 6336
+      },
+      "caries": {
+        "accepted": 907,
+        "raw": 2056,
+        "rejected": 1149
+      },
+      "mouth_ulcer": {
+        "accepted": 277,
+        "raw": 513,
+        "rejected": 236
+      },
+      "tooth_discoloration": {
+        "accepted": 999,
+        "raw": 2954,
+        "rejected": 1955
+      }
+    },
+    "images": 4375,
+    "images_with_pseudo_labels": 2120,
+    "note": "Acceptance statistics are heuristic, not measured accuracy.",
+    "rejection_reasons": {
+      "below_class_threshold": 5882,
+      "consistency_failed": 328,
+      "duplicate": 71,
+      "invalid_geometry": 2,
+      "media_screen": 5287
+    }
+  },
+  "review_threshold": 0.4
+}

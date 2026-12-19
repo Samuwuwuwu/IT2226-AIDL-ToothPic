@@ -1,5 +1,8 @@
 # School teacher and pseudo-label pipeline
 
+The completed run's shareable aggregates and provenance are in
+[school teacher results](../ml/results/school_teacher_full_v1/README.md).
+
 The local pipeline reads every supported image in `data/dataset.zip` in sorted
 path order. It keeps the source path, original folder label, canonical image
 label, split if present, dimensions and SHA-256. IDs are derived from the source
