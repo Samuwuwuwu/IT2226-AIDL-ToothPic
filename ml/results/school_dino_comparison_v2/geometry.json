@@ -1,0 +1,917 @@
+{
+  "note": "Teacher agreement only. Center coverage permits multiple hits and favors large boxes.",
+  "results": {
+    "calculus/direct/0.20": {
+      "by_source_label": {
+        "calculus": {
+          "dino_images": 100,
+          "images": 100,
+          "tooth_images": 93
+        },
+        "caries": {
+          "dino_images": 100,
+          "images": 100,
+          "tooth_images": 39
+        },
+        "hypodontia": {
+          "dino_images": 100,
+          "images": 100,
+          "tooth_images": 18
+        },
+        "mouth_ulcer": {
+          "dino_images": 100,
+          "images": 100,
+          "tooth_images": 5
+        },
+        "normal": {
+          "dino_images": 100,
+          "images": 100,
+          "tooth_images": 6
+        },
+        "tooth_discoloration": {
+          "dino_images": 100,
+          "images": 100,
+          "tooth_images": 54
+        }
+      },
+      "dino_median_area_fraction": 0.6116256272715048,
+      "tooth_boxes": 1104,
+      "tooth_centers_covered_by_dino": 1104,
+      "tooth_median_area_fraction": 0.02377060381326376
+    },
+    "calculus/direct/0.30": {
+      "by_source_label": {
+        "calculus": {
+          "dino_images": 100,
+          "images": 100,
+          "tooth_images": 93
+        },
+        "caries": {
+          "dino_images": 100,
+          "images": 100,
+          "tooth_images": 39
+        },
+        "hypodontia": {
+          "dino_images": 100,
+          "images": 100,
+          "tooth_images": 18
+        },
+        "mouth_ulcer": {
+          "dino_images": 100,
+          "images": 100,
+          "tooth_images": 5
+        },
+        "normal": {
+          "dino_images": 100,
+          "images": 100,
+          "tooth_images": 6
+        },
+        "tooth_discoloration": {
+          "dino_images": 98,
+          "images": 100,
+          "tooth_images": 54
+        }
+      },
+      "dino_median_area_fraction": 0.8750542824118629,
+      "tooth_boxes": 1104,
+      "tooth_centers_covered_by_dino": 1103,
+      "tooth_median_area_fraction": 0.02377060381326376
+    },
+    "calculus/direct/0.40": {
+      "by_source_label": {
+        "calculus": {
+          "dino_images": 98,
+          "images": 100,
+          "tooth_images": 93
+        },
+        "caries": {
+          "dino_images": 86,
+          "images": 100,
+          "tooth_images": 39
+        },
+        "hypodontia": {
+          "dino_images": 92,
+          "images": 100,
+          "tooth_images": 18
+        },
+        "mouth_ulcer": {
+          "dino_images": 92,
+          "images": 100,
+          "tooth_images": 5
+        },
+        "normal": {
+          "dino_images": 71,
+          "images": 100,
+          "tooth_images": 6
+        },
+        "tooth_discoloration": {
+          "dino_images": 85,
+          "images": 100,
+          "tooth_images": 54
+        }
+      },
+      "dino_median_area_fraction": 0.9264958657462437,
+      "tooth_boxes": 1104,
+      "tooth_centers_covered_by_dino": 1028,
+      "tooth_median_area_fraction": 0.02377060381326376
+    },
+    "calculus/visual/0.20": {
+      "by_source_label": {
+        "calculus": {
+          "dino_images": 100,
+          "images": 100,
+          "tooth_images": 93
+        },
+        "caries": {
+          "dino_images": 100,
+          "images": 100,
+          "tooth_images": 39
+        },
+        "hypodontia": {
+          "dino_images": 100,
+          "images": 100,
+          "tooth_images": 18
+        },
+        "mouth_ulcer": {
+          "dino_images": 100,
+          "images": 100,
+          "tooth_images": 5
+        },
+        "normal": {
+          "dino_images": 100,
+          "images": 100,
+          "tooth_images": 6
+        },
+        "tooth_discoloration": {
+          "dino_images": 100,
+          "images": 100,
+          "tooth_images": 54
+        }
+      },
+      "dino_median_area_fraction": 0.036352712552090556,
+      "tooth_boxes": 1104,
+      "tooth_centers_covered_by_dino": 1097,
+      "tooth_median_area_fraction": 0.02377060381326376
+    },
+    "calculus/visual/0.30": {
+      "by_source_label": {
+        "calculus": {
+          "dino_images": 93,
+          "images": 100,
+          "tooth_images": 93
+        },
+        "caries": {
+          "dino_images": 97,
+          "images": 100,
+          "tooth_images": 39
+        },
+        "hypodontia": {
+          "dino_images": 92,
+          "images": 100,
+          "tooth_images": 18
+        },
+        "mouth_ulcer": {
+          "dino_images": 91,
+          "images": 100,
+          "tooth_images": 5
+        },
+        "normal": {
+          "dino_images": 85,
+          "images": 100,
+          "tooth_images": 6
+        },
+        "tooth_discoloration": {
+          "dino_images": 93,
+          "images": 100,
+          "tooth_images": 54
+        }
+      },
+      "dino_median_area_fraction": 0.16889015514517955,
+      "tooth_boxes": 1104,
+      "tooth_centers_covered_by_dino": 1004,
+      "tooth_median_area_fraction": 0.02377060381326376
+    },
+    "calculus/visual/0.40": {
+      "by_source_label": {
+        "calculus": {
+          "dino_images": 34,
+          "images": 100,
+          "tooth_images": 93
+        },
+        "caries": {
+          "dino_images": 53,
+          "images": 100,
+          "tooth_images": 39
+        },
+        "hypodontia": {
+          "dino_images": 26,
+          "images": 100,
+          "tooth_images": 18
+        },
+        "mouth_ulcer": {
+          "dino_images": 40,
+          "images": 100,
+          "tooth_images": 5
+        },
+        "normal": {
+          "dino_images": 32,
+          "images": 100,
+          "tooth_images": 6
+        },
+        "tooth_discoloration": {
+          "dino_images": 34,
+          "images": 100,
+          "tooth_images": 54
+        }
+      },
+      "dino_median_area_fraction": 0.25763770112304873,
+      "tooth_boxes": 1104,
+      "tooth_centers_covered_by_dino": 410,
+      "tooth_median_area_fraction": 0.02377060381326376
+    },
+    "caries/direct/0.20": {
+      "by_source_label": {
+        "calculus": {
+          "dino_images": 100,
+          "images": 100,
+          "tooth_images": 17
+        },
+        "caries": {
+          "dino_images": 100,
+          "images": 100,
+          "tooth_images": 87
+        },
+        "hypodontia": {
+          "dino_images": 100,
+          "images": 100,
+          "tooth_images": 10
+        },
+        "mouth_ulcer": {
+          "dino_images": 100,
+          "images": 100,
+          "tooth_images": 7
+        },
+        "normal": {
+          "dino_images": 100,
+          "images": 100,
+          "tooth_images": 10
+        },
+        "tooth_discoloration": {
+          "dino_images": 100,
+          "images": 100,
+          "tooth_images": 17
+        }
+      },
+      "dino_median_area_fraction": 0.9529490326899207,
+      "tooth_boxes": 358,
+      "tooth_centers_covered_by_dino": 358,
+      "tooth_median_area_fraction": 0.0183480998775509
+    },
+    "caries/direct/0.30": {
+      "by_source_label": {
+        "calculus": {
+          "dino_images": 100,
+          "images": 100,
+          "tooth_images": 17
+        },
+        "caries": {
+          "dino_images": 100,
+          "images": 100,
+          "tooth_images": 87
+        },
+        "hypodontia": {
+          "dino_images": 100,
+          "images": 100,
+          "tooth_images": 10
+        },
+        "mouth_ulcer": {
+          "dino_images": 100,
+          "images": 100,
+          "tooth_images": 7
+        },
+        "normal": {
+          "dino_images": 100,
+          "images": 100,
+          "tooth_images": 10
+        },
+        "tooth_discoloration": {
+          "dino_images": 100,
+          "images": 100,
+          "tooth_images": 17
+        }
+      },
+      "dino_median_area_fraction": 0.9814139331222673,
+      "tooth_boxes": 358,
+      "tooth_centers_covered_by_dino": 358,
+      "tooth_median_area_fraction": 0.0183480998775509
+    },
+    "caries/direct/0.40": {
+      "by_source_label": {
+        "calculus": {
+          "dino_images": 99,
+          "images": 100,
+          "tooth_images": 17
+        },
+        "caries": {
+          "dino_images": 92,
+          "images": 100,
+          "tooth_images": 87
+        },
+        "hypodontia": {
+          "dino_images": 98,
+          "images": 100,
+          "tooth_images": 10
+        },
+        "mouth_ulcer": {
+          "dino_images": 96,
+          "images": 100,
+          "tooth_images": 7
+        },
+        "normal": {
+          "dino_images": 80,
+          "images": 100,
+          "tooth_images": 10
+        },
+        "tooth_discoloration": {
+          "dino_images": 95,
+          "images": 100,
+          "tooth_images": 17
+        }
+      },
+      "dino_median_area_fraction": 0.9841796346318354,
+      "tooth_boxes": 358,
+      "tooth_centers_covered_by_dino": 327,
+      "tooth_median_area_fraction": 0.0183480998775509
+    },
+    "caries/visual/0.20": {
+      "by_source_label": {
+        "calculus": {
+          "dino_images": 100,
+          "images": 100,
+          "tooth_images": 17
+        },
+        "caries": {
+          "dino_images": 100,
+          "images": 100,
+          "tooth_images": 87
+        },
+        "hypodontia": {
+          "dino_images": 100,
+          "images": 100,
+          "tooth_images": 10
+        },
+        "mouth_ulcer": {
+          "dino_images": 100,
+          "images": 100,
+          "tooth_images": 7
+        },
+        "normal": {
+          "dino_images": 100,
+          "images": 100,
+          "tooth_images": 10
+        },
+        "tooth_discoloration": {
+          "dino_images": 100,
+          "images": 100,
+          "tooth_images": 17
+        }
+      },
+      "dino_median_area_fraction": 0.01601220523156391,
+      "tooth_boxes": 358,
+      "tooth_centers_covered_by_dino": 357,
+      "tooth_median_area_fraction": 0.0183480998775509
+    },
+    "caries/visual/0.30": {
+      "by_source_label": {
+        "calculus": {
+          "dino_images": 93,
+          "images": 100,
+          "tooth_images": 17
+        },
+        "caries": {
+          "dino_images": 96,
+          "images": 100,
+          "tooth_images": 87
+        },
+        "hypodontia": {
+          "dino_images": 97,
+          "images": 100,
+          "tooth_images": 10
+        },
+        "mouth_ulcer": {
+          "dino_images": 92,
+          "images": 100,
+          "tooth_images": 7
+        },
+        "normal": {
+          "dino_images": 89,
+          "images": 100,
+          "tooth_images": 10
+        },
+        "tooth_discoloration": {
+          "dino_images": 97,
+          "images": 100,
+          "tooth_images": 17
+        }
+      },
+      "dino_median_area_fraction": 0.22143680761779352,
+      "tooth_boxes": 358,
+      "tooth_centers_covered_by_dino": 302,
+      "tooth_median_area_fraction": 0.0183480998775509
+    },
+    "caries/visual/0.40": {
+      "by_source_label": {
+        "calculus": {
+          "dino_images": 38,
+          "images": 100,
+          "tooth_images": 17
+        },
+        "caries": {
+          "dino_images": 51,
+          "images": 100,
+          "tooth_images": 87
+        },
+        "hypodontia": {
+          "dino_images": 48,
+          "images": 100,
+          "tooth_images": 10
+        },
+        "mouth_ulcer": {
+          "dino_images": 48,
+          "images": 100,
+          "tooth_images": 7
+        },
+        "normal": {
+          "dino_images": 37,
+          "images": 100,
+          "tooth_images": 10
+        },
+        "tooth_discoloration": {
+          "dino_images": 49,
+          "images": 100,
+          "tooth_images": 17
+        }
+      },
+      "dino_median_area_fraction": 0.41826866991041545,
+      "tooth_boxes": 358,
+      "tooth_centers_covered_by_dino": 141,
+      "tooth_median_area_fraction": 0.0183480998775509
+    },
+    "mouth_ulcer/direct/0.20": {
+      "by_source_label": {
+        "calculus": {
+          "dino_images": 100,
+          "images": 100,
+          "tooth_images": 0
+        },
+        "caries": {
+          "dino_images": 100,
+          "images": 100,
+          "tooth_images": 2
+        },
+        "hypodontia": {
+          "dino_images": 100,
+          "images": 100,
+          "tooth_images": 1
+        },
+        "mouth_ulcer": {
+          "dino_images": 100,
+          "images": 100,
+          "tooth_images": 83
+        },
+        "normal": {
+          "dino_images": 100,
+          "images": 100,
+          "tooth_images": 0
+        },
+        "tooth_discoloration": {
+          "dino_images": 100,
+          "images": 100,
+          "tooth_images": 4
+        }
+      },
+      "dino_median_area_fraction": 0.3618803660778873,
+      "tooth_boxes": 130,
+      "tooth_centers_covered_by_dino": 130,
+      "tooth_median_area_fraction": 0.00931322391260675
+    },
+    "mouth_ulcer/direct/0.30": {
+      "by_source_label": {
+        "calculus": {
+          "dino_images": 100,
+          "images": 100,
+          "tooth_images": 0
+        },
+        "caries": {
+          "dino_images": 100,
+          "images": 100,
+          "tooth_images": 2
+        },
+        "hypodontia": {
+          "dino_images": 100,
+          "images": 100,
+          "tooth_images": 1
+        },
+        "mouth_ulcer": {
+          "dino_images": 100,
+          "images": 100,
+          "tooth_images": 83
+        },
+        "normal": {
+          "dino_images": 100,
+          "images": 100,
+          "tooth_images": 0
+        },
+        "tooth_discoloration": {
+          "dino_images": 98,
+          "images": 100,
+          "tooth_images": 4
+        }
+      },
+      "dino_median_area_fraction": 0.8139375889419617,
+      "tooth_boxes": 130,
+      "tooth_centers_covered_by_dino": 130,
+      "tooth_median_area_fraction": 0.00931322391260675
+    },
+    "mouth_ulcer/direct/0.40": {
+      "by_source_label": {
+        "calculus": {
+          "dino_images": 83,
+          "images": 100,
+          "tooth_images": 0
+        },
+        "caries": {
+          "dino_images": 69,
+          "images": 100,
+          "tooth_images": 2
+        },
+        "hypodontia": {
+          "dino_images": 85,
+          "images": 100,
+          "tooth_images": 1
+        },
+        "mouth_ulcer": {
+          "dino_images": 80,
+          "images": 100,
+          "tooth_images": 83
+        },
+        "normal": {
+          "dino_images": 57,
+          "images": 100,
+          "tooth_images": 0
+        },
+        "tooth_discoloration": {
+          "dino_images": 71,
+          "images": 100,
+          "tooth_images": 4
+        }
+      },
+      "dino_median_area_fraction": 0.9218296743622368,
+      "tooth_boxes": 130,
+      "tooth_centers_covered_by_dino": 107,
+      "tooth_median_area_fraction": 0.00931322391260675
+    },
+    "mouth_ulcer/visual/0.20": {
+      "by_source_label": {
+        "calculus": {
+          "dino_images": 100,
+          "images": 100,
+          "tooth_images": 0
+        },
+        "caries": {
+          "dino_images": 100,
+          "images": 100,
+          "tooth_images": 2
+        },
+        "hypodontia": {
+          "dino_images": 100,
+          "images": 100,
+          "tooth_images": 1
+        },
+        "mouth_ulcer": {
+          "dino_images": 100,
+          "images": 100,
+          "tooth_images": 83
+        },
+        "normal": {
+          "dino_images": 100,
+          "images": 100,
+          "tooth_images": 0
+        },
+        "tooth_discoloration": {
+          "dino_images": 100,
+          "images": 100,
+          "tooth_images": 4
+        }
+      },
+      "dino_median_area_fraction": 0.04896320190808774,
+      "tooth_boxes": 130,
+      "tooth_centers_covered_by_dino": 128,
+      "tooth_median_area_fraction": 0.00931322391260675
+    },
+    "mouth_ulcer/visual/0.30": {
+      "by_source_label": {
+        "calculus": {
+          "dino_images": 79,
+          "images": 100,
+          "tooth_images": 0
+        },
+        "caries": {
+          "dino_images": 81,
+          "images": 100,
+          "tooth_images": 2
+        },
+        "hypodontia": {
+          "dino_images": 95,
+          "images": 100,
+          "tooth_images": 1
+        },
+        "mouth_ulcer": {
+          "dino_images": 88,
+          "images": 100,
+          "tooth_images": 83
+        },
+        "normal": {
+          "dino_images": 90,
+          "images": 100,
+          "tooth_images": 0
+        },
+        "tooth_discoloration": {
+          "dino_images": 74,
+          "images": 100,
+          "tooth_images": 4
+        }
+      },
+      "dino_median_area_fraction": 0.7359363438161164,
+      "tooth_boxes": 130,
+      "tooth_centers_covered_by_dino": 111,
+      "tooth_median_area_fraction": 0.00931322391260675
+    },
+    "mouth_ulcer/visual/0.40": {
+      "by_source_label": {
+        "calculus": {
+          "dino_images": 23,
+          "images": 100,
+          "tooth_images": 0
+        },
+        "caries": {
+          "dino_images": 40,
+          "images": 100,
+          "tooth_images": 2
+        },
+        "hypodontia": {
+          "dino_images": 49,
+          "images": 100,
+          "tooth_images": 1
+        },
+        "mouth_ulcer": {
+          "dino_images": 50,
+          "images": 100,
+          "tooth_images": 83
+        },
+        "normal": {
+          "dino_images": 27,
+          "images": 100,
+          "tooth_images": 0
+        },
+        "tooth_discoloration": {
+          "dino_images": 27,
+          "images": 100,
+          "tooth_images": 4
+        }
+      },
+      "dino_median_area_fraction": 0.8911249938976559,
+      "tooth_boxes": 130,
+      "tooth_centers_covered_by_dino": 75,
+      "tooth_median_area_fraction": 0.00931322391260675
+    },
+    "tooth_discoloration/direct/0.20": {
+      "by_source_label": {
+        "calculus": {
+          "dino_images": 100,
+          "images": 100,
+          "tooth_images": 8
+        },
+        "caries": {
+          "dino_images": 100,
+          "images": 100,
+          "tooth_images": 9
+        },
+        "hypodontia": {
+          "dino_images": 100,
+          "images": 100,
+          "tooth_images": 2
+        },
+        "mouth_ulcer": {
+          "dino_images": 100,
+          "images": 100,
+          "tooth_images": 2
+        },
+        "normal": {
+          "dino_images": 100,
+          "images": 100,
+          "tooth_images": 0
+        },
+        "tooth_discoloration": {
+          "dino_images": 100,
+          "images": 100,
+          "tooth_images": 37
+        }
+      },
+      "dino_median_area_fraction": 0.5505674793992249,
+      "tooth_boxes": 167,
+      "tooth_centers_covered_by_dino": 167,
+      "tooth_median_area_fraction": 0.030435324062935365
+    },
+    "tooth_discoloration/direct/0.30": {
+      "by_source_label": {
+        "calculus": {
+          "dino_images": 100,
+          "images": 100,
+          "tooth_images": 8
+        },
+        "caries": {
+          "dino_images": 100,
+          "images": 100,
+          "tooth_images": 9
+        },
+        "hypodontia": {
+          "dino_images": 100,
+          "images": 100,
+          "tooth_images": 2
+        },
+        "mouth_ulcer": {
+          "dino_images": 100,
+          "images": 100,
+          "tooth_images": 2
+        },
+        "normal": {
+          "dino_images": 100,
+          "images": 100,
+          "tooth_images": 0
+        },
+        "tooth_discoloration": {
+          "dino_images": 99,
+          "images": 100,
+          "tooth_images": 37
+        }
+      },
+      "dino_median_area_fraction": 0.7735221160297502,
+      "tooth_boxes": 167,
+      "tooth_centers_covered_by_dino": 167,
+      "tooth_median_area_fraction": 0.030435324062935365
+    },
+    "tooth_discoloration/direct/0.40": {
+      "by_source_label": {
+        "calculus": {
+          "dino_images": 87,
+          "images": 100,
+          "tooth_images": 8
+        },
+        "caries": {
+          "dino_images": 78,
+          "images": 100,
+          "tooth_images": 9
+        },
+        "hypodontia": {
+          "dino_images": 85,
+          "images": 100,
+          "tooth_images": 2
+        },
+        "mouth_ulcer": {
+          "dino_images": 82,
+          "images": 100,
+          "tooth_images": 2
+        },
+        "normal": {
+          "dino_images": 65,
+          "images": 100,
+          "tooth_images": 0
+        },
+        "tooth_discoloration": {
+          "dino_images": 78,
+          "images": 100,
+          "tooth_images": 37
+        }
+      },
+      "dino_median_area_fraction": 0.8747349390128912,
+      "tooth_boxes": 167,
+      "tooth_centers_covered_by_dino": 139,
+      "tooth_median_area_fraction": 0.030435324062935365
+    },
+    "tooth_discoloration/visual/0.20": {
+      "by_source_label": {
+        "calculus": {
+          "dino_images": 100,
+          "images": 100,
+          "tooth_images": 8
+        },
+        "caries": {
+          "dino_images": 100,
+          "images": 100,
+          "tooth_images": 9
+        },
+        "hypodontia": {
+          "dino_images": 100,
+          "images": 100,
+          "tooth_images": 2
+        },
+        "mouth_ulcer": {
+          "dino_images": 100,
+          "images": 100,
+          "tooth_images": 2
+        },
+        "normal": {
+          "dino_images": 100,
+          "images": 100,
+          "tooth_images": 0
+        },
+        "tooth_discoloration": {
+          "dino_images": 100,
+          "images": 100,
+          "tooth_images": 37
+        }
+      },
+      "dino_median_area_fraction": 0.03858208255252048,
+      "tooth_boxes": 167,
+      "tooth_centers_covered_by_dino": 164,
+      "tooth_median_area_fraction": 0.030435324062935365
+    },
+    "tooth_discoloration/visual/0.30": {
+      "by_source_label": {
+        "calculus": {
+          "dino_images": 94,
+          "images": 100,
+          "tooth_images": 8
+        },
+        "caries": {
+          "dino_images": 92,
+          "images": 100,
+          "tooth_images": 9
+        },
+        "hypodontia": {
+          "dino_images": 90,
+          "images": 100,
+          "tooth_images": 2
+        },
+        "mouth_ulcer": {
+          "dino_images": 95,
+          "images": 100,
+          "tooth_images": 2
+        },
+        "normal": {
+          "dino_images": 85,
+          "images": 100,
+          "tooth_images": 0
+        },
+        "tooth_discoloration": {
+          "dino_images": 92,
+          "images": 100,
+          "tooth_images": 37
+        }
+      },
+      "dino_median_area_fraction": 0.19964373047828465,
+      "tooth_boxes": 167,
+      "tooth_centers_covered_by_dino": 131,
+      "tooth_median_area_fraction": 0.030435324062935365
+    },
+    "tooth_discoloration/visual/0.40": {
+      "by_source_label": {
+        "calculus": {
+          "dino_images": 19,
+          "images": 100,
+          "tooth_images": 8
+        },
+        "caries": {
+          "dino_images": 50,
+          "images": 100,
+          "tooth_images": 9
+        },
+        "hypodontia": {
+          "dino_images": 22,
+          "images": 100,
+          "tooth_images": 2
+        },
+        "mouth_ulcer": {
+          "dino_images": 41,
+          "images": 100,
+          "tooth_images": 2
+        },
+        "normal": {
+          "dino_images": 29,
+          "images": 100,
+          "tooth_images": 0
+        },
+        "tooth_discoloration": {
+          "dino_images": 35,
+          "images": 100,
+          "tooth_images": 37
+        }
+      },
+      "dino_median_area_fraction": 0.31903252380593616,
+      "tooth_boxes": 167,
+      "tooth_centers_covered_by_dino": 61,
+      "tooth_median_area_fraction": 0.030435324062935365
+    }
+  }
+}
