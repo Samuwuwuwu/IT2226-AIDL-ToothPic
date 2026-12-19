@@ -37,19 +37,51 @@ The event envelope contains `run_id`, `type`, `timestamp` and `payload`. The run
 
 The database records which report revision a run used. After replacing or removing an attachment, old report-specific turns stay visible but are excluded from the model's history. Reports retain recognized lines and their page provenance. Raw PDFs, filenames and unselected PDF text are discarded. The sample parser handles a limited findings format and visit-timing text. OCR, arbitrary report layouts and clinical diagnosis are outside this release.
 
-## Local annotation workflow
+## Local ML workflow
 
 The ML CLI reads folders or ZIPs into a manifest with source, split and
 image-level label. A local teacher produces pixel-space proposals. The shared
 pipeline maps phrases through the configured vocabulary and records model
 revision, prompts and settings. The output includes canonical JSON, COCO and
-optional review previews. Human review can mark an image complete before
-YOLO export. Original images and source splits remain unchanged.
+optional review previews. The [school teacher pipeline](SCHOOL_TEACHER_PIPELINE.md)
+also runs Qwen media screening and ToothVLM detection independently. Its
+automated policy uses class thresholds, geometry and consistency checks to
+select supplementary pseudo-labels. Raw predictions and rejected candidates
+remain available. Original images and source splits remain unchanged.
 
 Grounding DINO and Florence-2 load lazily from optional dependencies in the
 ML environment. Neither adapter is exposed by the API. The existing
-classification experiments remain in the notebooks. See `ml/README.md` for
-installation, pilot observations and review instructions.
+six-class classification experiments remain in the notebooks as a baseline.
+See the [ML guide](../ml/README.md) for installation, pilot observations and
+review instructions.
+
+## Planned multi-condition analysis
+
+The [dataset register](DATASETS.md) describes source priorities and annotation
+formats. The planned flow has the following boundaries.
+
+1. Build a unified annotation registry from source annotations. Preserve
+   original labels, geometry, provenance, coverage and patient-safe splits.
+   Deduplicate across sources before evaluation.
+2. Train and evaluate a pathology detector on verified source boxes or masks.
+   HI BOGI supplies caries supervision. Lesi_Intraoral is a candidate for
+   caries, calculus and oral lesion targets after its annotations are audited.
+3. Develop tooth-instance localization and numbering with IOP-Compass masks.
+   Assess hypodontia separately using tooth presence, view and developmental
+   context where available. Missing detections alone cannot establish absence.
+   Use condition-specific classifiers where labels and evaluation support them.
+4. Keep school pseudo-labels separate as optional secondary supervision.
+   Measure their effect against source-annotated holdouts. Preserve the
+   original six-class CNN and its split protocol as a baseline.
+5. In a future inference service, translate model outputs into structured
+   findings with a class, geometry or tooth ID when available, model version,
+   score and limitations. Extend the typed context and register a screening
+   tool to expose supported findings for education and report interpretation.
+
+The registry, specialized trained models and app photo-inference integration
+remain planned. The API should load compatible checkpoints with documented
+preprocessing and mappings. Training stays in `ml/` and outside HTTP requests.
+Keep ML GPU dependencies separate from the FastAPI environment.
 
 ## Knowledge input
 

@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="440" viewBox="0 0 760 440">
+<rect width="760" height="440" fill="white"/>
+<g font-family="Arial,sans-serif" fill="#18212b">
+<text x="20" y="28" font-size="20" font-weight="bold">Spatially annotated positive images</text>
+<text x="20" y="50" font-size="13">Unique byte hashes across source splits, before patient and near-copy grouping</text>
+<text x="20" y="94" font-size="15">Caries</text>
+<rect x="200" y="75" width="425.0" height="26" rx="3" fill="#4169a1"/>
+<text x="635.0" y="94" font-size="15">3,724</text>
+<text x="20" y="137" font-size="15">Calculus</text>
+<rect x="200" y="118" width="40.9" height="26" rx="3" fill="#4169a1"/>
+<text x="250.9" y="137" font-size="15">358</text>
+<text x="20" y="180" font-size="15">Mouth ulcer</text>
+<rect x="200" y="161" width="95.0" height="26" rx="3" fill="#4169a1"/>
+<text x="305.0" y="180" font-size="15">832</text>
+<text x="20" y="223" font-size="15">Tooth discoloration</text>
+<rect x="200" y="204" width="19.3" height="26" rx="3" fill="#4169a1"/>
+<text x="229.3" y="223" font-size="15">169</text>
+<text x="20" y="266" font-size="15">Hypodontia</text>
+<rect x="200" y="247" width="0.0" height="26" rx="3" fill="#4169a1"/>
+<text x="210.0" y="266" font-size="15">0</text>
+<text x="20" y="309" font-size="15">Normal</text>
+<rect x="200" y="290" width="0.0" height="26" rx="3" fill="#4169a1"/>
+<text x="210.0" y="309" font-size="15">0</text>
+<text x="20" y="352" font-size="15">Gingivitis (additional)</text>
+<rect x="200" y="333" width="122.2" height="26" rx="3" fill="#168779"/>
+<text x="332.2" y="352" font-size="15">1,071</text>
+<text x="20" y="395" font-size="15">Plaque (optional)</text>
+<rect x="200" y="376" width="81.8" height="26" rx="3" fill="#168779"/>
+<text x="291.8" y="395" font-size="15">717</text>
+</g></svg>

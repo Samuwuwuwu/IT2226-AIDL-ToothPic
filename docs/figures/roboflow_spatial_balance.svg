@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="780" height="505" viewBox="0 0 780 505" role="img" aria-labelledby="title desc">
+  <title id="title">Spatial annotation coverage before and after Roboflow additions</title>
+  <desc id="desc">Illustrative positive image counts. Caries 3724 to 3985, calculus 358 to 657, gingivitis 1071 to 1230, ulcer 832 to 924, discoloration 169 to 176. Hypodontia and normal have no dedicated spatial labels in the audited sources.</desc>
+  <rect width="780" height="505" fill="#fff"/>
+  <g font-family="Arial, sans-serif" fill="#18212b">
+    <text x="22" y="29" font-size="20" font-weight="bold">Spatial annotation coverage</text>
+    <text x="22" y="50" font-size="13">Illustrative counts across sources, with estimated train-only additions</text>
+    <rect x="22" y="64" width="13" height="13" fill="#4169a1"/>
+    <text x="41" y="75" font-size="13">Previous audit</text>
+    <rect x="160" y="64" width="13" height="13" fill="#168779"/>
+    <text x="179" y="75" font-size="13">Estimated after additions</text>
+    <g font-size="14">
+      <text x="22" y="111">Caries</text>
+      <rect x="180" y="91" width="391" height="14" fill="#4169a1"/>
+      <text x="578" y="103">3,724</text>
+      <rect x="180" y="109" width="418" height="14" fill="#168779"/>
+      <text x="605" y="121">3,985</text>
+      <text x="22" y="165">Calculus</text>
+      <rect x="180" y="145" width="38" height="14" fill="#4169a1"/>
+      <text x="225" y="157">358</text>
+      <rect x="180" y="163" width="69" height="14" fill="#168779"/>
+      <text x="256" y="175">657</text>
+      <text x="22" y="219">Gingivitis</text>
+      <rect x="180" y="199" width="112" height="14" fill="#4169a1"/>
+      <text x="299" y="211">1,071</text>
+      <rect x="180" y="217" width="129" height="14" fill="#168779"/>
+      <text x="316" y="229">1,230</text>
+      <text x="22" y="273">Mouth ulcer</text>
+      <rect x="180" y="253" width="87" height="14" fill="#4169a1"/>
+      <text x="274" y="265">832</text>
+      <rect x="180" y="271" width="97" height="14" fill="#168779"/>
+      <text x="284" y="283">924</text>
+      <text x="22" y="327">Discoloration</text>
+      <rect x="180" y="307" width="18" height="14" fill="#4169a1"/>
+      <text x="205" y="319">169</text>
+      <rect x="180" y="325" width="18" height="14" fill="#168779"/>
+      <text x="205" y="337">176</text>
+      <text x="22" y="381">Hypodontia</text>
+      <text x="180" y="381">0 dedicated spatial labels</text>
+      <text x="22" y="409">Normal</text>
+      <text x="180" y="409">0 dedicated spatial labels</text>
+    </g>
+    <text x="22" y="459" font-size="12">Counts mix prior unique hashes and candidate lineages. Patient independence is unverified.</text>
+    <text x="22" y="478" font-size="12">These estimates do not define a merged training split.</text>
+  </g>
+</svg>

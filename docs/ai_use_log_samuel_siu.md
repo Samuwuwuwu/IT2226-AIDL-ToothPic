@@ -21,6 +21,17 @@ Format follows IT2226 Guidebook Annex B and `docs/AI_USE_LOG_TEMPLATE.md`. Entri
 | 2026-12-18 | Codex | Test whether selecting the known discoloration class before global ranking improves ToothVLM localization. | Tested, with exploratory candidates only | On the 20 fixed images, all 44 boxes at 0.4 matched the normal class-filtered output. Pooling tooth-related boxes yielded 99 candidates on 18 images, including irrelevant regions. Their scores came from the source classes. Reviewed contact sheets and kept these as candidates for human review. |
 | 2026-12-18 | Codex | Compare DINO and ToothVLM oral crops on the caries and discoloration school samples, then check caries against HI Bogi boxes. | Tested, with limitations | Reviewed crop sheets and source overlays. DINO did not increase discoloration folder agreement, and ToothVLM proposal crops reduced it. HI Bogi center recall rose from 32.40% to 33.80% with DINO tooth crops at 0.4, while AP50 changed from 11.44% to 11.39%. These pilot results need independent verification. |
 
+### Dataset and annotation work
+
+The following entries were recorded on 2026-12-19 as a summary of recent work.
+
+| Date | Tool | What I asked for | Accepted / changed / rejected | Why - verification and findings |
+| --- | --- | --- | --- | --- |
+| 2026-12-19 | Codex | Build the resumable school ToothVLM and Qwen screening pipeline with automated pseudo-label checks. | Accepted as an experimental pipeline | Checked saved run summaries and confidence samples. The screening rules can reject plausible boxes, and accepted proposals still lack independent clinical verification. |
+| 2026-12-19 | Codex | Test label-guided DINO for discoloration and investigate missing-tooth localization. | Changed the interpretation | Compared source overlays and teacher outputs. Folder agreement and visible gaps do not establish diagnostic accuracy. |
+| 2026-12-19 | Codex | Find annotated dental datasets and compare Lesi, Kaggle and other sources for class imbalance. | Accepted with provenance checks | Checked class mappings, polygons, boxes and duplicate samples. Several sources overlap, and some supplied splits contain related images. |
+| 2026-12-19 | Codex | Consolidate the downloaded labels with school pseudo-labels, clean duplicate exports and chart the class balance. | Changed and verified | The registry grouped 35,365 entries into 21,386 candidate image families. Downloaded labels take priority, and missing tooth is recorded as a hypodontia proxy. Verified the replacement files before removing the four recent exports. Patient independence remains unverified. |
+
 ## Scope and outstanding checks
 
 - **Individual notebook in repository:** `ml/notebooks/04_Samuel Siu_ResNet.ipynb`.

@@ -13,14 +13,20 @@ highlights and tests local Qwen oral-region screening on a stratified sample.
 The [anatomy crop experiment](../docs/TOOTHVLM_ANATOMY_EXPERIMENT.md) compares
 cropped ToothVLM predictions with full-image predictions and HI Bogi references.
 
-The existing six-class classification notebooks remain in `ml/notebooks/`. A
-classifier assigns an image-level label. A detector proposes a class and a
-bounding box for each visible region. One image can contain several findings.
+The existing six-class classification notebooks remain in `ml/notebooks/` as
+a baseline. The target direction is multi-condition analysis. A detector can
+propose several findings and locations in one image. Hypodontia needs separate
+structural assessment. Normal and zero predictions do not establish a negative
+example.
 
-The intended workflow is teacher proposals, human review, then a future YOLO
-student trained on curated boxes. The current milestone provides annotation
-tools only. Hypodontia needs a separate missing-tooth assessment. Normal and
-zero predictions do not establish a negative example.
+The [dataset register](../docs/DATASETS.md) prioritizes source annotations from
+HI BOGI and Lesi_Intraoral for pathology, followed by IOP-Compass for tooth
+instances. The planned unified registry will retain provenance, coverage and
+patient-safe splits. The school teacher pipeline produces supplementary
+pseudo-label candidates using automated quality checks. Acceptance does not
+establish ground truth. Evaluate any detection student on independent source
+annotations and account for missing pseudo-labels. The
+[architecture](../docs/ARCHITECTURE.md) describes the planned inference handoff.
 
 ## Local setup
 
@@ -92,7 +98,7 @@ Add `--record-raw` to save the original teacher phrases and clipped boxes before
 class filtering. Raw outputs are for local review and may contain unmapped or
 invalid predictions.
 
-## Review and export
+## Optional review and export
 
 Review boxes against the source images. In a separate copy of the annotation
 JSON, set each finding's status to `accepted`, `rejected` or `corrected`.
@@ -106,8 +112,10 @@ ml\.venv\Scripts\python.exe scripts\export_annotations.py --input data\annotatio
 ml\.venv\Scripts\python.exe scripts\export_annotations.py --input data\annotations\reviewed.json --format coco --output data\annotations\reviewed_coco.json
 ~~~
 
-YOLO export copies only completed reviews by default. The class order follows
-`labels.yaml`. A dataset YAML is written only when both train and validation
+This optional review path applies to the annotation CLI. The full school
+pipeline has its own automated pseudo-label policy and requires no human
+review. YOLO export copies only completed reviews by default. The class order
+follows `labels.yaml`. A dataset YAML is written only when both train and validation
 splits exist. `--include-proposed` explicitly permits proposal export for
 inspection. Exported images are lossless PNG copies of the stored raster, with
 orientation metadata removed to match the teacher's coordinates. Review all
@@ -163,5 +171,5 @@ validate-local.bat
 ~~~
 
 The ordinary ML tests use synthetic images and mocked teachers. They do not
-download weights. No YOLO training, segmentation or tooth numbering is
-implemented in this milestone.
+download weights. The repository does not yet implement training for a
+pathology detection student, tooth-instance segmentation or tooth numbering.

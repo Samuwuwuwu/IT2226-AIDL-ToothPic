@@ -21,6 +21,13 @@ Help people move from a dental concern to an informed care decision. The intende
 
 The goal is to help users understand and access care while keeping clinical decisions with dental professionals. See the [current capabilities and limitations](docs/PRODUCT_STATUS.md) for what the prototype supports today.
 
+The intended detection workflow supports multiple visible conditions and their
+locations in one photo. Specialized models may provide pathology findings,
+tooth locations and structural assessments when the evidence supports them.
+Structured findings would carry their source and uncertainty into report
+interpretation and educational conversations. Photo screening remains planned.
+The [dataset register](docs/DATASETS.md) describes the supervision priorities.
+
 The [target user experience](docs/PRODUCT_EXPERIENCE.md) specifies the proposed screens, actions, timeline, and journeys.
 
 ## Main UX Principle
