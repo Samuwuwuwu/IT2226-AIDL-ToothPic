@@ -1,0 +1,135 @@
+"""Train a source-only YOLO baseline or a source-scope masked comparison."""
+
+import argparse
+import hashlib
+import json
+import platform
+import subprocess
+import time
+from pathlib import Path
+
+import yaml
+
+from aidl_ml.detection import CLASSES
+
+
+def digest(path):
+    with Path(path).open("rb") as stream:
+        return hashlib.file_digest(stream, "sha256").hexdigest()
+
+
+def subset_yaml(dataset, train_count, val_count, seed):
+    """Create deterministic lists referencing the existing exported images."""
+    root = dataset.resolve().parent
+    config = yaml.safe_load(dataset.read_text(encoding="utf8"))
+    for key, folder, count in (("train", "train", train_count), ("val", "valid", val_count)):
+        files = sorted((root / "images" / folder).iterdir(),
+                       key=lambda p: hashlib.sha256(f"{seed}:{p.name}".encode()).digest())
+        if not 0 < count <= len(files):
+            raise ValueError(f"Invalid {key} subset size {count}")
+        listing = root / f"subset_{seed}_{train_count}_{val_count}_{key}.txt"
+        listing.write_text("\n".join(p.as_posix() for p in files[:count]) + "\n", encoding="utf8")
+        config[key] = listing.as_posix()
+    config.pop("test", None)
+    target = root / f"subset_{seed}_{train_count}_{val_count}.yaml"
+    target.write_text(yaml.safe_dump(config, sort_keys=False), encoding="utf8")
+    return target
+
+
+def validate_training_yaml(dataset, allow_pseudo=False):
+    config = yaml.safe_load(dataset.read_text(encoding="utf8"))
+    if list(config["names"]) != list(CLASSES):
+        raise ValueError("Dataset class order does not match the model interface")
+    root = Path(config["path"]).resolve()
+    export = json.loads((root / "export.json").read_text(encoding="utf8"))
+    if export["include_pseudo"] and not allow_pseudo:
+        raise ValueError("Pseudo-label export requires --allow-pseudo")
+    source_root = root
+    if export["include_pseudo"]:
+        source_root = Path(export["source_export"]).resolve()
+        if digest(source_root / "export.json") != export["source_export_sha256"]:
+            raise ValueError("Source export changed")
+    provenance = json.loads((root / "provenance.json").read_text(encoding="utf8"))
+    for key, split in (("train", "train"), ("val", "valid")):
+        location = (root / config[key]).resolve()
+        files = list(location.iterdir()) if location.is_dir() else [
+            Path(line).resolve() for line in location.read_text(encoding="utf8").splitlines() if line]
+        if not files:
+            raise ValueError(f"Empty {key} split")
+        for file in files:
+            allowed = {source_root / "images" / split}
+            if export["include_pseudo"] and split == "train":
+                allowed.add(root / "images/train")
+            if file.parent not in allowed or provenance[file.stem]["split"] != split:
+                raise ValueError(f"{key} contains an image outside its assigned split")
+    return root
+
+
+def main():
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--data", type=Path, default=Path("data/detection/v3_source/dataset.yaml"))
+    parser.add_argument("--model", default="yolo11s.pt")
+    parser.add_argument("--mode", choices=("standard", "partial"), default="standard")
+    parser.add_argument("--epochs", type=int, default=50)
+    parser.add_argument("--batch", type=int, default=8)
+    parser.add_argument("--imgsz", type=int, default=640)
+    parser.add_argument("--device", default="0")
+    parser.add_argument("--seed", type=int, default=42)
+    parser.add_argument("--patience", type=int, default=15)
+    parser.add_argument("--save-period", type=int, default=10)
+    parser.add_argument("--project", type=Path, default=Path("ml/runs/detection"))
+    parser.add_argument("--name", required=True)
+    parser.add_argument("--sample-train", type=int)
+    parser.add_argument("--sample-val", type=int)
+    parser.add_argument("--resume", type=Path, help="Resume from a trusted last.pt")
+    parser.add_argument("--allow-pseudo", action="store_true", help="Explicit training-only pseudo experiment")
+    args = parser.parse_args()
+    if bool(args.sample_train) != bool(args.sample_val):
+        parser.error("Provide both subset sizes")
+
+    import torch
+    import ultralytics
+    from ultralytics import YOLO
+
+    dataset = subset_yaml(args.data, args.sample_train, args.sample_val, args.seed) if args.sample_train else args.data
+    validate_training_yaml(dataset, args.allow_pseudo)
+    if not args.resume and (args.project / args.name).exists():
+        raise FileExistsError("Choose a new experiment name")
+    if args.resume:
+        previous = json.loads((args.resume.parent.parent / "experiment.json").read_text(encoding="utf8"))
+        if previous["arguments"]["mode"] != args.mode or previous["dataset_sha256"] != digest(dataset):
+            raise ValueError("Resume mode or dataset differs from the original run")
+    model = YOLO(str(args.resume or args.model))
+    kwargs = dict(data=str(dataset.resolve()), epochs=args.epochs, batch=args.batch,
+                  imgsz=args.imgsz, device=args.device, seed=args.seed, patience=args.patience,
+                  project=str(args.project.resolve()), name=args.name, workers=0,
+                  save_period=args.save_period, mosaic=0.0, mixup=0.0, copy_paste=0.0,
+                  close_mosaic=0, plots=False, deterministic=True)
+    if args.mode == "partial":
+        from aidl_ml.detection.partial import ScopeTrainer
+        kwargs["trainer"] = ScopeTrainer
+    if args.resume:
+        kwargs["resume"] = True
+    started = time.monotonic()
+    try:
+        model.train(**kwargs)
+    finally:
+        # Ultralytics creates the run directory before training starts.
+        run = Path(getattr(getattr(model, "trainer", None), "save_dir", args.project / args.name))
+        run.mkdir(parents=True, exist_ok=True)
+        checkpoint = Path(getattr(model, "ckpt_path", "") or args.resume or args.model)
+        git = subprocess.run(["git", "rev-parse", "HEAD"], capture_output=True, text=True).stdout.strip()
+        metadata = {"arguments": {k: str(v) if isinstance(v, Path) else v for k, v in vars(args).items()},
+                    "dataset_sha256": digest(dataset), "export_sha256": digest(args.data.parent / "export.json"),
+                    "initial_checkpoint_sha256": digest(checkpoint) if checkpoint.is_file() else None,
+                    "elapsed_seconds": round(time.monotonic() - started, 3), "git": git,
+                    "torch": torch.__version__, "ultralytics": ultralytics.__version__,
+                    "hardware": torch.cuda.get_device_name(0) if torch.cuda.is_available() else platform.processor(),
+                    "cuda": torch.version.cuda}
+        temporary = run / "experiment.json.tmp"
+        temporary.write_text(json.dumps(metadata, indent=2), encoding="utf8")
+        temporary.replace(run / "experiment.json")
+
+
+if __name__ == "__main__":
+    main()

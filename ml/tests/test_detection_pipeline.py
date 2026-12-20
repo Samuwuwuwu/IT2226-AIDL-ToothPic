@@ -1,0 +1,55 @@
+import json
+from pathlib import Path
+
+import pytest
+import yaml
+
+from aidl_ml.detection import CLASSES
+from aidl_ml.detection.data import SOURCE_SCOPES, yolo_line
+from aidl_ml.detection.train import subset_yaml, validate_training_yaml
+
+
+def test_yolo_geometry_and_stable_class_order():
+    assert yolo_line("hypodontia", [0.1, 0.2, 0.5, 0.8]) == (
+        "2 0.30000000 0.50000000 0.40000000 0.60000000")
+    for box in ([0, 0, 0, 1], [-1, 0, 1, 1], [0, 0, 2, 1]):
+        with pytest.raises(ValueError):
+            yolo_line("caries", box)
+    assert all(set(scope) <= set(CLASSES) for scope in SOURCE_SCOPES.values())
+
+
+def test_subsets_cannot_cross_splits(tmp_path: Path):
+    provenance = {}
+    for split in ("train", "valid", "test"):
+        folder = tmp_path / "images" / split
+        folder.mkdir(parents=True)
+        file = folder / f"img_{split}.jpg"
+        file.touch()
+        provenance[file.stem] = {"split": split}
+    (tmp_path / "provenance.json").write_text(json.dumps(provenance))
+    (tmp_path / "export.json").write_text(json.dumps({"include_pseudo": False}))
+    dataset = tmp_path / "dataset.yaml"
+    dataset.write_text(yaml.safe_dump({"path": str(tmp_path), "train": "images/train",
+        "val": "images/valid", "test": "images/test", "names": list(CLASSES)}))
+    subset = subset_yaml(dataset, 1, 1, 42)
+    assert validate_training_yaml(subset) == tmp_path
+    config = yaml.safe_load(subset.read_text())
+    config["train"] = str(tmp_path / "images/test")
+    subset.write_text(yaml.safe_dump(config))
+    with pytest.raises(ValueError, match="outside"):
+        validate_training_yaml(subset)
+
+
+def test_partial_loss_masks_unknown_negatives():
+    torch = pytest.importorskip("torch")
+    pytest.importorskip("ultralytics")
+    from aidl_ml.detection.partial import MaskedBCE
+
+    loss = MaskedBCE()
+    loss.coverage = torch.tensor([[1., 0., 0.]])
+    scores = torch.zeros((1, 2, 3), requires_grad=True)
+    targets = torch.tensor([[[0., 0., 1.], [0., 0., 0.]]])
+    loss(scores, targets).sum().backward()
+    assert scores.grad[0, 0, 0] > 0
+    assert scores.grad[0, 0, 1] == 0
+    assert scores.grad[0, 0, 2] < 0

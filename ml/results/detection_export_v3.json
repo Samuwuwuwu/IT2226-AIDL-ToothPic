@@ -1,0 +1,191 @@
+{
+  "split": "dental_family_v3",
+  "seed": 42,
+  "split_run_sha256": "fa2d5abca815eb4175c46d9c7ec8fc8e4d23456dcc74c252fb5cf19b779668cf",
+  "classes": [
+    "caries",
+    "calculus",
+    "hypodontia",
+    "mouth_ulcer",
+    "tooth_discoloration",
+    "gingivitis",
+    "plaque"
+  ],
+  "splits": {
+    "train": {
+      "images": 9981,
+      "class_images": {
+        "hypodontia": 1496,
+        "caries": 3735,
+        "plaque": 543,
+        "calculus": 1087,
+        "mouth_ulcer": 1921,
+        "tooth_discoloration": 1575,
+        "gingivitis": 1364
+      },
+      "boxes": {
+        "hypodontia": 1996,
+        "caries": 10513,
+        "plaque": 1050,
+        "calculus": 3781,
+        "mouth_ulcer": 4458,
+        "tooth_discoloration": 6904,
+        "gingivitis": 3449
+      }
+    },
+    "valid": {
+      "images": 1248,
+      "class_images": {
+        "calculus": 136,
+        "gingivitis": 171,
+        "caries": 463,
+        "mouth_ulcer": 237,
+        "tooth_discoloration": 197,
+        "hypodontia": 184,
+        "plaque": 68
+      },
+      "boxes": {
+        "calculus": 519,
+        "gingivitis": 450,
+        "caries": 1307,
+        "mouth_ulcer": 574,
+        "tooth_discoloration": 916,
+        "hypodontia": 249,
+        "plaque": 121
+      }
+    },
+    "test": {
+      "images": 1248,
+      "class_images": {
+        "mouth_ulcer": 238,
+        "calculus": 136,
+        "tooth_discoloration": 197,
+        "caries": 469,
+        "hypodontia": 188,
+        "gingivitis": 170,
+        "plaque": 68
+      },
+      "boxes": {
+        "mouth_ulcer": 542,
+        "calculus": 485,
+        "tooth_discoloration": 850,
+        "caries": 1295,
+        "hypodontia": 265,
+        "gingivitis": 462,
+        "plaque": 132
+      }
+    }
+  },
+  "cross_split_family_ids": 0,
+  "source_boxes": {
+    "oral_diseases_2": {
+      "hypodontia": 1456,
+      "calculus": 1386,
+      "mouth_ulcer": 2920,
+      "tooth_discoloration": 4019,
+      "caries": 2299,
+      "gingivitis": 945
+    },
+    "hibogi": {
+      "caries": 6572
+    },
+    "ods": {
+      "caries": 768,
+      "plaque": 1303,
+      "calculus": 476
+    },
+    "lesi": {
+      "caries": 1489,
+      "calculus": 2501,
+      "gingivitis": 996,
+      "mouth_ulcer": 181
+    },
+    "autooral": {
+      "mouth_ulcer": 1807
+    },
+    "dental_dataset": {
+      "hypodontia": 938,
+      "tooth_discoloration": 3824
+    },
+    "focused_discoloration": {
+      "tooth_discoloration": 466
+    },
+    "gingivitisseg": {
+      "gingivitis": 2167
+    },
+    "kaggle": {
+      "gingivitis": 253,
+      "mouth_ulcer": 315,
+      "caries": 1987,
+      "tooth_discoloration": 296
+    },
+    "oraltrid": {
+      "mouth_ulcer": 351
+    },
+    "hypodontia": {
+      "hypodontia": 116
+    },
+    "focused_calculus": {
+      "calculus": 422
+    },
+    "discoloration": {
+      "tooth_discoloration": 65
+    }
+  },
+  "assumed_source_scopes": {
+    "hibogi": [
+      "caries"
+    ],
+    "kaggle": [
+      "caries",
+      "mouth_ulcer",
+      "tooth_discoloration",
+      "gingivitis"
+    ],
+    "lesi": [
+      "caries",
+      "calculus",
+      "mouth_ulcer",
+      "gingivitis"
+    ],
+    "ods": [
+      "caries",
+      "calculus",
+      "plaque"
+    ],
+    "autooral": [
+      "mouth_ulcer"
+    ],
+    "oraltrid": [
+      "mouth_ulcer"
+    ],
+    "gingivitisseg": [
+      "gingivitis"
+    ],
+    "oral_diseases_2": [
+      "caries",
+      "calculus",
+      "hypodontia",
+      "mouth_ulcer",
+      "tooth_discoloration",
+      "gingivitis"
+    ],
+    "dental_dataset": [
+      "hypodontia",
+      "tooth_discoloration"
+    ],
+    "hypodontia": [
+      "hypodontia"
+    ],
+    "discoloration": [
+      "tooth_discoloration"
+    ],
+    "focused_calculus": [
+      "calculus"
+    ],
+    "focused_discoloration": [
+      "tooth_discoloration"
+    ]
+  },
+  "limitations": "Photo families do not establish patient separation. Source scopes do not prove exhaustive annotation."
+}

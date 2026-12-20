@@ -1,0 +1,92 @@
+"""Evaluate a trusted checkpoint on validation or an explicitly final test."""
+
+import argparse
+import json
+import time
+from pathlib import Path
+
+import yaml
+
+from aidl_ml.detection import CLASSES
+from aidl_ml.detection.data import SOURCE_SCOPES
+from aidl_ml.detection.train import digest
+
+
+def summarize(metrics):
+    box = metrics.box
+    rows = {}
+    for pos, index in enumerate(box.ap_class_index):
+        rows[CLASSES[int(index)]] = {
+            "precision": float(box.p[pos]), "recall": float(box.r[pos]),
+            "ap50": float(box.ap50[pos]), "ap50_95": float(box.ap[pos])}
+    return {"precision": float(box.mp), "recall": float(box.mr),
+            "map50": float(box.map50), "map50_95": float(box.map), "classes": rows}
+
+
+def evaluate(checkpoint, dataset, split, output, device, imgsz, batch, by_source):
+    from ultralytics import YOLO
+
+    config = yaml.safe_load(dataset.read_text(encoding="utf8"))
+    root = Path(config["path"]).resolve()
+    provenance = json.loads((root / "provenance.json").read_text(encoding="utf8"))
+    if list(config["names"]) != list(CLASSES):
+        raise ValueError("Unexpected class order")
+    output.mkdir(parents=True, exist_ok=False)
+    model = YOLO(str(checkpoint))
+    if list(model.names.values()) != list(CLASSES):
+        raise ValueError("Unexpected checkpoint classes")
+    started = time.monotonic()
+
+    def validate(data, name, classes=None, plots=False):
+        return model.val(data=str(data.resolve()), split=split, device=device, imgsz=imgsz,
+                         batch=batch, workers=0, classes=classes, plots=plots,
+                         project=str(output.resolve()), name=name, exist_ok=True, verbose=False)
+
+    metrics = validate(dataset, "overall", plots=True)
+    report = {"split": split, "checkpoint_sha256": digest(checkpoint), "dataset_sha256": digest(dataset),
+              "overall": summarize(metrics), "sources": {},
+              "limitations": "Metrics use available boxes. Missing annotations can appear as false positives. Source subsets may share images."}
+    confusion = getattr(getattr(metrics, "confusion_matrix", None), "matrix", None)
+    if confusion is not None:
+        report["confusion_matrix"] = confusion.tolist()
+    if by_source:
+        folder = "valid" if split == "val" else "test"
+        images = sorted((root / "images" / folder).iterdir())
+        for source, scope in SOURCE_SCOPES.items():
+            selected = [p for p in images if source in provenance[p.stem]["sources"]]
+            if not selected:
+                continue
+            listing = output / (source + ".txt")
+            listing.write_text("\n".join(p.as_posix() for p in selected) + "\n", encoding="utf8")
+            scoped = dict(config)
+            scoped[split] = listing.resolve().as_posix()
+            scoped_yaml = output / (source + ".yaml")
+            scoped_yaml.write_text(yaml.safe_dump(scoped, sort_keys=False), encoding="utf8")
+            indexes = [CLASSES.index(c) for c in scope]
+            result = validate(scoped_yaml, source, classes=indexes)
+            report["sources"][source] = {"images": len(selected), "assumed_scope": scope,
+                                         "metrics": summarize(result)}
+    report["elapsed_seconds"] = round(time.monotonic() - started, 2)
+    (output / "metrics.json").write_text(json.dumps(report, indent=2), encoding="utf8")
+    return report
+
+
+def main():
+    p = argparse.ArgumentParser()
+    p.add_argument("--checkpoint", type=Path, required=True)
+    p.add_argument("--data", type=Path, default=Path("data/detection/v3_source/dataset.yaml"))
+    p.add_argument("--output", type=Path, required=True)
+    p.add_argument("--split", choices=("val", "test"), default="val")
+    p.add_argument("--confirm-final-test", action="store_true")
+    p.add_argument("--by-source", action="store_true")
+    p.add_argument("--device", default="0")
+    p.add_argument("--imgsz", type=int, default=640)
+    p.add_argument("--batch", type=int, default=16)
+    args = p.parse_args()
+    if args.split == "test" and not args.confirm_final_test:
+        p.error("Test evaluation requires --confirm-final-test after model selection")
+    evaluate(args.checkpoint, args.data, args.split, args.output, args.device, args.imgsz, args.batch, args.by_source)
+
+
+if __name__ == "__main__":
+    main()

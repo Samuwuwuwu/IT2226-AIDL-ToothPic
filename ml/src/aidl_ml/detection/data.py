@@ -2,6 +2,7 @@
 
 import argparse
 import hashlib
+import io
 import json
 import os
 import tempfile
@@ -9,6 +10,7 @@ from contextlib import ExitStack
 from pathlib import Path
 
 import yaml
+from PIL import Image
 
 from aidl_ml.datasets.manifest import ImageStore
 from aidl_ml.detection import CLASSES
@@ -37,7 +39,21 @@ def yolo_line(target, box):
     return f"{CLASSES.index(target)} {(x1+x2)/2:.8f} {(y1+y2)/2:.8f} {x2-x1:.8f} {y2-y1:.8f}"
 
 
-def export(split_dir, output, include_pseudo=False):
+def materialize_image(store, ref, expected_sha, destination):
+    with store.open(ref["member"]) as raw:
+        content = raw.read()
+    if hashlib.sha256(content).hexdigest() != expected_sha:
+        raise ValueError(f"Image hash mismatch: {destination.name}")
+    with Image.open(io.BytesIO(content)) as image:
+        extension = {"JPEG": ".jpg", "PNG": ".png", "WEBP": ".webp", "BMP": ".bmp"}.get(image.format)
+        # Preserve stored raster coordinates even for EXIF-rotated images.
+        if extension and image.getexif().get(274, 1) == 1:
+            destination.with_suffix(extension).write_bytes(content)
+        else:
+            image.convert("RGB").save(destination.with_suffix(".png"))
+
+
+def export(split_dir, output):
     run = json.loads((split_dir / "run.json").read_text(encoding="utf8"))
     if run["version"] != 3:
         raise ValueError("Use the frozen pooled v3 split")
@@ -51,10 +67,8 @@ def export(split_dir, output, include_pseudo=False):
     seen, provenance = set(), {}
     with ExitStack() as stack:
         stores = {}
-        for split in ("train", "valid", "test", "train_pseudo"):
-            if split == "train_pseudo" and not include_pseudo:
-                continue
-            dest = "train" if split == "train_pseudo" else split
+        for split in ("train", "valid", "test"):
+            dest = split
             images, labels = stage / "images" / dest, stage / "labels" / dest
             images.mkdir(parents=True, exist_ok=True)
             labels.mkdir(parents=True, exist_ok=True)
@@ -68,11 +82,7 @@ def export(split_dir, output, include_pseudo=False):
                     if ref["path"] not in stores:
                         stores[ref["path"]] = stack.enter_context(ImageStore(Path(ref["path"])))
                     store = stores[ref["path"]]
-                    with store.open(ref["member"]) as raw:
-                        if hashlib.file_digest(raw, "sha256").hexdigest() != row["sha256"]:
-                            raise ValueError(f"Image hash mismatch: {ident}")
-                    with store.image(ref["member"]) as image:
-                        image.save(images / (ident + ".png"))
+                    materialize_image(store, ref, row["sha256"], images / ident)
                     anns = row["annotations"]
                     if not anns:
                         raise ValueError("Empty positive record")
@@ -90,7 +100,7 @@ def export(split_dir, output, include_pseudo=False):
     (stage / "dataset.yaml").write_text(yaml.safe_dump(config, sort_keys=False), encoding="utf8")
     (stage / "provenance.json").write_text(json.dumps(provenance), encoding="utf8")
     (stage / "export.json").write_text(json.dumps({"split_run_sha256": sha(split_dir / "run.json"),
-        "classes": CLASSES, "include_pseudo": include_pseudo, "images": len(seen),
+        "classes": CLASSES, "include_pseudo": False, "images": len(seen),
         "coverage_note": "Source scopes are assumptions; unlabelled findings remain unknown."}, indent=2), encoding="utf8")
     os.replace(stage, output)
 
@@ -99,9 +109,8 @@ def main():
     p = argparse.ArgumentParser()
     p.add_argument("--split-dir", type=Path, default=Path("data/splits/dental_family_v3"))
     p.add_argument("--output", type=Path, required=True)
-    p.add_argument("--include-pseudo", action="store_true")
     args = p.parse_args()
-    export(args.split_dir, args.output, args.include_pseudo)
+    export(args.split_dir, args.output)
 
 
 if __name__ == "__main__":
