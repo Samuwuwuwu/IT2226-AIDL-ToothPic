@@ -6,7 +6,7 @@ import html
 import json
 from pathlib import Path
 
-from PIL import Image, ImageDraw
+from PIL import Image, ImageDraw, ImageOps
 
 from aidl_ml.detection import CLASSES
 from aidl_ml.detection.train import digest
@@ -71,6 +71,16 @@ def create(checkpoint, root, output, limit, device, seed):
         records.append({"id": path.stem, "unmatched_reference": len(truth) - len(matched_t),
                         "unmatched_prediction": len(predictions) - len(matched_p)})
     records.sort(key=lambda r: -(r["unmatched_reference"] + r["unmatched_prediction"]))
+    for offset in range(0, len(records), 12):
+        sheet = Image.new("RGB", (4 * 280, 3 * 230), "#202020")
+        draw = ImageDraw.Draw(sheet)
+        for index, record in enumerate(records[offset:offset + 12]):
+            x, y = (index % 4) * 280, (index // 4) * 230
+            with Image.open(output / (record["id"] + ".jpg")) as image:
+                thumb = ImageOps.contain(image, (276, 208))
+                sheet.paste(thumb, (x + (280 - thumb.width) // 2, y))
+            draw.text((x + 4, y + 209), f'{offset + index + 1}  ref {record["unmatched_reference"]}  pred {record["unmatched_prediction"]}', fill="white")
+        sheet.save(output / f"sheet_{offset // 12 + 1:02d}.jpg", quality=88)
     cards = "".join(f'<figure><img loading="lazy" src="{html.escape(r["id"])}.jpg">'
                     f'<figcaption>{html.escape(r["id"][:16])} | unmatched reference {r["unmatched_reference"]}'
                     f' | unmatched prediction {r["unmatched_prediction"]}</figcaption></figure>' for r in records)

@@ -92,7 +92,8 @@ Use a new run name for each experiment. Defaults include seed 42, early
 stopping patience 15 and checkpoint interval 10. Set `--device cpu` for CPU.
 The run directory contains `args.yaml`, `results.csv`, checkpoints and
 `experiment.json` with hardware, hashes and elapsed time. Resume an interrupted
-run with `--resume <run>\weights\last.pt` and the original mode and dataset.
+run with `--resume <run>\weights\last.pt` and the original mode, dataset,
+epochs, batch, resolution, seed, patience and save interval.
 Ultralytics resumes from the saved training state. A finished checkpoint may
 have its optimizer stripped.
 

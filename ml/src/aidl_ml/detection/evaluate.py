@@ -52,9 +52,11 @@ def evaluate(checkpoint, dataset, split, output, device, imgsz, batch, by_source
     if confusion is not None:
         report["confusion_matrix"] = confusion.tolist()
     if by_source:
-        folder = "valid" if split == "val" else "test"
-        images = sorted((root / "images" / folder).iterdir())
-        for source, scope in SOURCE_SCOPES.items():
+        location = root / config[split]
+        images = sorted(location.iterdir()) if location.is_dir() else [
+            Path(line) for line in location.read_text(encoding="utf8").splitlines() if line]
+        sources = SOURCE_SCOPES if by_source is True else {s: SOURCE_SCOPES[s] for s in by_source}
+        for source, scope in sources.items():
             selected = [p for p in images if source in provenance[p.stem]["sources"]]
             if not selected:
                 continue
@@ -81,13 +83,16 @@ def main():
     p.add_argument("--split", choices=("val", "test"), default="val")
     p.add_argument("--confirm-final-test", action="store_true")
     p.add_argument("--by-source", action="store_true")
+    p.add_argument("--source", action="append", choices=sorted(SOURCE_SCOPES),
+                   help="Evaluate only these source subsets")
     p.add_argument("--device", default="0")
     p.add_argument("--imgsz", type=int, default=640)
     p.add_argument("--batch", type=int, default=16)
     args = p.parse_args()
     if args.split == "test" and not args.confirm_final_test:
         p.error("Test evaluation requires --confirm-final-test after model selection")
-    evaluate(args.checkpoint, args.data, args.split, args.output, args.device, args.imgsz, args.batch, args.by_source)
+    evaluate(args.checkpoint, args.data, args.split, args.output, args.device, args.imgsz,
+             args.batch, args.source or args.by_source)
 
 
 if __name__ == "__main__":

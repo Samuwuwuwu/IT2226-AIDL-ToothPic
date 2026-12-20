@@ -72,6 +72,18 @@ def validate_training_yaml(dataset, allow_pseudo=False):
     return root
 
 
+def validate_resume(checkpoint, dataset, args):
+    previous = json.loads((checkpoint.parent.parent / "experiment.json").read_text(encoding="utf8"))
+    if previous["dataset_sha256"] != digest(dataset):
+        raise ValueError("Resume dataset differs from the original run")
+    for key in ("mode", "epochs", "batch", "imgsz", "seed", "patience", "save_period", "allow_pseudo"):
+        if previous["arguments"].get(key, False) != getattr(args, key):
+            raise ValueError(f"Resume setting differs: {key}")
+    provenance_hash = previous.get("provenance_sha256")
+    if provenance_hash and provenance_hash != digest(Path(args.data).parent / "provenance.json"):
+        raise ValueError("Resume provenance differs from the original run")
+
+
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--data", type=Path, default=Path("data/detection/v3_source/dataset.yaml"))
@@ -103,9 +115,7 @@ def main():
     if not args.resume and (args.project / args.name).exists():
         raise FileExistsError("Choose a new experiment name")
     if args.resume:
-        previous = json.loads((args.resume.parent.parent / "experiment.json").read_text(encoding="utf8"))
-        if previous["arguments"]["mode"] != args.mode or previous["dataset_sha256"] != digest(dataset):
-            raise ValueError("Resume mode or dataset differs from the original run")
+        validate_resume(args.resume, dataset, args)
     model = YOLO(str(args.resume or args.model))
     kwargs = dict(data=str(dataset.resolve()), epochs=args.epochs, batch=args.batch,
                   imgsz=args.imgsz, device=args.device, seed=args.seed, patience=args.patience,

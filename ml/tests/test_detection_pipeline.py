@@ -1,12 +1,14 @@
 import json
 from pathlib import Path
+from types import SimpleNamespace
 
 import pytest
 import yaml
 
 from aidl_ml.detection import CLASSES
+from aidl_ml.detection.audit import audit
 from aidl_ml.detection.data import SOURCE_SCOPES, yolo_line
-from aidl_ml.detection.train import subset_yaml, validate_training_yaml
+from aidl_ml.detection.train import digest, subset_yaml, validate_resume, validate_training_yaml
 
 
 def test_yolo_geometry_and_stable_class_order():
@@ -53,3 +55,27 @@ def test_partial_loss_masks_unknown_negatives():
     assert scores.grad[0, 0, 0] > 0
     assert scores.grad[0, 0, 1] == 0
     assert scores.grad[0, 0, 2] < 0
+
+
+def test_resume_rejects_changed_configuration(tmp_path):
+    dataset = tmp_path / "dataset.yaml"
+    dataset.write_text("data", encoding="utf8")
+    weights = tmp_path / "weights"
+    weights.mkdir()
+    args = SimpleNamespace(mode="partial", epochs=15, batch=16, imgsz=640, seed=42,
+                           patience=15, save_period=10, allow_pseudo=False, data=dataset)
+    settings = {k: v for k, v in vars(args).items() if k != "data"}
+    (tmp_path / "experiment.json").write_text(json.dumps({
+        "dataset_sha256": digest(dataset), "arguments": settings}), encoding="utf8")
+    validate_resume(weights / "last.pt", dataset, args)
+    args.batch = 8
+    with pytest.raises(ValueError, match="batch"):
+        validate_resume(weights / "last.pt", dataset, args)
+
+
+def test_audit_rejects_changed_registry(tmp_path):
+    registry = tmp_path / "registry.jsonl"
+    registry.write_text("changed", encoding="utf8")
+    (tmp_path / "run.json").write_text(json.dumps({"registry_sha256": "0" * 64}), encoding="utf8")
+    with pytest.raises(ValueError, match="registry"):
+        audit(tmp_path, tmp_path, registry)
