@@ -48,8 +48,8 @@ school pseudo-labels remain separate secondary supervision.
 2. Count positive images and instances per class and split. Compare exact
    hashes and visual matches against school, HI BOGI, Kaggle and the other
    audited sources. Group related images before making any training split.
-3. Inspect a sample of overlays for class meaning and location. A missing-tooth
-   box can mark a visible gap; a photograph alone cannot establish congenital
-   absence. Keep structural labels separate until the definition is clear.
+3. Inspect a sample of overlays for class meaning and location. Missing tooth
+   and hypodontia now share the canonical detection class. Preserve the
+   original labels in the [registry](DENTAL_REGISTRY.md).
 4. Report net new unique positives and held-out coverage per class. Keep
    incomplete annotations unknown and keep source test groups out of training.

@@ -11,15 +11,17 @@ calculus and discoloration exports, derived boxes and overlap estimates.
 The [detection export audit](ROBOFLOW_DETECTION_AUDIT.md) covers Oral Diseases 2,
 focused hypodontia and discoloration, and the broad Dental Dataset.
 The [consolidated registry](DENTAL_REGISTRY.md) now holds their selected
-annotations and image references after duplicate cleanup.
+annotations and image references after duplicate cleanup. The
+[balance audit](DENTAL_REGISTRY_ANALYSIS.md) records current counts and split risks.
 
 ## Supervision priorities
 
 The planned target is multi-condition analysis. Use source-annotated datasets
 as primary supervision after checking their definitions, coverage and splits.
 The school archive and teacher outputs remain supplementary. The external
-sources below are candidates for the unified registry. Their listing here
-does not imply integration or training. The local Kaggle audit is noted below.
+sources below are candidates for training. Selected annotations are indexed
+locally in the registry. The registry has not been used for model training.
+Historical source audit figures below describe their original audit stages.
 
 | Priority | Source | Target and annotation | Status |
 | --- | --- | --- | --- |
@@ -32,7 +34,7 @@ does not imply integration or training. The local Kaggle audit is noted below.
 | Candidate | [Oral Diseases 2, 14ThLab](https://universe.roboflow.com/14thlab/oral-diseases-2-2atky/dataset/1) | YOLO boxes for calculus, caries, gingivitis, hypodontia, tooth discoloration and ulcer | Downloaded and audited. Substantial duplicate and split overlap. Not integrated or trained. |
 | Candidate | [Hypodontia](https://universe.roboflow.com/hypodontia/hypodontia-wb6lf/dataset/1) | Hypodotia polygons | Downloaded and audited. Positive images match school candidates. Export terms say Private. |
 | Candidate | [Tooth discoloritation](https://universe.roboflow.com/skripsi-yolo11-sdj44/tooth-discoloritation-i8nq2/dataset/1) | Discoloration boxes and polygons | Downloaded and audited. Derived boxes available. |
-| Candidate | [Dental Dataset](https://universe.roboflow.com/dental-dataset-6wcff/dental-dataset-wq8vm/dataset/1) | Boxes and polygons for discoloration, missing tooth and other findings | Downloaded and audited. Combined stain/calculus and caries/decay labels remain source-specific. |
+| Candidate | [Dental Dataset](https://universe.roboflow.com/dental-dataset-6wcff/dental-dataset-wq8vm/dataset/1) | Boxes and polygons for discoloration, missing tooth and other findings | Missing tooth maps to hypodontia. Combined stain/calculus and caries/decay labels remain source-specific. |
 
 The pinned HI BOGI mirror used in the existing benchmark contains 3,221
 images with D0-D6 boxes. Preserve the original grades. The existing binary
@@ -88,11 +90,10 @@ has the same name and listed image count as 14ThLab's project. One public
 [example](https://universe.roboflow.com/gilang-yxktz/oral-diseases-2/images/00ljSiEcEKtLMubXjK50)
 matched a school image. The relationship between the projects remains unverified.
 
-The audit finds substantial cross-split and school overlap. A missing-tooth
-box can locate a visible gap. Congenital absence requires clinical evidence.
-See the audit for provisional class additions and the distinction between
-source annotations and clinically verified findings. The exports have not
-been integrated into training.
+The audit finds substantial cross-split and school overlap. Missing tooth and
+hypodontia share the canonical detection class `hypodontia`. Source labels
+remain in the registry for provenance. The exports have not been integrated
+into training.
 
 ### Local Kaggle Oral Diseases v3 audit
 

@@ -31,6 +31,7 @@ EXPORTS = {
 }
 ALIASES = {"calculus": "calculus", "caries": "caries", "gingivitis": "gingivitis",
            "hypodontia": "hypodontia", "hypodotia": "hypodontia",
+           "missing tooth": "hypodontia", "missing teeth": "hypodontia",
            "tooth discoloration": "tooth_discoloration", "tooth discolation": "tooth_discoloration",
            "ulcer": "mouth_ulcer", "mouth ulcer": "mouth_ulcer"}
 

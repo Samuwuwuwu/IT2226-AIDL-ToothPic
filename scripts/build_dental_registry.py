@@ -51,7 +51,7 @@ TARGETS = ("calculus", "caries", "hypodontia", "mouth_ulcer",
            "leukoplakia", "lichen_planus", "plaque")
 ALIASES = {
     "calculus": "calculus", "caries": "caries", "hypodontia": "hypodontia",
-    "hypodotia": "hypodontia", "missing tooth": "hypodontia",
+    "hypodotia": "hypodontia", "missing tooth": "hypodontia", "missing teeth": "hypodontia",
     "ulcer": "mouth_ulcer", "mouth ulcer": "mouth_ulcer", "obu": "mouth_ulcer",
     "tooth discolation": "tooth_discoloration",
     "tooth discoloration": "tooth_discoloration",
@@ -69,7 +69,7 @@ def sha(raw):
 def canonical_class(name):
     text = " ".join(str(name).lower().replace("_", " ").replace("-", " ").split())
     target = ALIASES.get(text, "extra:" + text.replace(" ", "_"))
-    basis = "missing_tooth_proxy" if text == "missing tooth" else "source_mapping"
+    basis = "canonical_alias" if text in {"missing tooth", "missing teeth"} else "source_mapping"
     return target, basis
 
 
@@ -353,8 +353,7 @@ def select_annotations(evidence):
         for a in e["projected"]:
             by_class[a["target"]].append(a)
         for target, boxes in by_class.items():
-            proxy = all(a["mapping"] == "missing_tooth_proxy" for a in boxes)
-            rank = (int(proxy), PRIORITY[source], e["name"])
+            rank = (PRIORITY[source], e["name"])
             if target not in chosen or rank < chosen[target][0]:
                 chosen[target] = (rank, source, e["name"], boxes)
     return [{"source": source, "source_image": name, **a}
@@ -506,7 +505,7 @@ SOURCE_NAMES = {
     "school_pseudo": "School teacher (pseudo)", "school_label": "School folder label",
 }
 TARGET_NAMES = {
-    "calculus": "Calculus", "caries": "Caries", "hypodontia": "Hypodontia / missing tooth proxy",
+    "calculus": "Calculus", "caries": "Caries", "hypodontia": "Hypodontia / missing tooth",
     "mouth_ulcer": "Mouth ulcer", "tooth_discoloration": "Tooth discoloration",
     "gingivitis": "Gingivitis", "erythroplakia": "Erythroplakia",
     "leukoplakia": "Leukoplakia", "lichen_planus": "Lichen planus", "plaque": "Plaque",
@@ -557,7 +556,7 @@ def save_chart(path, counts):
         x, y = 24 + (i % 3) * 410, legend_top + 16 + (i // 3) * 32
         parts.append(f'<rect x="{x}" y="{y - 14}" width="18" height="18" rx="2" fill="{COLORS[source]}"/>')
         parts.append(f'<text x="{x + 26}" y="{y}" font-size="14">{escape(SOURCE_NAMES[source])}</text>')
-    parts.append(f'<text x="24" y="{height - 43}" font-size="13" fill="#475569">Hypodontia includes missing-tooth proxy labels. A visible gap cannot establish congenital absence.</text>')
+    parts.append(f'<text x="24" y="{height - 43}" font-size="13" fill="#475569">Hypodontia and missing tooth share one detection class. Original source labels remain in the registry.</text>')
     parts.append(f'<text x="24" y="{height - 22}" font-size="13" fill="#475569">Counts describe candidate supervision, not patient-safe splits or model accuracy. See the registry provenance document.</text>')
     parts.append("</g></svg>")
     path.parent.mkdir(parents=True, exist_ok=True)
@@ -612,8 +611,10 @@ def summarize(rows, output, publish_chart=True):
     counts = collections.defaultdict(collections.Counter)
     raw = collections.Counter()
     matches = collections.Counter()
-    proxies = 0
+    alias_families = 0
+    family_count = 0
     for row in rows:
+        family_count += 1
         for e in row["evidence"]:
             raw[e["source"]] += 1
             matches[e["match"]["method"]] += 1
@@ -623,13 +624,13 @@ def summarize(rows, output, publish_chart=True):
             if key not in seen:
                 counts[key[0]][key[1]] += 1
                 seen.add(key)
-        if any(a["target"] == "hypodontia" and a["mapping"] == "missing_tooth_proxy"
+        if any(a["target"] == "hypodontia" and a["mapping"] == "canonical_alias"
                for a in row["annotations"]):
-            proxies += 1
+            alias_families += 1
         if row["school_normal_label_only"]:
             counts["normal_label_only"]["school_label"] += 1
-    result = {"retained_image_families": len(rows), "source_images": dict(raw),
-              "match_methods": dict(matches), "selected_hypodontia_proxy_families": proxies,
+    result = {"retained_image_families": family_count, "source_images": dict(raw),
+              "match_methods": dict(matches), "selected_hypodontia_missing_tooth_alias_families": alias_families,
               "selected_by_target_and_source": {k: dict(v) for k, v in sorted(counts.items())},
               "selected_totals": {k: sum(v.values()) for k, v in sorted(counts.items())}}
     write_json(output / "summary.json", result)
@@ -793,6 +794,32 @@ def refresh_source_mappings(output):
     print("Refreshed OralTriD mappings")
 
 
+def refresh_canonical_aliases(output):
+    """Apply the shared hypodontia and missing-tooth class without rematching images."""
+    complete = json.loads((output / "complete.json").read_text(encoding="utf-8"))
+    if complete["limited"]:
+        raise ValueError("Refresh the full registry")
+
+    def updated_rows():
+        with (output / "manifest.jsonl").open(encoding="utf-8") as stream:
+            for row in map(json.loads, stream):
+                for evidence in row["evidence"]:
+                    for key in ("original", "projected"):
+                        for box in evidence[key]:
+                            if box["mapping"] == "missing_tooth_proxy":
+                                box["mapping"] = "canonical_alias"
+                row["annotations"] = select_annotations(row["evidence"])
+                yield row
+
+    temporary = output / "manifest.jsonl.tmp"
+    write_jsonl(temporary, updated_rows())
+    os.replace(temporary, output / "manifest.jsonl")
+    with (output / "manifest.jsonl").open(encoding="utf-8") as stream:
+        complete["summary"] = summarize(map(json.loads, stream), output)
+    write_json(output / "complete.json", complete)
+    print("Refreshed canonical hypodontia mappings and selection")
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--output", type=Path, default=DEFAULT_OUTPUT)
@@ -804,17 +831,22 @@ def main():
                         help="Update mask boxes to connected components in an existing registry")
     parser.add_argument("--refresh-mappings-only", action="store_true",
                         help="Refresh OralTriD source class mappings")
+    parser.add_argument("--refresh-canonical-aliases", action="store_true",
+                        help="Unify missing-tooth and hypodontia selection in an existing registry")
     args = parser.parse_args()
     if args.limit_per_source is not None and args.limit_per_source < 1:
         parser.error("--limit-per-source must be positive")
-    if args.clean_originals or args.refresh_mask_boxes or args.refresh_mappings_only:
+    if args.clean_originals or args.refresh_mask_boxes or args.refresh_mappings_only or args.refresh_canonical_aliases:
         if args.limit_per_source or args.exact_only or sum(
-                (args.clean_originals, args.refresh_mask_boxes, args.refresh_mappings_only)) > 1:
+                (args.clean_originals, args.refresh_mask_boxes, args.refresh_mappings_only,
+                 args.refresh_canonical_aliases)) > 1:
             parser.error("Cleanup cannot be combined with build options")
         if args.clean_originals:
             cleanup_originals(args.output)
         elif args.refresh_mappings_only:
             refresh_source_mappings(args.output)
+        elif args.refresh_canonical_aliases:
+            refresh_canonical_aliases(args.output)
         else:
             refresh_mask_boxes(args.output)
     else:

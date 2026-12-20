@@ -19,8 +19,9 @@ def evidence(source, name, *boxes):
 
 
 class DentalRegistryTests(unittest.TestCase):
-    def test_missing_tooth_is_marked_as_proxy(self):
-        self.assertEqual(canonical_class("missing tooth"), ("hypodontia", "missing_tooth_proxy"))
+    def test_missing_tooth_is_a_canonical_alias(self):
+        self.assertEqual(canonical_class("missing tooth"), ("hypodontia", "canonical_alias"))
+        self.assertEqual(canonical_class("missing teeth"), ("hypodontia", "canonical_alias"))
         self.assertEqual(canonical_class("hypodotia"), ("hypodontia", "source_mapping"))
         self.assertNotEqual(canonical_class("calculustooth stain")[0], "calculus")
 
@@ -32,12 +33,13 @@ class DentalRegistryTests(unittest.TestCase):
         self.assertEqual(result[0]["source"], "kaggle")
         self.assertEqual(result[0]["box"], b["box"])
 
-    def test_explicit_hypodontia_precedes_proxy(self):
-        proxy = annotation("missing tooth", (.1, .1, .2, .2), "source_yolo", "a")
+    def test_hypodontia_and_missing_tooth_use_source_priority(self):
+        alias = annotation("missing tooth", (.1, .1, .2, .2), "source_yolo", "a")
         direct = annotation("hypodontia", (.2, .2, .3, .3), "source_yolo", "b")
-        result = select_annotations([evidence("dental_dataset", "a", proxy),
+        result = select_annotations([evidence("dental_dataset", "a", alias),
                                      evidence("hypodontia", "b", direct)])
-        self.assertEqual(result[0]["source"], "hypodontia")
+        self.assertEqual(result[0]["source"], "dental_dataset")
+        self.assertEqual(result[0]["target"], "hypodontia")
 
     def test_projection_rejects_clipped_boxes(self):
         a = annotation("Caries", (.1, .1, .3, .3), "source_yolo", "labels")

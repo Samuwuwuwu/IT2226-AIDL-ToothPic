@@ -1,0 +1,124 @@
+{
+  "classes": {
+    "calculus": {
+      "accepted": {
+        "count": 9068,
+        "p10": 0.822712,
+        "p50": 0.944611,
+        "p90": 0.967959
+      },
+      "all": {
+        "count": 15404,
+        "p10": 0.249391,
+        "p50": 0.925437,
+        "p90": 0.965122
+      },
+      "rejected": {
+        "count": 6336,
+        "p10": 0.146563,
+        "p50": 0.536909,
+        "p90": 0.951615
+      }
+    },
+    "caries": {
+      "accepted": {
+        "count": 907,
+        "p10": 0.728466,
+        "p50": 0.916916,
+        "p90": 0.954621
+      },
+      "all": {
+        "count": 2056,
+        "p10": 0.168093,
+        "p50": 0.748254,
+        "p90": 0.949376
+      },
+      "rejected": {
+        "count": 1149,
+        "p10": 0.131697,
+        "p50": 0.388909,
+        "p90": 0.926556
+      }
+    },
+    "mouth_ulcer": {
+      "accepted": {
+        "count": 277,
+        "p10": 0.769277,
+        "p50": 0.902244,
+        "p90": 0.938423
+      },
+      "all": {
+        "count": 513,
+        "p10": 0.210619,
+        "p50": 0.864782,
+        "p90": 0.932567
+      },
+      "rejected": {
+        "count": 236,
+        "p10": 0.137414,
+        "p50": 0.445866,
+        "p90": 0.914575
+      }
+    },
+    "tooth_discoloration": {
+      "accepted": {
+        "count": 999,
+        "p10": 0.749869,
+        "p50": 0.914598,
+        "p90": 0.955619
+      },
+      "all": {
+        "count": 2954,
+        "p10": 0.168189,
+        "p50": 0.808466,
+        "p90": 0.948453
+      },
+      "rejected": {
+        "count": 1955,
+        "p10": 0.142811,
+        "p50": 0.524845,
+        "p90": 0.937925
+      }
+    }
+  },
+  "images": 4375,
+  "qwen_status": {
+    "limited": 1039,
+    "uncertain": 8,
+    "unusable": 31,
+    "usable": 3297
+  },
+  "rejected_at_or_above_0_8": {
+    "calculus": 2245,
+    "caries": 213,
+    "mouth_ulcer": 60,
+    "tooth_discoloration": 661
+  },
+  "rejection_reasons": {
+    "calculus": {
+      "below_class_threshold": 3748,
+      "consistency_failed": 182,
+      "duplicate": 51,
+      "invalid_geometry": 2,
+      "media_screen": 3473
+    },
+    "caries": {
+      "below_class_threshold": 825,
+      "consistency_failed": 80,
+      "duplicate": 6,
+      "media_screen": 517
+    },
+    "mouth_ulcer": {
+      "below_class_threshold": 150,
+      "consistency_failed": 6,
+      "duplicate": 4,
+      "media_screen": 118
+    },
+    "tooth_discoloration": {
+      "below_class_threshold": 1159,
+      "consistency_failed": 60,
+      "duplicate": 10,
+      "media_screen": 1179
+    }
+  }
+}

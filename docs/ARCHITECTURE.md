@@ -60,15 +60,16 @@ review instructions.
 The [dataset register](DATASETS.md) describes source priorities and annotation
 formats. The planned flow has the following boundaries.
 
-1. Build a unified annotation registry from source annotations. Preserve
-   original labels, geometry, provenance, coverage and patient-safe splits.
-   Deduplicate across sources before evaluation.
+1. The [local registry](DENTAL_REGISTRY.md) groups candidate image families
+   and preserves source labels, geometry and provenance. Establish coverage
+   and patient-safe splits before evaluation.
 2. Train and evaluate a pathology detector on verified source boxes or masks.
    HI BOGI supplies caries supervision. Lesi_Intraoral is a candidate for
    caries, calculus and oral lesion targets after its annotations are audited.
 3. Develop tooth-instance localization and numbering with IOP-Compass masks.
-   Assess hypodontia separately using tooth presence, view and developmental
-   context where available. Missing detections alone cannot establish absence.
+   Hypodontia and missing tooth share one canonical detection class. Tooth
+   presence, view and developmental context can support structural assessment
+   where available. Missing detections alone cannot establish absence.
    Use condition-specific classifiers where labels and evaluation support them.
 4. Keep school pseudo-labels separate as optional secondary supervision.
    Measure their effect against source-annotated holdouts. Preserve the
@@ -78,8 +79,8 @@ formats. The planned flow has the following boundaries.
    score and limitations. Extend the typed context and register a screening
    tool to expose supported findings for education and report interpretation.
 
-The registry, specialized trained models and app photo-inference integration
-remain planned. The API should load compatible checkpoints with documented
+Specialized trained models and app photo-inference integration remain planned.
+The API should load compatible checkpoints with documented
 preprocessing and mappings. Training stays in `ml/` and outside HTTP requests.
 Keep ML GPU dependencies separate from the FastAPI environment.
 

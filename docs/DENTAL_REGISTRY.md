@@ -22,7 +22,7 @@ verified patient identities. The table counts families once per finding.
 | --- | ---: | --- |
 | Calculus | 1,469 | Lesi Intraoral 537, Oral Diseases 2 396, ODS 362, school pseudo 110, focused calculus 64 |
 | Caries | 4,717 | HI BOGI 2,224, Kaggle 807, Oral Diseases 2 785, Lesi 429, ODS 422, school pseudo 50 |
-| Hypodontia | 1,868 | Oral Diseases 2 1,141, Dental Dataset missing-tooth proxy 644, Hypodontia export 83 |
+| Hypodontia / missing tooth | 1,868 | Oral Diseases 2 1,141, Dental Dataset 655, Hypodontia export 72 |
 | Mouth ulcer | 2,398 | Oral Diseases 2 1,461, Autooral 393, Kaggle 225, OralTriD 199, Lesi 118, school pseudo 2 |
 | Tooth discoloration | 2,002 | Dental Dataset 845, Oral Diseases 2 817, Kaggle 169, focused discoloration 113, school pseudo 33, Tooth Discoloritation 25 |
 | Gingivitis | 1,705 | GingivitisSeg 915, Oral Diseases 2 356, Lesi 347, Kaggle 87 |
@@ -35,9 +35,10 @@ verified patient identities. The table counts families once per finding.
 The chart combines source splits. It includes candidate annotations with
 usage restrictions. The original six-class school CNN remains separate.
 
-The hypodontia target includes the Dental Dataset's missing-tooth boxes under
-the requested proxy mapping. Each such box retains `missing_tooth_proxy` as
-its mapping basis. A visible gap does not establish the cause of absence.
+Hypodontia and missing tooth are one canonical detection class, `hypodontia`.
+The original label and annotation reference remain available as provenance.
+Missing-tooth labels have the same source priority as other labels from the
+same source. The visual class makes no claim about the cause of absence.
 Combined calculus/stain and caries/decay labels remain source-specific.
 Other source-only labels are retained in the registry and `balance.csv`.
 
@@ -79,7 +80,7 @@ available in the original archives or the preserved source label files.
 | Autooral | Aphthous ulcer masks mapped to mouth ulcer. Other labels remain separate. Academic-use restriction applies. |
 | OralTriD | Polygon bounds, with OBU mapped to mouth ulcer, OLK to leukoplakia and OLP to lichen planus. |
 | Oral Diseases 2 | YOLO boxes for five school findings and gingivitis. |
-| Dental Dataset | Mixed boxes and polygons. Missing tooth maps to the hypodontia proxy. Combined labels stay separate. |
+| Dental Dataset | Mixed boxes and polygons. Missing tooth maps to hypodontia. Combined labels stay separate. |
 | Hypodontia export | Polygon bounds. The public listing and export disagree on terms, so usage rights need confirmation. |
 | Tooth Discoloritation | Boxes and polygon bounds for discoloration. |
 | Focused calculus and discoloration | Polygon bounds from the earlier Roboflow exports. |
@@ -111,8 +112,8 @@ projected only when at least 95 percent of their bounding area remains in
 frame. Unverified or substantially clipped variants remain separate.
 
 For each finding, the registry selects one source's boxes per family.
-Kaggle is preferred, followed by the source order in the builder. Explicit
-hypodontia labels precede missing-tooth proxies. All source alternatives
+Kaggle is preferred, followed by the source order in the builder. Hypodontia
+and missing tooth use the same class and source priority rules. All source alternatives
 remain in the evidence. Downloaded labels supersede school pseudo-labels for
 the whole family when downloaded spatial labels exist.
 
@@ -120,6 +121,9 @@ Matching can miss crops and other transformed copies or link similar images.
 Patient independence is unverified. Source splits remain in the evidence and
 can cross a family. This registry is candidate supervision and has not been
 used to train or evaluate a model.
+
+See the [balance and quality audit](DENTAL_REGISTRY_ANALYSIS.md) for measured
+split conflicts, source overlap, class counts, teacher scores and limitations.
 
 ## Windows commands
 
@@ -129,12 +133,16 @@ archives present, run
 ```powershell
 ml\.venv\Scripts\python.exe scripts\build_dental_registry.py
 ml\.venv\Scripts\python.exe -m unittest discover -s scripts -p test_dental_registry.py -v
+ml\.venv\Scripts\python.exe scripts\audit_dental_registry.py --output ml\results\dental_registry_v1\analysis.json
+ml\.venv\Scripts\python.exe scripts\audit_school_confidence.py --output ml\results\dental_registry_v1\school_confidence_analysis.json
 ```
 
 The full build can take several minutes. A smoke build uses
 `--limit-per-source 20 --output data\curated\dental_registry_smoke` and
 cannot delete originals. If a build was made before mask component conversion,
 run `--refresh-mask-boxes` on the full output before using it.
+For an older completed registry, run `--refresh-canonical-aliases` to remove
+the former selection preference between hypodontia and missing tooth.
 
 After a complete build, `--clean-originals` validates the replacement
 archives, every original metadata member and each retained image reference

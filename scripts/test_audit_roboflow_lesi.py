@@ -41,10 +41,11 @@ class LesiAuditTests(unittest.TestCase):
         self.assertEqual(boxes, [(0, .5, .5, 1., 1.)])
         self.assertEqual(invalid, [2])
 
-    def test_missing_tooth_does_not_map_to_hypodontia(self):
+    def test_missing_tooth_maps_to_hypodontia(self):
         self.assertEqual(mapped_name("hypodotia"), "hypodontia")
         self.assertEqual(mapped_name("tooth_discolation"), "tooth_discoloration")
-        self.assertEqual(mapped_name("missing tooth"), "source:missing tooth")
+        self.assertEqual(mapped_name("missing tooth"), "hypodontia")
+        self.assertEqual(mapped_name("missing teeth"), "hypodontia")
 
     def test_detection_groups_link_copies_across_splits(self):
         rows = [

@@ -41,6 +41,7 @@ DEFAULT_LABEL_ALIASES: dict[str, str] = {
     "dental_caries": "caries",
     "tooth_decay": "caries",
     "hypodontia": "hypodontia",
+    "missing_tooth": "hypodontia",
     "missing_teeth": "hypodontia",
     "mouth_ulcer": "mouth_ulcer",
     "oral_ulcer": "mouth_ulcer",

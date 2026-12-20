@@ -24,10 +24,9 @@ to reproduce the original extraction and polygon audit.
 Counts are unique byte hashes per class and instance counts across all source
 splits. Classes can overlap. The broad dataset also contains attrition,
 abrasion, malalignment, prosthesis, restoration, root stump, fracture and
-tooth gap. Its combined labels remain separate. Missing tooth and tooth gap
-do not establish congenital hypodontia. Photo annotations can locate a
-visible gap, with clinical history or radiographic confirmation needed for
-diagnosis. The school labels remain image-level supervision.
+tooth gap. Its combined labels remain separate. Missing tooth and hypodontia
+share the canonical detection class `hypodontia`. Tooth gap remains a
+separate source label. The school labels remain image-level supervision.
 
 ## Geometry and visual checks
 
@@ -99,8 +98,9 @@ directly relevant new source for these targets. Its train-only, no-reference
 estimates are 87 calculus, 214 caries, 620 ulcer, 201 discoloration, 65
 gingivitis and 126 hypodontia families. The broad export adds 252 candidate
 discoloration families by the same method. Its combined calculus/stain and
-caries/decay labels cannot be assigned to either component without further
-evidence. Missing tooth remains a separate structural finding.
+caries/decay labels remain source-specific in the current registry. Missing
+tooth maps to hypodontia. See the [registry](DENTAL_REGISTRY.md) for current
+selection.
 
 For illustration, adding just those Oral Diseases 2 estimates to the earlier
 all-split hash counts gives 445 calculus, 3,938 caries, 1,452 ulcer, 370

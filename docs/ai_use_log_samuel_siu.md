@@ -31,6 +31,7 @@ The following entries were recorded on 2026-12-19 as a summary of recent work.
 | 2026-12-19 | Codex | Test label-guided DINO for discoloration and investigate missing-tooth localization. | Changed the interpretation | Compared source overlays and teacher outputs. Folder agreement and visible gaps do not establish diagnostic accuracy. |
 | 2026-12-19 | Codex | Find annotated dental datasets and compare Lesi, Kaggle and other sources for class imbalance. | Accepted with provenance checks | Checked class mappings, polygons, boxes and duplicate samples. Several sources overlap, and some supplied splits contain related images. |
 | 2026-12-19 | Codex | Consolidate the downloaded labels with school pseudo-labels, clean duplicate exports and chart the class balance. | Changed and verified | The registry grouped 35,365 entries into 21,386 candidate image families. Downloaded labels take priority, and missing tooth is recorded as a hypodontia proxy. Verified the replacement files before removing the four recent exports. Patient independence remains unverified. |
+| 2026-12-19 | Codex | Audit class imbalance, source overlap, split leakage and teacher confidence. Unify hypodontia and missing tooth. | Changed and verified | Removed the explicit-name preference, refreshed the registry and chart, and checked nine tests. The audit reports 1,072 families crossing source train and test splits. |
 
 ## Scope and outstanding checks
 

@@ -15,14 +15,16 @@ cropped ToothVLM predictions with full-image predictions and HI Bogi references.
 
 The existing six-class classification notebooks remain in `ml/notebooks/` as
 a baseline. The target direction is multi-condition analysis. A detector can
-propose several findings and locations in one image. Hypodontia needs separate
-structural assessment. Normal and zero predictions do not establish a negative
-example.
+propose several findings and locations in one image. Hypodontia and missing
+tooth share one canonical detection class. Normal and zero predictions do not
+establish a negative example.
 
 The [dataset register](../docs/DATASETS.md) prioritizes source annotations from
 HI BOGI and Lesi_Intraoral for pathology, followed by IOP-Compass for tooth
-instances. The planned unified registry will retain provenance, coverage and
-patient-safe splits. The school teacher pipeline produces supplementary
+instances. The [local registry](../docs/DENTAL_REGISTRY.md) retains provenance
+and candidate image families. Patient-safe splits remain to be established.
+The [balance audit](../docs/DENTAL_REGISTRY_ANALYSIS.md) describes its limits.
+The school teacher pipeline produces supplementary
 pseudo-label candidates using automated quality checks. Acceptance does not
 establish ground truth. Evaluate any detection student on independent source
 annotations and account for missing pseudo-labels. The

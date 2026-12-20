@@ -16,9 +16,9 @@ Last checked on 2026-12-16 against the local implementation. The [product goal a
 
 | Status | Capability |
 | --- | --- |
-| Implemented locally | Six-class CNN notebooks remain a baseline. Teacher adapters, HI BOGI caries evaluation and the automated school pseudo-label pipeline have local implementations and recorded experiments. |
+| Implemented locally | Six-class CNN notebooks remain a baseline. Teacher adapters, HI BOGI caries evaluation, automated school pseudo-label selection and the candidate [annotation registry](DENTAL_REGISTRY.md) have local implementations. |
 | Experimental | Teacher localization and pseudo-label selection have limitations. Acceptance scores do not establish clinical accuracy. The [school results](../ml/results/school_teacher_full_v1/README.md) and [HI BOGI evaluation](HIBOGI_TEACHER_EVALUATION.md) record the measured scope. |
-| Planned | A unified annotation registry, source-supervised pathology detection, tooth-instance localization, structural assessment and condition-specific models. Integrated photo findings for the app and assistant remain unavailable. |
+| Planned | Patient-safe evaluation splits, source-supervised pathology detection, tooth-instance localization, structural assessment and condition-specific models. Integrated photo findings for the app and assistant remain unavailable. |
 
 See the [dataset register](DATASETS.md) and [architecture](ARCHITECTURE.md)
 for priorities and responsibility boundaries.
