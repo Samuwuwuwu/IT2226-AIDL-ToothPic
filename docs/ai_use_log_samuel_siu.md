@@ -36,6 +36,12 @@ The following entries were recorded on 2026-12-19 as a summary of recent work.
 | 2026-12-19 | Codex | Remove three findings from the active detection split and report the split ratio. | Changed and verified | Preserved photo assignments and original annotations. The seven-target split contains 6,156 training, 3,280 validation and 3,041 test photo groups. |
 | 2026-12-19 | Codex | Build and visualize a pooled 80/10/10 split. | Changed and verified | The pooled split contains 9,981 training, 1,248 validation and 1,248 test photo groups. Recorded how many original source-test groups move into training. |
 
+### Multi-condition detection
+
+| Date | Tool | What I asked for | Accepted / changed / rejected | Why - verification and findings |
+| --- | --- | --- | --- | --- |
+| 2026-12-20 | Codex | Implement the v3 YOLO11 exporter, source-aware training, evaluation and local Scan inference. | Implemented with automated checks | Codex generated the exporter, loss, training and evaluation tools, API worker, Scan interface and tests. The export audit verified 12,477 families and no shared family IDs. The standard and partial smoke runs passed. A local API-to-worker check and the web build passed. Source coverage remains an assumption. Human review and clinical validation are not recorded here. |
+
 ## Scope and outstanding checks
 
 - **Individual notebook in repository:** `ml/notebooks/04_Samuel Siu_ResNet.ipynb`.

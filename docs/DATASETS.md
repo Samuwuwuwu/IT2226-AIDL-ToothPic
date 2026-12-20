@@ -1,11 +1,26 @@
 # Dataset register
 
+## Current detection protocol
+
+The official source-only training split is
+[dental_family_v3](DENTAL_FAMILY_SPLITS.md), with 9,981 training, 1,248
+validation and 1,248 test photo families. Its seven active classes are caries,
+calculus, hypodontia including missing tooth, mouth ulcer, tooth discoloration,
+gingivitis and plaque. The registry preserves excluded labels and source
+provenance. Original source splits are retained as provenance only. Photo
+families can still share patients across splits.
+
+The [training guide](DETECTION_TRAINING.md) describes the YOLO exporter,
+source-scope masking and optional training-only school supplementation. The
+original six-class CNN remains a separate baseline. The historical audits
+below describe the sources at the time they were examined.
+
 ## Local annotated dataset audit
 
 The [annotated dataset audit](ANNOTATED_DATASET_AUDIT.md) records the downloaded
 ODS, Autooral, OralTriD and GingivitisSeg archives, measured coverage, usage
-restrictions and duplicate checks. Gingivitis is a candidate additional target.
-These sources remain separate from the training datasets.
+restrictions and duplicate checks. Gingivitis is an active v3 target.
+Selected source annotations are included in the v3 registry and split.
 The [Roboflow segmentation audit](LESI_V2_AUDIT.md) records the local Lesi,
 calculus and discoloration exports, derived boxes and overlap estimates.
 The [detection export audit](ROBOFLOW_DETECTION_AUDIT.md) covers Oral Diseases 2,
@@ -16,25 +31,25 @@ annotations and image references after duplicate cleanup. The
 
 ## Supervision priorities
 
-The planned target is multi-condition analysis. Use source-annotated datasets
+The target is multi-condition analysis. Use source-annotated datasets
 as primary supervision after checking their definitions, coverage and splits.
 The school archive and teacher outputs remain supplementary. The external
 sources below are candidates for training. Selected annotations are indexed
-locally in the registry. The registry has not been used for model training.
+locally in the registry and exported to the v3 detection dataset.
 Historical source audit figures below describe their original audit stages.
 
 | Priority | Source | Target and annotation | Status |
 | --- | --- | --- | --- |
-| 1 | [HI BOGI / Deteksi Dini Karies ICDAS](https://universe.roboflow.com/research-ncd8x/deteksi-dini-karies-icdas) | Caries, COCO boxes with D0-D6 grades in the [pinned public mirror](https://huggingface.co/datasets/Frallex/Caries_Bounding_Box/tree/61973c6676ba45a6d51a5e09559c4d9a29dca767) | Existing caries benchmark and historical subset. Unified integration planned. |
-| 2 | [Lesi_Intraoral](https://universe.roboflow.com/oelya-s/lesi_intraoral/dataset/2) | Calculus, caries, erythroplakia, gingivitis, leukoplakia and ulcer, with instance segmentation | v2 downloaded and audited. Derived boxes available locally. Not integrated or trained. |
+| 1 | [HI BOGI / Deteksi Dini Karies ICDAS](https://universe.roboflow.com/research-ncd8x/deteksi-dini-karies-icdas) | Caries, COCO boxes with D0-D6 grades in the [pinned public mirror](https://huggingface.co/datasets/Frallex/Caries_Bounding_Box/tree/61973c6676ba45a6d51a5e09559c4d9a29dca767) | Caries boxes included in v3. |
+| 2 | [Lesi_Intraoral](https://universe.roboflow.com/oelya-s/lesi_intraoral/dataset/2) | Calculus, caries, erythroplakia, gingivitis, leukoplakia and ulcer, with instance segmentation | Selected polygon bounds included in v3. Rare targets remain in the registry. |
 | 3 | [IOP-Compass](https://ditto.ing.unimore.it/iop-compass/) | Tooth-instance masks with FDI numbers and view labels | Later anatomy work, patient-disjoint source splits reported |
 | Supplementary | School oral dataset | Six image-level labels, plus experimental teacher proposals | Baseline and local teacher run exist |
-| Candidate | [GingivitisSeg](https://zenodo.org/records/21098897) | 961 pixel-level gingival inflammation masks, 672/144/145 source splits | Downloaded and audited locally. Positive-only; integration and rights checks remain. |
-| Candidate | [Kaggle Oral Diseases v3](https://www.kaggle.com/datasets/salmansajid05/oral-diseases) | YOLO boxes for caries, ulcer, tooth discoloration and gingivitis in one subset | Downloaded and audited locally. Substantial school overlap and split leakage. Not integrated or trained. |
-| Candidate | [Oral Diseases 2, 14ThLab](https://universe.roboflow.com/14thlab/oral-diseases-2-2atky/dataset/1) | YOLO boxes for calculus, caries, gingivitis, hypodontia, tooth discoloration and ulcer | Downloaded and audited. Substantial duplicate and split overlap. Not integrated or trained. |
-| Candidate | [Hypodontia](https://universe.roboflow.com/hypodontia/hypodontia-wb6lf/dataset/1) | Hypodotia polygons | Downloaded and audited. Positive images match school candidates. Export terms say Private. |
-| Candidate | [Tooth discoloritation](https://universe.roboflow.com/skripsi-yolo11-sdj44/tooth-discoloritation-i8nq2/dataset/1) | Discoloration boxes and polygons | Downloaded and audited. Derived boxes available. |
-| Candidate | [Dental Dataset](https://universe.roboflow.com/dental-dataset-6wcff/dental-dataset-wq8vm/dataset/1) | Boxes and polygons for discoloration, missing tooth and other findings | Missing tooth maps to hypodontia. Combined stain/calculus and caries/decay labels remain source-specific. |
+| Additional | [GingivitisSeg](https://zenodo.org/records/21098897) | 961 pixel-level gingival inflammation masks, 672/144/145 source splits | Selected mask bounds included in v3. Positive-only; confirm rights before redistribution. |
+| Additional | [Kaggle Oral Diseases v3](https://www.kaggle.com/datasets/salmansajid05/oral-diseases) | YOLO boxes for caries, ulcer, tooth discoloration and gingivitis in one subset | Selected annotations included in v3. Substantial school overlap and original split leakage. |
+| Additional | [Oral Diseases 2, 14ThLab](https://universe.roboflow.com/14thlab/oral-diseases-2-2atky/dataset/1) | YOLO boxes for calculus, caries, gingivitis, hypodontia, tooth discoloration and ulcer | Selected annotations included in v3. Substantial duplicate and original split overlap. |
+| Additional | [Hypodontia](https://universe.roboflow.com/hypodontia/hypodontia-wb6lf/dataset/1) | Hypodontia polygons | Selected annotations included in v3. Export terms say Private. |
+| Additional | [Tooth discoloritation](https://universe.roboflow.com/skripsi-yolo11-sdj44/tooth-discoloritation-i8nq2/dataset/1) | Discoloration boxes and polygons | Selected derived boxes included in v3. |
+| Additional | [Dental Dataset](https://universe.roboflow.com/dental-dataset-6wcff/dental-dataset-wq8vm/dataset/1) | Boxes and polygons for discoloration, missing tooth and other findings | Selected boxes included in v3. Missing tooth maps to hypodontia. Combined labels remain source-specific. |
 
 The pinned HI BOGI mirror used in the existing benchmark contains 3,221
 images with D0-D6 boxes. Preserve the original grades. The existing binary

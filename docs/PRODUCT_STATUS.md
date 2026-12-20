@@ -1,10 +1,10 @@
 # ToothPic capabilities and limitations
 
-Last checked on 2026-12-16 against the local implementation. The [product goal and main UX principle](../PRODUCT.md) describe the intended experience. This record describes the current prototype and should be updated when its capabilities change.
+Last checked on 2026-12-20 against the local implementation. The [product goal and main UX principle](../PRODUCT.md) describe the intended experience. This record describes the current prototype and should be updated when its capabilities change.
 
 | Area | Current capability and limitation |
 | --- | --- |
-| Detection | The Camera action opens a focused view showing that photo screening is unavailable. Training experiments live in `ml/`. The app has no photo capture, quality assessment, or model inference flow. |
+| Detection | Scan accepts a local photo and displays experimental boxes and model scores when a compatible checkpoint is configured. Without one it shows an unavailable state. The app has no clinical validation or automatic photo quality assessment. |
 | Understanding | Care can answer questions using the team's educational sources and explain extracted findings from an attached PDF. The parser supports a limited set of text-based report layouts and recognized findings, visit timing, and risk text. Scanned PDFs and arbitrary layouts are unsupported. The report view shows findings and page references. Choosing a finding drafts a question for the user to send. |
 | Affordability | Cost information is indexed, but the education tool excludes affordability entries. There is no fee calculator, verified subsidy eligibility calculation, or itemised estimate. |
 | Access to care | Educational material can cover treatment categories. Clinic search, verified clinic details, directions, and appointment actions are unavailable. |
@@ -18,7 +18,7 @@ Last checked on 2026-12-16 against the local implementation. The [product goal a
 | --- | --- |
 | Implemented locally | Six-class CNN notebooks remain a baseline. Teacher adapters, HI BOGI caries evaluation, automated school pseudo-label selection and the candidate [annotation registry](DENTAL_REGISTRY.md) have local implementations. |
 | Experimental | Teacher localization and pseudo-label selection have limitations. Acceptance scores do not establish clinical accuracy. The [school results](../ml/results/school_teacher_full_v1/README.md) and [HI BOGI evaluation](HIBOGI_TEACHER_EVALUATION.md) record the measured scope. |
-| Planned | Patient-safe evaluation splits, source-supervised pathology detection, tooth-instance localization, structural assessment and condition-specific models. Integrated photo findings for the app and assistant remain unavailable. |
+| Planned | Patient-verified splits, tooth-instance localization, structural assessment, condition-specific models and an assistant tool for photo findings. |
 
 See the [dataset register](DATASETS.md) and [architecture](ARCHITECTURE.md)
 for priorities and responsibility boundaries.

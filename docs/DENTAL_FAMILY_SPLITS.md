@@ -1,11 +1,12 @@
 # Dental photo splits and sampling
 
-The local split builders create candidate training, validation and test
-manifests from the [dental registry](DENTAL_REGISTRY.md). The
+The official ToothPic detection split is `dental_family_v3`, built from the
+[dental registry](DENTAL_REGISTRY.md). The
 [pooled builder](../scripts/build_dental_pooled_splits.py) creates v3 at
 80/10/10. The [source-holdout builder](../scripts/build_dental_splits.py)
 creates v2 with supplied holdouts protected.
-Copies of the same photo stay together. No model was trained in this step.
+Copies of the same photo stay together. The frozen split is verified by the
+[detection export audit](../ml/results/detection_export_v3.json).
 The split protects known photo groups. Patient identities are unavailable, so
 photos of the same patient can still occur in different splits.
 
@@ -13,9 +14,9 @@ photos of the same patient can still occur in different splits.
 
 [Vector chart](figures/dental_split_comparison.svg)
 
-## Pooled 80/10/10 option
+## Official pooled 80/10/10 split
 
-The v3 output is `data/splits/dental_family_v3/`. It divides the 12,477
+The v3 output is `data/splits/dental_family_v3/`, using seed 42. It divides the 12,477
 source-positive photo groups into 9,981 training, 1,248 validation and
 1,248 test groups. The builder balances by primary source and finding
 combination where possible. All known copies of a photo stay together.
@@ -38,8 +39,8 @@ original splits are recorded on each annotation. Pooled assignment can put
 original source-test photos in training. Of 2,287 active groups with a
 source-test copy, v3 puts 1,818 in training, 231 in validation and 238 in
 test. After training on v3, the original source tests and v2 holdouts can no
-longer serve as independent tests for that model. Use v2 when preserving
-those holdouts matters, or obtain a separate untouched evaluation dataset.
+longer serve as independent tests for that model. Obtain a separate untouched
+evaluation dataset when independent source holdouts are required.
 
 ~~~powershell
 $env:PYTHONPATH = "ml\src"
@@ -51,7 +52,7 @@ ml\.venv\Scripts\python.exe scripts\plot_dental_splits.py
 The [v3 aggregate results](../ml/results/dental_family_v3/summary.json)
 include class counts, sampling comparisons and source-holdout movement.
 
-## Source-holdout option
+## Historical source-holdout experiment
 
 ### What v2 contains
 
@@ -161,7 +162,7 @@ limitation affects precision and recall on incompletely annotated holdouts.
 `train_source_sqrt_ids.txt` and `train_class_tempered_ids.txt` contain the
 comparison subsets. `run.json` records the seed, input hash, script hash and
 output hashes. The summary contains no private images. The older v1 split
-remains available for historical comparison. Use v2 for the current targets.
+remains available for historical comparison. V3 is the current protocol.
 The image reader accepts repeated ZIP member names only when their contents
 are identical. This is needed for the repeated metadata entries in two sources.
 
@@ -180,4 +181,7 @@ protected from overwrite.
 ml\.venv\Scripts\python.exe scripts\build_dental_splits.py --output data\splits\dental_family_rebuild --seed 42
 ~~~
 
-The original six-class CNN data and splits remain unchanged.
+The original six-class CNN data and splits remain unchanged. V1 and v2 are
+historical experiments, retained for reproducibility. V3 ignores original
+source assignments when splitting and retains them as provenance. See
+[detection training](DETECTION_TRAINING.md) for the official training flow.

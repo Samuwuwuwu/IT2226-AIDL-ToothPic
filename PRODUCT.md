@@ -25,7 +25,9 @@ The intended detection workflow supports multiple visible conditions and their
 locations in one photo. Specialized models may provide pathology findings,
 tooth locations and structural assessments when the evidence supports them.
 Structured findings would carry their source and uncertainty into report
-interpretation and educational conversations. Photo screening remains planned.
+interpretation and educational conversations. Scan can display experimental
+findings when a compatible local checkpoint is configured. The results require
+professional assessment and do not establish a diagnosis.
 The [dataset register](docs/DATASETS.md) describes the supervision priorities.
 
 The [target user experience](docs/PRODUCT_EXPERIENCE.md) specifies the proposed screens, actions, timeline, and journeys.

@@ -55,17 +55,17 @@ six-class classification experiments remain in the notebooks as a baseline.
 See the [ML guide](../ml/README.md) for installation, pilot observations and
 review instructions.
 
-## Planned multi-condition analysis
+## Multi-condition analysis
 
 The [dataset register](DATASETS.md) describes source priorities and annotation
-formats. The planned flow has the following boundaries.
+formats. The current flow has the following boundaries.
 
 1. The [local registry](DENTAL_REGISTRY.md) groups candidate image families
-   and preserves source labels, geometry and provenance. Establish coverage
-   and patient-safe splits before evaluation.
-2. Train and evaluate a pathology detector on verified source boxes or masks.
-   HI BOGI supplies caries supervision. Lesi_Intraoral is a candidate for
-   caries, calculus and oral lesion targets after its annotations are audited.
+   and preserves source labels, geometry and provenance. V3 groups photos,
+   with patient separation unverified.
+2. The [detection pipeline](DETECTION_TRAINING.md) exports source boxes and
+   trains YOLO11 in the separate ML environment. It compares standard and
+   partial-label losses on validation.
 3. Develop tooth-instance localization and numbering with IOP-Compass masks.
    Hypodontia and missing tooth share one canonical detection class. Tooth
    presence, view and developmental context can support structural assessment
@@ -74,14 +74,15 @@ formats. The planned flow has the following boundaries.
 4. Keep school pseudo-labels separate as optional secondary supervision.
    Measure their effect against source-annotated holdouts. Preserve the
    original six-class CNN and its split protocol as a baseline.
-5. In a future inference service, translate model outputs into structured
-   findings with a class, geometry or tooth ID when available, model version,
-   score and limitations. Extend the typed context and register a screening
-   tool to expose supported findings for education and report interpretation.
+5. The Scan router calls a separate ML worker with a configured trusted
+   checkpoint. Typed results contain class, normalized geometry, score,
+   checkpoint hash and model version. The worker loads the model per request
+   and limits concurrent inference. Without a checkpoint, Scan shows an
+   unavailable state. The assistant has no photo findings tool yet.
 
-Specialized trained models and app photo-inference integration remain planned.
-The API should load compatible checkpoints with documented
-preprocessing and mappings. Training stays in `ml/` and outside HTTP requests.
+Tooth-instance and structural models remain planned. Screening is experimental
+and needs independent clinical evaluation. Training stays in `ml/` and
+outside HTTP requests.
 Keep ML GPU dependencies separate from the FastAPI environment.
 
 ## Knowledge input

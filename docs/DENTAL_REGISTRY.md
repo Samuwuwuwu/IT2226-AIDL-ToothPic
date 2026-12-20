@@ -1,5 +1,13 @@
 # Dental annotation registry and cleanup
 
+The [official v3 split](DENTAL_FAMILY_SPLITS.md) uses the seven active findings
+caries, calculus, hypodontia, mouth ulcer, tooth discoloration, gingivitis and
+plaque. Missing tooth maps to hypodontia. Erythroplakia, leukoplakia and
+lichen planus remain in the registry as excluded findings. Source names and
+geometry remain available for each annotation. The
+[detection exporter](DETECTION_TRAINING.md) uses source boxes first and keeps
+school pseudo-labels in a separate optional experiment.
+
 ![Selected annotation families by finding and source](figures/dental_registry_balance.png)
 
 [Vector chart](figures/dental_registry_balance.svg)
