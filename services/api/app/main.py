@@ -10,6 +10,7 @@ from starlette.middleware.trustedhost import TrustedHostMiddleware
 from .agent.provider import Provider
 from .assistant.api import install as install_assistant
 from .assistant.service import open_assistant
+from .dental.screening import router as screening_router
 from .settings import Settings
 
 
@@ -34,6 +35,7 @@ def create_app(settings: Settings | None = None, provider: Provider | None = Non
         return {"status": "ok", "service": "aidl-api"}
 
     install_assistant(api)
+    api.include_router(screening_router)
     return api
 
 

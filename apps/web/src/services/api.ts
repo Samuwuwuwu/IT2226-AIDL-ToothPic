@@ -25,6 +25,21 @@ export type Report = {
   pages: number;
   findings: { page: number; section: string; text: string }[];
 };
+export type DentalFinding = {
+  class_name: 'caries' | 'calculus' | 'hypodontia' | 'mouth_ulcer' | 'tooth_discoloration' | 'gingivitis' | 'plaque';
+  confidence: number;
+  box: [number, number, number, number];
+};
+export type Screening = {
+  findings: DentalFinding[];
+  model_version: string;
+  checkpoint_sha256: string;
+  provenance: string;
+};
+export const getScreeningStatus = (signal?: AbortSignal) => json<{ available: boolean }>('/screening/status', { signal });
+export const screenPhoto = (file: File) => json<Screening>('/screening', {
+  method: 'POST', body: file, headers: { 'Content-Type': file.type },
+});
 export type Session = SessionSummary & {
   report: Report | null;
   messages: Message[];
