@@ -19,7 +19,7 @@ Help people move from a dental concern to an informed care decision. The intende
 - **Affordability** - Explore sourced treatment cost estimates and potential Singapore subsidy support.
 - **Access to care** - Find suitable dental care and act on a next step.
 
-The goal is to help users understand and access care while keeping clinical decisions with dental professionals. See the [current capabilities and limitations](docs/product/PRODUCT_STATUS.md) for what the prototype supports today.
+The goal is to help users understand and access care while keeping clinical decisions with dental professionals. See the [current capabilities and limitations](docs/PRODUCT_STATUS.md) for what the prototype supports today.
 
 The intended detection workflow supports multiple visible conditions and their
 locations in one photo. Specialized models may provide pathology findings,
@@ -28,7 +28,7 @@ Structured findings would carry their source and uncertainty into report
 interpretation and educational conversations. Scan can display experimental
 findings when a compatible local checkpoint is configured. The results require
 professional assessment and do not establish a diagnosis.
-The [dataset register](docs/data/DATASETS.md) describes the supervision priorities.
+The [dataset register](docs/DATASETS.md) describes the supervision priorities.
 
 The [target user experience](docs/product/PRODUCT_EXPERIENCE.md) specifies the proposed screens, actions, timeline, and journeys.
 

@@ -1,7 +1,7 @@
 # Roboflow candidate review
 
 > Historical archive. This document records a past experiment or audit.
-> Its commands, counts and recommendations may be outdated. Use [Dataset register](../../data/DATASETS.md), [dental registry](../../data/DENTAL_REGISTRY.md) and [photo splits](../../data/DENTAL_FAMILY_SPLITS.md) for current guidance.
+> Its commands, counts and recommendations may be outdated. Use [Dataset register](../../DATASETS.md), [dental registry](../../data/DENTAL_REGISTRY.md) and [photo splits](../../data/DENTAL_FAMILY_SPLITS.md) for current guidance.
 > Original file `docs/ROBOFLOW_CANDIDATES.md` at `a7516bc`.
 
 ## Findings

@@ -2,11 +2,11 @@
 
 ## Current protocol
 
-The official [dental_family_v3](DENTAL_FAMILY_SPLITS.md) split contains 9,981
+The official [dental_family_v3](data/DENTAL_FAMILY_SPLITS.md) split contains 9,981
 training, 1,248 validation and 1,248 test photo families. It pools source
 annotations across their original splits. Patient independence remains
-unverified. The [registry](DENTAL_REGISTRY.md) preserves source labels,
-geometry and provenance. The [detection guide](../ml/DETECTION_TRAINING.md) covers
+unverified. The [registry](data/DENTAL_REGISTRY.md) preserves source labels,
+geometry and provenance. The [detection guide](DETECTION_TRAINING.md) covers
 export, training and evaluation.
 
 Active classes are caries, calculus, hypodontia including missing tooth,
@@ -18,7 +18,7 @@ An absent box is unknown. The six-class school CNN remains a separate baseline.
 
 | Source | Annotation and use | Limits |
 | --- | --- | --- |
-| [HI BOGI](https://universe.roboflow.com/research-ncd8x/deteksi-dini-karies-icdas) | COCO D1-D6 boxes map to caries. D0 is excluded from positives. [Benchmark](../ml/HIBOGI_TEACHER_EVALUATION.md). | The [pinned mirror](https://huggingface.co/datasets/Frallex/Caries_Bounding_Box/tree/61973c6676ba45a6d51a5e09559c4d9a29dca767) and source list different licenses. Verify terms. |
+| [HI BOGI](https://universe.roboflow.com/research-ncd8x/deteksi-dini-karies-icdas) | COCO D1-D6 boxes map to caries. D0 is excluded from positives. [Benchmark](ml/HIBOGI_TEACHER_EVALUATION.md). | The [pinned mirror](https://huggingface.co/datasets/Frallex/Caries_Bounding_Box/tree/61973c6676ba45a6d51a5e09559c4d9a29dca767) and source list different licenses. Verify terms. |
 | [Lesi Intraoral](https://universe.roboflow.com/oelya-s/lesi_intraoral/dataset/2) | Instance polygons for caries, calculus, ulcer, gingivitis and excluded lesions. Bounds are used for detection. | Source splits and images overlap. Patient identity is unverified. |
 | [Kaggle Oral Diseases](https://www.kaggle.com/datasets/salmansajid05/oral-diseases) | Paired YOLO boxes for caries, ulcer, discoloration and gingivitis. Preferred on overlap. | Only paired nonempty labels were retained. License is unknown. |
 | [Oral Diseases 2](https://universe.roboflow.com/14thlab/oral-diseases-2-2atky/dataset/1) | YOLO boxes for six active classes including hypodontia. | Substantial overlap across original splits and sources. |
@@ -37,7 +37,7 @@ are recorded as provenance. Missing annotations remain unknown.
 
 The school `data/dataset.zip` has 4,375 images in six folders. It has no
 bounding boxes or supplied train, validation and test partitions. The
-[teacher pipeline](../ml/SCHOOL_TEACHER_PIPELINE.md) produces optional pseudo-labels.
+[teacher pipeline](ml/SCHOOL_TEACHER_PIPELINE.md) produces optional pseudo-labels.
 The original six-class CNN has its own coursework splits.
 
 [IOP-Compass](https://ditto.ing.unimore.it/iop-compass/) is a planned tooth
@@ -52,4 +52,4 @@ internal test, versus Run 5 at 95.55% and 92.15%. On 20 HI BOGI images, Run 7
 scored 100% and Run 5 45%. Run 5 remained the baseline because single-class
 additions can introduce source shortcuts. These small external results do
 not establish clinical generalization. See the
-[classification notebook](../../ml/notebooks/01_Htet%20Aung_Custom%20CNN.ipynb).
+[classification notebook](../ml/notebooks/01_Htet%20Aung_Custom%20CNN.ipynb).

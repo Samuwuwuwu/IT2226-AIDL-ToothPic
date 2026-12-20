@@ -10,4 +10,4 @@
 
 The assistant provides educational explanations. Fee estimates, clinic search
 and photo findings in the assistant remain unimplemented. See the
-[architecture](ARCHITECTURE.md) for the current boundaries.
+[architecture](../ARCHITECTURE.md) for the current boundaries.

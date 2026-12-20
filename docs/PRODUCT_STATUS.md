@@ -1,6 +1,6 @@
 # ToothPic capabilities and limitations
 
-Last checked on 2026-12-20 against the local implementation. The [product goal and main UX principle](../../PRODUCT.md) describe the intended experience. This record describes the current prototype and should be updated when its capabilities change.
+Last checked on 2026-12-20 against the local implementation. The [product goal and main UX principle](../PRODUCT.md) describe the intended experience. This record describes the current prototype and should be updated when its capabilities change.
 
 | Area | Current capability and limitation |
 | --- | --- |
@@ -20,11 +20,11 @@ device testing.
 
 | Status | Capability |
 | --- | --- |
-| Implemented locally | Six-class CNN notebooks remain a baseline. Teacher adapters, HI BOGI caries evaluation, automated school pseudo-label selection and the candidate [annotation registry](../data/DENTAL_REGISTRY.md) have local implementations. |
-| Experimental | Teacher localization and pseudo-label selection have limitations. Acceptance scores do not establish clinical accuracy. The [school results](../../ml/results/school_teacher_full_v1/README.md) and [HI BOGI evaluation](../ml/HIBOGI_TEACHER_EVALUATION.md) record the measured scope. |
+| Implemented locally | Six-class CNN notebooks remain a baseline. Teacher adapters, HI BOGI caries evaluation, automated school pseudo-label selection and the candidate [annotation registry](data/DENTAL_REGISTRY.md) have local implementations. |
+| Experimental | Teacher localization and pseudo-label selection have limitations. Acceptance scores do not establish clinical accuracy. The [school results](../ml/results/school_teacher_full_v1/README.md) and [HI BOGI evaluation](ml/HIBOGI_TEACHER_EVALUATION.md) record the measured scope. |
 | Planned | Patient-verified splits, tooth-instance localization, structural assessment, condition-specific models and an assistant tool for photo findings. |
 
-See the [dataset register](../data/DATASETS.md) and [architecture](../engineering/ARCHITECTURE.md)
+See the [dataset register](DATASETS.md) and [architecture](ARCHITECTURE.md)
 for priorities and responsibility boundaries.
 
-See the [target user experience](PRODUCT_EXPERIENCE.md) for the proposed screens and delivery priorities. The audit is a heuristic review. It records no task-based user study or physical mobile-device testing.
+See the [target user experience](product/PRODUCT_EXPERIENCE.md) for the proposed screens and delivery priorities. The audit is a heuristic review. It records no task-based user study or physical mobile-device testing.

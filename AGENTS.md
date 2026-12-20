@@ -4,10 +4,10 @@ Four-person assessed prototype. Prefer a small, explainable, complete user flow 
 
 ## Read first
 - `README.md` - setup and actual implementation status.
-- `docs/engineering/ARCHITECTURE.md` - responsibility boundaries.
-- `docs/data/DATASETS.md` - what data is genuinely available.
+- `docs/ARCHITECTURE.md` - responsibility boundaries.
+- `docs/DATASETS.md` - what data is genuinely available.
 - `ml/README.md` - Colab and local execution.
-- `docs/engineering/MANTINE_LLM_GUIDE.md` - UI guidance and official Mantine LLM docs.
+- `docs/MANTINE_LLM_GUIDE.md` - UI guidance and official Mantine LLM docs.
 - `docs/contributions/CONTRIBUTING.md` - individual contributions.
 
 ## Source of truth
@@ -19,10 +19,10 @@ Four-person assessed prototype. Prefer a small, explainable, complete user flow 
 - Keep ML GPU dependencies out of the FastAPI environment. No model training on HTTP requests.
 
 ## Documentation and UI conventions
-- Use `docs/README.md` to find current guidance. Keep active docs in the product, engineering, data, ml and contributions folders.
+- Use `docs/README.md` to find current guidance. Keep core guides at the top of `docs/` and group supporting material in product, engineering, data, ml and contributions folders.
 - `docs/archive/` contains historical experiments and audits. Treat its commands, metrics and recommendations as historical. Check current guides before using them in implementation.
 - Keep one current guide per topic. Archive superseded work with a clear historical notice and links to current guidance. Update relative links when moving files.
-- For UI changes, consult `docs/engineering/MANTINE_LLM_GUIDE.md` and the relevant official Mantine LLM documentation at `https://mantine.dev/llms.txt`. Follow `DESIGN.md`, the existing theme, shared controls and accessibility conventions.
+- For UI changes, consult `docs/MANTINE_LLM_GUIDE.md` and the relevant official Mantine LLM documentation at `https://mantine.dev/llms.txt`. Follow `DESIGN.md`, the existing theme, shared controls and accessibility conventions.
 
 ## Practical constraints
 - Write user-facing copy with keyboard ASCII characters only. Use straight quotes and apostrophes, hyphens, and three periods for an ellipsis. Keep interface copy to labels, actions, and necessary instructions or feedback. Omit editorial headings, witty phrasing, redundant explanations, and developer metadata from patient screens.

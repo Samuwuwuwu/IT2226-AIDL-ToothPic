@@ -1,7 +1,7 @@
 # DINO missing-tooth probe
 
 > Historical archive. This document records a past experiment or audit.
-> Its commands, counts and recommendations may be outdated. Use [Detection training](../../ml/DETECTION_TRAINING.md) and [school teacher experiments](../../ml/SCHOOL_TEACHER_EXPERIMENTS.md) for current guidance.
+> Its commands, counts and recommendations may be outdated. Use [Detection training](../../DETECTION_TRAINING.md) and [school teacher experiments](../../ml/SCHOOL_TEACHER_EXPERIMENTS.md) for current guidance.
 > Original file `docs/DINO_MISSING_TEETH_PROBE.md` at `a7516bc`.
 
 We sampled 30 hypodontia-labelled and 30 normal-labelled school photos with

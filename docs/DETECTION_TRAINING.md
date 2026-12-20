@@ -6,7 +6,7 @@ Detection is experimental and requires independent clinical evaluation.
 
 ## Data and supervision
 
-The official protocol is [dental_family_v3](../data/DENTAL_FAMILY_SPLITS.md), seed 42.
+The official protocol is [dental_family_v3](data/DENTAL_FAMILY_SPLITS.md), seed 42.
 It contains 9,981 training, 1,248 validation and 1,248 test photo families.
 Original source splits remain in the registry as provenance. The pooled split
 can place original source-test images in training, so those source tests are
@@ -19,7 +19,7 @@ hypodontia. The registry retains original names, geometry, excluded findings,
 source references and original splits. The exporter validates frozen manifest
 hashes and source image hashes, then materializes a disposable YOLO working
 copy under `data/detection/`. Original images and archives remain unchanged.
-The [export audit](../../ml/results/detection_export_v3.json) records counts,
+The [export audit](../ml/results/detection_export_v3.json) records counts,
 source scopes and the cross-split family check. V1 and v2 remain historical.
 
 Source annotations take priority over school proposals. The source-only
@@ -49,10 +49,16 @@ shows reference and predicted boxes and ranks apparent mismatches. Its
 unmatched predictions are not confirmed errors. Test evaluation requires an
 explicit final-test flag after selection.
 
+The [standard validation audit](../ml/results/detection_v1/standard_validation_audit.md)
+includes per-source AP, annotation coverage and examples. Generate a local
+class-stratified gallery with `python -m aidl_ml.detection.diagnostics` using
+the checkpoint and output arguments in the audit. The gallery can contain
+private dental images and stays outside Git.
+
 ## Windows setup and export
 
 Run these PowerShell commands from the repository root. Existing local source
-archives and the [registry](../data/DENTAL_REGISTRY.md) are required. Downloaded
+archives and the [registry](data/DENTAL_REGISTRY.md) are required. Downloaded
 weights and generated data stay gitignored.
 
 ```powershell
@@ -96,6 +102,12 @@ run with `--resume <run>\weights\last.pt` and the original mode, dataset,
 epochs, batch, resolution, seed, patience and save interval.
 Ultralytics resumes from the saved training state. A finished checkpoint may
 have its optimizer stripped.
+
+Plot recorded validation metrics by epoch with the local Pillow installation.
+
+```powershell
+ml\.venv\Scripts\python.exe scripts\plot_detection_epochs.py --run "Standard=ml/runs/detection/source_baseline/results.csv" --run "Partial=ml/runs/detection/source_partial/results.csv" --output ml/results/detection_v1/epoch_metrics.png
+```
 
 After choosing the better source-only mode on validation, build and train the
 optional supplement using that same mode and settings. This example uses the

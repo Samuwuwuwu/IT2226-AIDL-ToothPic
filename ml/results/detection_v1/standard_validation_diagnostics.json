@@ -1,0 +1,1123 @@
+{
+  "checkpoint_sha256": "2a6275c5b8367dbebe2a09ac252696eca4e97a064e1e4eab921c2bd63b4ad694",
+  "split": "val",
+  "confidence": 0.25,
+  "match_iou": 0.5,
+  "nms_iou": 0.7,
+  "imgsz": 640,
+  "seed": 42,
+  "counts": {
+    "caries": {
+      "TP": 467,
+      "FP": 329,
+      "FN": 840
+    },
+    "calculus": {
+      "TP": 76,
+      "FP": 106,
+      "FN": 443
+    },
+    "hypodontia": {
+      "TP": 156,
+      "FP": 66,
+      "FN": 93
+    },
+    "mouth_ulcer": {
+      "TP": 396,
+      "FP": 160,
+      "FN": 178
+    },
+    "tooth_discoloration": {
+      "TP": 640,
+      "FP": 538,
+      "FN": 276
+    },
+    "gingivitis": {
+      "TP": 116,
+      "FP": 87,
+      "FN": 334
+    },
+    "plaque": {
+      "TP": 44,
+      "FP": 38,
+      "FN": 77
+    }
+  },
+  "coverage": {
+    "images": 1248,
+    "annotation_kinds": {
+      "source_yolo": 2764,
+      "source_mask": 712,
+      "source_polygon": 26,
+      "source_coco": 634
+    },
+    "ignored_regions": {
+      "out_of_scope": 2
+    },
+    "same_class_box_pairs_iou_ge_0_9": 0,
+    "multi_source_images": 48,
+    "sources": {
+      "lesi": {
+        "images": 122,
+        "classes": {
+          "caries": {
+            "reference_images": 40,
+            "reference_boxes": 136,
+            "assumed_scope_images": 122,
+            "in_scope_without_reference": 82
+          },
+          "calculus": {
+            "reference_images": 51,
+            "reference_boxes": 272,
+            "assumed_scope_images": 122,
+            "in_scope_without_reference": 71
+          },
+          "hypodontia": {
+            "reference_images": 0,
+            "reference_boxes": 0,
+            "assumed_scope_images": 0,
+            "in_scope_without_reference": 0
+          },
+          "mouth_ulcer": {
+            "reference_images": 11,
+            "reference_boxes": 13,
+            "assumed_scope_images": 122,
+            "in_scope_without_reference": 111
+          },
+          "tooth_discoloration": {
+            "reference_images": 0,
+            "reference_boxes": 0,
+            "assumed_scope_images": 0,
+            "in_scope_without_reference": 0
+          },
+          "gingivitis": {
+            "reference_images": 35,
+            "reference_boxes": 93,
+            "assumed_scope_images": 122,
+            "in_scope_without_reference": 87
+          },
+          "plaque": {
+            "reference_images": 0,
+            "reference_boxes": 0,
+            "assumed_scope_images": 0,
+            "in_scope_without_reference": 0
+          }
+        }
+      },
+      "gingivitisseg": {
+        "images": 91,
+        "classes": {
+          "caries": {
+            "reference_images": 0,
+            "reference_boxes": 0,
+            "assumed_scope_images": 0,
+            "in_scope_without_reference": 0
+          },
+          "calculus": {
+            "reference_images": 0,
+            "reference_boxes": 0,
+            "assumed_scope_images": 0,
+            "in_scope_without_reference": 0
+          },
+          "hypodontia": {
+            "reference_images": 0,
+            "reference_boxes": 0,
+            "assumed_scope_images": 0,
+            "in_scope_without_reference": 0
+          },
+          "mouth_ulcer": {
+            "reference_images": 0,
+            "reference_boxes": 0,
+            "assumed_scope_images": 0,
+            "in_scope_without_reference": 0
+          },
+          "tooth_discoloration": {
+            "reference_images": 0,
+            "reference_boxes": 0,
+            "assumed_scope_images": 0,
+            "in_scope_without_reference": 0
+          },
+          "gingivitis": {
+            "reference_images": 91,
+            "reference_boxes": 219,
+            "assumed_scope_images": 91,
+            "in_scope_without_reference": 0
+          },
+          "plaque": {
+            "reference_images": 0,
+            "reference_boxes": 0,
+            "assumed_scope_images": 0,
+            "in_scope_without_reference": 0
+          }
+        }
+      },
+      "oraltrid": {
+        "images": 20,
+        "classes": {
+          "caries": {
+            "reference_images": 0,
+            "reference_boxes": 0,
+            "assumed_scope_images": 0,
+            "in_scope_without_reference": 0
+          },
+          "calculus": {
+            "reference_images": 0,
+            "reference_boxes": 0,
+            "assumed_scope_images": 0,
+            "in_scope_without_reference": 0
+          },
+          "hypodontia": {
+            "reference_images": 0,
+            "reference_boxes": 0,
+            "assumed_scope_images": 0,
+            "in_scope_without_reference": 0
+          },
+          "mouth_ulcer": {
+            "reference_images": 20,
+            "reference_boxes": 26,
+            "assumed_scope_images": 20,
+            "in_scope_without_reference": 0
+          },
+          "tooth_discoloration": {
+            "reference_images": 0,
+            "reference_boxes": 0,
+            "assumed_scope_images": 0,
+            "in_scope_without_reference": 0
+          },
+          "gingivitis": {
+            "reference_images": 0,
+            "reference_boxes": 0,
+            "assumed_scope_images": 0,
+            "in_scope_without_reference": 0
+          },
+          "plaque": {
+            "reference_images": 0,
+            "reference_boxes": 0,
+            "assumed_scope_images": 0,
+            "in_scope_without_reference": 0
+          }
+        }
+      },
+      "dental_dataset": {
+        "images": 144,
+        "classes": {
+          "caries": {
+            "reference_images": 0,
+            "reference_boxes": 0,
+            "assumed_scope_images": 0,
+            "in_scope_without_reference": 0
+          },
+          "calculus": {
+            "reference_images": 0,
+            "reference_boxes": 0,
+            "assumed_scope_images": 0,
+            "in_scope_without_reference": 0
+          },
+          "hypodontia": {
+            "reference_images": 62,
+            "reference_boxes": 90,
+            "assumed_scope_images": 144,
+            "in_scope_without_reference": 82
+          },
+          "mouth_ulcer": {
+            "reference_images": 0,
+            "reference_boxes": 0,
+            "assumed_scope_images": 0,
+            "in_scope_without_reference": 0
+          },
+          "tooth_discoloration": {
+            "reference_images": 83,
+            "reference_boxes": 423,
+            "assumed_scope_images": 144,
+            "in_scope_without_reference": 61
+          },
+          "gingivitis": {
+            "reference_images": 0,
+            "reference_boxes": 0,
+            "assumed_scope_images": 0,
+            "in_scope_without_reference": 0
+          },
+          "plaque": {
+            "reference_images": 0,
+            "reference_boxes": 0,
+            "assumed_scope_images": 0,
+            "in_scope_without_reference": 0
+          }
+        }
+      },
+      "kaggle": {
+        "images": 122,
+        "classes": {
+          "caries": {
+            "reference_images": 79,
+            "reference_boxes": 197,
+            "assumed_scope_images": 122,
+            "in_scope_without_reference": 43
+          },
+          "calculus": {
+            "reference_images": 0,
+            "reference_boxes": 0,
+            "assumed_scope_images": 0,
+            "in_scope_without_reference": 0
+          },
+          "hypodontia": {
+            "reference_images": 0,
+            "reference_boxes": 0,
+            "assumed_scope_images": 0,
+            "in_scope_without_reference": 0
+          },
+          "mouth_ulcer": {
+            "reference_images": 21,
+            "reference_boxes": 28,
+            "assumed_scope_images": 122,
+            "in_scope_without_reference": 101
+          },
+          "tooth_discoloration": {
+            "reference_images": 19,
+            "reference_boxes": 40,
+            "assumed_scope_images": 122,
+            "in_scope_without_reference": 103
+          },
+          "gingivitis": {
+            "reference_images": 5,
+            "reference_boxes": 10,
+            "assumed_scope_images": 122,
+            "in_scope_without_reference": 117
+          },
+          "plaque": {
+            "reference_images": 0,
+            "reference_boxes": 0,
+            "assumed_scope_images": 0,
+            "in_scope_without_reference": 0
+          }
+        }
+      },
+      "oral_diseases_2": {
+        "images": 373,
+        "classes": {
+          "caries": {
+            "reference_images": 80,
+            "reference_boxes": 255,
+            "assumed_scope_images": 373,
+            "in_scope_without_reference": 293
+          },
+          "calculus": {
+            "reference_images": 42,
+            "reference_boxes": 158,
+            "assumed_scope_images": 373,
+            "in_scope_without_reference": 331
+          },
+          "hypodontia": {
+            "reference_images": 115,
+            "reference_boxes": 148,
+            "assumed_scope_images": 373,
+            "in_scope_without_reference": 258
+          },
+          "mouth_ulcer": {
+            "reference_images": 146,
+            "reference_boxes": 275,
+            "assumed_scope_images": 373,
+            "in_scope_without_reference": 227
+          },
+          "tooth_discoloration": {
+            "reference_images": 82,
+            "reference_boxes": 393,
+            "assumed_scope_images": 373,
+            "in_scope_without_reference": 291
+          },
+          "gingivitis": {
+            "reference_images": 40,
+            "reference_boxes": 128,
+            "assumed_scope_images": 373,
+            "in_scope_without_reference": 333
+          },
+          "plaque": {
+            "reference_images": 0,
+            "reference_boxes": 0,
+            "assumed_scope_images": 0,
+            "in_scope_without_reference": 0
+          }
+        }
+      },
+      "hibogi": {
+        "images": 222,
+        "classes": {
+          "caries": {
+            "reference_images": 222,
+            "reference_boxes": 634,
+            "assumed_scope_images": 222,
+            "in_scope_without_reference": 0
+          },
+          "calculus": {
+            "reference_images": 0,
+            "reference_boxes": 0,
+            "assumed_scope_images": 0,
+            "in_scope_without_reference": 0
+          },
+          "hypodontia": {
+            "reference_images": 0,
+            "reference_boxes": 0,
+            "assumed_scope_images": 0,
+            "in_scope_without_reference": 0
+          },
+          "mouth_ulcer": {
+            "reference_images": 0,
+            "reference_boxes": 0,
+            "assumed_scope_images": 0,
+            "in_scope_without_reference": 0
+          },
+          "tooth_discoloration": {
+            "reference_images": 0,
+            "reference_boxes": 0,
+            "assumed_scope_images": 0,
+            "in_scope_without_reference": 0
+          },
+          "gingivitis": {
+            "reference_images": 0,
+            "reference_boxes": 0,
+            "assumed_scope_images": 0,
+            "in_scope_without_reference": 0
+          },
+          "plaque": {
+            "reference_images": 0,
+            "reference_boxes": 0,
+            "assumed_scope_images": 0,
+            "in_scope_without_reference": 0
+          }
+        }
+      },
+      "focused_discoloration": {
+        "images": 11,
+        "classes": {
+          "caries": {
+            "reference_images": 0,
+            "reference_boxes": 0,
+            "assumed_scope_images": 0,
+            "in_scope_without_reference": 0
+          },
+          "calculus": {
+            "reference_images": 0,
+            "reference_boxes": 0,
+            "assumed_scope_images": 0,
+            "in_scope_without_reference": 0
+          },
+          "hypodontia": {
+            "reference_images": 0,
+            "reference_boxes": 0,
+            "assumed_scope_images": 0,
+            "in_scope_without_reference": 0
+          },
+          "mouth_ulcer": {
+            "reference_images": 0,
+            "reference_boxes": 0,
+            "assumed_scope_images": 0,
+            "in_scope_without_reference": 0
+          },
+          "tooth_discoloration": {
+            "reference_images": 11,
+            "reference_boxes": 58,
+            "assumed_scope_images": 11,
+            "in_scope_without_reference": 0
+          },
+          "gingivitis": {
+            "reference_images": 0,
+            "reference_boxes": 0,
+            "assumed_scope_images": 0,
+            "in_scope_without_reference": 0
+          },
+          "plaque": {
+            "reference_images": 0,
+            "reference_boxes": 0,
+            "assumed_scope_images": 0,
+            "in_scope_without_reference": 0
+          }
+        }
+      },
+      "ods": {
+        "images": 141,
+        "classes": {
+          "caries": {
+            "reference_images": 42,
+            "reference_boxes": 85,
+            "assumed_scope_images": 141,
+            "in_scope_without_reference": 99
+          },
+          "calculus": {
+            "reference_images": 37,
+            "reference_boxes": 55,
+            "assumed_scope_images": 141,
+            "in_scope_without_reference": 104
+          },
+          "hypodontia": {
+            "reference_images": 0,
+            "reference_boxes": 0,
+            "assumed_scope_images": 0,
+            "in_scope_without_reference": 0
+          },
+          "mouth_ulcer": {
+            "reference_images": 0,
+            "reference_boxes": 0,
+            "assumed_scope_images": 0,
+            "in_scope_without_reference": 0
+          },
+          "tooth_discoloration": {
+            "reference_images": 0,
+            "reference_boxes": 0,
+            "assumed_scope_images": 0,
+            "in_scope_without_reference": 0
+          },
+          "gingivitis": {
+            "reference_images": 0,
+            "reference_boxes": 0,
+            "assumed_scope_images": 0,
+            "in_scope_without_reference": 0
+          },
+          "plaque": {
+            "reference_images": 68,
+            "reference_boxes": 121,
+            "assumed_scope_images": 141,
+            "in_scope_without_reference": 73
+          }
+        }
+      },
+      "autooral": {
+        "images": 39,
+        "classes": {
+          "caries": {
+            "reference_images": 0,
+            "reference_boxes": 0,
+            "assumed_scope_images": 0,
+            "in_scope_without_reference": 0
+          },
+          "calculus": {
+            "reference_images": 0,
+            "reference_boxes": 0,
+            "assumed_scope_images": 0,
+            "in_scope_without_reference": 0
+          },
+          "hypodontia": {
+            "reference_images": 0,
+            "reference_boxes": 0,
+            "assumed_scope_images": 0,
+            "in_scope_without_reference": 0
+          },
+          "mouth_ulcer": {
+            "reference_images": 39,
+            "reference_boxes": 232,
+            "assumed_scope_images": 39,
+            "in_scope_without_reference": 0
+          },
+          "tooth_discoloration": {
+            "reference_images": 0,
+            "reference_boxes": 0,
+            "assumed_scope_images": 0,
+            "in_scope_without_reference": 0
+          },
+          "gingivitis": {
+            "reference_images": 0,
+            "reference_boxes": 0,
+            "assumed_scope_images": 0,
+            "in_scope_without_reference": 0
+          },
+          "plaque": {
+            "reference_images": 0,
+            "reference_boxes": 0,
+            "assumed_scope_images": 0,
+            "in_scope_without_reference": 0
+          }
+        }
+      },
+      "focused_calculus": {
+        "images": 6,
+        "classes": {
+          "caries": {
+            "reference_images": 0,
+            "reference_boxes": 0,
+            "assumed_scope_images": 0,
+            "in_scope_without_reference": 0
+          },
+          "calculus": {
+            "reference_images": 6,
+            "reference_boxes": 34,
+            "assumed_scope_images": 6,
+            "in_scope_without_reference": 0
+          },
+          "hypodontia": {
+            "reference_images": 0,
+            "reference_boxes": 0,
+            "assumed_scope_images": 0,
+            "in_scope_without_reference": 0
+          },
+          "mouth_ulcer": {
+            "reference_images": 0,
+            "reference_boxes": 0,
+            "assumed_scope_images": 0,
+            "in_scope_without_reference": 0
+          },
+          "tooth_discoloration": {
+            "reference_images": 0,
+            "reference_boxes": 0,
+            "assumed_scope_images": 0,
+            "in_scope_without_reference": 0
+          },
+          "gingivitis": {
+            "reference_images": 0,
+            "reference_boxes": 0,
+            "assumed_scope_images": 0,
+            "in_scope_without_reference": 0
+          },
+          "plaque": {
+            "reference_images": 0,
+            "reference_boxes": 0,
+            "assumed_scope_images": 0,
+            "in_scope_without_reference": 0
+          }
+        }
+      },
+      "hypodontia": {
+        "images": 7,
+        "classes": {
+          "caries": {
+            "reference_images": 0,
+            "reference_boxes": 0,
+            "assumed_scope_images": 0,
+            "in_scope_without_reference": 0
+          },
+          "calculus": {
+            "reference_images": 0,
+            "reference_boxes": 0,
+            "assumed_scope_images": 0,
+            "in_scope_without_reference": 0
+          },
+          "hypodontia": {
+            "reference_images": 7,
+            "reference_boxes": 11,
+            "assumed_scope_images": 7,
+            "in_scope_without_reference": 0
+          },
+          "mouth_ulcer": {
+            "reference_images": 0,
+            "reference_boxes": 0,
+            "assumed_scope_images": 0,
+            "in_scope_without_reference": 0
+          },
+          "tooth_discoloration": {
+            "reference_images": 0,
+            "reference_boxes": 0,
+            "assumed_scope_images": 0,
+            "in_scope_without_reference": 0
+          },
+          "gingivitis": {
+            "reference_images": 0,
+            "reference_boxes": 0,
+            "assumed_scope_images": 0,
+            "in_scope_without_reference": 0
+          },
+          "plaque": {
+            "reference_images": 0,
+            "reference_boxes": 0,
+            "assumed_scope_images": 0,
+            "in_scope_without_reference": 0
+          }
+        }
+      },
+      "discoloration": {
+        "images": 2,
+        "classes": {
+          "caries": {
+            "reference_images": 0,
+            "reference_boxes": 0,
+            "assumed_scope_images": 0,
+            "in_scope_without_reference": 0
+          },
+          "calculus": {
+            "reference_images": 0,
+            "reference_boxes": 0,
+            "assumed_scope_images": 0,
+            "in_scope_without_reference": 0
+          },
+          "hypodontia": {
+            "reference_images": 0,
+            "reference_boxes": 0,
+            "assumed_scope_images": 0,
+            "in_scope_without_reference": 0
+          },
+          "mouth_ulcer": {
+            "reference_images": 0,
+            "reference_boxes": 0,
+            "assumed_scope_images": 0,
+            "in_scope_without_reference": 0
+          },
+          "tooth_discoloration": {
+            "reference_images": 2,
+            "reference_boxes": 2,
+            "assumed_scope_images": 2,
+            "in_scope_without_reference": 0
+          },
+          "gingivitis": {
+            "reference_images": 0,
+            "reference_boxes": 0,
+            "assumed_scope_images": 0,
+            "in_scope_without_reference": 0
+          },
+          "plaque": {
+            "reference_images": 0,
+            "reference_boxes": 0,
+            "assumed_scope_images": 0,
+            "in_scope_without_reference": 0
+          }
+        }
+      }
+    },
+    "limitations": [
+      "All exported validation images are source-positive. No exhaustive negative certification is available.",
+      "Source scope is an assumption. An in-scope image without a class box has unknown status.",
+      "Excluded regions are retained in provenance and are not ignored by standard YOLO evaluation.",
+      "Source subsets can overlap. Matching against available boxes can overstate false positives."
+    ]
+  },
+  "examples": [
+    {
+      "image_id": "img_ab39ce11ec465ac07cc028a97e2dba3011e5aba118bc8e6519e42a3f13db1dd1",
+      "class": "caries",
+      "outcome": "TP",
+      "index": 5,
+      "source": "oral_diseases_2"
+    },
+    {
+      "image_id": "img_86d92f9b1ec25a18e282b60fda1f8298f6dba4e07ab3431b71f3cbb9f124c672",
+      "class": "caries",
+      "outcome": "TP",
+      "index": 0,
+      "source": "hibogi"
+    },
+    {
+      "image_id": "img_9ffdcb12a332dabb1ef2b306159ab794e24bd5864b630be45a6715b3e01c0365",
+      "class": "caries",
+      "outcome": "TP",
+      "index": 0,
+      "source": "lesi"
+    },
+    {
+      "image_id": "img_347961151d431be65595aaed998d2e66db2bb6ed277c0bd5cdf9e19803c651d0",
+      "class": "caries",
+      "outcome": "FP",
+      "index": 2,
+      "source": "hibogi"
+    },
+    {
+      "image_id": "img_b69953a0e21fcc3729b89c059a94dbc30a703553f0974d4e6e5f08e57ed3e067",
+      "class": "caries",
+      "outcome": "FP",
+      "index": 1,
+      "source": "ods"
+    },
+    {
+      "image_id": "img_ceb13592f4e25eeb2c5364d3b7a0cdba13d75efdabe687e9324d4cc349975c5b",
+      "class": "caries",
+      "outcome": "FP",
+      "index": 2,
+      "source": "kaggle"
+    },
+    {
+      "image_id": "img_42c000077ee161189368219a38e3014f1b9148170f0b3fa15b0e556a57b90329",
+      "class": "caries",
+      "outcome": "FN",
+      "index": 0,
+      "source": "kaggle"
+    },
+    {
+      "image_id": "img_b9342ba7f31efbdc6215e06853b4718469b8e125b5e3943e4baccf3b9dbb0bbd",
+      "class": "caries",
+      "outcome": "FN",
+      "index": 0,
+      "source": "hibogi"
+    },
+    {
+      "image_id": "img_5675dee559ee2121026507cb357778e8a683ad4fba41e703529c81925342220e",
+      "class": "caries",
+      "outcome": "FN",
+      "index": 4,
+      "source": "oral_diseases_2"
+    },
+    {
+      "image_id": "img_5528a032d88368c4b7e1564bbacb9016d9cfe13f9b2ce39b13afaaf31b59db72",
+      "class": "calculus",
+      "outcome": "TP",
+      "index": 0,
+      "source": "lesi"
+    },
+    {
+      "image_id": "img_919970d725bda0664a307260d221a18406285fefe664e1fa7cb959b9960812ef",
+      "class": "calculus",
+      "outcome": "TP",
+      "index": 0,
+      "source": "ods"
+    },
+    {
+      "image_id": "img_f72b64ef227fd43977f4a7d9928ebaeaf0b788b9b23ab3f15d5d7ba4321957d6",
+      "class": "calculus",
+      "outcome": "TP",
+      "index": 0,
+      "source": "oral_diseases_2"
+    },
+    {
+      "image_id": "img_27849d03e67f0b282839bc500d49e3fd42d4a95e8ac7f91c6c2e5f37f3b6e42e",
+      "class": "calculus",
+      "outcome": "FP",
+      "index": 5,
+      "source": "oral_diseases_2"
+    },
+    {
+      "image_id": "img_fa1038d30dfe0fb2306749e6ee2c118bc8f5fbc4d7415546ea41e85883b57461",
+      "class": "calculus",
+      "outcome": "FP",
+      "index": 5,
+      "source": "lesi"
+    },
+    {
+      "image_id": "img_b95682e84d7532257ab6497080993c3eced5ceeea6d63861d8100317f87377a0",
+      "class": "calculus",
+      "outcome": "FP",
+      "index": 1,
+      "source": "focused_calculus"
+    },
+    {
+      "image_id": "img_b0c5ef051aeddf8f566c6b06bc53efc98638b2aa1783cb8f4fde2fc111c6ef0a",
+      "class": "calculus",
+      "outcome": "FN",
+      "index": 2,
+      "source": "lesi"
+    },
+    {
+      "image_id": "img_38b8a07c90bbc05c7da8080ee2551c5fcfb656ac8ca874588c2be3b99f773ab6",
+      "class": "calculus",
+      "outcome": "FN",
+      "index": 0,
+      "source": "ods"
+    },
+    {
+      "image_id": "img_4437d3184a983efae17e16a3520967315e07720b40481202fc0e5e7fdafecae8",
+      "class": "calculus",
+      "outcome": "FN",
+      "index": 3,
+      "source": "focused_calculus"
+    },
+    {
+      "image_id": "img_2a5cd910b83cbb596d7b6c3f627cf0bbe37aa1765c62dd05de4053cd7d2cc4aa",
+      "class": "hypodontia",
+      "outcome": "TP",
+      "index": 0,
+      "source": "dental_dataset"
+    },
+    {
+      "image_id": "img_51ead4705679a4d09a9136a141adc031762d1fbd3c97a597bd9cbcb3cc6d5471",
+      "class": "hypodontia",
+      "outcome": "TP",
+      "index": 0,
+      "source": "oral_diseases_2"
+    },
+    {
+      "image_id": "img_e18dd702d212102ae6f98b1132a2f53ff32ca9ab6f0f82345e14cac0fb2e4885",
+      "class": "hypodontia",
+      "outcome": "TP",
+      "index": 0,
+      "source": "hypodontia"
+    },
+    {
+      "image_id": "img_56ec6498788d7425daf3f42155ce5a7b26c64897934455aa30386e6c918e0a0f",
+      "class": "hypodontia",
+      "outcome": "FP",
+      "index": 1,
+      "source": "dental_dataset"
+    },
+    {
+      "image_id": "img_e449e5393b7b99a59888d8e03eda7faf57124bb3ac17924c7841eed767775c98",
+      "class": "hypodontia",
+      "outcome": "FP",
+      "index": 1,
+      "source": "oral_diseases_2"
+    },
+    {
+      "image_id": "img_b26bfd6012d10b00de04c8bb462c56f185046b4be55c60189ec1e28a96ef3a92",
+      "class": "hypodontia",
+      "outcome": "FP",
+      "index": 0,
+      "source": "hibogi"
+    },
+    {
+      "image_id": "img_ba8bae205d41a9a547377cf72d729f824da52488a591fcf62ae20e8c6c8816e1",
+      "class": "hypodontia",
+      "outcome": "FN",
+      "index": 0,
+      "source": "dental_dataset"
+    },
+    {
+      "image_id": "img_03e7931d2eb34b58e04f2850a3704fb9359e355980740d316b8fe33da24e0a88",
+      "class": "hypodontia",
+      "outcome": "FN",
+      "index": 1,
+      "source": "oral_diseases_2"
+    },
+    {
+      "image_id": "img_8a7f23e055f6d9d7bb37f04a70a7d1b1bf91af5caf5c51a7502bcf490669b5ee",
+      "class": "hypodontia",
+      "outcome": "FN",
+      "index": 0,
+      "source": "hypodontia"
+    },
+    {
+      "image_id": "img_351932496ab1289680d029a13ebfec1308a4a1f3512725cfe9f2bc068057796c",
+      "class": "mouth_ulcer",
+      "outcome": "TP",
+      "index": 1,
+      "source": "oral_diseases_2"
+    },
+    {
+      "image_id": "img_d1f5654249c9c92554d5f2eebe08a44aa8385650a9e6499a68c28a83cfcf2e45",
+      "class": "mouth_ulcer",
+      "outcome": "TP",
+      "index": 0,
+      "source": "autooral"
+    },
+    {
+      "image_id": "img_295231910333f9a0f2fb1be759a5a6c3ce1099aa60357cfad0243e76e50983fd",
+      "class": "mouth_ulcer",
+      "outcome": "TP",
+      "index": 0,
+      "source": "kaggle"
+    },
+    {
+      "image_id": "img_2d6d8309f649797e1e207d7e66cc055dbeb2585a910dbe715202b28553dda942",
+      "class": "mouth_ulcer",
+      "outcome": "FP",
+      "index": 12,
+      "source": "autooral"
+    },
+    {
+      "image_id": "img_e9c45a64295c188127518516d09441f8fda69d1ce54776035514cd9cbb175378",
+      "class": "mouth_ulcer",
+      "outcome": "FP",
+      "index": 4,
+      "source": "oral_diseases_2"
+    },
+    {
+      "image_id": "img_75a09448a33d8be6d46c0fda006aeac0e2e600cd4c14346bc6584cba86544be1",
+      "class": "mouth_ulcer",
+      "outcome": "FP",
+      "index": 2,
+      "source": "kaggle+oral_diseases_2"
+    },
+    {
+      "image_id": "img_a0df9d82d1b52c355b8f0aaf307ccff0ead76e5d307c12bccf4d977f77571d3b",
+      "class": "mouth_ulcer",
+      "outcome": "FN",
+      "index": 6,
+      "source": "autooral"
+    },
+    {
+      "image_id": "img_5b30fe764bcfdeed8bcc67c757bfbb055687380b9ef27544685599a25a36fa80",
+      "class": "mouth_ulcer",
+      "outcome": "FN",
+      "index": 0,
+      "source": "oral_diseases_2"
+    },
+    {
+      "image_id": "img_5b9c13365414d8adaba6a26169b2adbe5c16cb34080265b6a39e92af4cfc7b4e",
+      "class": "mouth_ulcer",
+      "outcome": "FN",
+      "index": 0,
+      "source": "kaggle"
+    },
+    {
+      "image_id": "img_f43788549f8a57064bc5c29aa96d706cba4983a4ed9b29f3e6dd5d56565721e5",
+      "class": "tooth_discoloration",
+      "outcome": "TP",
+      "index": 0,
+      "source": "oral_diseases_2"
+    },
+    {
+      "image_id": "img_d79e10f4be703120c8333b012b39c61a45e54bdcc7adf867eaf7d987dc407fd4",
+      "class": "tooth_discoloration",
+      "outcome": "TP",
+      "index": 1,
+      "source": "focused_discoloration"
+    },
+    {
+      "image_id": "img_9f1a5373976d15db5da370f93a5e2de7c21336be4c8bdcfa0ebcc8d84b22e235",
+      "class": "tooth_discoloration",
+      "outcome": "TP",
+      "index": 4,
+      "source": "dental_dataset"
+    },
+    {
+      "image_id": "img_5aceae3c159abb41e8e95a3c7d72bc43fced0a333adc2e4ae2093b5d2da2440f",
+      "class": "tooth_discoloration",
+      "outcome": "FP",
+      "index": 2,
+      "source": "focused_discoloration"
+    },
+    {
+      "image_id": "img_d7a15188790d9278bbd66358649f44000d78f4d3f9f7a3c3bdbb1e622002101b",
+      "class": "tooth_discoloration",
+      "outcome": "FP",
+      "index": 5,
+      "source": "dental_dataset"
+    },
+    {
+      "image_id": "img_5a171d9268ecddc88798309ffc30d3932e3f11281a40afcc8b894e5fccc99d45",
+      "class": "tooth_discoloration",
+      "outcome": "FP",
+      "index": 0,
+      "source": "dental_dataset+oral_diseases_2"
+    },
+    {
+      "image_id": "img_635ee189e92266f81ccfe8191b61b4f9ee7c14e8a7cc3f982460675afbb13d7d",
+      "class": "tooth_discoloration",
+      "outcome": "FN",
+      "index": 16,
+      "source": "oral_diseases_2"
+    },
+    {
+      "image_id": "img_0300236e2c15b12c18aeff96e5828d5e774f0c4df9a5d70126fa6fa14fa16a53",
+      "class": "tooth_discoloration",
+      "outcome": "FN",
+      "index": 14,
+      "source": "kaggle"
+    },
+    {
+      "image_id": "img_0209dfb04f413dfd767b1a8c15fb78a3f4cddb186eabf82787c2583032d399c4",
+      "class": "tooth_discoloration",
+      "outcome": "FN",
+      "index": 1,
+      "source": "dental_dataset"
+    },
+    {
+      "image_id": "img_c5b30e07c5115b3b697c4d4de72ecb7b207f90396b70c37013f6a50f98101ed9",
+      "class": "gingivitis",
+      "outcome": "TP",
+      "index": 0,
+      "source": "gingivitisseg"
+    },
+    {
+      "image_id": "img_2cebed3d7ce02d057761182e9877d6cb6de00f72591a4be19f2a7cc54b639b45",
+      "class": "gingivitis",
+      "outcome": "TP",
+      "index": 1,
+      "source": "lesi"
+    },
+    {
+      "image_id": "img_cb1450b3243cc5142611460b6a0b73f51e0112a0e2c558ee0b4bd93a928fb89e",
+      "class": "gingivitis",
+      "outcome": "TP",
+      "index": 0,
+      "source": "oral_diseases_2"
+    },
+    {
+      "image_id": "img_5f47e8c9b37f097669a6617383202879be1b8eb3b76c680f96eb32a6755da1e3",
+      "class": "gingivitis",
+      "outcome": "FP",
+      "index": 0,
+      "source": "lesi"
+    },
+    {
+      "image_id": "img_becb8ff83469600615bc497e39e8af76f370720389a4b3f719204adb2919e4d1",
+      "class": "gingivitis",
+      "outcome": "FP",
+      "index": 1,
+      "source": "gingivitisseg"
+    },
+    {
+      "image_id": "img_49292831f9a45f5d4ee84231ceda5f642d1d35f54a2147116eb8d146f679008b",
+      "class": "gingivitis",
+      "outcome": "FP",
+      "index": 1,
+      "source": "oral_diseases_2"
+    },
+    {
+      "image_id": "img_40303be0846d29d8912915b1cddf65d4ed73b684936f78a56f68755d87517015",
+      "class": "gingivitis",
+      "outcome": "FN",
+      "index": 6,
+      "source": "gingivitisseg"
+    },
+    {
+      "image_id": "img_937961678db0088bfc33a23c53d1506102f7efc2f92dc57fc40a192a9785b552",
+      "class": "gingivitis",
+      "outcome": "FN",
+      "index": 1,
+      "source": "oral_diseases_2"
+    },
+    {
+      "image_id": "img_f3afd5eac9e69b22c3a6e2009ea483297b234b0039fa4a41ddbfda2ec39a6dfc",
+      "class": "gingivitis",
+      "outcome": "FN",
+      "index": 3,
+      "source": "lesi"
+    },
+    {
+      "image_id": "img_dd34dadc033811421a7fc9cd0bf429f9cb4fe77b8792f52345f827b7addbd3c3",
+      "class": "plaque",
+      "outcome": "TP",
+      "index": 0,
+      "source": "ods"
+    },
+    {
+      "image_id": "img_76ce6e10a68390b01f444830697dd9595cab72ba75a118f809d3ed50712915b4",
+      "class": "plaque",
+      "outcome": "TP",
+      "index": 0,
+      "source": "ods"
+    },
+    {
+      "image_id": "img_dcfe0a44209b581ceae4cdb572dc81de3cfeeb2c329f048065ec283614027fed",
+      "class": "plaque",
+      "outcome": "TP",
+      "index": 2,
+      "source": "ods"
+    },
+    {
+      "image_id": "img_ae2e5a7e3fb564349933e61c7729f91e8d22469cdc51810a59d8a9e1eed0dbce",
+      "class": "plaque",
+      "outcome": "FP",
+      "index": 0,
+      "source": "ods"
+    },
+    {
+      "image_id": "img_e498d5c707f81310fe34b3a27def919c86cdaf8a4d67ed7ae6e875b7ba8d0e64",
+      "class": "plaque",
+      "outcome": "FP",
+      "index": 1,
+      "source": "ods"
+    },
+    {
+      "image_id": "img_30be6a0cf17117c42cc9a4968ff37bcc81acd2da280c4801f1bf5df5e6c9a8f0",
+      "class": "plaque",
+      "outcome": "FP",
+      "index": 0,
+      "source": "ods"
+    },
+    {
+      "image_id": "img_16fa7596abab6ade2ab3d1291490ffa22a0d200384121fdac36a497a3388c413",
+      "class": "plaque",
+      "outcome": "FN",
+      "index": 1,
+      "source": "ods"
+    },
+    {
+      "image_id": "img_b2e028ada65940fdc6f4c6726a2e124b3ff24cbd6a90b5c33ea82db104bfd93f",
+      "class": "plaque",
+      "outcome": "FN",
+      "index": 0,
+      "source": "ods"
+    },
+    {
+      "image_id": "img_291a878b1e959eb51bc627ca1c13f2a99fcc5dc4ba3ce09e0829a3c01e61f614",
+      "class": "plaque",
+      "outcome": "FN",
+      "index": 0,
+      "source": "ods"
+    }
+  ],
+  "elapsed_seconds": 50.98
+}

@@ -1,7 +1,7 @@
 # Frontend styling audit
 
 > Historical archive. This document records a past experiment or audit.
-> Its commands, counts and recommendations may be outdated. Use [Mantine guide](../../engineering/MANTINE_LLM_GUIDE.md), [DESIGN.md](../../../DESIGN.md) and [frontend notes](../../../apps/web/README.md) for current guidance.
+> Its commands, counts and recommendations may be outdated. Use [Mantine guide](../../MANTINE_LLM_GUIDE.md), [DESIGN.md](../../../DESIGN.md) and [frontend notes](../../../apps/web/README.md) for current guidance.
 > Original file `docs/FRONTEND_AUDIT.md` at `a7516bc`.
 
 Reviewed on 2026-12-16 against `DESIGN.md` and the Mantine LLM guide.

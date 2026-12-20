@@ -1,7 +1,7 @@
 # School teacher discard audit
 
 > Historical archive. This document records a past experiment or audit.
-> Its commands, counts and recommendations may be outdated. Use [Detection training](../../ml/DETECTION_TRAINING.md) and [school teacher experiments](../../ml/SCHOOL_TEACHER_EXPERIMENTS.md) for current guidance.
+> Its commands, counts and recommendations may be outdated. Use [Detection training](../../DETECTION_TRAINING.md) and [school teacher experiments](../../ml/SCHOOL_TEACHER_EXPERIMENTS.md) for current guidance.
 > Original file `docs/SCHOOL_TEACHER_DISCARD_AUDIT.md` at `a7516bc`.
 
 ## Visual screening

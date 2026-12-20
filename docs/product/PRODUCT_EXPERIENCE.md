@@ -1,7 +1,7 @@
 # ToothPic target experience
 
 The goal is to carry a user's concern into an informed care decision. The
-[product status](PRODUCT_STATUS.md) records what works today.
+[product status](../PRODUCT_STATUS.md) records what works today.
 
 ## Journey
 

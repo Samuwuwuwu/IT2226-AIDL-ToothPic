@@ -7,10 +7,10 @@ image classifier remains a baseline in `ml/`. Teacher experiments and automated
 school pseudo-label selection are available locally. The detection pipeline
 uses the official pooled v3 source annotations and supports an optional local
 checkpoint in Scan. Tooth localization and structural assessment remain
-planned. See the [detection guide](docs/ml/DETECTION_TRAINING.md), [dataset register](docs/data/DATASETS.md),
-[architecture](docs/engineering/ARCHITECTURE.md) and [ML guide](ml/README.md).
+planned. See the [detection guide](docs/DETECTION_TRAINING.md), [dataset register](docs/DATASETS.md),
+[architecture](docs/ARCHITECTURE.md) and [ML guide](ml/README.md).
 
-Read the [product goal and main UX principle](PRODUCT.md), [target user experience](docs/product/PRODUCT_EXPERIENCE.md), and [dated capability and limitations register](docs/product/PRODUCT_STATUS.md).
+Read the [product goal and main UX principle](PRODUCT.md), [target user experience](docs/product/PRODUCT_EXPERIENCE.md), and [dated capability and limitations register](docs/PRODUCT_STATUS.md).
 
 ## Start on Windows
 
@@ -28,7 +28,7 @@ Use synthetic or de-identified example documents. Selected report findings and c
 
 ## Import knowledge
 
-The five supplied documents in `resources/knowledge/` are indexed at API startup. For another copy, set `AGENT_KNOWLEDGE_DIR` in `.env` to that directory, retain the original document names and chunk markers or headings, and restart. The importer accepts one `.md` or `.txt` per document. Details and configuration are in the [architecture guide](docs/engineering/ARCHITECTURE.md).
+The five supplied documents in `resources/knowledge/` are indexed at API startup. For another copy, set `AGENT_KNOWLEDGE_DIR` in `.env` to that directory, retain the original document names and chunk markers or headings, and restart. The importer accepts one `.md` or `.txt` per document. Details and configuration are in the [architecture guide](docs/ARCHITECTURE.md).
 
 ## Validate and evaluate
 
@@ -50,7 +50,7 @@ See [LLM provider setup](docs/engineering/LLM_PROVIDERS.md) for local Ollama and
 2. Choose **Explain a report** on Home and upload the `T02_` sample from `resources/samples/`. Open the gum recession finding and send the drafted question. Use **Conversation options** > **Run inspector** to compare the page-numbered finding with the retrieved evidence.
 3. Start another conversation, return to the first through **Records** and reopen its run. Delete the demonstration conversations after use.
 
-The repository also includes [frontend notes](apps/web/README.md), [architecture and extension instructions](docs/engineering/ARCHITECTURE.md), [proposed decisions](docs/engineering/ASSISTANT_DECISIONS.md), the [dataset register](docs/data/DATASETS.md), [ML notes](ml/README.md) and [contribution guidance](docs/contributions/CONTRIBUTING.md).
+The repository also includes [frontend notes](apps/web/README.md), [architecture and extension instructions](docs/ARCHITECTURE.md), [proposed decisions](docs/engineering/ASSISTANT_DECISIONS.md), the [dataset register](docs/DATASETS.md), [ML notes](ml/README.md) and [contribution guidance](docs/contributions/CONTRIBUTING.md).
 
 The [documentation index](docs/README.md) groups product, data and engineering
 guides.

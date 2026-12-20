@@ -1,7 +1,7 @@
 # Mantine LLM guide
 
 Use this guide for ToothPic UI work. The web app uses Mantine v9 as declared in
-[package.json](../../apps/web/package.json). Check the installed version before
+[package.json](../apps/web/package.json). Check the installed version before
 using component APIs.
 
 ## Documentation
@@ -10,7 +10,7 @@ using component APIs.
   Open the relevant component or hook Markdown page for props, examples and
   accessibility guidance. The [full documentation](https://mantine.dev/llms-full.txt)
   is also available when a tool needs a single file.
-- Follow [DESIGN.md](../../DESIGN.md) and the [frontend notes](../../apps/web/README.md).
+- Follow [DESIGN.md](../DESIGN.md) and the [frontend notes](../apps/web/README.md).
   Reuse the theme, Styles API variants, design tokens and shared controls in
   `apps/web/src/app/` and `apps/web/src/styles/`.
 - Keep feature CSS focused on layout. Use the existing shared controls and

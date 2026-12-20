@@ -1,7 +1,7 @@
 # School dataset ToothVLM pilot
 
 > Historical archive. This document records a past experiment or audit.
-> Its commands, counts and recommendations may be outdated. Use [Detection training](../../ml/DETECTION_TRAINING.md) and [school teacher experiments](../../ml/SCHOOL_TEACHER_EXPERIMENTS.md) for current guidance.
+> Its commands, counts and recommendations may be outdated. Use [Detection training](../../DETECTION_TRAINING.md) and [school teacher experiments](../../ml/SCHOOL_TEACHER_EXPERIMENTS.md) for current guidance.
 > Original file `docs/TOOTHVLM_SCHOOL_PILOT.md` at `a7516bc`.
 
 The [anatomy crop experiment](TOOTHVLM_ANATOMY_EXPERIMENT.md) compares DINO

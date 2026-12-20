@@ -78,4 +78,4 @@ ml/.venv/Scripts/python.exe scripts/audit_school_confidence.py --output ml/resul
 Use a new output for a fresh build. The builder's `--clean-originals` option
 verifies replacement data before removing four original exports. Keep
 originals if exact archive reproduction is required. Source rights and
-annotation limits are in the [dataset register](DATASETS.md).
+annotation limits are in the [dataset register](../DATASETS.md).

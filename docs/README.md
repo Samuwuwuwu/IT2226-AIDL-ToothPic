@@ -5,25 +5,25 @@ preserves earlier experiments and audits for reference.
 
 ## Product
 
-- [Product status](product/PRODUCT_STATUS.md) - implemented capabilities and limits
+- [Product status](PRODUCT_STATUS.md) - implemented capabilities and limits
 - [Target experience](product/PRODUCT_EXPERIENCE.md) - planned user journeys
 
 ## Engineering
 
-- [Architecture](engineering/ARCHITECTURE.md) - code boundaries and extension points
+- [Architecture](ARCHITECTURE.md) - code boundaries and extension points
 - [Assistant decisions](engineering/ASSISTANT_DECISIONS.md) - design tradeoffs and evidence
 - [LLM endpoints](engineering/LLM_PROVIDERS.md) - provider setup and evaluation
-- [Mantine LLM guide](engineering/MANTINE_LLM_GUIDE.md) - UI documentation and conventions
+- [Mantine LLM guide](MANTINE_LLM_GUIDE.md) - UI documentation and conventions
 
 ## Data
 
-- [Dataset register](data/DATASETS.md) - sources, labels and rights
+- [Dataset register](DATASETS.md) - sources, labels and rights
 - [Dental registry](data/DENTAL_REGISTRY.md) - matching, selection and coverage
 - [Photo splits](data/DENTAL_FAMILY_SPLITS.md) - official v3 and historical splits
 
 ## Machine learning
 
-- [Detection training](ml/DETECTION_TRAINING.md) - YOLO export, training and Scan
+- [Detection training](DETECTION_TRAINING.md) - YOLO export, training and Scan
 - [School teacher pipeline](ml/SCHOOL_TEACHER_PIPELINE.md) - local processing
 - [School teacher experiments](ml/SCHOOL_TEACHER_EXPERIMENTS.md) - results and limits
 - [HI BOGI evaluation](ml/HIBOGI_TEACHER_EVALUATION.md) - caries benchmark

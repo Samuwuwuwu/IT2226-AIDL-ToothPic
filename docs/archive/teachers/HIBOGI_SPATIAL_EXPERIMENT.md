@@ -1,7 +1,7 @@
 # HI Bogi anatomy-first crop experiment
 
 > Historical archive. This document records a past experiment or audit.
-> Its commands, counts and recommendations may be outdated. Use [Detection training](../../ml/DETECTION_TRAINING.md) and [school teacher experiments](../../ml/SCHOOL_TEACHER_EXPERIMENTS.md) for current guidance.
+> Its commands, counts and recommendations may be outdated. Use [Detection training](../../DETECTION_TRAINING.md) and [school teacher experiments](../../ml/SCHOOL_TEACHER_EXPERIMENTS.md) for current guidance.
 > Original file `docs/HIBOGI_SPATIAL_EXPERIMENT.md` at `a7516bc`.
 
 This experiment asks whether locating the mouth or teeth first helps DINO and

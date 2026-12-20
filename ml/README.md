@@ -1,6 +1,6 @@
 # ML and teacher annotations
 
-The [multi-condition detection guide](../docs/ml/DETECTION_TRAINING.md) covers the
+The [multi-condition detection guide](../docs/DETECTION_TRAINING.md) covers the
 official v3 export, YOLO11 training, partial-label comparison, evaluation and
 optional Scan inference. The six-class CNN remains a separate baseline.
 
@@ -20,7 +20,7 @@ propose several findings and locations in one image. Hypodontia and missing
 tooth share one canonical detection class. Normal and zero predictions do not
 establish a negative example.
 
-The [dataset register](../docs/data/DATASETS.md) prioritizes source annotations from
+The [dataset register](../docs/DATASETS.md) prioritizes source annotations from
 HI BOGI and Lesi_Intraoral for pathology, followed by IOP-Compass for tooth
 instances. The [local registry](../docs/data/DENTAL_REGISTRY.md) retains provenance
 and candidate image families. Patient-safe splits remain to be established.
@@ -33,7 +33,7 @@ The school teacher pipeline produces supplementary
 pseudo-label candidates using automated quality checks. Acceptance does not
 establish ground truth. Evaluate any detection student on independent source
 annotations and account for missing pseudo-labels. The
-[architecture](../docs/engineering/ARCHITECTURE.md) describes the planned inference handoff.
+[architecture](../docs/ARCHITECTURE.md) describes the planned inference handoff.
 
 ## Local setup
 

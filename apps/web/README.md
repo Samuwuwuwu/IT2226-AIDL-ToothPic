@@ -18,5 +18,5 @@ Shared controls trim label leading where supported and center block SVGs. Pointe
 
 Keep feature CSS focused on layout and unique illustrations. Use the theme for
 control appearance and states, and shared list and disclosure styles for
-repeated rows. The [capability register](../../docs/product/PRODUCT_STATUS.md) records
+repeated rows. The [capability register](../../docs/PRODUCT_STATUS.md) records
 current limitations.

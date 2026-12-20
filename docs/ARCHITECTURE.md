@@ -43,7 +43,7 @@ The ML CLI reads folders or ZIPs into a manifest with source, split and
 image-level label. A local teacher produces pixel-space proposals. The shared
 pipeline maps phrases through the configured vocabulary and records model
 revision, prompts and settings. The output includes canonical JSON, COCO and
-optional review previews. The [school teacher pipeline](../ml/SCHOOL_TEACHER_PIPELINE.md)
+optional review previews. The [school teacher pipeline](ml/SCHOOL_TEACHER_PIPELINE.md)
 also runs Qwen media screening and ToothVLM detection independently. Its
 automated policy uses class thresholds, geometry and consistency checks to
 select supplementary pseudo-labels. Raw predictions and rejected candidates
@@ -52,18 +52,18 @@ remain available. Original images and source splits remain unchanged.
 Grounding DINO and Florence-2 load lazily from optional dependencies in the
 ML environment. Neither adapter is exposed by the API. The existing
 six-class classification experiments remain in the notebooks as a baseline.
-See the [ML guide](../../ml/README.md) for installation, pilot observations and
+See the [ML guide](../ml/README.md) for installation, pilot observations and
 review instructions.
 
 ## Multi-condition analysis
 
-The [dataset register](../data/DATASETS.md) describes source priorities and annotation
+The [dataset register](DATASETS.md) describes source priorities and annotation
 formats. The current flow has the following boundaries.
 
-1. The [local registry](../data/DENTAL_REGISTRY.md) groups candidate image families
+1. The [local registry](data/DENTAL_REGISTRY.md) groups candidate image families
    and preserves source labels, geometry and provenance. V3 groups photos,
    with patient separation unverified.
-2. The [detection pipeline](../ml/DETECTION_TRAINING.md) exports source boxes and
+2. The [detection pipeline](DETECTION_TRAINING.md) exports source boxes and
    trains YOLO11 in the separate ML environment. It compares standard and
    partial-label losses on validation.
 3. Develop tooth-instance localization and numbering with IOP-Compass masks.

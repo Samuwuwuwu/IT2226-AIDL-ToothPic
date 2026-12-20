@@ -54,5 +54,5 @@ ml/.venv/Scripts/python.exe scripts/build_dental_splits.py --verify --verify-ima
 ```
 
 The frozen `run.json` records the registry, builder and output hashes.
-Choose a new output for a rebuild. See [detection training](../ml/DETECTION_TRAINING.md)
+Choose a new output for a rebuild. See [detection training](../DETECTION_TRAINING.md)
 for export and evaluation.
