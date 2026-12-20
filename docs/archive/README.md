@@ -15,6 +15,7 @@ new locations. Archived charts are in [figures](figures/).
 - [Lesi V2 Audit](data/LESI_V2_AUDIT.md)
 - [Roboflow Candidates](data/ROBOFLOW_CANDIDATES.md)
 - [Roboflow Detection Audit](data/ROBOFLOW_DETECTION_AUDIT.md)
+- [Dataset Candidate Review 2026](data/DATASET_CANDIDATE_REVIEW_2026.md)
 
 ## Teacher experiments
 

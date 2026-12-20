@@ -1,6 +1,22 @@
 # Dental photo splits
 
-## Official v3 protocol
+## Current disagreement-filtered view
+
+The default detector view `v3_family_agreement` keeps the frozen v3 split
+assignments and excludes whole photo families with cross-source class or box
+extent disagreements. It has 9,532 training, 1,185 validation and 1,180 test
+families. The filter removed 449, 63 and 68 families respectively. Original
+images and annotations remain in the registry. No families were reassigned.
+
+The [split summary](../../ml/results/detection_agreement_v1/split_summary.json)
+and [hash record](../../ml/results/detection_agreement_v1/split_run.json) record
+the result. Exclusion reasons can overlap. The filter uses geometric signals,
+so it can remove valid coexisting findings and miss other errors. The filtered
+test population differs from the parent test population. Patient separation
+remains unverified. See [detection training](../DETECTION_TRAINING.md) for the
+filter rules and rebuild commands.
+
+## Frozen v3 parent protocol
 
 The pooled `dental_family_v3` split uses seed 42 and 80/10/10 across known
 photo families. It contains 9,981 training, 1,248 validation and 1,248 test
@@ -42,7 +58,7 @@ V1 and v2 remain reproducible. V2 protected supplied source holdouts and
 contained 6,156 training, 3,280 validation and 3,041 test source-positive
 families. Its training set contained 2,240 caries families. The
 [v2 summary](../../ml/results/dental_family_v2/summary.json) records source and
-class sampling comparisons. Use v3 for the current detector.
+class sampling comparisons. Use the filtered v3 view for current experiments.
 
 ## Reproduce
 

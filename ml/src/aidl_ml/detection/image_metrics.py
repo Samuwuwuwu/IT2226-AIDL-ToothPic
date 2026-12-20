@@ -1,0 +1,149 @@
+"""Image-level multilabel agreement for a trained dental detector."""
+
+import argparse
+import json
+from collections import Counter
+from pathlib import Path
+
+import yaml
+
+from aidl_ml.detection import CLASSES
+from aidl_ml.detection.data import SOURCE_SCOPES, sha
+
+
+def rates(tp, fp, fn):
+    precision = tp / (tp + fp) if tp + fp else 0.0
+    recall = tp / (tp + fn) if tp + fn else 0.0
+    f1 = 2 * precision * recall / (precision + recall) if precision + recall else 0.0
+    return {"precision": precision, "recall": recall, "f1": f1}
+
+
+def summarize_images(records, confidence, source_scope=None):
+    """Score image-class pairs, keeping out-of-scope pairs unknown."""
+    if not 0 < confidence <= 1:
+        raise ValueError("Confidence must be greater than zero and at most one")
+    classes = list(CLASSES) if source_scope is None else list(source_scope)
+    counts = {c: Counter() for c in classes}
+    seen = set()
+    for record in records:
+        ident = record["image_id"]
+        if ident in seen:
+            raise ValueError(f"Duplicate image: {ident}")
+        seen.add(ident)
+        positives = set(record["positive_classes"])
+        scope = set(record["coverage_assumed"])
+        scores = record["max_scores"]
+        for cls in classes:
+            predicted = scores.get(cls, 0) >= confidence
+            c = counts[cls]
+            if cls in positives:
+                c["tp" if predicted else "fn"] += 1
+            elif cls in scope:
+                # A source scope is an assumption, so these are proxy negatives.
+                c["fp" if predicted else "tn"] += 1
+            else:
+                c["unknown"] += 1
+                c["unknown_predictions"] += int(predicted)
+    per_class = {}
+    for cls, c in counts.items():
+        per_class[cls] = {k: c[k] for k in ("tp", "fp", "fn", "tn", "unknown", "unknown_predictions")}
+        per_class[cls].update(rates(c["tp"], c["fp"], c["fn"]))
+        per_class[cls]["positive_images"] = c["tp"] + c["fn"]
+        per_class[cls]["assumed_negative_images"] = c["fp"] + c["tn"]
+    total = sum(counts.values(), Counter())
+    supported = [c for c in per_class.values() if c["positive_images"]]
+    macro = {key: sum(c[key] for c in supported) / len(supported) if supported else 0.0
+             for key in ("precision", "recall", "f1")}
+    return {"images": len(seen), "confidence": confidence, "classes": per_class,
+            "micro": rates(total["tp"], total["fp"], total["fn"]), "macro": macro,
+            "macro_classes": len(supported),
+            "interpretation": "Image-level reference agreement. Missing labels inside a source scope "
+                "are assumed negatives for these proxy metrics. Out-of-scope pairs are unknown "
+                "and excluded. A correct class anywhere in the image counts as a match."}
+
+
+def image_records(model, dataset, split, confidence, device, imgsz, batch):
+    config = yaml.safe_load(dataset.read_text(encoding="utf8"))
+    root = Path(config["path"]).resolve()
+    provenance = json.loads((root / "provenance.json").read_text(encoding="utf8"))
+    location = (root / config[split]).resolve()
+    if location.is_dir():
+        paths = sorted(p for p in location.iterdir() if p.is_file())
+    else:
+        paths = [Path(p).resolve() for p in location.read_text(encoding="utf8").splitlines() if p]
+    assigned = "valid" if split == "val" else split
+    expected = {p.stem for p in paths}
+    if len(expected) != len(paths) or any(provenance.get(p.stem, {}).get("split") != assigned for p in paths):
+        raise ValueError("Duplicate or misplaced evaluation image")
+    seen = set()
+    results = model.predict(source=str(location), stream=True, conf=confidence, device=device,
+                            imgsz=imgsz, batch=batch, verbose=False, save=False)
+    for result in results:
+        ident = Path(result.path).stem
+        if ident not in expected or ident in seen:
+            raise ValueError("Unexpected or duplicate prediction")
+        seen.add(ident)
+        row = provenance[ident]
+        scores = {}
+        if result.boxes is not None:
+            for cls_index, score in zip(result.boxes.cls.tolist(), result.boxes.conf.tolist()):
+                cls = CLASSES[int(cls_index)]
+                scores[cls] = max(scores.get(cls, 0.0), float(score))
+        yield {"image_id": ident, "positive_classes": sorted({a["target"] for a in row["source_annotations"]}),
+               "coverage_assumed": row["coverage_assumed"], "sources": row["sources"], "max_scores": scores}
+    if seen != expected:
+        raise ValueError("Predictions did not cover the requested split")
+
+
+def evaluate_images(model, checkpoint, dataset, split, output, confidence, device, imgsz, batch, by_source=False):
+    if not 0 < confidence <= 1:
+        raise ValueError("Confidence must be greater than zero and at most one")
+    if list(model.names.values()) != list(CLASSES):
+        raise ValueError("Unexpected checkpoint classes")
+    output.mkdir(parents=True, exist_ok=False)
+    records = []
+    with (output / "image_predictions.jsonl").open("w", encoding="utf8") as stream:
+        for record in image_records(model, dataset, split, confidence, device, imgsz, batch):
+            records.append(record)
+            stream.write(json.dumps(record) + "\n")
+    report = {"split": split, "checkpoint_sha256": sha(checkpoint), "dataset_sha256": sha(dataset),
+              "confidence": confidence, "imgsz": imgsz, "overall": summarize_images(records, confidence),
+              "sources": {}}
+    if by_source:
+        sources = SOURCE_SCOPES if by_source is True else {s: SOURCE_SCOPES[s] for s in by_source}
+        for source, scope in sources.items():
+            selected = [r for r in records if source in r["sources"]]
+            if selected:
+                report["sources"][source] = summarize_images(selected, confidence, scope)
+    (output / "image_metrics.json").write_text(json.dumps(report, indent=2), encoding="utf8")
+    return report
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--checkpoint", type=Path, required=True)
+    parser.add_argument("--data", type=Path, default=Path("data/detection/v3_family_agreement/dataset.yaml"))
+    parser.add_argument("--output", type=Path, required=True)
+    parser.add_argument("--split", choices=("val", "test"), default="val")
+    parser.add_argument("--confirm-final-test", action="store_true")
+    parser.add_argument("--confidence", type=float, default=0.25)
+    parser.add_argument("--device", default="0")
+    parser.add_argument("--imgsz", type=int, default=640)
+    parser.add_argument("--batch", type=int, default=16)
+    parser.add_argument("--by-source", action="store_true")
+    args = parser.parse_args()
+    if args.split == "test" and not args.confirm_final_test:
+        parser.error("Test evaluation requires --confirm-final-test after model selection")
+    from ultralytics import YOLO
+    from aidl_ml.detection.agreement_split import POLICY, validate_view
+    config = yaml.safe_load(args.data.read_text(encoding="utf8"))
+    export = json.loads((Path(config["path"]) / "export.json").read_text(encoding="utf8"))
+    if export.get("policy") == POLICY:
+        validate_view(args.data)
+    report = evaluate_images(YOLO(str(args.checkpoint)), args.checkpoint, args.data, args.split,
+                             args.output, args.confidence, args.device, args.imgsz, args.batch, args.by_source)
+    print(json.dumps(report["overall"], indent=2))
+
+
+if __name__ == "__main__":
+    main()

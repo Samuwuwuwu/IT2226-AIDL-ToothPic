@@ -25,12 +25,17 @@ def summarize(metrics):
             "map50": float(box.map50), "map50_95": float(box.map), "classes": rows}
 
 
-def evaluate(checkpoint, dataset, split, output, device, imgsz, batch, by_source):
+def evaluate(checkpoint, dataset, split, output, device, imgsz, batch, by_source,
+             image_level=True, image_confidence=0.25):
     from ultralytics import YOLO
 
     config = yaml.safe_load(dataset.read_text(encoding="utf8"))
     root = Path(config["path"]).resolve()
     provenance = json.loads((root / "provenance.json").read_text(encoding="utf8"))
+    export_path = root / "export.json"
+    if export_path.exists() and json.loads(export_path.read_text(encoding="utf8")).get("policy") == "aligned-family-agreement-v1":
+        from aidl_ml.detection.agreement_split import validate_view
+        validate_view(dataset)
     if list(config["names"]) != list(CLASSES):
         raise ValueError("Unexpected class order")
     output.mkdir(parents=True, exist_ok=False)
@@ -72,6 +77,11 @@ def evaluate(checkpoint, dataset, split, output, device, imgsz, batch, by_source
             result = validate(scoped_yaml, source, classes=indexes)
             report["sources"][source] = {"images": len(selected), "assumed_scope": scope,
                                          "metrics": summarize(result)}
+    if image_level:
+        from aidl_ml.detection.image_metrics import evaluate_images
+        image_report = evaluate_images(model, checkpoint, dataset, split, output / "image_level",
+                                       image_confidence, device, imgsz, batch, by_source)
+        report["image_level"] = image_report["overall"]
     report["elapsed_seconds"] = round(time.monotonic() - started, 2)
     (output / "metrics.json").write_text(json.dumps(report, indent=2), encoding="utf8")
     return report
@@ -80,7 +90,7 @@ def evaluate(checkpoint, dataset, split, output, device, imgsz, batch, by_source
 def main():
     p = argparse.ArgumentParser()
     p.add_argument("--checkpoint", type=Path, required=True)
-    p.add_argument("--data", type=Path, default=Path("data/detection/v3_source/dataset.yaml"))
+    p.add_argument("--data", type=Path, default=Path("data/detection/v3_family_agreement/dataset.yaml"))
     p.add_argument("--output", type=Path, required=True)
     p.add_argument("--split", choices=("val", "test"), default="val")
     p.add_argument("--confirm-final-test", action="store_true")
@@ -90,11 +100,13 @@ def main():
     p.add_argument("--device", default="0")
     p.add_argument("--imgsz", type=int, default=640)
     p.add_argument("--batch", type=int, default=16)
+    p.add_argument("--image-confidence", type=float, default=0.25)
+    p.add_argument("--skip-image-level", action="store_true")
     args = p.parse_args()
     if args.split == "test" and not args.confirm_final_test:
         p.error("Test evaluation requires --confirm-final-test after model selection")
     evaluate(args.checkpoint, args.data, args.split, args.output, args.device, args.imgsz,
-             args.batch, args.source or args.by_source)
+             args.batch, args.source or args.by_source, not args.skip_image_level, args.image_confidence)
 
 
 if __name__ == "__main__":

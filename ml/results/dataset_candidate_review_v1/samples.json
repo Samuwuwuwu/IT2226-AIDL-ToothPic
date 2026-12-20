@@ -1,0 +1,128 @@
+[
+  {
+    "page": "https://universe.roboflow.com/oralscan/oralscan",
+    "id": "8",
+    "url": "https://source.roboflow.com/hlK2EFbagndvHnV5zoFS/005OzPEfIFmN94hHoHCT/thumb.jpg",
+    "group": "oralscan",
+    "original_url": "https://source.roboflow.com/hlK2EFbagndvHnV5zoFS/005OzPEfIFmN94hHoHCT/original.jpg"
+  },
+  {
+    "page": "https://universe.roboflow.com/oralscan/oralscan",
+    "id": "9",
+    "url": "https://source.roboflow.com/hlK2EFbagndvHnV5zoFS/0138oCQ2KrxTQrUzgGwR/thumb.jpg",
+    "group": "oralscan",
+    "original_url": "https://source.roboflow.com/hlK2EFbagndvHnV5zoFS/0138oCQ2KrxTQrUzgGwR/original.jpg"
+  },
+  {
+    "page": "https://universe.roboflow.com/oralscan/oralscan",
+    "id": "10",
+    "url": "https://source.roboflow.com/hlK2EFbagndvHnV5zoFS/017DQmfnv8s1Azgqkfoq/thumb.jpg",
+    "group": "oralscan",
+    "original_url": "https://source.roboflow.com/hlK2EFbagndvHnV5zoFS/017DQmfnv8s1Azgqkfoq/original.jpg"
+  },
+  {
+    "page": "https://universe.roboflow.com/oral-health-issues/oral-health-issues-detection",
+    "id": "52",
+    "url": "https://source.roboflow.com/dMDKo7Og4HQGnVmyt0IHx8eCHli2/01pdkiJLPOGpgNSDSu1P/thumb.jpg",
+    "group": "oral_health",
+    "original_url": "https://source.roboflow.com/dMDKo7Og4HQGnVmyt0IHx8eCHli2/01pdkiJLPOGpgNSDSu1P/original.jpg"
+  },
+  {
+    "page": "https://universe.roboflow.com/oral-health-issues/oral-health-issues-detection",
+    "id": "54",
+    "url": "https://source.roboflow.com/dMDKo7Og4HQGnVmyt0IHx8eCHli2/07AjIVjzkvNWuSLD5VrG/thumb.jpg",
+    "group": "oral_health",
+    "original_url": "https://source.roboflow.com/dMDKo7Og4HQGnVmyt0IHx8eCHli2/07AjIVjzkvNWuSLD5VrG/original.jpg"
+  },
+  {
+    "page": "https://universe.roboflow.com/oral-health-issues/oral-health-issues-detection",
+    "id": "56",
+    "url": "https://source.roboflow.com/dMDKo7Og4HQGnVmyt0IHx8eCHli2/08jJsdzWUDXTqDLqjbkC/thumb.jpg",
+    "group": "oral_health",
+    "original_url": "https://source.roboflow.com/dMDKo7Og4HQGnVmyt0IHx8eCHli2/08jJsdzWUDXTqDLqjbkC/original.jpg"
+  },
+  {
+    "page": "https://universe.roboflow.com/oral-health-issues/oral-health-issues-detection",
+    "id": "58",
+    "url": "https://source.roboflow.com/dMDKo7Og4HQGnVmyt0IHx8eCHli2/09i2qa6rbFYX9AayoXlz/thumb.jpg",
+    "group": "oral_health",
+    "original_url": "https://source.roboflow.com/dMDKo7Og4HQGnVmyt0IHx8eCHli2/09i2qa6rbFYX9AayoXlz/original.jpg"
+  },
+  {
+    "page": "https://universe.roboflow.com/oral-health-issues/oral-health-issues-detection",
+    "id": "60",
+    "url": "https://source.roboflow.com/dMDKo7Og4HQGnVmyt0IHx8eCHli2/0PQ9SsYgEicpcCHinFeb/thumb.jpg",
+    "group": "oral_health",
+    "original_url": "https://source.roboflow.com/dMDKo7Og4HQGnVmyt0IHx8eCHli2/0PQ9SsYgEicpcCHinFeb/original.jpg"
+  },
+  {
+    "page": "https://universe.roboflow.com/oral-health-issues/oral-health-issues-detection",
+    "id": "62",
+    "url": "https://source.roboflow.com/dMDKo7Og4HQGnVmyt0IHx8eCHli2/0RRk0QsSGaIHTc87PKqQ/thumb.jpg",
+    "group": "oral_health",
+    "original_url": "https://source.roboflow.com/dMDKo7Og4HQGnVmyt0IHx8eCHli2/0RRk0QsSGaIHTc87PKqQ/original.jpg"
+  },
+  {
+    "page": "https://universe.roboflow.com/oral-health-issues/oral-health-issues-detection",
+    "id": "64",
+    "url": "https://source.roboflow.com/dMDKo7Og4HQGnVmyt0IHx8eCHli2/0U4j9bOP2j8657VJ7cGl/thumb.jpg",
+    "group": "oral_health",
+    "original_url": "https://source.roboflow.com/dMDKo7Og4HQGnVmyt0IHx8eCHli2/0U4j9bOP2j8657VJ7cGl/original.jpg"
+  },
+  {
+    "page": "https://universe.roboflow.com/oral-health-issues/oral-health-issues-detection",
+    "id": "66",
+    "url": "https://source.roboflow.com/dMDKo7Og4HQGnVmyt0IHx8eCHli2/0WUJzalnvDROilmnB95M/thumb.jpg",
+    "group": "oral_health",
+    "original_url": "https://source.roboflow.com/dMDKo7Og4HQGnVmyt0IHx8eCHli2/0WUJzalnvDROilmnB95M/original.jpg"
+  },
+  {
+    "page": "https://universe.roboflow.com/oral-health-issues/oral-health-issues-detection",
+    "id": "68",
+    "url": "https://source.roboflow.com/dMDKo7Og4HQGnVmyt0IHx8eCHli2/0YWWotjzerCUiSPFSz9z/thumb.jpg",
+    "group": "oral_health",
+    "original_url": "https://source.roboflow.com/dMDKo7Og4HQGnVmyt0IHx8eCHli2/0YWWotjzerCUiSPFSz9z/original.jpg"
+  },
+  {
+    "page": "https://universe.roboflow.com/oral-health-issues/oral-health-issues-detection",
+    "id": "70",
+    "url": "https://source.roboflow.com/dMDKo7Og4HQGnVmyt0IHx8eCHli2/0ZTIoB0aD1q4Ru3zOxPp/thumb.jpg",
+    "group": "oral_health",
+    "original_url": "https://source.roboflow.com/dMDKo7Og4HQGnVmyt0IHx8eCHli2/0ZTIoB0aD1q4Ru3zOxPp/original.jpg"
+  },
+  {
+    "page": "https://universe.roboflow.com/oral-health-issues/oral-health-issues-detection",
+    "id": "72",
+    "url": "https://source.roboflow.com/dMDKo7Og4HQGnVmyt0IHx8eCHli2/0d1EutcwhTQFjJokXx0n/thumb.jpg",
+    "group": "oral_health",
+    "original_url": "https://source.roboflow.com/dMDKo7Og4HQGnVmyt0IHx8eCHli2/0d1EutcwhTQFjJokXx0n/original.jpg"
+  },
+  {
+    "page": "https://universe.roboflow.com/oral-health-issues/oral-health-issues-detection",
+    "id": "74",
+    "url": "https://source.roboflow.com/dMDKo7Og4HQGnVmyt0IHx8eCHli2/0g5bfNYLh5yAY5eUTpdP/thumb.jpg",
+    "group": "oral_health",
+    "original_url": "https://source.roboflow.com/dMDKo7Og4HQGnVmyt0IHx8eCHli2/0g5bfNYLh5yAY5eUTpdP/original.jpg"
+  },
+  {
+    "page": "https://universe.roboflow.com/gilang-pappa-tanto-pambua-zplqr/oral-diseases-rmzuw",
+    "id": "7",
+    "url": "https://source.roboflow.com/CIoVGdl6tegl521I0FpzIwFFcn02/00QQAo0VOiBgSREQiVs7/thumb.jpg",
+    "group": "oral_diseases_gilang",
+    "original_url": "https://source.roboflow.com/CIoVGdl6tegl521I0FpzIwFFcn02/00QQAo0VOiBgSREQiVs7/original.jpg"
+  },
+  {
+    "page": "https://universe.roboflow.com/gilang-pappa-tanto-pambua-zplqr/oral-diseases-rmzuw",
+    "id": "8",
+    "url": "https://source.roboflow.com/CIoVGdl6tegl521I0FpzIwFFcn02/019RsueCk8bXdQ5yn1jQ/thumb.jpg",
+    "group": "oral_diseases_gilang",
+    "original_url": "https://source.roboflow.com/CIoVGdl6tegl521I0FpzIwFFcn02/019RsueCk8bXdQ5yn1jQ/original.jpg"
+  },
+  {
+    "page": "https://universe.roboflow.com/gilang-pappa-tanto-pambua-zplqr/oral-diseases-rmzuw",
+    "id": "9",
+    "url": "https://source.roboflow.com/CIoVGdl6tegl521I0FpzIwFFcn02/01rXGZ9DBil1zhCzi54l/thumb.jpg",
+    "group": "oral_diseases_gilang",
+    "original_url": "https://source.roboflow.com/CIoVGdl6tegl521I0FpzIwFFcn02/01rXGZ9DBil1zhCzi54l/original.jpg"
+  }
+]

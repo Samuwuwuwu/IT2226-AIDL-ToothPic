@@ -1,0 +1,703 @@
+{
+  "split": "val",
+  "checkpoint_sha256": "2a6275c5b8367dbebe2a09ac252696eca4e97a064e1e4eab921c2bd63b4ad694",
+  "dataset_sha256": "7957b5dfc2ce59561597ad6f655c5aafb4b059ee0287014975c1a3da67f5dd7b",
+  "confidence": 0.25,
+  "imgsz": 640,
+  "overall": {
+    "images": 1185,
+    "confidence": 0.25,
+    "classes": {
+      "caries": {
+        "tp": 262,
+        "fp": 12,
+        "fn": 175,
+        "tn": 432,
+        "unknown": 304,
+        "unknown_predictions": 6,
+        "precision": 0.9562043795620438,
+        "recall": 0.5995423340961098,
+        "f1": 0.7369901547116737,
+        "positive_images": 437,
+        "assumed_negative_images": 444
+      },
+      "calculus": {
+        "tp": 56,
+        "fp": 5,
+        "fn": 57,
+        "tn": 486,
+        "unknown": 581,
+        "unknown_predictions": 0,
+        "precision": 0.9180327868852459,
+        "recall": 0.49557522123893805,
+        "f1": 0.6436781609195402,
+        "positive_images": 113,
+        "assumed_negative_images": 491
+      },
+      "hypodontia": {
+        "tp": 138,
+        "fp": 3,
+        "fn": 33,
+        "tn": 325,
+        "unknown": 686,
+        "unknown_predictions": 3,
+        "precision": 0.9787234042553191,
+        "recall": 0.8070175438596491,
+        "f1": 0.8846153846153846,
+        "positive_images": 171,
+        "assumed_negative_images": 328
+      },
+      "mouth_ulcer": {
+        "tp": 220,
+        "fp": 1,
+        "fn": 10,
+        "tn": 347,
+        "unknown": 607,
+        "unknown_predictions": 3,
+        "precision": 0.995475113122172,
+        "recall": 0.9565217391304348,
+        "f1": 0.975609756097561,
+        "positive_images": 230,
+        "assumed_negative_images": 348
+      },
+      "tooth_discoloration": {
+        "tp": 143,
+        "fp": 32,
+        "fn": 22,
+        "tn": 365,
+        "unknown": 623,
+        "unknown_predictions": 14,
+        "precision": 0.8171428571428572,
+        "recall": 0.8666666666666667,
+        "f1": 0.8411764705882353,
+        "positive_images": 165,
+        "assumed_negative_images": 397
+      },
+      "gingivitis": {
+        "tp": 97,
+        "fp": 9,
+        "fn": 53,
+        "tn": 451,
+        "unknown": 575,
+        "unknown_predictions": 1,
+        "precision": 0.9150943396226415,
+        "recall": 0.6466666666666666,
+        "f1": 0.7578125,
+        "positive_images": 150,
+        "assumed_negative_images": 460
+      },
+      "plaque": {
+        "tp": 43,
+        "fp": 11,
+        "fn": 25,
+        "tn": 62,
+        "unknown": 1044,
+        "unknown_predictions": 0,
+        "precision": 0.7962962962962963,
+        "recall": 0.6323529411764706,
+        "f1": 0.7049180327868853,
+        "positive_images": 68,
+        "assumed_negative_images": 73
+      }
+    },
+    "micro": {
+      "precision": 0.9292635658914729,
+      "recall": 0.7188905547226386,
+      "f1": 0.8106508875739644
+    },
+    "macro": {
+      "precision": 0.9109955966980822,
+      "recall": 0.7149061589764194,
+      "f1": 0.7921143513884685
+    },
+    "macro_classes": 7,
+    "interpretation": "Image-level reference agreement. Missing labels inside a source scope are assumed negatives for these proxy metrics. Out-of-scope pairs are unknown and excluded. A correct class anywhere in the image counts as a match."
+  },
+  "sources": {
+    "hibogi": {
+      "images": 227,
+      "confidence": 0.25,
+      "classes": {
+        "caries": {
+          "tp": 122,
+          "fp": 0,
+          "fn": 105,
+          "tn": 0,
+          "unknown": 0,
+          "unknown_predictions": 0,
+          "precision": 1.0,
+          "recall": 0.5374449339207048,
+          "f1": 0.6991404011461317,
+          "positive_images": 227,
+          "assumed_negative_images": 0
+        }
+      },
+      "micro": {
+        "precision": 1.0,
+        "recall": 0.5374449339207048,
+        "f1": 0.6991404011461317
+      },
+      "macro": {
+        "precision": 1.0,
+        "recall": 0.5374449339207048,
+        "f1": 0.6991404011461317
+      },
+      "macro_classes": 1,
+      "interpretation": "Image-level reference agreement. Missing labels inside a source scope are assumed negatives for these proxy metrics. Out-of-scope pairs are unknown and excluded. A correct class anywhere in the image counts as a match."
+    },
+    "kaggle": {
+      "images": 85,
+      "confidence": 0.25,
+      "classes": {
+        "caries": {
+          "tp": 44,
+          "fp": 0,
+          "fn": 24,
+          "tn": 17,
+          "unknown": 0,
+          "unknown_predictions": 0,
+          "precision": 1.0,
+          "recall": 0.6470588235294118,
+          "f1": 0.7857142857142858,
+          "positive_images": 68,
+          "assumed_negative_images": 17
+        },
+        "mouth_ulcer": {
+          "tp": 11,
+          "fp": 0,
+          "fn": 3,
+          "tn": 71,
+          "unknown": 0,
+          "unknown_predictions": 0,
+          "precision": 1.0,
+          "recall": 0.7857142857142857,
+          "f1": 0.88,
+          "positive_images": 14,
+          "assumed_negative_images": 71
+        },
+        "tooth_discoloration": {
+          "tp": 6,
+          "fp": 2,
+          "fn": 4,
+          "tn": 73,
+          "unknown": 0,
+          "unknown_predictions": 0,
+          "precision": 0.75,
+          "recall": 0.6,
+          "f1": 0.6666666666666665,
+          "positive_images": 10,
+          "assumed_negative_images": 75
+        },
+        "gingivitis": {
+          "tp": 0,
+          "fp": 2,
+          "fn": 2,
+          "tn": 81,
+          "unknown": 0,
+          "unknown_predictions": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "positive_images": 2,
+          "assumed_negative_images": 83
+        }
+      },
+      "micro": {
+        "precision": 0.9384615384615385,
+        "recall": 0.648936170212766,
+        "f1": 0.7672955974842768
+      },
+      "macro": {
+        "precision": 0.6875,
+        "recall": 0.5081932773109243,
+        "f1": 0.5830952380952381
+      },
+      "macro_classes": 4,
+      "interpretation": "Image-level reference agreement. Missing labels inside a source scope are assumed negatives for these proxy metrics. Out-of-scope pairs are unknown and excluded. A correct class anywhere in the image counts as a match."
+    },
+    "lesi": {
+      "images": 124,
+      "confidence": 0.25,
+      "classes": {
+        "caries": {
+          "tp": 34,
+          "fp": 1,
+          "fn": 15,
+          "tn": 74,
+          "unknown": 0,
+          "unknown_predictions": 0,
+          "precision": 0.9714285714285714,
+          "recall": 0.6938775510204082,
+          "f1": 0.8095238095238094,
+          "positive_images": 49,
+          "assumed_negative_images": 75
+        },
+        "calculus": {
+          "tp": 29,
+          "fp": 0,
+          "fn": 15,
+          "tn": 80,
+          "unknown": 0,
+          "unknown_predictions": 0,
+          "precision": 1.0,
+          "recall": 0.6590909090909091,
+          "f1": 0.7945205479452054,
+          "positive_images": 44,
+          "assumed_negative_images": 80
+        },
+        "mouth_ulcer": {
+          "tp": 18,
+          "fp": 0,
+          "fn": 3,
+          "tn": 103,
+          "unknown": 0,
+          "unknown_predictions": 0,
+          "precision": 1.0,
+          "recall": 0.8571428571428571,
+          "f1": 0.923076923076923,
+          "positive_images": 21,
+          "assumed_negative_images": 103
+        },
+        "gingivitis": {
+          "tp": 14,
+          "fp": 2,
+          "fn": 13,
+          "tn": 95,
+          "unknown": 0,
+          "unknown_predictions": 0,
+          "precision": 0.875,
+          "recall": 0.5185185185185185,
+          "f1": 0.6511627906976744,
+          "positive_images": 27,
+          "assumed_negative_images": 97
+        }
+      },
+      "micro": {
+        "precision": 0.9693877551020408,
+        "recall": 0.6737588652482269,
+        "f1": 0.7949790794979079
+      },
+      "macro": {
+        "precision": 0.9616071428571429,
+        "recall": 0.6821574589431731,
+        "f1": 0.7945710178109031
+      },
+      "macro_classes": 4,
+      "interpretation": "Image-level reference agreement. Missing labels inside a source scope are assumed negatives for these proxy metrics. Out-of-scope pairs are unknown and excluded. A correct class anywhere in the image counts as a match."
+    },
+    "ods": {
+      "images": 141,
+      "confidence": 0.25,
+      "classes": {
+        "caries": {
+          "tp": 24,
+          "fp": 5,
+          "fn": 18,
+          "tn": 94,
+          "unknown": 0,
+          "unknown_predictions": 0,
+          "precision": 0.8275862068965517,
+          "recall": 0.5714285714285714,
+          "f1": 0.676056338028169,
+          "positive_images": 42,
+          "assumed_negative_images": 99
+        },
+        "calculus": {
+          "tp": 20,
+          "fp": 3,
+          "fn": 17,
+          "tn": 101,
+          "unknown": 0,
+          "unknown_predictions": 0,
+          "precision": 0.8695652173913043,
+          "recall": 0.5405405405405406,
+          "f1": 0.6666666666666666,
+          "positive_images": 37,
+          "assumed_negative_images": 104
+        },
+        "plaque": {
+          "tp": 43,
+          "fp": 11,
+          "fn": 25,
+          "tn": 62,
+          "unknown": 0,
+          "unknown_predictions": 0,
+          "precision": 0.7962962962962963,
+          "recall": 0.6323529411764706,
+          "f1": 0.7049180327868853,
+          "positive_images": 68,
+          "assumed_negative_images": 73
+        }
+      },
+      "micro": {
+        "precision": 0.8207547169811321,
+        "recall": 0.5918367346938775,
+        "f1": 0.6877470355731226
+      },
+      "macro": {
+        "precision": 0.8311492401947174,
+        "recall": 0.5814406843818608,
+        "f1": 0.6825470124939069
+      },
+      "macro_classes": 3,
+      "interpretation": "Image-level reference agreement. Missing labels inside a source scope are assumed negatives for these proxy metrics. Out-of-scope pairs are unknown and excluded. A correct class anywhere in the image counts as a match."
+    },
+    "autooral": {
+      "images": 39,
+      "confidence": 0.25,
+      "classes": {
+        "mouth_ulcer": {
+          "tp": 39,
+          "fp": 0,
+          "fn": 0,
+          "tn": 0,
+          "unknown": 0,
+          "unknown_predictions": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "positive_images": 39,
+          "assumed_negative_images": 0
+        }
+      },
+      "micro": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "macro": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "macro_classes": 1,
+      "interpretation": "Image-level reference agreement. Missing labels inside a source scope are assumed negatives for these proxy metrics. Out-of-scope pairs are unknown and excluded. A correct class anywhere in the image counts as a match."
+    },
+    "oraltrid": {
+      "images": 20,
+      "confidence": 0.25,
+      "classes": {
+        "mouth_ulcer": {
+          "tp": 17,
+          "fp": 0,
+          "fn": 3,
+          "tn": 0,
+          "unknown": 0,
+          "unknown_predictions": 0,
+          "precision": 1.0,
+          "recall": 0.85,
+          "f1": 0.9189189189189189,
+          "positive_images": 20,
+          "assumed_negative_images": 0
+        }
+      },
+      "micro": {
+        "precision": 1.0,
+        "recall": 0.85,
+        "f1": 0.9189189189189189
+      },
+      "macro": {
+        "precision": 1.0,
+        "recall": 0.85,
+        "f1": 0.9189189189189189
+      },
+      "macro_classes": 1,
+      "interpretation": "Image-level reference agreement. Missing labels inside a source scope are assumed negatives for these proxy metrics. Out-of-scope pairs are unknown and excluded. A correct class anywhere in the image counts as a match."
+    },
+    "gingivitisseg": {
+      "images": 92,
+      "confidence": 0.25,
+      "classes": {
+        "gingivitis": {
+          "tp": 71,
+          "fp": 0,
+          "fn": 21,
+          "tn": 0,
+          "unknown": 0,
+          "unknown_predictions": 0,
+          "precision": 1.0,
+          "recall": 0.7717391304347826,
+          "f1": 0.8711656441717791,
+          "positive_images": 92,
+          "assumed_negative_images": 0
+        }
+      },
+      "micro": {
+        "precision": 1.0,
+        "recall": 0.7717391304347826,
+        "f1": 0.8711656441717791
+      },
+      "macro": {
+        "precision": 1.0,
+        "recall": 0.7717391304347826,
+        "f1": 0.8711656441717791
+      },
+      "macro_classes": 1,
+      "interpretation": "Image-level reference agreement. Missing labels inside a source scope are assumed negatives for these proxy metrics. Out-of-scope pairs are unknown and excluded. A correct class anywhere in the image counts as a match."
+    },
+    "oral_diseases_2": {
+      "images": 356,
+      "confidence": 0.25,
+      "classes": {
+        "caries": {
+          "tp": 55,
+          "fp": 6,
+          "fn": 24,
+          "tn": 271,
+          "unknown": 0,
+          "unknown_predictions": 0,
+          "precision": 0.9016393442622951,
+          "recall": 0.6962025316455697,
+          "f1": 0.7857142857142858,
+          "positive_images": 79,
+          "assumed_negative_images": 277
+        },
+        "calculus": {
+          "tp": 6,
+          "fp": 2,
+          "fn": 24,
+          "tn": 324,
+          "unknown": 0,
+          "unknown_predictions": 0,
+          "precision": 0.75,
+          "recall": 0.2,
+          "f1": 0.31578947368421056,
+          "positive_images": 30,
+          "assumed_negative_images": 326
+        },
+        "hypodontia": {
+          "tp": 98,
+          "fp": 3,
+          "fn": 10,
+          "tn": 245,
+          "unknown": 0,
+          "unknown_predictions": 0,
+          "precision": 0.9702970297029703,
+          "recall": 0.9074074074074074,
+          "f1": 0.937799043062201,
+          "positive_images": 108,
+          "assumed_negative_images": 248
+        },
+        "mouth_ulcer": {
+          "tp": 155,
+          "fp": 1,
+          "fn": 1,
+          "tn": 199,
+          "unknown": 0,
+          "unknown_predictions": 0,
+          "precision": 0.9935897435897436,
+          "recall": 0.9935897435897436,
+          "f1": 0.9935897435897436,
+          "positive_images": 156,
+          "assumed_negative_images": 200
+        },
+        "tooth_discoloration": {
+          "tp": 59,
+          "fp": 24,
+          "fn": 11,
+          "tn": 262,
+          "unknown": 0,
+          "unknown_predictions": 0,
+          "precision": 0.7108433734939759,
+          "recall": 0.8428571428571429,
+          "f1": 0.7712418300653594,
+          "positive_images": 70,
+          "assumed_negative_images": 286
+        },
+        "gingivitis": {
+          "tp": 13,
+          "fp": 7,
+          "fn": 25,
+          "tn": 311,
+          "unknown": 0,
+          "unknown_predictions": 0,
+          "precision": 0.65,
+          "recall": 0.34210526315789475,
+          "f1": 0.4482758620689655,
+          "positive_images": 38,
+          "assumed_negative_images": 318
+        }
+      },
+      "micro": {
+        "precision": 0.8997668997668997,
+        "recall": 0.8024948024948025,
+        "f1": 0.8483516483516483
+      },
+      "macro": {
+        "precision": 0.8293949151748308,
+        "recall": 0.6636936814429597,
+        "f1": 0.7087350396974609
+      },
+      "macro_classes": 6,
+      "interpretation": "Image-level reference agreement. Missing labels inside a source scope are assumed negatives for these proxy metrics. Out-of-scope pairs are unknown and excluded. A correct class anywhere in the image counts as a match."
+    },
+    "dental_dataset": {
+      "images": 165,
+      "confidence": 0.25,
+      "classes": {
+        "hypodontia": {
+          "tp": 54,
+          "fp": 0,
+          "fn": 26,
+          "tn": 85,
+          "unknown": 0,
+          "unknown_predictions": 0,
+          "precision": 1.0,
+          "recall": 0.675,
+          "f1": 0.8059701492537313,
+          "positive_images": 80,
+          "assumed_negative_images": 85
+        },
+        "tooth_discoloration": {
+          "tp": 79,
+          "fp": 10,
+          "fn": 8,
+          "tn": 68,
+          "unknown": 0,
+          "unknown_predictions": 0,
+          "precision": 0.8876404494382022,
+          "recall": 0.9080459770114943,
+          "f1": 0.8977272727272727,
+          "positive_images": 87,
+          "assumed_negative_images": 78
+        }
+      },
+      "micro": {
+        "precision": 0.9300699300699301,
+        "recall": 0.7964071856287425,
+        "f1": 0.8580645161290323
+      },
+      "macro": {
+        "precision": 0.9438202247191011,
+        "recall": 0.7915229885057471,
+        "f1": 0.851848710990502
+      },
+      "macro_classes": 2,
+      "interpretation": "Image-level reference agreement. Missing labels inside a source scope are assumed negatives for these proxy metrics. Out-of-scope pairs are unknown and excluded. A correct class anywhere in the image counts as a match."
+    },
+    "hypodontia": {
+      "images": 9,
+      "confidence": 0.25,
+      "classes": {
+        "hypodontia": {
+          "tp": 9,
+          "fp": 0,
+          "fn": 0,
+          "tn": 0,
+          "unknown": 0,
+          "unknown_predictions": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "positive_images": 9,
+          "assumed_negative_images": 0
+        }
+      },
+      "micro": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "macro": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "macro_classes": 1,
+      "interpretation": "Image-level reference agreement. Missing labels inside a source scope are assumed negatives for these proxy metrics. Out-of-scope pairs are unknown and excluded. A correct class anywhere in the image counts as a match."
+    },
+    "discoloration": {
+      "images": 8,
+      "confidence": 0.25,
+      "classes": {
+        "tooth_discoloration": {
+          "tp": 7,
+          "fp": 0,
+          "fn": 1,
+          "tn": 0,
+          "unknown": 0,
+          "unknown_predictions": 0,
+          "precision": 1.0,
+          "recall": 0.875,
+          "f1": 0.9333333333333333,
+          "positive_images": 8,
+          "assumed_negative_images": 0
+        }
+      },
+      "micro": {
+        "precision": 1.0,
+        "recall": 0.875,
+        "f1": 0.9333333333333333
+      },
+      "macro": {
+        "precision": 1.0,
+        "recall": 0.875,
+        "f1": 0.9333333333333333
+      },
+      "macro_classes": 1,
+      "interpretation": "Image-level reference agreement. Missing labels inside a source scope are assumed negatives for these proxy metrics. Out-of-scope pairs are unknown and excluded. A correct class anywhere in the image counts as a match."
+    },
+    "focused_calculus": {
+      "images": 7,
+      "confidence": 0.25,
+      "classes": {
+        "calculus": {
+          "tp": 1,
+          "fp": 0,
+          "fn": 6,
+          "tn": 0,
+          "unknown": 0,
+          "unknown_predictions": 0,
+          "precision": 1.0,
+          "recall": 0.14285714285714285,
+          "f1": 0.25,
+          "positive_images": 7,
+          "assumed_negative_images": 0
+        }
+      },
+      "micro": {
+        "precision": 1.0,
+        "recall": 0.14285714285714285,
+        "f1": 0.25
+      },
+      "macro": {
+        "precision": 1.0,
+        "recall": 0.14285714285714285,
+        "f1": 0.25
+      },
+      "macro_classes": 1,
+      "interpretation": "Image-level reference agreement. Missing labels inside a source scope are assumed negatives for these proxy metrics. Out-of-scope pairs are unknown and excluded. A correct class anywhere in the image counts as a match."
+    },
+    "focused_discoloration": {
+      "images": 17,
+      "confidence": 0.25,
+      "classes": {
+        "tooth_discoloration": {
+          "tp": 14,
+          "fp": 0,
+          "fn": 3,
+          "tn": 0,
+          "unknown": 0,
+          "unknown_predictions": 0,
+          "precision": 1.0,
+          "recall": 0.8235294117647058,
+          "f1": 0.9032258064516129,
+          "positive_images": 17,
+          "assumed_negative_images": 0
+        }
+      },
+      "micro": {
+        "precision": 1.0,
+        "recall": 0.8235294117647058,
+        "f1": 0.9032258064516129
+      },
+      "macro": {
+        "precision": 1.0,
+        "recall": 0.8235294117647058,
+        "f1": 0.9032258064516129
+      },
+      "macro_classes": 1,
+      "interpretation": "Image-level reference agreement. Missing labels inside a source scope are assumed negatives for these proxy metrics. Out-of-scope pairs are unknown and excluded. A correct class anywhere in the image counts as a match."
+    }
+  }
+}

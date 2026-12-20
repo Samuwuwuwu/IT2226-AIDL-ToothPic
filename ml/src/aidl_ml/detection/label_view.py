@@ -16,16 +16,17 @@ def image_source(root):
         return None
     source = Path(export['image_source']).resolve()
     if export.get('policy') not in ('aligned-family-instances-v1', 'aligned-family-instances-v2',
-                                    'aligned-family-quality-v1') or sha(source / 'export.json') != export['base_export_sha256']:
+                                    'aligned-family-quality-v1', 'aligned-family-agreement-v1') or sha(source / 'export.json') != export['base_export_sha256']:
         raise ValueError('The label view or its source export changed')
     return source
 
 
-def label_paths(paths, source, root):
+def label_paths(paths, source, root, allow_test=False):
     result = []
     for path in paths:
         relative = Path(path).resolve().relative_to(source / 'images')
-        if len(relative.parts) != 2 or relative.parts[0] not in ('train', 'valid'):
+        splits = ('train', 'valid', 'test') if allow_test else ('train', 'valid')
+        if len(relative.parts) != 2 or relative.parts[0] not in splits:
             raise ValueError(f'Image outside the label view: {path}')
         label = root / 'labels' / relative.with_suffix('.txt')
         if not label.is_file():
@@ -43,8 +44,11 @@ def use_label_view(dataset):
         yield
         return
     import ultralytics.data.dataset as dataset_module
+    export = json.loads((root / 'export.json').read_text(encoding='utf8'))
+    allow_test = export.get('policy') == 'aligned-family-agreement-v1'
 
     # Ultralytics normally infers labels next to each image. Redirect only
     # during ToothPic training/evaluation and only for this verified view.
-    with patch.object(dataset_module, 'img2label_paths', side_effect=lambda paths: label_paths(paths, source, root)):
+    with patch.object(dataset_module, 'img2label_paths',
+                      side_effect=lambda paths: label_paths(paths, source, root, allow_test=allow_test)):
         yield

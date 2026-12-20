@@ -11,10 +11,55 @@ ToothPic trains a seven-class YOLO11 detector from spatial annotations. The
 six-class school CNN remains a separate image-classification baseline.
 Detection is experimental and requires independent clinical evaluation.
 
+## Disagreement-filtered view and image-level evaluation
+
+The agreement filter removes a whole photo family from its assigned split when
+different sources give a possible conflicting class at IoU 0.75 or greater, or
+matched boxes differ in area by at least 3x with at least 80% containment of
+one box. The class pairs checked are listed in `detection/quality.py`.
+Reasons can overlap. These are geometric review signals. Some overlapping
+conditions can coexist, and the filter cannot find every incorrect label.
+No source images are deleted, no families move between splits, and the filtered
+test set has a different population from the parent test set. Patient separation
+remains unverified. Training stays paused pending a decision on dataset quality.
+
+Build the view from the frozen v3 registry and existing source export. The
+commands require new output paths if these directories already exist.
+
+```powershell
+$env:PYTHONPATH = "$PWD\ml\src"
+ml\.venv\Scripts\python.exe -m aidl_ml.detection.agreement_split build --output data\splits\dental_family_agreement_v1
+ml\.venv\Scripts\python.exe -m aidl_ml.detection.agreement_split view --split-dir data\splits\dental_family_agreement_v1 --base data\detection\v3_source --output data\detection\v3_family_agreement
+ml\.venv\Scripts\python.exe -m aidl_ml.detection.image_metrics --checkpoint ml\runs\detection\source_baseline\weights\best.pt --output ml\runs\detection\agreement_image_validation_new --device 0 --batch 16 --confidence 0.25 --by-source
+```
+
+Image-level multilabel evaluation counts a class once per photo when any box
+reaches the confidence threshold. It ignores box position and number of boxes.
+Precision, recall and F1 compare this set of classes with the available labels.
+An absent label within the union of source scopes is an assumed negative.
+Outside that scope it is unknown and excluded. Even within scope, unmarked
+findings can exist, so these are agreement proxies. The report includes counts
+of unknown pairs and predictions and per-source summaries. Sources may share
+photos. The [validation report](../ml/results/detection_agreement_v1/image_validation_metrics.json)
+uses the existing standard checkpoint, 640px and confidence 0.25.
+Its micro F1 is 0.811 and macro F1 is 0.792. The same checkpoint scored
+0.499 mAP50 and 0.252 mAP50:95 on the filtered validation boxes in the
+[box report](../ml/results/detection_agreement_v1/box_validation_metrics.json).
+The reference set changed, so this does not show a model improvement.
+
+The regular evaluator also reports image-level metrics by default. Use
+`--skip-image-level` to omit the extra prediction pass. Test evaluation requires
+`--split test --confirm-final-test` after model selection.
+
 ## Data and supervision
 
-The official protocol is [dental_family_v3](data/DENTAL_FAMILY_SPLITS.md), seed 42.
-It contains 9,981 training, 1,248 validation and 1,248 test photo families.
+The frozen parent protocol is [dental_family_v3](data/DENTAL_FAMILY_SPLITS.md),
+seed 42. It contains 9,981 training, 1,248 validation and 1,248 test photo families.
+The default working view, `v3_family_agreement`, excludes whole families with
+cross-source label or extent disagreements. It retains 9,532 training, 1,185
+validation and 1,180 test families. The parent assignments and source files are
+unchanged. The [filter summary](../ml/results/detection_agreement_v1/split_summary.json)
+records exclusion reasons, which can overlap.
 Original source splits remain in the registry as provenance. The pooled split
 can place original source-test images in training, so those source tests are
 no longer independent. Known photo families stay together. Patient identity
@@ -24,8 +69,9 @@ The stable class order is `caries`, `calculus`, `hypodontia`, `mouth_ulcer`,
 `tooth_discoloration`, `gingivitis`, `plaque`. Missing tooth maps to
 hypodontia. The registry retains original names, geometry, excluded findings,
 source references and original splits. The exporter validates frozen manifest
-hashes and source image hashes, then materializes a disposable YOLO working
-copy under `data/detection/`. Original images and archives remain unchanged.
+hashes and source image hashes. The agreement view references the existing v3
+images and writes separate labels under `data/detection/`. Original images and
+archives remain unchanged.
 The [export audit](../ml/results/detection_export_v3.json) records counts,
 source scopes and the cross-split family check. V1 and v2 remain historical.
 
@@ -96,7 +142,7 @@ The earlier [instance merge](../ml/results/detection_family_instances/export.jso
 is reproducible with `--policy instances-v1`. Its validation metrics remain
 available as a historical comparison.
 
-Generate and evaluate the current view from the repository root. It reuses v3
+Generate and evaluate the earlier merged view from the repository root. It reuses v3
 images and requires the ToothPic entrypoints to load its separate labels.
 
 ```powershell

@@ -29,10 +29,11 @@ def subset_yaml(dataset, train_count, val_count, seed):
     """Create deterministic lists referencing the existing exported images."""
     root = dataset.resolve().parent
     config = yaml.safe_load(dataset.read_text(encoding="utf8"))
-    from aidl_ml.detection.label_view import image_source
-    source = image_source(root) or root
-    for key, folder, count in (("train", "train", train_count), ("val", "valid", val_count)):
-        files = sorted((source / "images" / folder).iterdir(),
+    for key, count in (("train", train_count), ("val", val_count)):
+        location = (root / config[key]).resolve()
+        candidates = (list(location.iterdir()) if location.is_dir() else
+                      [Path(p).resolve() for p in location.read_text(encoding="utf8").splitlines() if p])
+        files = sorted((p for p in candidates if p.is_file()),
                        key=lambda p: hashlib.sha256(f"{seed}:{p.name}".encode()).digest())
         if not 0 < count <= len(files):
             raise ValueError(f"Invalid {key} subset size {count}")
@@ -90,7 +91,7 @@ def validate_resume(checkpoint, dataset, args):
 
 def main():
     parser = argparse.ArgumentParser()
-    parser.add_argument("--data", type=Path, default=Path("data/detection/v3_family_quality/dataset.yaml"))
+    parser.add_argument("--data", type=Path, default=Path("data/detection/v3_family_agreement/dataset.yaml"))
     parser.add_argument("--model", default="yolo11s.pt")
     parser.add_argument("--mode", choices=("standard", "partial"), default="standard")
     parser.add_argument("--epochs", type=int, default=50)
@@ -113,6 +114,9 @@ def main():
 
     config = yaml.safe_load(args.data.read_text(encoding="utf8"))
     export = json.loads((Path(config["path"]).resolve() / "export.json").read_text(encoding="utf8"))
+    if export.get("policy") == "aligned-family-agreement-v1":
+        from aidl_ml.detection.agreement_split import validate_view
+        validate_view(args.data)
     if export.get("policy") in ("aligned-family-instances-v1", "aligned-family-instances-v2", "aligned-family-quality-v1"):
         from aidl_ml.detection.quality import validate_quality_gate
         validate_quality_gate(args.data, args.quality_report)

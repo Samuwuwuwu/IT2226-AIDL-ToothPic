@@ -1,0 +1,15 @@
+{
+  "version": 1,
+  "policy": "aligned-family-agreement-v1",
+  "seed": 42,
+  "registry_sha256": "09eb82e76fe2c8f735103240f846dccde95bc605df3066505f7cdd9bf26c544a",
+  "parent_run_sha256": "fa2d5abca815eb4175c46d9c7ec8fc8e4d23456dcc74c252fb5cf19b779668cf",
+  "builder_sha256": "6df6719269a9ac263d722d52465b48a841ce69d361ed8db445fc7783e5dc141c",
+  "files_sha256": {
+    "excluded.jsonl": "d60ed85f28006195772dc8e2f98f5c4bd5b6c1df878aaefb2e83e63ae1933a47",
+    "summary.json": "9a88ac00de948245b511c2d1446577b9e2eca28b9c675935e57f580f2916a30d",
+    "test.jsonl": "d9e5dee98e5c04f5da0609143a977e10ce90153e6a38473370850917855401b1",
+    "train.jsonl": "38cf179871646033aa16715ff1926198dc70227d713bfdb1ed98f3d4ff53f6fe",
+    "valid.jsonl": "46066402737377d10a37792726bcc599feed689fbf58dde8b83db73d1e67bd76"
+  }
+}

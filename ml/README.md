@@ -1,7 +1,7 @@
 # ML and teacher annotations
 
 The [multi-condition detection guide](../docs/DETECTION_TRAINING.md) covers the
-official v3 export, YOLO11 training, partial-label comparison, evaluation and
+filtered v3 view, YOLO11 training, partial-label comparison, evaluation and
 optional Scan inference. The six-class CNN remains a separate baseline.
 
 The [full school teacher pipeline](../docs/ml/SCHOOL_TEACHER_PIPELINE.md) runs
@@ -27,8 +27,9 @@ and candidate image families. Patient-safe splits remain to be established.
 The [registry guide](../docs/data/DENTAL_REGISTRY.md) describes its limits.
 The [family-safe splits](../docs/data/DENTAL_FAMILY_SPLITS.md) provide source-only
 training and evaluation manifests and compare sampling strategies. V2 is a
-historical source-holdout experiment. The [official v3 split](../docs/data/DENTAL_FAMILY_SPLITS.md)
-uses 80/10/10 across photo groups. The registry retains all original source labels.
+historical source-holdout experiment. The [filtered v3 view](../docs/data/DENTAL_FAMILY_SPLITS.md)
+retains assignments from the pooled 80/10/10 photo groups and excludes families
+with flagged source disagreements. The registry retains all original source labels.
 The school teacher pipeline produces supplementary
 pseudo-label candidates using automated quality checks. Acceptance does not
 establish ground truth. Evaluate any detection student on independent source

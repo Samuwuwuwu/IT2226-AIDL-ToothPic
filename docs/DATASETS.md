@@ -2,10 +2,10 @@
 
 ## Current protocol
 
-The official [dental_family_v3](data/DENTAL_FAMILY_SPLITS.md) split contains 9,981
-training, 1,248 validation and 1,248 test photo families. It pools source
-annotations across their original splits. Patient independence remains
-unverified. The [registry](data/DENTAL_REGISTRY.md) preserves source labels,
+The [disagreement-filtered v3 view](data/DENTAL_FAMILY_SPLITS.md) contains 9,532
+training, 1,185 validation and 1,180 test photo families. It retains assignments
+from the frozen pooled v3 split and excludes flagged families. Patient
+independence remains unverified. The [registry](data/DENTAL_REGISTRY.md) preserves source labels,
 geometry and provenance. The [detection guide](DETECTION_TRAINING.md) covers
 export, training and evaluation.
 

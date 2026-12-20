@@ -1,0 +1,110 @@
+[
+  {
+    "preview": 52,
+    "target": "calculus",
+    "registry_boxes": 6,
+    "registry_sources": [
+      "lesi"
+    ],
+    "alignment": "sift_homography"
+  },
+  {
+    "preview": 54,
+    "target": "caries",
+    "registry_boxes": 4,
+    "registry_sources": [
+      "kaggle"
+    ],
+    "alignment": "aligned"
+  },
+  {
+    "preview": 56,
+    "target": "gingivitis",
+    "registry_boxes": 1,
+    "registry_sources": [
+      "lesi"
+    ],
+    "alignment": "sift_homography"
+  },
+  {
+    "preview": 58,
+    "target": "mouth_ulcer",
+    "registry_boxes": 1,
+    "registry_sources": [
+      "kaggle"
+    ],
+    "alignment": "sift_homography"
+  },
+  {
+    "preview": 60,
+    "target": "calculus",
+    "registry_boxes": 6,
+    "registry_sources": [
+      "lesi"
+    ],
+    "alignment": "sift_homography"
+  },
+  {
+    "preview": 62,
+    "target": "mouth_ulcer",
+    "registry_boxes": 2,
+    "registry_sources": [
+      "kaggle"
+    ],
+    "alignment": "aligned"
+  },
+  {
+    "preview": 64,
+    "target": "calculus",
+    "registry_boxes": 6,
+    "registry_sources": [
+      "lesi"
+    ],
+    "alignment": "sift_homography"
+  },
+  {
+    "preview": 66,
+    "target": "gingivitis",
+    "registry_boxes": 4,
+    "registry_sources": [
+      "kaggle"
+    ],
+    "alignment": "aligned"
+  },
+  {
+    "preview": 68,
+    "target": "caries",
+    "registry_boxes": 3,
+    "registry_sources": [
+      "kaggle"
+    ],
+    "alignment": "aligned"
+  },
+  {
+    "preview": 70,
+    "target": "calculus",
+    "registry_boxes": 4,
+    "registry_sources": [
+      "lesi"
+    ],
+    "alignment": "sift_homography"
+  },
+  {
+    "preview": 72,
+    "target": "mouth_ulcer",
+    "registry_boxes": 1,
+    "registry_sources": [
+      "kaggle"
+    ],
+    "alignment": "aligned"
+  },
+  {
+    "preview": 74,
+    "target": "calculus",
+    "registry_boxes": 5,
+    "registry_sources": [
+      "lesi"
+    ],
+    "alignment": "sift_homography"
+  }
+]

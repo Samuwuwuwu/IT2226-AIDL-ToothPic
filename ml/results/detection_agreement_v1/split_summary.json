@@ -1,0 +1,53 @@
+{
+  "counts": {
+    "test": {
+      "boxes": 3697,
+      "class/calculus": 113,
+      "class/caries": 442,
+      "class/gingivitis": 143,
+      "class/hypodontia": 168,
+      "class/mouth_ulcer": 230,
+      "class/plaque": 68,
+      "class/tooth_discoloration": 166,
+      "excluded/possible_label_conflict": 1,
+      "excluded/source_extent_disagreement": 68,
+      "excluded_families": 68,
+      "kept_families": 1180,
+      "original_families": 1248
+    },
+    "train": {
+      "boxes": 29882,
+      "class/calculus": 928,
+      "class/caries": 3502,
+      "class/gingivitis": 1196,
+      "class/hypodontia": 1364,
+      "class/mouth_ulcer": 1872,
+      "class/plaque": 543,
+      "class/tooth_discoloration": 1350,
+      "excluded/possible_label_conflict": 23,
+      "excluded/source_extent_disagreement": 443,
+      "excluded_families": 449,
+      "kept_families": 9532,
+      "original_families": 9981
+    },
+    "valid": {
+      "boxes": 3774,
+      "class/calculus": 113,
+      "class/caries": 437,
+      "class/gingivitis": 150,
+      "class/hypodontia": 171,
+      "class/mouth_ulcer": 230,
+      "class/plaque": 68,
+      "class/tooth_discoloration": 165,
+      "excluded/possible_label_conflict": 2,
+      "excluded/source_extent_disagreement": 62,
+      "excluded_families": 63,
+      "kept_families": 1185,
+      "original_families": 1248
+    }
+  },
+  "note": "Original assignments are retained. Exclusion reasons can overlap. Flags are heuristic and do not establish clinical error.",
+  "policy": "aligned-family-agreement-v1",
+  "rule": "Exclude the entire family for cross-source possible label conflicts or source extent disagreements, at review or critical severity.",
+  "seed": 42
+}

@@ -1,0 +1,824 @@
+{
+  "registry_families": 21386,
+  "method": "Exact source hashes, then top 20 dHash candidates across 8 orientations and strict SIFT/alignment verification. Limited recall for crops, borders and edits.",
+  "samples": [
+    {
+      "sample": "oral_diseases_gilang_7.jpg",
+      "sha256": "81f5439781c80aea02ccc5e3cea35788533a61cd0b1ba0a4a67da841744a3dc6",
+      "matches": [],
+      "nearest": [
+        {
+          "id": "img_64292b38182f298ed2f52520de25bbf76dafaec3e8309abd4b4504ee97a2fd00",
+          "distance": 11,
+          "sources": [
+            "oral_diseases_2"
+          ]
+        },
+        {
+          "id": "img_70b60568d0b0cf581c27ebbac52e01db1230bc7501dc0fd239bb06cf25b10ed4",
+          "distance": 12,
+          "sources": [
+            "dental_dataset",
+            "school"
+          ]
+        },
+        {
+          "id": "img_fa454e9fef8edf1e53f0566d076ba050e7f1f807ce6a46d9bccad6f0c6bf520d",
+          "distance": 12,
+          "sources": [
+            "oral_diseases_2"
+          ]
+        }
+      ]
+    },
+    {
+      "sample": "oral_diseases_gilang_8.jpg",
+      "sha256": "3d52519956d7f5086e579f27deda0cc06c9b6ea8d94b6de1c4b9d6a09455f271",
+      "matches": [
+        {
+          "id": "img_efb39c8798608634b7cc121dfd2941d612ade02efe22bb710c91b33c0d1c53b1",
+          "method": "sift_homography",
+          "proof": {
+            "method": "sift_homography",
+            "correlation": 0.9998735785484314,
+            "inliers": 101,
+            "overlap": 0.9999932183159722
+          },
+          "sources": [
+            "dental_dataset"
+          ],
+          "dhash_distance": 0
+        }
+      ],
+      "nearest": [
+        {
+          "id": "img_efb39c8798608634b7cc121dfd2941d612ade02efe22bb710c91b33c0d1c53b1",
+          "distance": 0,
+          "sources": [
+            "dental_dataset"
+          ]
+        },
+        {
+          "id": "img_621d178ed9750c88615c199cfd1ef0b4224f20f2700656e16481190a70f83dd3",
+          "distance": 12,
+          "sources": [
+            "hibogi"
+          ]
+        },
+        {
+          "id": "img_0dc539a16ec3ab891b9df3065acd5998583806668ad77f20c3eaa9c673a0a0ed",
+          "distance": 13,
+          "sources": [
+            "hibogi"
+          ]
+        }
+      ]
+    },
+    {
+      "sample": "oral_diseases_gilang_9.jpg",
+      "sha256": "bd6cf69b11d2ec6d6bc163ef32b8d15e95ceebdd211abe72320de442d25b54bc",
+      "matches": [],
+      "nearest": [
+        {
+          "id": "img_be496f62ac08c02039e7f6fcf56d789c17a3575a99e7666790a2e3861b593603",
+          "distance": 12,
+          "sources": [
+            "oraltrid"
+          ]
+        },
+        {
+          "id": "img_81dc8ab5119d34b2dbf13ebe9ce03a0466b51df51c63456828d7a13d8464c6fb",
+          "distance": 13,
+          "sources": [
+            "dental_dataset",
+            "kaggle"
+          ]
+        },
+        {
+          "id": "img_17c45cf43bf8e3b9fa5e6c6bc7feadfa960d0c4548b783ec7fa206c0b0942f1d",
+          "distance": 14,
+          "sources": [
+            "lesi"
+          ]
+        }
+      ]
+    },
+    {
+      "sample": "oral_health_52.jpg",
+      "sha256": "155c93f225755f8006c8fd3956df0781b00cd4c4833100cb5553a1f2276ee450",
+      "matches": [
+        {
+          "id": "img_dc80be05ef9951a0688ed5416f60d61a074df122c81d76e94ac3ee48fac1561c",
+          "method": "sha256",
+          "sources": [
+            "school"
+          ]
+        }
+      ],
+      "nearest": [
+        {
+          "id": "img_dc80be05ef9951a0688ed5416f60d61a074df122c81d76e94ac3ee48fac1561c",
+          "distance": 0,
+          "sources": [
+            "dental_dataset",
+            "focused_calculus",
+            "lesi",
+            "oral_diseases_2",
+            "school"
+          ]
+        },
+        {
+          "id": "img_8925cbf259a3142bd3e9969691687c2f85c2624e3f121e4b0007f65d653e3796",
+          "distance": 10,
+          "sources": [
+            "dental_dataset",
+            "school"
+          ]
+        },
+        {
+          "id": "img_0b7a4174c7f7cfec367be0d23b1fe25e11dbe6d7f0f22ddf2be479ef6293cb81",
+          "distance": 12,
+          "sources": [
+            "oral_diseases_2"
+          ]
+        }
+      ]
+    },
+    {
+      "sample": "oral_health_54.jpg",
+      "sha256": "294b225bb709965cfe9156c4e807526cf5317fc0309fa8933ed85bdcf12765b3",
+      "matches": [
+        {
+          "id": "img_294b225bb709965cfe9156c4e807526cf5317fc0309fa8933ed85bdcf12765b3",
+          "method": "sha256",
+          "sources": [
+            "school"
+          ]
+        },
+        {
+          "id": "img_294b225bb709965cfe9156c4e807526cf5317fc0309fa8933ed85bdcf12765b3",
+          "method": "sha256",
+          "sources": [
+            "kaggle"
+          ]
+        }
+      ],
+      "nearest": [
+        {
+          "id": "img_294b225bb709965cfe9156c4e807526cf5317fc0309fa8933ed85bdcf12765b3",
+          "distance": 0,
+          "sources": [
+            "dental_dataset",
+            "hibogi",
+            "kaggle",
+            "lesi",
+            "oral_diseases_2",
+            "school"
+          ]
+        },
+        {
+          "id": "img_b53ced958833d78a90136117168adb3b3ebad09deaeaa9a6398237afe7b38ffb",
+          "distance": 10,
+          "sources": [
+            "dental_dataset"
+          ]
+        },
+        {
+          "id": "img_03e0bd0c5d8000c2c175a473cc0e3b48cd1e69ebbc3b0a3b957601ca9454764c",
+          "distance": 11,
+          "sources": [
+            "dental_dataset"
+          ]
+        }
+      ]
+    },
+    {
+      "sample": "oral_health_56.jpg",
+      "sha256": "06bb89aea0081c2330cfc662347e15265f6432586a02c7189793e65369840c89",
+      "matches": [
+        {
+          "id": "img_62288462194b888da4af939b4f9a2f0afcd2088409277fccab600fa4a68b6245",
+          "method": "sift_homography",
+          "proof": {
+            "method": "sift_homography",
+            "correlation": 0.999272346496582,
+            "inliers": 320,
+            "overlap": 1.0
+          },
+          "sources": [
+            "dental_dataset",
+            "lesi",
+            "oral_diseases_2"
+          ],
+          "dhash_distance": 0
+        },
+        {
+          "id": "img_90db519aab26c7c1e5e6090ccab28140c07493b0e7056432483fa13b0ca82ce0",
+          "method": "sift_homography",
+          "proof": {
+            "method": "sift_homography",
+            "correlation": 0.9825729131698608,
+            "inliers": 185,
+            "overlap": 0.9999932183159722
+          },
+          "sources": [
+            "dental_dataset",
+            "kaggle",
+            "lesi",
+            "oral_diseases_2"
+          ],
+          "dhash_distance": 5
+        },
+        {
+          "id": "img_52b9ac40b2f3c69ff85ec746adedc82c1072af72033d2a78927a1e2231126689",
+          "method": "sift_homography",
+          "proof": {
+            "method": "sift_homography",
+            "correlation": 0.9824007749557495,
+            "inliers": 138,
+            "overlap": 0.9208509657118056
+          },
+          "sources": [
+            "dental_dataset",
+            "kaggle",
+            "lesi",
+            "oral_diseases_2"
+          ],
+          "dhash_distance": 8
+        }
+      ],
+      "nearest": [
+        {
+          "id": "img_62288462194b888da4af939b4f9a2f0afcd2088409277fccab600fa4a68b6245",
+          "distance": 0,
+          "sources": [
+            "dental_dataset",
+            "lesi",
+            "oral_diseases_2"
+          ]
+        },
+        {
+          "id": "img_90db519aab26c7c1e5e6090ccab28140c07493b0e7056432483fa13b0ca82ce0",
+          "distance": 5,
+          "sources": [
+            "dental_dataset",
+            "kaggle",
+            "lesi",
+            "oral_diseases_2"
+          ]
+        },
+        {
+          "id": "img_a4d512deaead85d0a936825ed7a18847cb7ab50faef5932178436bdedba931b4",
+          "distance": 7,
+          "sources": [
+            "ods"
+          ]
+        }
+      ]
+    },
+    {
+      "sample": "oral_health_58.jpg",
+      "sha256": "546b7e7fd19eb1dc7d95f792ef0207a1337d3afaf96f964105e6086e2c4bb584",
+      "matches": [
+        {
+          "id": "img_0c3cbe36471a80f1eac8e24274c48b397e0a73a9981c5092a352d9938f34ad30",
+          "method": "sha256",
+          "sources": [
+            "school"
+          ]
+        },
+        {
+          "id": "img_0c3cbe36471a80f1eac8e24274c48b397e0a73a9981c5092a352d9938f34ad30",
+          "method": "sha256",
+          "sources": [
+            "kaggle"
+          ]
+        }
+      ],
+      "nearest": [
+        {
+          "id": "img_0c3cbe36471a80f1eac8e24274c48b397e0a73a9981c5092a352d9938f34ad30",
+          "distance": 0,
+          "sources": [
+            "kaggle",
+            "lesi",
+            "oral_diseases_2",
+            "school"
+          ]
+        },
+        {
+          "id": "img_7ad5e66f8026855cde9fa6691921e1c8bce2757fed1a3e4594bd94b66d2fd0e4",
+          "distance": 12,
+          "sources": [
+            "dental_dataset"
+          ]
+        },
+        {
+          "id": "img_80854648cf3caf465b16e8df1c2862e7cb1fb2b7fa18f03188256d24271e56ed",
+          "distance": 13,
+          "sources": [
+            "hibogi"
+          ]
+        }
+      ]
+    },
+    {
+      "sample": "oral_health_60.jpg",
+      "sha256": "7f8cc52b4b129c556abdf388d061aea2aa8d23dc4b3687cf62cc3a71b95943ee",
+      "matches": [
+        {
+          "id": "img_dc80be05ef9951a0688ed5416f60d61a074df122c81d76e94ac3ee48fac1561c",
+          "method": "sha256",
+          "sources": [
+            "school"
+          ]
+        }
+      ],
+      "nearest": [
+        {
+          "id": "img_dc80be05ef9951a0688ed5416f60d61a074df122c81d76e94ac3ee48fac1561c",
+          "distance": 0,
+          "sources": [
+            "dental_dataset",
+            "focused_calculus",
+            "lesi",
+            "oral_diseases_2",
+            "school"
+          ]
+        },
+        {
+          "id": "img_8925cbf259a3142bd3e9969691687c2f85c2624e3f121e4b0007f65d653e3796",
+          "distance": 10,
+          "sources": [
+            "dental_dataset",
+            "school"
+          ]
+        },
+        {
+          "id": "img_0b7a4174c7f7cfec367be0d23b1fe25e11dbe6d7f0f22ddf2be479ef6293cb81",
+          "distance": 12,
+          "sources": [
+            "oral_diseases_2"
+          ]
+        }
+      ]
+    },
+    {
+      "sample": "oral_health_62.jpg",
+      "sha256": "a2700614b8877a67bbd75a6e3fd2a5c4b36c23ffe82617f2ed2561bff286963a",
+      "matches": [
+        {
+          "id": "img_a2700614b8877a67bbd75a6e3fd2a5c4b36c23ffe82617f2ed2561bff286963a",
+          "method": "sha256",
+          "sources": [
+            "school"
+          ]
+        },
+        {
+          "id": "img_a2700614b8877a67bbd75a6e3fd2a5c4b36c23ffe82617f2ed2561bff286963a",
+          "method": "sha256",
+          "sources": [
+            "kaggle"
+          ]
+        }
+      ],
+      "nearest": [
+        {
+          "id": "img_a2700614b8877a67bbd75a6e3fd2a5c4b36c23ffe82617f2ed2561bff286963a",
+          "distance": 0,
+          "sources": [
+            "kaggle",
+            "lesi",
+            "oral_diseases_2",
+            "school"
+          ]
+        },
+        {
+          "id": "img_0185dfbe25e11e160ed04f2dc39fb09fcdfd4914d6672f58eb9f535f657555a7",
+          "distance": 13,
+          "sources": [
+            "oraltrid"
+          ]
+        },
+        {
+          "id": "img_c3e92d09f771392e89143b34746fd82186d74faf0d8a8c3b089bc4343cc4dbe9",
+          "distance": 14,
+          "sources": [
+            "dental_dataset",
+            "kaggle"
+          ]
+        }
+      ]
+    },
+    {
+      "sample": "oral_health_64.jpg",
+      "sha256": "8300c64086ab9641acb9a508396950a86b8e52d92f32177e58a13f3c493a4b1f",
+      "matches": [
+        {
+          "id": "img_25c10a23c206aa884833a43d2f26f17f2a12760826529b14d5d23c6e696404b7",
+          "method": "sha256",
+          "sources": [
+            "school"
+          ]
+        },
+        {
+          "id": "img_25c10a23c206aa884833a43d2f26f17f2a12760826529b14d5d23c6e696404b7",
+          "method": "sha256",
+          "sources": [
+            "school"
+          ]
+        }
+      ],
+      "nearest": [
+        {
+          "id": "img_25c10a23c206aa884833a43d2f26f17f2a12760826529b14d5d23c6e696404b7",
+          "distance": 3,
+          "sources": [
+            "dental_dataset",
+            "focused_calculus",
+            "lesi",
+            "oral_diseases_2",
+            "school"
+          ]
+        },
+        {
+          "id": "img_d6bfe6e03149bb9a271ed43c14d36029932934239c0e76575592327191972156",
+          "distance": 7,
+          "sources": [
+            "dental_dataset",
+            "school"
+          ]
+        },
+        {
+          "id": "img_bcc9794d23f7720e87728c8c879323d063697d2d2b765803d499907a1daedebc",
+          "distance": 12,
+          "sources": [
+            "gingivitisseg"
+          ]
+        }
+      ]
+    },
+    {
+      "sample": "oral_health_66.jpg",
+      "sha256": "455d37e8a709427ca982e3ef0c81080af778c13e9df504797ce544e1bc7ee4cd",
+      "matches": [
+        {
+          "id": "img_455d37e8a709427ca982e3ef0c81080af778c13e9df504797ce544e1bc7ee4cd",
+          "method": "sha256",
+          "sources": [
+            "kaggle"
+          ]
+        },
+        {
+          "id": "img_455d37e8a709427ca982e3ef0c81080af778c13e9df504797ce544e1bc7ee4cd",
+          "method": "sha256",
+          "sources": [
+            "kaggle"
+          ]
+        }
+      ],
+      "nearest": [
+        {
+          "id": "img_455d37e8a709427ca982e3ef0c81080af778c13e9df504797ce544e1bc7ee4cd",
+          "distance": 0,
+          "sources": [
+            "dental_dataset",
+            "kaggle",
+            "lesi",
+            "oral_diseases_2"
+          ]
+        },
+        {
+          "id": "img_27e7a040e3254efe9f9529cb37e273d9b21a9e693eb3df67375ac0f5fd418d42",
+          "distance": 4,
+          "sources": [
+            "dental_dataset"
+          ]
+        },
+        {
+          "id": "img_36c82d6c940970940e5a48e052d9583b9621bbde2d561ed1e6422d34f147c104",
+          "distance": 8,
+          "sources": [
+            "dental_dataset"
+          ]
+        }
+      ]
+    },
+    {
+      "sample": "oral_health_68.jpg",
+      "sha256": "e50335e4ac6349d97720a0b027b3f701bb5884647a99978d1511a4dc7135b935",
+      "matches": [
+        {
+          "id": "img_e50335e4ac6349d97720a0b027b3f701bb5884647a99978d1511a4dc7135b935",
+          "method": "sha256",
+          "sources": [
+            "school"
+          ]
+        },
+        {
+          "id": "img_e50335e4ac6349d97720a0b027b3f701bb5884647a99978d1511a4dc7135b935",
+          "method": "sha256",
+          "sources": [
+            "kaggle"
+          ]
+        }
+      ],
+      "nearest": [
+        {
+          "id": "img_e50335e4ac6349d97720a0b027b3f701bb5884647a99978d1511a4dc7135b935",
+          "distance": 0,
+          "sources": [
+            "dental_dataset",
+            "hibogi",
+            "kaggle",
+            "lesi",
+            "oral_diseases_2",
+            "school"
+          ]
+        },
+        {
+          "id": "img_18b1ddedbd200f5c7312b12f3ad14804ebabdc46482f9b8a4ebf7f8dfb135d7f",
+          "distance": 13,
+          "sources": [
+            "oral_diseases_2"
+          ]
+        },
+        {
+          "id": "img_2598c7a0c3aefdde092f871637e7e664953773421bb71e72548cbe7d29dda50a",
+          "distance": 13,
+          "sources": [
+            "oral_diseases_2"
+          ]
+        }
+      ]
+    },
+    {
+      "sample": "oral_health_70.jpg",
+      "sha256": "a79a02db572118651fa3791bdbf35099d0548f19dd98906e7fa37c332cfe130e",
+      "matches": [
+        {
+          "id": "img_cae0fdb07ad795e0ea743c0cc42d137d8a555e17effddf717b82aa57864dd016",
+          "method": "sha256",
+          "sources": [
+            "school"
+          ]
+        }
+      ],
+      "nearest": [
+        {
+          "id": "img_cae0fdb07ad795e0ea743c0cc42d137d8a555e17effddf717b82aa57864dd016",
+          "distance": 3,
+          "sources": [
+            "dental_dataset",
+            "focused_calculus",
+            "lesi",
+            "oral_diseases_2",
+            "school"
+          ]
+        },
+        {
+          "id": "img_d116d4c361fe7c6a82c01c13d6b473daf4778f044e985241eca32b33cc214f54",
+          "distance": 5,
+          "sources": [
+            "dental_dataset",
+            "school"
+          ]
+        },
+        {
+          "id": "img_ba369ce6d8fef0ad30f55a6fb885eebd174b2dc3fa0098555bda6f87239b8a8e",
+          "distance": 11,
+          "sources": [
+            "kaggle",
+            "lesi",
+            "oral_diseases_2",
+            "school"
+          ]
+        }
+      ]
+    },
+    {
+      "sample": "oral_health_72.jpg",
+      "sha256": "6bb84a7d4fcf6b0059fdcbd8a85000ee1b6ccf4a5210a16aa58fa85a06bb3ee2",
+      "matches": [
+        {
+          "id": "img_6bb84a7d4fcf6b0059fdcbd8a85000ee1b6ccf4a5210a16aa58fa85a06bb3ee2",
+          "method": "sha256",
+          "sources": [
+            "school"
+          ]
+        },
+        {
+          "id": "img_6bb84a7d4fcf6b0059fdcbd8a85000ee1b6ccf4a5210a16aa58fa85a06bb3ee2",
+          "method": "sha256",
+          "sources": [
+            "kaggle"
+          ]
+        }
+      ],
+      "nearest": [
+        {
+          "id": "img_6bb84a7d4fcf6b0059fdcbd8a85000ee1b6ccf4a5210a16aa58fa85a06bb3ee2",
+          "distance": 1,
+          "sources": [
+            "kaggle",
+            "lesi",
+            "oral_diseases_2",
+            "school"
+          ]
+        },
+        {
+          "id": "img_288f38d3675b3ac626a2a996f895dac17b0c18f098759ffd90f195110ffd5408",
+          "distance": 13,
+          "sources": [
+            "oraltrid"
+          ]
+        },
+        {
+          "id": "img_15d5696d4112ca010d6f2f2e6076ae1e96f4e17a5aaed2ca3c09de8e94c03b11",
+          "distance": 14,
+          "sources": [
+            "dental_dataset"
+          ]
+        }
+      ]
+    },
+    {
+      "sample": "oral_health_74.jpg",
+      "sha256": "a8f88b724d942e36ade58f94ed7ca94880f34b7b6c50f0f16be328d9591bc067",
+      "matches": [
+        {
+          "id": "img_0678611300e411367421a2c25ab5c1eda69ed072bbe6f608445c50a0fec3dabc",
+          "method": "sha256",
+          "sources": [
+            "school"
+          ]
+        },
+        {
+          "id": "img_0678611300e411367421a2c25ab5c1eda69ed072bbe6f608445c50a0fec3dabc",
+          "method": "sha256",
+          "sources": [
+            "school"
+          ]
+        }
+      ],
+      "nearest": [
+        {
+          "id": "img_0678611300e411367421a2c25ab5c1eda69ed072bbe6f608445c50a0fec3dabc",
+          "distance": 0,
+          "sources": [
+            "dental_dataset",
+            "focused_calculus",
+            "lesi",
+            "oral_diseases_2",
+            "school"
+          ]
+        },
+        {
+          "id": "img_f23b0b5353b0c384a1a58611ceb04815344530d4c30d9236f586d49cafe2dcb7",
+          "distance": 11,
+          "sources": [
+            "dental_dataset"
+          ]
+        },
+        {
+          "id": "img_29b37ca6792a72b179bebdd2041e5962d8ec8846f471aca0404ef3246e4b76d7",
+          "distance": 12,
+          "sources": [
+            "oral_diseases_2",
+            "school"
+          ]
+        }
+      ]
+    },
+    {
+      "sample": "oralscan_10.jpg",
+      "sha256": "75542774e83b50ddded0ca86c357ac765c5bc2594c30cf3261db91608e3d28e5",
+      "matches": [
+        {
+          "id": "img_c83b9a0fa519e5bc9d03955a08168a4991d7c788272da795eeeb9429fbc6f505",
+          "method": "aligned",
+          "proof": {
+            "method": "aligned",
+            "correlation": 0.9999873638153076
+          },
+          "sources": [
+            "dental_dataset"
+          ],
+          "dhash_distance": 0
+        }
+      ],
+      "nearest": [
+        {
+          "id": "img_c83b9a0fa519e5bc9d03955a08168a4991d7c788272da795eeeb9429fbc6f505",
+          "distance": 0,
+          "sources": [
+            "dental_dataset"
+          ]
+        },
+        {
+          "id": "img_e80930618231ae50f6c05abc3c949401adb02a376fdd26d25d95becae0a35e4e",
+          "distance": 13,
+          "sources": [
+            "dental_dataset"
+          ]
+        },
+        {
+          "id": "img_47c0506cc17093e1d8cd99fb33e24d1eb8763270e0f53c9696c9abaee0243bc4",
+          "distance": 15,
+          "sources": [
+            "dental_dataset",
+            "school"
+          ]
+        }
+      ]
+    },
+    {
+      "sample": "oralscan_8.jpg",
+      "sha256": "2a1e678f665c7113b2a9b4a8a7bec85867838aa1a4379e6f25c72471203cb124",
+      "matches": [
+        {
+          "id": "img_cc8df8bc176b6da355780fa8d3ec254e4fb7841d9ad06ce378dd1a6fd2bb3d61",
+          "method": "sift_homography",
+          "proof": {
+            "method": "sift_homography",
+            "correlation": 0.9934282898902893,
+            "inliers": 109,
+            "overlap": 0.9997016059027778
+          },
+          "sources": [
+            "kaggle",
+            "lesi",
+            "oral_diseases_2"
+          ],
+          "dhash_distance": 1
+        }
+      ],
+      "nearest": [
+        {
+          "id": "img_cc8df8bc176b6da355780fa8d3ec254e4fb7841d9ad06ce378dd1a6fd2bb3d61",
+          "distance": 1,
+          "sources": [
+            "kaggle",
+            "lesi",
+            "oral_diseases_2"
+          ]
+        },
+        {
+          "id": "img_ed62f3560b29d2e3fbd50eb5da14fcf1e0c5d487a525511a3211c7380daacf72",
+          "distance": 9,
+          "sources": [
+            "dental_dataset"
+          ]
+        },
+        {
+          "id": "img_0d4d143d1c86d81e70807b65ee0e2f312b034e197716d73bd25a360f70617756",
+          "distance": 10,
+          "sources": [
+            "hibogi"
+          ]
+        }
+      ]
+    },
+    {
+      "sample": "oralscan_9.jpg",
+      "sha256": "4f71be524e4496079a9a0aa9526eb9cba9598d0494e5648db5809326c7957bed",
+      "matches": [
+        {
+          "id": "img_54018aba700db3dff8e820c21e29b50f4efde970e080418cf8e39282bc9bb304",
+          "method": "aligned",
+          "proof": {
+            "method": "aligned",
+            "correlation": 0.9999901056289673
+          },
+          "sources": [
+            "dental_dataset"
+          ],
+          "dhash_distance": 0
+        }
+      ],
+      "nearest": [
+        {
+          "id": "img_54018aba700db3dff8e820c21e29b50f4efde970e080418cf8e39282bc9bb304",
+          "distance": 0,
+          "sources": [
+            "dental_dataset"
+          ]
+        },
+        {
+          "id": "img_0a0a0ac31ce43b5c30d21e3e705079911540a441b60016641a63e92a8d3a0be1",
+          "distance": 13,
+          "sources": [
+            "oraltrid"
+          ]
+        },
+        {
+          "id": "img_37912be82bc2d64f6ebf85eaaf4da2048b77a49bdd07241fed1d6f000695dcae",
+          "distance": 14,
+          "sources": [
+            "dental_dataset"
+          ]
+        }
+      ]
+    }
+  ]
+}
