@@ -1,0 +1,108 @@
+"""Export the frozen pooled split to a local YOLO dataset."""
+
+import argparse
+import hashlib
+import json
+import os
+import tempfile
+from contextlib import ExitStack
+from pathlib import Path
+
+import yaml
+
+from aidl_ml.datasets.manifest import ImageStore
+from aidl_ml.detection import CLASSES
+
+SOURCE_SCOPES = {
+    "hibogi": ["caries"], "kaggle": ["caries", "mouth_ulcer", "tooth_discoloration", "gingivitis"],
+    "lesi": ["caries", "calculus", "mouth_ulcer", "gingivitis"],
+    "ods": ["caries", "calculus", "plaque"], "autooral": ["mouth_ulcer"],
+    "oraltrid": ["mouth_ulcer"], "gingivitisseg": ["gingivitis"],
+    "oral_diseases_2": ["caries", "calculus", "hypodontia", "mouth_ulcer", "tooth_discoloration", "gingivitis"],
+    "dental_dataset": ["hypodontia", "tooth_discoloration"], "hypodontia": ["hypodontia"],
+    "discoloration": ["tooth_discoloration"], "focused_calculus": ["calculus"],
+    "focused_discoloration": ["tooth_discoloration"],
+}
+
+
+def sha(path):
+    with path.open("rb") as f:
+        return hashlib.file_digest(f, "sha256").hexdigest()
+
+
+def yolo_line(target, box):
+    x1, y1, x2, y2 = box
+    if target not in CLASSES or not (0 <= x1 < x2 <= 1 and 0 <= y1 < y2 <= 1):
+        raise ValueError("Invalid target or box")
+    return f"{CLASSES.index(target)} {(x1+x2)/2:.8f} {(y1+y2)/2:.8f} {x2-x1:.8f} {y2-y1:.8f}"
+
+
+def export(split_dir, output, include_pseudo=False):
+    run = json.loads((split_dir / "run.json").read_text(encoding="utf8"))
+    if run["version"] != 3:
+        raise ValueError("Use the frozen pooled v3 split")
+    for name, expected in run["files_sha256"].items():
+        if sha(split_dir / name) != expected:
+            raise ValueError(f"Split checksum mismatch: {name}")
+    if output.exists():
+        raise FileExistsError(output)
+    output.parent.mkdir(parents=True, exist_ok=True)
+    stage = Path(tempfile.mkdtemp(prefix=output.name + ".building-", dir=output.parent))
+    seen, provenance = set(), {}
+    with ExitStack() as stack:
+        stores = {}
+        for split in ("train", "valid", "test", "train_pseudo"):
+            if split == "train_pseudo" and not include_pseudo:
+                continue
+            dest = "train" if split == "train_pseudo" else split
+            images, labels = stage / "images" / dest, stage / "labels" / dest
+            images.mkdir(parents=True, exist_ok=True)
+            labels.mkdir(parents=True, exist_ok=True)
+            with (split_dir / (split + ".jsonl")).open(encoding="utf8") as stream:
+                for row in map(json.loads, stream):
+                    ident = row["image_id"]
+                    if ident in seen or not ident.startswith("img_") or not ident[4:].isalnum():
+                        raise ValueError("Duplicate or unsafe image ID")
+                    seen.add(ident)
+                    ref = row["image_ref"]
+                    if ref["path"] not in stores:
+                        stores[ref["path"]] = stack.enter_context(ImageStore(Path(ref["path"])))
+                    store = stores[ref["path"]]
+                    with store.open(ref["member"]) as raw:
+                        if hashlib.file_digest(raw, "sha256").hexdigest() != row["sha256"]:
+                            raise ValueError(f"Image hash mismatch: {ident}")
+                    with store.image(ref["member"]) as image:
+                        image.save(images / (ident + ".png"))
+                    anns = row["annotations"]
+                    if not anns:
+                        raise ValueError("Empty positive record")
+                    (labels / (ident + ".txt")).write_text(
+                        "\n".join(yolo_line(a["target"], a["box"]) for a in anns) + "\n", encoding="utf8")
+                    sources = {a["source"] for a in anns}
+                    # Source scopes are candidate coverage assumptions, not verified negatives.
+                    scopes = set().union(*(set(SOURCE_SCOPES.get(s, [])) for s in sources))
+                    provenance[ident] = {"split": dest, "sources": sorted(sources),
+                        "coverage_assumed": sorted(scopes), "supervision": row["supervision"],
+                        "ignored_regions": row.get("ignored_regions", []),
+                        "source_annotations": anns}
+    config = {"path": str(output.resolve()), "train": "images/train", "val": "images/valid",
+              "test": "images/test", "names": list(CLASSES)}
+    (stage / "dataset.yaml").write_text(yaml.safe_dump(config, sort_keys=False), encoding="utf8")
+    (stage / "provenance.json").write_text(json.dumps(provenance), encoding="utf8")
+    (stage / "export.json").write_text(json.dumps({"split_run_sha256": sha(split_dir / "run.json"),
+        "classes": CLASSES, "include_pseudo": include_pseudo, "images": len(seen),
+        "coverage_note": "Source scopes are assumptions; unlabelled findings remain unknown."}, indent=2), encoding="utf8")
+    os.replace(stage, output)
+
+
+def main():
+    p = argparse.ArgumentParser()
+    p.add_argument("--split-dir", type=Path, default=Path("data/splits/dental_family_v3"))
+    p.add_argument("--output", type=Path, required=True)
+    p.add_argument("--include-pseudo", action="store_true")
+    args = p.parse_args()
+    export(args.split_dir, args.output, args.include_pseudo)
+
+
+if __name__ == "__main__":
+    main()
