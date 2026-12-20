@@ -1,0 +1,331 @@
+[
+  {
+    "reason": "possible_label_conflict",
+    "severity": "critical",
+    "classes": [
+      "calculus",
+      "tooth_discoloration"
+    ],
+    "sources": [
+      "discoloration",
+      "focused_calculus",
+      "lesi",
+      "oral_diseases_2"
+    ],
+    "boxes": [
+      [
+        0.6976782083511353,
+        0.3086462914943695,
+        0.7385828495025635,
+        0.5580618381500244
+      ],
+      [
+        0.6972320675849915,
+        0.31397658586502075,
+        0.7402123808860779,
+        0.5374569296836853
+      ]
+    ],
+    "detail": "Different sources and classes, IoU 0.86.",
+    "image_id": "img_7ad193ead47da2c14d978ee1f4c86d1ecbc2c25989164f3322f1529d8eeea985",
+    "split": "train"
+  },
+  {
+    "reason": "possible_label_conflict",
+    "severity": "critical",
+    "classes": [
+      "caries",
+      "tooth_discoloration"
+    ],
+    "sources": [
+      "lesi",
+      "oral_diseases_2"
+    ],
+    "boxes": [
+      [
+        0.2109435349702835,
+        0.3468232750892639,
+        0.3109593987464905,
+        0.537459135055542
+      ],
+      [
+        0.2102491557598114,
+        0.3551132082939148,
+        0.31093645095825195,
+        0.5422810316085815
+      ]
+    ],
+    "detail": "Different sources and classes, IoU 0.93.",
+    "image_id": "img_23d6593b843ab52eb3de8dde17a9010cb9e732ee81a506c3b7d4dec18385c11e",
+    "split": "train"
+  },
+  {
+    "reason": "possible_label_conflict",
+    "severity": "critical",
+    "classes": [
+      "caries",
+      "tooth_discoloration"
+    ],
+    "sources": [
+      "dental_dataset",
+      "oral_diseases_2"
+    ],
+    "boxes": [
+      [
+        0.24563725292682648,
+        0.35707616806030273,
+        0.36524510383605957,
+        0.5516216158866882
+      ],
+      [
+        0.2532236874103546,
+        0.34885725378990173,
+        0.36594411730766296,
+        0.5478535294532776
+      ]
+    ],
+    "detail": "Different sources and classes, IoU 0.88.",
+    "image_id": "img_02783ec95f47e99e02a0bc8f92ec1b5c37bc305a526c13823d2bb7c4a8d0d8fc",
+    "split": "train"
+  },
+  {
+    "reason": "possible_label_conflict",
+    "severity": "critical",
+    "classes": [
+      "calculus",
+      "caries"
+    ],
+    "sources": [
+      "focused_calculus",
+      "lesi",
+      "oral_diseases_2"
+    ],
+    "boxes": [
+      [
+        0.5892320275306702,
+        0.1606772392988205,
+        0.727532684803009,
+        0.5995532870292664
+      ],
+      [
+        0.596487820148468,
+        0.16993680596351624,
+        0.7321880459785461,
+        0.6000734567642212
+      ]
+    ],
+    "detail": "Different sources and classes, IoU 0.90.",
+    "image_id": "img_9be570b7701d43cde37fad46f8f2756eab874558501bb40572ab9e0a15b92419",
+    "split": "train"
+  },
+  {
+    "reason": "possible_label_conflict",
+    "severity": "critical",
+    "classes": [
+      "caries",
+      "tooth_discoloration"
+    ],
+    "sources": [
+      "dental_dataset",
+      "hibogi",
+      "lesi",
+      "oral_diseases_2"
+    ],
+    "boxes": [
+      [
+        0.7203156352043152,
+        0.33284759521484375,
+        0.8499211668968201,
+        0.49469172954559326
+      ],
+      [
+        0.7203174233436584,
+        0.3313387930393219,
+        0.8562799096107483,
+        0.49379703402519226
+      ]
+    ],
+    "detail": "Different sources and classes, IoU 0.94.",
+    "image_id": "img_d6bbf5dabcb79b826323fc72f472357670de587c752cd305d46cada0f03e3381",
+    "split": "train"
+  },
+  {
+    "reason": "possible_label_conflict",
+    "severity": "critical",
+    "classes": [
+      "caries",
+      "tooth_discoloration"
+    ],
+    "sources": [
+      "dental_dataset",
+      "hibogi",
+      "lesi",
+      "oral_diseases_2"
+    ],
+    "boxes": [
+      [
+        0.5562494397163391,
+        0.3015739917755127,
+        0.7331105470657349,
+        0.4656469225883484
+      ],
+      [
+        0.5667999982833862,
+        0.3053278625011444,
+        0.7257986068725586,
+        0.46564981341362
+      ]
+    ],
+    "detail": "Different sources and classes, IoU 0.88.",
+    "image_id": "img_d6bbf5dabcb79b826323fc72f472357670de587c752cd305d46cada0f03e3381",
+    "split": "train"
+  },
+  {
+    "reason": "possible_label_conflict",
+    "severity": "critical",
+    "classes": [
+      "caries",
+      "tooth_discoloration"
+    ],
+    "sources": [
+      "dental_dataset",
+      "hibogi",
+      "lesi",
+      "oral_diseases_2"
+    ],
+    "boxes": [
+      [
+        0.4000016748905182,
+        0.3234193027019501,
+        0.5731937289237976,
+        0.4555289149284363
+      ],
+      [
+        0.40000149607658386,
+        0.3077966272830963,
+        0.5734463334083557,
+        0.4546860158443451
+      ]
+    ],
+    "detail": "Different sources and classes, IoU 0.89.",
+    "image_id": "img_d6bbf5dabcb79b826323fc72f472357670de587c752cd305d46cada0f03e3381",
+    "split": "train"
+  },
+  {
+    "reason": "possible_label_conflict",
+    "severity": "critical",
+    "classes": [
+      "caries",
+      "tooth_discoloration"
+    ],
+    "sources": [
+      "discoloration",
+      "kaggle",
+      "oral_diseases_2"
+    ],
+    "boxes": [
+      [
+        0.18520408868789673,
+        0.27964910864830017,
+        0.383299320936203,
+        0.609005868434906
+      ],
+      [
+        0.1725665032863617,
+        0.2768459916114807,
+        0.384955495595932,
+        0.6242560148239136
+      ]
+    ],
+    "detail": "Different sources and classes, IoU 0.88.",
+    "image_id": "img_244b0941a0959e6d0fffeeb73da7a5435fd2635cfe064c9044ef5edf28c51e6a",
+    "split": "train"
+  },
+  {
+    "reason": "possible_label_conflict",
+    "severity": "critical",
+    "classes": [
+      "caries",
+      "tooth_discoloration"
+    ],
+    "sources": [
+      "discoloration",
+      "oral_diseases_2"
+    ],
+    "boxes": [
+      [
+        0.16063636541366577,
+        0.40404370427131653,
+        0.2528909146785736,
+        0.5737704634666443
+      ],
+      [
+        0.15822474658489227,
+        0.41124454140663147,
+        0.2559100389480591,
+        0.5839249491691589
+      ]
+    ],
+    "detail": "Different sources and classes, IoU 0.86.",
+    "image_id": "img_ea3df403cadfa99fb416fe651cd4f809f346bd267a4db7118719b449248f8309",
+    "split": "train"
+  },
+  {
+    "reason": "possible_label_conflict",
+    "severity": "critical",
+    "classes": [
+      "calculus",
+      "tooth_discoloration"
+    ],
+    "sources": [
+      "focused_calculus",
+      "focused_discoloration"
+    ],
+    "boxes": [
+      [
+        0.5664561986923218,
+        0.36943188309669495,
+        0.6992984414100647,
+        0.5153541564941406
+      ],
+      [
+        0.5653669238090515,
+        0.3686530292034149,
+        0.6973080039024353,
+        0.5161594748497009
+      ]
+    ],
+    "detail": "Different sources and classes, IoU 0.97.",
+    "image_id": "img_3ae9d05eaa2de1d3680fb11df30cc4210cb8f1e5232d6c6a7c67db91fe662166",
+    "split": "train"
+  },
+  {
+    "reason": "possible_label_conflict",
+    "severity": "critical",
+    "classes": [
+      "calculus",
+      "tooth_discoloration"
+    ],
+    "sources": [
+      "focused_calculus",
+      "focused_discoloration"
+    ],
+    "boxes": [
+      [
+        0.7015919089317322,
+        0.3470100462436676,
+        0.8090472221374512,
+        0.4606305956840515
+      ],
+      [
+        0.7006115317344666,
+        0.3459784686565399,
+        0.8062416911125183,
+        0.4593345522880554
+      ]
+    ],
+    "detail": "Different sources and classes, IoU 0.95.",
+    "image_id": "img_3ae9d05eaa2de1d3680fb11df30cc4210cb8f1e5232d6c6a7c67db91fe662166",
+    "split": "train"
+  }
+]

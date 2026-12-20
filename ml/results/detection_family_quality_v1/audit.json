@@ -1,0 +1,245 @@
+{
+  "fingerprint": {
+    "dataset_sha256": "88d238e78bebd25133591ecca0d099e2f3a329bc636f5aebf80d2b92770b1381",
+    "export_sha256": "026354da9a82d41bd4d4fa37a5dc11f0ac7bd14260f237d9d96abfeba68e0d18",
+    "provenance_sha256": "ff7f76d00aeccc2a5c5456f79f6a948b1b966a0d60a4b8a07f3a82bb238c0e79",
+    "labels_sha256": "1bda4eae0c9403806fd3403c1f81763ab71c5c25d0e0b078a8c6dc4650d6703e",
+    "images_sha256": "3fe3250be75dcf1d4542e38f1a9f1c3c0bd17853a471e1cea234d6e54ccf1373"
+  },
+  "registry_sha256": "09eb82e76fe2c8f735103240f846dccde95bc605df3066505f7cdd9bf26c544a",
+  "counts": {
+    "valid_images": 1248,
+    "valid_boxes": 4465,
+    "train_images": 9981,
+    "train_boxes": 34915
+  },
+  "conventions": {
+    "caries": "One visible caries lesion on a tooth surface.",
+    "calculus": "One distinct deposit on a tooth surface.",
+    "hypodontia": "One visible missing-tooth gap or identifiable arch position.",
+    "mouth_ulcer": "One visible ulcer, with separate ulcers kept apart.",
+    "tooth_discoloration": "One visibly discolored tooth, covering its visible crown.",
+    "gingivitis": "One contiguous visibly inflamed gum region.",
+    "plaque": "One contiguous visible plaque region on a tooth surface."
+  },
+  "flags": {
+    "unresolved_source_variant": 1528,
+    "co_located_labels": 50,
+    "questionable_alignment": 1025,
+    "source_extent_disagreement": 5034,
+    "possible_label_conflict": 33,
+    "same_class_overlap": 13,
+    "tiny_box": 66,
+    "elongated_box": 8,
+    "large_focal_box": 208
+  },
+  "flags_by_class": {
+    "calculus": {
+      "unresolved_source_variant": 277,
+      "co_located_labels": 39,
+      "questionable_alignment": 59,
+      "source_extent_disagreement": 502,
+      "possible_label_conflict": 23,
+      "tiny_box": 22,
+      "elongated_box": 4,
+      "same_class_overlap": 3,
+      "large_focal_box": 135
+    },
+    "tooth_discoloration": {
+      "unresolved_source_variant": 629,
+      "co_located_labels": 18,
+      "possible_label_conflict": 25,
+      "source_extent_disagreement": 1249,
+      "questionable_alignment": 49,
+      "tiny_box": 1,
+      "elongated_box": 1,
+      "same_class_overlap": 1
+    },
+    "gingivitis": {
+      "questionable_alignment": 28,
+      "source_extent_disagreement": 1388,
+      "unresolved_source_variant": 275,
+      "same_class_overlap": 1
+    },
+    "hypodontia": {
+      "questionable_alignment": 781,
+      "source_extent_disagreement": 505,
+      "same_class_overlap": 1,
+      "unresolved_source_variant": 69
+    },
+    "caries": {
+      "unresolved_source_variant": 258,
+      "source_extent_disagreement": 1161,
+      "possible_label_conflict": 18,
+      "co_located_labels": 24,
+      "questionable_alignment": 64,
+      "tiny_box": 19,
+      "large_focal_box": 71,
+      "elongated_box": 1,
+      "same_class_overlap": 7
+    },
+    "mouth_ulcer": {
+      "questionable_alignment": 42,
+      "source_extent_disagreement": 197,
+      "unresolved_source_variant": 11,
+      "tiny_box": 5,
+      "large_focal_box": 2
+    },
+    "plaque": {
+      "source_extent_disagreement": 32,
+      "unresolved_source_variant": 9,
+      "co_located_labels": 19,
+      "questionable_alignment": 2,
+      "tiny_box": 19,
+      "elongated_box": 2
+    }
+  },
+  "critical": {
+    "possible_label_conflict": 11
+  },
+  "structural_errors": [],
+  "coverage": {
+    "focused_calculus/calculus": {
+      "in_scope_images": 135,
+      "without_reference": 0,
+      "without_source_reference": 0
+    },
+    "lesi/caries": {
+      "in_scope_images": 1505,
+      "without_reference": 851,
+      "without_source_reference": 932
+    },
+    "lesi/calculus": {
+      "in_scope_images": 1505,
+      "without_reference": 914,
+      "without_source_reference": 1020
+    },
+    "lesi/mouth_ulcer": {
+      "in_scope_images": 1505,
+      "without_reference": 1218,
+      "without_source_reference": 1228
+    },
+    "lesi/gingivitis": {
+      "in_scope_images": 1505,
+      "without_reference": 1087,
+      "without_source_reference": 1120
+    },
+    "oral_diseases_2/caries": {
+      "in_scope_images": 3612,
+      "without_reference": 2688,
+      "without_source_reference": 2703
+    },
+    "oral_diseases_2/calculus": {
+      "in_scope_images": 3612,
+      "without_reference": 3165,
+      "without_source_reference": 3179
+    },
+    "oral_diseases_2/hypodontia": {
+      "in_scope_images": 3612,
+      "without_reference": 2522,
+      "without_source_reference": 2585
+    },
+    "oral_diseases_2/mouth_ulcer": {
+      "in_scope_images": 3612,
+      "without_reference": 2124,
+      "without_source_reference": 2125
+    },
+    "oral_diseases_2/tooth_discoloration": {
+      "in_scope_images": 3612,
+      "without_reference": 2758,
+      "without_source_reference": 2773
+    },
+    "oral_diseases_2/gingivitis": {
+      "in_scope_images": 3612,
+      "without_reference": 3137,
+      "without_source_reference": 3186
+    },
+    "dental_dataset/hypodontia": {
+      "in_scope_images": 1664,
+      "without_reference": 860,
+      "without_source_reference": 860
+    },
+    "dental_dataset/tooth_discoloration": {
+      "in_scope_images": 1664,
+      "without_reference": 724,
+      "without_source_reference": 785
+    },
+    "hypodontia/hypodontia": {
+      "in_scope_images": 93,
+      "without_reference": 0,
+      "without_source_reference": 0
+    },
+    "discoloration/tooth_discoloration": {
+      "in_scope_images": 190,
+      "without_reference": 0,
+      "without_source_reference": 0
+    },
+    "focused_discoloration/tooth_discoloration": {
+      "in_scope_images": 230,
+      "without_reference": 0,
+      "without_source_reference": 0
+    },
+    "kaggle/caries": {
+      "in_scope_images": 1142,
+      "without_reference": 331,
+      "without_source_reference": 418
+    },
+    "kaggle/mouth_ulcer": {
+      "in_scope_images": 1142,
+      "without_reference": 931,
+      "without_source_reference": 940
+    },
+    "kaggle/tooth_discoloration": {
+      "in_scope_images": 1142,
+      "without_reference": 847,
+      "without_source_reference": 989
+    },
+    "kaggle/gingivitis": {
+      "in_scope_images": 1142,
+      "without_reference": 1017,
+      "without_source_reference": 1067
+    },
+    "hibogi/caries": {
+      "in_scope_images": 2135,
+      "without_reference": 0,
+      "without_source_reference": 0
+    },
+    "ods/caries": {
+      "in_scope_images": 1263,
+      "without_reference": 881,
+      "without_source_reference": 881
+    },
+    "ods/calculus": {
+      "in_scope_images": 1263,
+      "without_reference": 937,
+      "without_source_reference": 937
+    },
+    "ods/plaque": {
+      "in_scope_images": 1263,
+      "without_reference": 652,
+      "without_source_reference": 652
+    },
+    "autooral/mouth_ulcer": {
+      "in_scope_images": 353,
+      "without_reference": 0,
+      "without_source_reference": 0
+    },
+    "oraltrid/mouth_ulcer": {
+      "in_scope_images": 179,
+      "without_reference": 0,
+      "without_source_reference": 0
+    },
+    "gingivitisseg/gingivitis": {
+      "in_scope_images": 860,
+      "without_reference": 0,
+      "without_source_reference": 0
+    }
+  },
+  "training_gate_passed": false,
+  "gate_rule": "No invalid labels, near-identical same-class boxes (IoU >= 0.90), or near-identical confusable-class boxes without shared source support (IoU >= 0.85). Shared-source co-location remains a review signal.",
+  "limitations": [
+    "Source scope does not certify negatives or complete annotation.",
+    "Geometric flags cannot establish clinical truth or patient independence.",
+    "Source subsets overlap; coverage is measured on merged references."
+  ]
+}

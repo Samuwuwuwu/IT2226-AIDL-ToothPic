@@ -15,7 +15,8 @@ def image_source(root):
     if 'image_source' not in export:
         return None
     source = Path(export['image_source']).resolve()
-    if export.get('policy') not in ('aligned-family-instances-v1', 'aligned-family-instances-v2') or sha(source / 'export.json') != export['base_export_sha256']:
+    if export.get('policy') not in ('aligned-family-instances-v1', 'aligned-family-instances-v2',
+                                    'aligned-family-quality-v1') or sha(source / 'export.json') != export['base_export_sha256']:
         raise ValueError('The label view or its source export changed')
     return source
 

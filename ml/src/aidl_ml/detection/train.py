@@ -90,7 +90,7 @@ def validate_resume(checkpoint, dataset, args):
 
 def main():
     parser = argparse.ArgumentParser()
-    parser.add_argument("--data", type=Path, default=Path("data/detection/v3_source/dataset.yaml"))
+    parser.add_argument("--data", type=Path, default=Path("data/detection/v3_family_quality/dataset.yaml"))
     parser.add_argument("--model", default="yolo11s.pt")
     parser.add_argument("--mode", choices=("standard", "partial"), default="standard")
     parser.add_argument("--epochs", type=int, default=50)
@@ -106,9 +106,16 @@ def main():
     parser.add_argument("--sample-val", type=int)
     parser.add_argument("--resume", type=Path, help="Resume from a trusted last.pt")
     parser.add_argument("--allow-pseudo", action="store_true", help="Explicit training-only pseudo experiment")
+    parser.add_argument("--quality-report", type=Path, help="Passing audit required for family-merged labels")
     args = parser.parse_args()
     if bool(args.sample_train) != bool(args.sample_val):
         parser.error("Provide both subset sizes")
+
+    config = yaml.safe_load(args.data.read_text(encoding="utf8"))
+    export = json.loads((Path(config["path"]).resolve() / "export.json").read_text(encoding="utf8"))
+    if export.get("policy") in ("aligned-family-instances-v1", "aligned-family-instances-v2", "aligned-family-quality-v1"):
+        from aidl_ml.detection.quality import validate_quality_gate
+        validate_quality_gate(args.data, args.quality_report)
 
     import torch
     import ultralytics

@@ -5,7 +5,7 @@ standard and partial-label runs reached validation mAP50:95 of 0.240 and 0.170
 respectively. Their [comparison metrics](../ml/results/detection_v1/standard_comparison_metrics.json)
 and [partial metrics](../ml/results/detection_v1/partial_validation_metrics.json)
 are available for reference. Commands below preserve the earlier protocol for
-reproduction. Do not start another training run until the dataset plan is agreed.
+reproduction. The current quality gate fails, so training remains paused.
 
 ToothPic trains a seven-class YOLO11 detector from spatial annotations. The
 six-class school CNN remains a separate image-classification baseline.
@@ -108,6 +108,67 @@ ml\.venv\Scripts\python.exe -m aidl_ml.detection.evaluate --checkpoint ml\runs\d
 Use new output names when rerunning. The merged view is experimental and is not
 the default training input. Inspect source disagreements before resuming training.
 
+## Box conventions and quality gate
+
+These are the intended units for reviewing boxes. Source annotations still vary
+in extent and completeness. The exporter does not infer clinical labels or
+rewrite every source box to fit these conventions.
+
+| Class | One box covers |
+| --- | --- |
+| Caries | One visible lesion on a tooth surface. |
+| Calculus | One distinct deposit on a tooth surface. |
+| Hypodontia | One visible missing-tooth gap or identifiable arch position. The image alone does not establish the cause. |
+| Mouth ulcer | One visible ulcer. Separate ulcers remain separate. |
+| Tooth discoloration | One visibly discolored tooth crown. |
+| Gingivitis | One contiguous visibly inflamed gum region. |
+| Plaque | One contiguous visible plaque region on a tooth surface. |
+
+`v3_family_quality` reuses the family-merged images and consolidates six
+near-identical same-class training targets. Their original records remain in
+`deduplicated_targets`. Separate findings and cross-class disagreements remain.
+The [quality audit](../ml/results/detection_family_quality_v1/audit.json) checks
+split and file integrity, box geometry, possible class conflicts, alignment,
+source extent differences and missing references within source scopes. Counts
+are flags or evidence events and can repeat within a photo. Missing references
+do not prove that a condition is absent.
+
+The audit found 11 high-overlap cross-source class disagreements across 8 photos,
+all in training. Examples include caries versus discoloration and calculus
+versus discoloration. The [critical cases](../ml/results/detection_family_quality_v1/critical.json)
+identify the affected families and source labels. The audit also flagged 1,025 alignment events and 1,528 unresolved
+source variants. These are review signals, not confirmed errors. The structural
+checks passed, but the training gate failed. Source coverage and clinical
+correctness remain unverified. The gate blocks invalid labels, near-identical
+same-class targets and high-overlap confusable classes without shared source
+support. It cannot certify complete annotation or patient separation.
+
+The unchanged checkpoint was evaluated on validation only. The
+[strict metrics](../ml/results/detection_family_quality_v1/metrics.json) give
+0.475 mAP50 and 0.237 mAP50:95. At confidence 0.25, strict IoU 0.50 recall was
+44.7%. Allowing mutual center containment raised it to 49.0%. The
+[location comparison](../ml/results/detection_family_quality_v1/agreement.json)
+also reports per-class and source subsets. Center agreement can reward oversized
+boxes and cannot prove that the correct tooth was found. Source subsets overlap.
+
+Build the view and generate local contact sheets from the repository root. Choose
+new output paths if they already exist. The sheets contain private images and
+stay outside Git.
+
+```powershell
+$env:PYTHONPATH = "$PWD\ml\src"
+ml\.venv\Scripts\python.exe -m aidl_ml.detection.quality_view --output data\detection\v3_family_quality
+ml\.venv\Scripts\python.exe -m aidl_ml.detection.quality --output ml\runs\detection\quality_audit_new --examples 12
+ml\.venv\Scripts\python.exe -m aidl_ml.detection.location_agreement --checkpoint ml\runs\detection\source_baseline\weights\best.pt --output ml\runs\detection\quality_location_new
+ml\.venv\Scripts\python.exe -m aidl_ml.detection.evaluate --checkpoint ml\runs\detection\source_baseline\weights\best.pt --data data\detection\v3_family_quality\dataset.yaml --output ml\runs\detection\quality_eval_new --device 0 --batch 16 --by-source
+```
+
+Open `quality_audit_new/critical_review/index.html`, `quality_audit_new/review/index.html`
+and the location run's `review` directory locally. Resolve critical disagreements and investigate alignment and
+coverage before rebuilding and auditing. Merged training requires a passing
+`--quality-report` matching the current files and images. The current report
+cannot be used to start training.
+
 ## Windows setup and export
 
 Run these PowerShell commands from the repository root. Existing local source
@@ -135,12 +196,15 @@ Invoke-WebRequest https://github.com/ultralytics/assets/releases/download/v8.4.0
 Invoke-WebRequest https://github.com/ultralytics/assets/releases/download/v8.4.0/yolo11s.pt -OutFile ml\checkpoints\yolo11\yolo11s.pt
 ```
 
-## Train and compare
+## Historical training commands
+
+These reproduce the earlier source-only experiments. Training remains paused
+pending the quality checks above.
 
 ```powershell
-ml\.venv\Scripts\python.exe -m aidl_ml.detection.train --model ml\checkpoints\yolo11\yolo11n.pt --epochs 1 --batch 4 --imgsz 416 --sample-train 64 --sample-val 16 --name smoke
-ml\.venv\Scripts\python.exe -m aidl_ml.detection.train --model ml\checkpoints\yolo11\yolo11s.pt --mode standard --epochs 15 --batch 16 --imgsz 640 --name source_baseline
-ml\.venv\Scripts\python.exe -m aidl_ml.detection.train --model ml\checkpoints\yolo11\yolo11s.pt --mode partial --epochs 15 --batch 16 --imgsz 640 --name source_partial
+ml\.venv\Scripts\python.exe -m aidl_ml.detection.train --data data\detection\v3_source\dataset.yaml --model ml\checkpoints\yolo11\yolo11n.pt --epochs 1 --batch 4 --imgsz 416 --sample-train 64 --sample-val 16 --name smoke
+ml\.venv\Scripts\python.exe -m aidl_ml.detection.train --data data\detection\v3_source\dataset.yaml --model ml\checkpoints\yolo11\yolo11s.pt --mode standard --epochs 15 --batch 16 --imgsz 640 --name source_baseline
+ml\.venv\Scripts\python.exe -m aidl_ml.detection.train --data data\detection\v3_source\dataset.yaml --model ml\checkpoints\yolo11\yolo11s.pt --mode partial --epochs 15 --batch 16 --imgsz 640 --name source_partial
 ml\.venv\Scripts\python.exe -m aidl_ml.detection.evaluate --checkpoint ml\runs\detection\source_baseline\weights\best.pt --output ml\runs\detection\baseline_eval --by-source
 ml\.venv\Scripts\python.exe -m aidl_ml.detection.evaluate --checkpoint ml\runs\detection\source_partial\weights\best.pt --output ml\runs\detection\partial_eval --by-source
 ml\.venv\Scripts\python.exe -m aidl_ml.detection.compare ml\runs\detection\baseline_eval\metrics.json ml\runs\detection\partial_eval\metrics.json --output ml\runs\detection\comparison.json
