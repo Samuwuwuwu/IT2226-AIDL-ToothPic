@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="592">
+<rect width="1080" height="592" fill="#ffffff"/>
+<g font-family="Arial, sans-serif" fill="#172033">
+<text x="24" y="35" font-size="24" font-weight="bold">School ToothVLM confidence</text>
+<text x="24" y="62" font-size="15">Saved proposal scores by class and policy outcome</text>
+<text x="24" y="84" font-size="13">Bars show the 10th to 90th percentiles. Dark marks show the median.</text>
+<path d="M320.0 116 V509" stroke="#e2e8f0"/>
+<text x="320.0" y="109" font-size="12" text-anchor="middle">0.0</text>
+<path d="M456.0 116 V509" stroke="#e2e8f0"/>
+<text x="456.0" y="109" font-size="12" text-anchor="middle">0.2</text>
+<path d="M592.0 116 V509" stroke="#e2e8f0"/>
+<text x="592.0" y="109" font-size="12" text-anchor="middle">0.4</text>
+<path d="M728.0 116 V509" stroke="#e2e8f0"/>
+<text x="728.0" y="109" font-size="12" text-anchor="middle">0.6</text>
+<path d="M864.0 116 V509" stroke="#e2e8f0"/>
+<text x="864.0" y="109" font-size="12" text-anchor="middle">0.8</text>
+<path d="M1000.0 116 V509" stroke="#e2e8f0"/>
+<text x="1000.0" y="109" font-size="12" text-anchor="middle">1.0</text>
+<text x="24" y="148" font-size="16" font-weight="bold">Calculus</text>
+<text x="215" y="146" font-size="13">All</text>
+<rect x="489.59" y="135" width="486.70" height="13" fill="#3b82f6"/>
+<rect x="947.80" y="133" width="3" height="17" fill="#172033"/>
+<text x="215" y="170" font-size="13">Accepted</text>
+<rect x="879.44" y="159" width="98.77" height="13" fill="#16a34a"/>
+<rect x="960.84" y="157" width="3" height="17" fill="#172033"/>
+<text x="215" y="194" font-size="13">Rejected</text>
+<rect x="419.66" y="183" width="547.44" height="13" fill="#d97706"/>
+<rect x="683.60" y="181" width="3" height="17" fill="#172033"/>
+<text x="24" y="242" font-size="16" font-weight="bold">Caries</text>
+<text x="215" y="240" font-size="13">All</text>
+<rect x="434.30" y="229" width="531.27" height="13" fill="#3b82f6"/>
+<rect x="827.31" y="227" width="3" height="17" fill="#172033"/>
+<text x="215" y="264" font-size="13">Accepted</text>
+<rect x="815.36" y="253" width="153.79" height="13" fill="#16a34a"/>
+<rect x="942.00" y="251" width="3" height="17" fill="#172033"/>
+<text x="215" y="288" font-size="13">Rejected</text>
+<rect x="409.55" y="277" width="540.50" height="13" fill="#d97706"/>
+<rect x="582.96" y="275" width="3" height="17" fill="#172033"/>
+<text x="24" y="336" font-size="16" font-weight="bold">Mouth ulcer</text>
+<text x="215" y="334" font-size="13">All</text>
+<rect x="463.22" y="323" width="490.92" height="13" fill="#3b82f6"/>
+<rect x="906.55" y="321" width="3" height="17" fill="#172033"/>
+<text x="215" y="358" font-size="13">Accepted</text>
+<rect x="843.11" y="347" width="115.02" height="13" fill="#16a34a"/>
+<rect x="932.03" y="345" width="3" height="17" fill="#172033"/>
+<text x="215" y="382" font-size="13">Rejected</text>
+<rect x="413.44" y="371" width="528.47" height="13" fill="#d97706"/>
+<rect x="621.69" y="369" width="3" height="17" fill="#172033"/>
+<text x="24" y="430" font-size="16" font-weight="bold">Tooth discoloration</text>
+<text x="215" y="428" font-size="13">All</text>
+<rect x="434.37" y="417" width="530.58" height="13" fill="#3b82f6"/>
+<rect x="868.26" y="415" width="3" height="17" fill="#172033"/>
+<text x="215" y="452" font-size="13">Accepted</text>
+<rect x="829.91" y="441" width="139.91" height="13" fill="#16a34a"/>
+<rect x="940.43" y="439" width="3" height="17" fill="#172033"/>
+<text x="215" y="476" font-size="13">Rejected</text>
+<rect x="417.11" y="465" width="540.68" height="13" fill="#d97706"/>
+<rect x="675.39" y="463" width="3" height="17" fill="#172033"/>
+<text x="24" y="553" font-size="13">Scores are uncalibrated. Acceptance also depends on media, geometry, consistency and duplicates.</text>
+<text x="24" y="574" font-size="13">Counts and exact percentiles are in school_confidence_analysis.json.</text>
+</g></svg>

@@ -1,0 +1,87 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1260" height="684">
+<rect width="1260" height="684" fill="#ffffff"/>
+<g font-family="Arial, sans-serif" fill="#172033">
+<text x="26" y="38" font-size="26" font-weight="bold">Dental photo splits</text>
+<text x="26" y="65" font-size="15">Share of source-positive photo groups in each split</text>
+<rect x="26" y="84" width="17" height="17" rx="2" fill="#2563eb"/>
+<text x="51" y="98" font-size="14">Train</text>
+<rect x="181" y="84" width="17" height="17" rx="2" fill="#b45309"/>
+<text x="206" y="98" font-size="14">Valid</text>
+<rect x="336" y="84" width="17" height="17" rx="2" fill="#0f766e"/>
+<text x="361" y="98" font-size="14">Test</text>
+<text x="26" y="142" font-size="16">Source holdouts</text>
+<rect x="320.00" y="119" width="374.97" height="32" fill="#2563eb"/>
+<text x="507.49" y="140" font-size="14" fill="#ffffff" text-anchor="middle">49.3%</text>
+<rect x="694.97" y="119" width="199.79" height="32" fill="#b45309"/>
+<text x="794.87" y="140" font-size="14" fill="#ffffff" text-anchor="middle">26.3%</text>
+<rect x="894.77" y="119" width="185.23" height="32" fill="#0f766e"/>
+<text x="987.38" y="140" font-size="14" fill="#ffffff" text-anchor="middle">24.4%</text>
+<text x="1094" y="141" font-size="14" font-weight="bold">n=12,477</text>
+<text x="26" y="190" font-size="16">Pooled 80/10/10</text>
+<rect x="320.00" y="167" width="607.96" height="32" fill="#2563eb"/>
+<text x="623.98" y="188" font-size="14" fill="#ffffff" text-anchor="middle">80.0%</text>
+<rect x="927.96" y="167" width="76.02" height="32" fill="#b45309"/>
+<text x="965.97" y="188" font-size="14" fill="#ffffff" text-anchor="middle">10.0%</text>
+<rect x="1003.98" y="167" width="76.02" height="32" fill="#0f766e"/>
+<text x="1041.99" y="188" font-size="14" fill="#ffffff" text-anchor="middle">10.0%</text>
+<text x="1094" y="189" font-size="14" font-weight="bold">n=12,477</text>
+<text x="26" y="224" font-size="18" font-weight="bold">Pooled split by finding</text>
+<text x="26" y="267" font-size="16">Calculus</text>
+<rect x="320.00" y="244" width="607.89" height="32" fill="#2563eb"/>
+<text x="623.94" y="265" font-size="14" fill="#ffffff" text-anchor="middle">80.0%</text>
+<rect x="927.89" y="244" width="76.06" height="32" fill="#b45309"/>
+<text x="965.92" y="265" font-size="14" fill="#ffffff" text-anchor="middle">10.0%</text>
+<rect x="1003.94" y="244" width="76.06" height="32" fill="#0f766e"/>
+<text x="1041.97" y="265" font-size="14" fill="#ffffff" text-anchor="middle">10.0%</text>
+<text x="1094" y="266" font-size="14" font-weight="bold">n=1,359</text>
+<text x="26" y="319" font-size="16">Caries</text>
+<rect x="320.00" y="296" width="608.23" height="32" fill="#2563eb"/>
+<text x="624.11" y="317" font-size="14" fill="#ffffff" text-anchor="middle">80.0%</text>
+<rect x="928.23" y="296" width="75.40" height="32" fill="#b45309"/>
+<text x="965.93" y="317" font-size="14" fill="#ffffff" text-anchor="middle">9.9%</text>
+<rect x="1003.63" y="296" width="76.37" height="32" fill="#0f766e"/>
+<text x="1041.81" y="317" font-size="14" fill="#ffffff" text-anchor="middle">10.0%</text>
+<text x="1094" y="318" font-size="14" font-weight="bold">n=4,667</text>
+<text x="26" y="371" font-size="16">Hypodontia / missing tooth</text>
+<rect x="320.00" y="348" width="608.65" height="32" fill="#2563eb"/>
+<text x="624.33" y="369" font-size="14" fill="#ffffff" text-anchor="middle">80.1%</text>
+<rect x="928.65" y="348" width="74.86" height="32" fill="#b45309"/>
+<text x="966.08" y="369" font-size="14" fill="#ffffff" text-anchor="middle">9.9%</text>
+<rect x="1003.51" y="348" width="76.49" height="32" fill="#0f766e"/>
+<text x="1041.76" y="369" font-size="14" fill="#ffffff" text-anchor="middle">10.1%</text>
+<text x="1094" y="370" font-size="14" font-weight="bold">n=1,868</text>
+<text x="26" y="423" font-size="16">Mouth ulcer</text>
+<rect x="320.00" y="400" width="609.33" height="32" fill="#2563eb"/>
+<text x="624.67" y="421" font-size="14" fill="#ffffff" text-anchor="middle">80.2%</text>
+<rect x="929.33" y="400" width="75.18" height="32" fill="#b45309"/>
+<text x="966.92" y="421" font-size="14" fill="#ffffff" text-anchor="middle">9.9%</text>
+<rect x="1004.51" y="400" width="75.49" height="32" fill="#0f766e"/>
+<text x="1042.25" y="421" font-size="14" fill="#ffffff" text-anchor="middle">9.9%</text>
+<text x="1094" y="422" font-size="14" font-weight="bold">n=2,396</text>
+<text x="26" y="475" font-size="16">Tooth discoloration</text>
+<rect x="320.00" y="452" width="607.92" height="32" fill="#2563eb"/>
+<text x="623.96" y="473" font-size="14" fill="#ffffff" text-anchor="middle">80.0%</text>
+<rect x="927.92" y="452" width="76.04" height="32" fill="#b45309"/>
+<text x="965.94" y="473" font-size="14" fill="#ffffff" text-anchor="middle">10.0%</text>
+<rect x="1003.96" y="452" width="76.04" height="32" fill="#0f766e"/>
+<text x="1041.98" y="473" font-size="14" fill="#ffffff" text-anchor="middle">10.0%</text>
+<text x="1094" y="474" font-size="14" font-weight="bold">n=1,969</text>
+<text x="26" y="527" font-size="16">Gingivitis</text>
+<rect x="320.00" y="504" width="608.00" height="32" fill="#2563eb"/>
+<text x="624.00" y="525" font-size="14" fill="#ffffff" text-anchor="middle">80.0%</text>
+<rect x="928.00" y="504" width="76.22" height="32" fill="#b45309"/>
+<text x="966.11" y="525" font-size="14" fill="#ffffff" text-anchor="middle">10.0%</text>
+<rect x="1004.22" y="504" width="75.78" height="32" fill="#0f766e"/>
+<text x="1042.11" y="525" font-size="14" fill="#ffffff" text-anchor="middle">10.0%</text>
+<text x="1094" y="526" font-size="14" font-weight="bold">n=1,705</text>
+<text x="26" y="579" font-size="16">Plaque</text>
+<rect x="320.00" y="556" width="607.78" height="32" fill="#2563eb"/>
+<text x="623.89" y="577" font-size="14" fill="#ffffff" text-anchor="middle">80.0%</text>
+<rect x="927.78" y="556" width="76.11" height="32" fill="#b45309"/>
+<text x="965.83" y="577" font-size="14" fill="#ffffff" text-anchor="middle">10.0%</text>
+<rect x="1003.89" y="556" width="76.11" height="32" fill="#0f766e"/>
+<text x="1041.94" y="577" font-size="14" fill="#ffffff" text-anchor="middle">10.0%</text>
+<text x="1094" y="578" font-size="14" font-weight="bold">n=679</text>
+<text x="26" y="645" font-size="13" fill="#475569">A photo can appear in multiple finding rows. Known copies stay together.</text>
+<text x="26" y="666" font-size="13" fill="#475569">Pooled training can include original source test photos. Keep the source-holdout version for independent source tests.</text>
+</g></svg>

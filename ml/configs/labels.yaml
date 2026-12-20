@@ -1,0 +1,14 @@
+# Order defines stable YOLO class IDs and COCO category IDs.
+findings:
+  - name: calculus
+    prompts: ["dental calculus", "tartar"]
+    aliases: ["calculus", "dental calculus", "tartar", "dental tartar", "dental calculus, tartar"]
+  - name: caries
+    prompts: ["dental caries", "tooth decay"]
+    aliases: ["caries", "dental caries", "tooth decay", "cavity", "cavities", "dental caries, tooth decay"]
+  - name: mouth_ulcer
+    prompts: ["mouth ulcer", "oral ulcer"]
+    aliases: ["mouth ulcer", "oral ulcer", "ulcer", "aphthous ulcer", "mouth ulcer, oral ulcer"]
+  - name: tooth_discoloration
+    prompts: ["tooth discoloration", "tooth staining"]
+    aliases: ["tooth discoloration", "tooth staining", "stained teeth", "discolored tooth", "tooth discoloration, tooth staining"]

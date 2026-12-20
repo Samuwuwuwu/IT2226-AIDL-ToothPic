@@ -22,6 +22,8 @@ services/api/app/
     knowledge.py, reports.py  Ingestion, search and PDF findings
 
 ml/src/aidl_ml/                Reusable ML code and dataset tooling
+  annotation/                 Teacher adapters, proposals, review and matching
+  datasets/                   Image manifests and COCO/YOLO interchange
 resources/                    Team knowledge sources and example reports
 ```
 
@@ -34,6 +36,53 @@ Other ToothPic features can mount their own FastAPI routers and call dental serv
 The event envelope contains `run_id`, `type`, `timestamp` and `payload`. The run inspector reads persisted user-visible tool data, errors and metrics. Provider latency and any reported token counts are retained for each call. Run cost is only estimated when all calls report usage and both prices plus their verified source are configured. A stop request or stream disconnect cancels the run. On restart, interrupted runs become failed. SQLite permits one active run per conversation and commits each terminal state with its event and any assistant message. The dev server is intended for one local API process.
 
 The database records which report revision a run used. After replacing or removing an attachment, old report-specific turns stay visible but are excluded from the model's history. Reports retain recognized lines and their page provenance. Raw PDFs, filenames and unselected PDF text are discarded. The sample parser handles a limited findings format and visit-timing text. OCR, arbitrary report layouts and clinical diagnosis are outside this release.
+
+## Local ML workflow
+
+The ML CLI reads folders or ZIPs into a manifest with source, split and
+image-level label. A local teacher produces pixel-space proposals. The shared
+pipeline maps phrases through the configured vocabulary and records model
+revision, prompts and settings. The output includes canonical JSON, COCO and
+optional review previews. The [school teacher pipeline](SCHOOL_TEACHER_PIPELINE.md)
+also runs Qwen media screening and ToothVLM detection independently. Its
+automated policy uses class thresholds, geometry and consistency checks to
+select supplementary pseudo-labels. Raw predictions and rejected candidates
+remain available. Original images and source splits remain unchanged.
+
+Grounding DINO and Florence-2 load lazily from optional dependencies in the
+ML environment. Neither adapter is exposed by the API. The existing
+six-class classification experiments remain in the notebooks as a baseline.
+See the [ML guide](../ml/README.md) for installation, pilot observations and
+review instructions.
+
+## Planned multi-condition analysis
+
+The [dataset register](DATASETS.md) describes source priorities and annotation
+formats. The planned flow has the following boundaries.
+
+1. The [local registry](DENTAL_REGISTRY.md) groups candidate image families
+   and preserves source labels, geometry and provenance. Establish coverage
+   and patient-safe splits before evaluation.
+2. Train and evaluate a pathology detector on verified source boxes or masks.
+   HI BOGI supplies caries supervision. Lesi_Intraoral is a candidate for
+   caries, calculus and oral lesion targets after its annotations are audited.
+3. Develop tooth-instance localization and numbering with IOP-Compass masks.
+   Hypodontia and missing tooth share one canonical detection class. Tooth
+   presence, view and developmental context can support structural assessment
+   where available. Missing detections alone cannot establish absence.
+   Use condition-specific classifiers where labels and evaluation support them.
+4. Keep school pseudo-labels separate as optional secondary supervision.
+   Measure their effect against source-annotated holdouts. Preserve the
+   original six-class CNN and its split protocol as a baseline.
+5. In a future inference service, translate model outputs into structured
+   findings with a class, geometry or tooth ID when available, model version,
+   score and limitations. Extend the typed context and register a screening
+   tool to expose supported findings for education and report interpretation.
+
+Specialized trained models and app photo-inference integration remain planned.
+The API should load compatible checkpoints with documented
+preprocessing and mappings. Training stays in `ml/` and outside HTTP requests.
+Keep ML GPU dependencies separate from the FastAPI environment.
 
 ## Knowledge input
 

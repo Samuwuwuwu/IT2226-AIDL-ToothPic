@@ -13,6 +13,29 @@ Format follows IT2226 Guidebook Annex B and `docs/AI_USE_LOG_TEMPLATE.md`. Entri
 | 2026-11-20 | ChatGPT | Revisit the earlier model-diagnostics folder (Grad-CAM, LIME, error gallery, and near-duplicate checks) to investigate unexpectedly high internal scores and questionable image quality. | Changed the interpretation and next-step plan | The diagnostics report included **48 paired Grad-CAM cases**, **24 paired LIME cases**, and **252 potential cross-split near-duplicate matches** at dHash distance ≤5 (**128 validation, 124 test**). The gallery showed some visually repeated photographs despite **zero exact SHA matches**. Also identified poorly framed/annotated images. Treated the 252 matches as **candidates requiring manual verification**, not 252 confirmed duplicates. Prioritized dataset and split review over claiming a successful bias fix. |
 | 2026-11-20 | ChatGPT | Review V3 notebook explanations against the code and prepare a clearer evidence/limitations record for submission. | Changed documentation only | Found outdated notebook markdown describing **±25%** jitter, **25th–75th percentile** calibration, and capped Lab colour shifts, which did not match V3's executable settings. A separate reviewed notebook copy and evidence note were produced; **training code and saved outputs were not changed or rerun in that review**. The actual submitted notebook version should be checked to ensure these corrections were incorporated. |
 
+### School teacher screening
+
+| Date | Tool | What I asked for | Accepted / changed / rejected | Why - verification and findings |
+| --- | --- | --- | --- | --- |
+| 2026-12-18 | Codex | Test Qwen screening for illustrations and composites, and compare ToothVLM resolution and crop variants on the school pilot. | Changed and tested | Reviewed the local contact sheets and compared the same 120 images. The media prompt flagged 20 of 25 selected examples, while crop variants did not improve discoloration folder agreement. The sample lacks box ground truth, so these results do not establish localization accuracy. |
+| 2026-12-18 | Codex | Test whether selecting the known discoloration class before global ranking improves ToothVLM localization. | Tested, with exploratory candidates only | On the 20 fixed images, all 44 boxes at 0.4 matched the normal class-filtered output. Pooling tooth-related boxes yielded 99 candidates on 18 images, including irrelevant regions. Their scores came from the source classes. Reviewed contact sheets and kept these as candidates for human review. |
+| 2026-12-18 | Codex | Compare DINO and ToothVLM oral crops on the caries and discoloration school samples, then check caries against HI Bogi boxes. | Tested, with limitations | Reviewed crop sheets and source overlays. DINO did not increase discoloration folder agreement, and ToothVLM proposal crops reduced it. HI Bogi center recall rose from 32.40% to 33.80% with DINO tooth crops at 0.4, while AP50 changed from 11.44% to 11.39%. These pilot results need independent verification. |
+
+### Dataset and annotation work
+
+The following entries were recorded on 2026-12-19 as a summary of recent work.
+
+| Date | Tool | What I asked for | Accepted / changed / rejected | Why - verification and findings |
+| --- | --- | --- | --- | --- |
+| 2026-12-19 | Codex | Build the resumable school ToothVLM and Qwen screening pipeline with automated pseudo-label checks. | Accepted as an experimental pipeline | Checked saved run summaries and confidence samples. The screening rules can reject plausible boxes, and accepted proposals still lack independent clinical verification. |
+| 2026-12-19 | Codex | Test label-guided DINO for discoloration and investigate missing-tooth localization. | Changed the interpretation | Compared source overlays and teacher outputs. Folder agreement and visible gaps do not establish diagnostic accuracy. |
+| 2026-12-19 | Codex | Find annotated dental datasets and compare Lesi, Kaggle and other sources for class imbalance. | Accepted with provenance checks | Checked class mappings, polygons, boxes and duplicate samples. Several sources overlap, and some supplied splits contain related images. |
+| 2026-12-19 | Codex | Consolidate the downloaded labels with school pseudo-labels, clean duplicate exports and chart the class balance. | Changed and verified | The registry grouped 35,365 entries into 21,386 candidate image families. Downloaded labels take priority, and missing tooth is recorded as a hypodontia proxy. Verified the replacement files before removing the four recent exports. Patient independence remains unverified. |
+| 2026-12-19 | Codex | Audit class imbalance, source overlap, split leakage and teacher confidence. Unify hypodontia and missing tooth. | Changed and verified | Removed the explicit-name preference, refreshed the registry and chart, and checked nine tests. The audit reports 1,072 families crossing source train and test splits. |
+| 2026-12-19 | Codex | Build photo-grouped splits and compare source and class sampling. | Changed and verified | Protected source holdouts, checked retained image hashes and compared equal-size samples. The full training pool has 2,240 caries photo groups. No model was trained. |
+| 2026-12-19 | Codex | Remove three findings from the active detection split and report the split ratio. | Changed and verified | Preserved photo assignments and original annotations. The seven-target split contains 6,156 training, 3,280 validation and 3,041 test photo groups. |
+| 2026-12-19 | Codex | Build and visualize a pooled 80/10/10 split. | Changed and verified | The pooled split contains 9,981 training, 1,248 validation and 1,248 test photo groups. Recorded how many original source-test groups move into training. |
+
 ## Scope and outstanding checks
 
 - **Individual notebook in repository:** `ml/notebooks/04_Samuel Siu_ResNet.ipynb`.

@@ -1,0 +1,161 @@
+{
+  "artifact_sha256": {
+    "consistency.jsonl": "6877c2408fb84775e2197b9912412e96f241dceafdf7c68ac635c7d213970c43",
+    "final/joined.jsonl": "b5584711238a571161daa9eae46ebaf6ea1e4691f5fcb9fb3352591b74da8edd",
+    "final/pseudo_labels.jsonl": "f0a76f1c5e3f02d611af44c174eef029d7cb8e6c67303062256bd1420c884680",
+    "final/summary.json": "cd16ec3f5268446a061658335a6164e7c2f2377f1769cf2f28dd0834cbca4855",
+    "qwen.jsonl": "23b979852c9047a7be5d1f5d643a8b14f63e44768a3770660b7cc660e081511f",
+    "toothvlm.jsonl": "1fadb6ed9e964b12777eb69a1dc04539a636b1fa06fa33547f4d12212b397cec"
+  },
+  "input_sha256": "bb020d518276bba6a1d5d33e0c20783df1f55cc373d3450fa391422f868f8f08",
+  "manifest_sha256": "3ea31baa9b6a1120ef632d4302742a12439ccfca6844ef9470c5318ed3edb122",
+  "pseudo_policy": {
+    "allowed_qwen_status": [
+      "usable"
+    ],
+    "blocked_media_issues": [
+      "illustration",
+      "render",
+      "collage",
+      "screenshot",
+      "watermark",
+      "text_overlay",
+      "stretch",
+      "blur",
+      "exposure",
+      "no_oral_region",
+      "other"
+    ],
+    "brightness_factor": 1.15,
+    "class_thresholds": {
+      "calculus": 0.65,
+      "caries": 0.6,
+      "mouth_ulcer": 0.6,
+      "tooth_discoloration": 0.65
+    },
+    "consistency_iou": 0.5,
+    "contrast_factor": 0.9,
+    "duplicate_iou": 0.7,
+    "max_area_fraction": 0.95,
+    "max_aspect_ratio": 8,
+    "min_area_fraction": 0.0005,
+    "min_side_pixels": 3,
+    "uncertainty_margin": 0.1,
+    "version": 1
+  },
+  "qwen": {
+    "format_retry_token_budgets": [
+      180,
+      512,
+      768
+    ],
+    "jpeg_quality": 92,
+    "max_image_side": 896,
+    "model": {
+      "details": {
+        "families": [
+          "qwen3vl",
+          "clip"
+        ],
+        "family": "qwen3vl",
+        "format": "gguf",
+        "parameter_size": "8.2B",
+        "parent_model": "dhiltgen/qwen3-vl:8b-instruct-q4_K_M-llamacpp",
+        "quantization_level": "Q4_K_M",
+        "runner": "llamacpp"
+      },
+      "digest": "70e58e37beb15464e19aa903dedb2cba828b89c0fb186f75ff2738c7347b96eb",
+      "name": "qwen3-vl:8b-instruct"
+    },
+    "options": {
+      "num_ctx": 4096,
+      "num_predict": 180,
+      "seed": 42,
+      "temperature": 0
+    },
+    "prompt": "Screen this image for a dataset of single real clinical oral photographs.\nLook for drawings, cartoons, 3D renders, diagrams, collages, split panels, screenshots, watermarks,\nlabels or arrows, and stretched images. Flag every visible problem even when a real mouth is also visible.\nUse illustration for a drawing or diagram, render for a computer-generated image, collage for multiple\npanels or pictures, screenshot for a visible screen or webpage, watermark for a logo or watermark,\ntext_overlay for added text or arrows, and stretch for obvious geometric distortion.\nOral regions include teeth, gums, tongue, inner lips or cheeks, and palate or throat. Teeth are optional.\nUse usable only for one clear real oral photo without these problems. Use limited for a real oral photo\nwith overlays, collage, stretch, blur or poor exposure. Use unusable for only drawings or renders,\nno oral region, or detail too poor to inspect. Use uncertain when you cannot judge.\nList only visible anatomy and issues. Give a short reason. Do not diagnose disease.",
+    "schema": {
+      "additionalProperties": false,
+      "properties": {
+        "issues": {
+          "items": {
+            "enum": [
+              "illustration",
+              "render",
+              "collage",
+              "screenshot",
+              "watermark",
+              "text_overlay",
+              "stretch",
+              "blur",
+              "exposure",
+              "no_oral_region",
+              "other",
+              "none"
+            ],
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "reason": {
+          "type": "string"
+        },
+        "status": {
+          "enum": [
+            "usable",
+            "limited",
+            "unusable",
+            "uncertain"
+          ],
+          "type": "string"
+        },
+        "visible_anatomy": {
+          "items": {
+            "enum": [
+              "teeth",
+              "gums",
+              "tongue",
+              "inner_lip_or_cheek",
+              "palate",
+              "throat",
+              "other_oral"
+            ],
+            "type": "string"
+          },
+          "type": "array"
+        }
+      },
+      "required": [
+        "status",
+        "visible_anatomy",
+        "issues",
+        "reason"
+      ],
+      "type": "object"
+    },
+    "truncated_reason_policy": "retain_fields_and_mark_uncertain"
+  },
+  "scope": "full",
+  "toothvlm": {
+    "checkpoint_sha256": "3ec5ed771c645a1c8f459d9d16d5a61e941607a804614d301e0ef11cf7bb19da",
+    "classes": [
+      "caries",
+      "calculus",
+      "mouth_ulcer",
+      "tooth_discoloration"
+    ],
+    "device": "0",
+    "dinov3_source_sha256": "8452c914df62ecfb966536e0a9d116f2a8d6095e6efd86afcecf63af0477a2b6",
+    "model": "ToothVLM",
+    "packages": {
+      "Pillow": "11.3.0",
+      "torch": "2.6.0+cu124",
+      "torchvision": "0.21.0+cu124",
+      "ultralytics": "8.4.245"
+    },
+    "raw_score_floor": 0.1,
+    "seed": 42,
+    "size": 1024,
+    "toothvlm_source_sha256": "38818db3cfb7419bd81a28fbc459825b6071605cf753dfcd42d3912ac9346465"
+  }
+}

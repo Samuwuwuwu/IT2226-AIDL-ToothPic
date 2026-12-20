@@ -52,6 +52,8 @@ class DatasetScreenPurePythonTests(unittest.TestCase):
         self.assertEqual(normalize_label("  Tooth-Discoloration  "), "tooth_discoloration")
         self.assertEqual(resolve_canonical_label("Dental Caries"), "caries")
         self.assertEqual(resolve_canonical_label("Mouth Ulcer"), "mouth_ulcer")
+        self.assertEqual(resolve_canonical_label("Missing Tooth"), "hypodontia")
+        self.assertEqual(resolve_canonical_label("Missing Teeth"), "hypodontia")
         self.assertEqual(resolve_canonical_label("tartar"), "calculus")
         self.assertIsNone(resolve_canonical_label("gingivitis"))
         self.assertEqual(

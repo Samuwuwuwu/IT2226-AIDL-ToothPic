@@ -24,10 +24,15 @@ call npm run build
 if errorlevel 1 set "FAILED=1"
 popd
 
-echo [ML] Data-audit tests
+echo [ML] Dataset and annotation tests
 set "PYTHONPATH=%CD%\ml\src"
-"services\api\.venv\Scripts\python.exe" -m pytest "ml\tests"
-if errorlevel 1 set "FAILED=1"
+if exist "ml\.venv\Scripts\python.exe" (
+  "ml\.venv\Scripts\python.exe" -m pytest "ml\tests"
+  if errorlevel 1 set "FAILED=1"
+) else (
+  echo [FAIL] Run setup-dev.bat to create the ML environment.
+  set "FAILED=1"
+)
 
 if "%FAILED%"=="1" (echo [FAIL] Some local checks failed. & exit /b 1)
 echo [OK] Local validation passed.

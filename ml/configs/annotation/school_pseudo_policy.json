@@ -1,0 +1,20 @@
+{
+  "version": 1,
+  "class_thresholds": {
+    "caries": 0.60,
+    "calculus": 0.65,
+    "mouth_ulcer": 0.60,
+    "tooth_discoloration": 0.65
+  },
+  "allowed_qwen_status": ["usable"],
+  "blocked_media_issues": ["illustration", "render", "collage", "screenshot", "watermark", "text_overlay", "stretch", "blur", "exposure", "no_oral_region", "other"],
+  "min_area_fraction": 0.0005,
+  "max_area_fraction": 0.95,
+  "min_side_pixels": 3,
+  "max_aspect_ratio": 8,
+  "duplicate_iou": 0.70,
+  "uncertainty_margin": 0.10,
+  "consistency_iou": 0.50,
+  "brightness_factor": 1.15,
+  "contrast_factor": 0.90
+}

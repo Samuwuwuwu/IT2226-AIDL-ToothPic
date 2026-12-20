@@ -1,0 +1,263 @@
+{
+  "box_area_fraction_percentiles": {
+    "calculus": {
+      "10": 0.001857,
+      "50": 0.010316,
+      "90": 0.058328
+    },
+    "caries": {
+      "10": 0.000835,
+      "50": 0.005507,
+      "90": 0.038324
+    },
+    "erythroplakia": {
+      "10": 0.015246,
+      "50": 0.087636,
+      "90": 0.312705
+    },
+    "gingivitis": {
+      "10": 0.004478,
+      "50": 0.023494,
+      "90": 0.116049
+    },
+    "hypodontia": {
+      "10": 0.009177,
+      "50": 0.048098,
+      "90": 0.151722
+    },
+    "leukoplakia": {
+      "10": 0.005109,
+      "50": 0.0778,
+      "90": 0.375602
+    },
+    "lichen_planus": {
+      "10": 0.004718,
+      "50": 0.061878,
+      "90": 0.238937
+    },
+    "mouth_ulcer": {
+      "10": 0.001221,
+      "50": 0.006485,
+      "90": 0.03894
+    },
+    "plaque": {
+      "10": 0.00352,
+      "50": 0.059845,
+      "90": 0.364423
+    },
+    "tooth_discoloration": {
+      "10": 0.00819,
+      "50": 0.024028,
+      "90": 0.068542
+    }
+  },
+  "families": 21386,
+  "families_without_selected_boxes": 1723,
+  "families_without_target": 7762,
+  "family_split_combinations": {
+    "test": 1890,
+    "test + train": 600,
+    "test + train + valid": 472,
+    "test + valid": 125,
+    "train": 11324,
+    "train + valid": 997,
+    "unspecified": 2999,
+    "valid": 2979
+  },
+  "multi_source_target_families": {
+    "calculus": 109,
+    "caries": 283,
+    "gingivitis": 183,
+    "hypodontia": 256,
+    "mouth_ulcer": 215,
+    "tooth_discoloration": 221
+  },
+  "school_entries_by_folder": {
+    "Calculus": {
+      "entries": 1296,
+      "has_exact_source": 93,
+      "no_downloaded_box": 120,
+      "other_label_only": 316,
+      "same_folder_target": 860,
+      "visual_match_only": 1083
+    },
+    "Hypodontia": {
+      "entries": 1251,
+      "has_exact_source": 2,
+      "no_downloaded_box": 83,
+      "other_label_only": 7,
+      "same_folder_target": 1161,
+      "visual_match_only": 1166
+    },
+    "Mouth ulcer": {
+      "entries": 265,
+      "has_exact_source": 242,
+      "no_downloaded_box": 2,
+      "other_label_only": 1,
+      "same_folder_target": 262,
+      "visual_match_only": 21
+    },
+    "Normal": {
+      "entries": 286,
+      "no_downloaded_box": 286
+    },
+    "caries": {
+      "entries": 219,
+      "has_exact_source": 218,
+      "same_folder_target": 219,
+      "visual_match_only": 1
+    },
+    "tooth discoloration": {
+      "entries": 1058,
+      "has_exact_source": 183,
+      "no_downloaded_box": 227,
+      "other_label_only": 230,
+      "same_folder_target": 601,
+      "visual_match_only": 648
+    }
+  },
+  "school_families": 2788,
+  "school_families_with_downloaded_boxes": 2100,
+  "selected_boxes": {
+    "calculus": 5274,
+    "caries": 13195,
+    "erythroplakia": 277,
+    "gingivitis": 4361,
+    "hypodontia": 2510,
+    "leukoplakia": 774,
+    "lichen_planus": 434,
+    "mouth_ulcer": 5577,
+    "plaque": 1303,
+    "tooth_discoloration": 8764
+  },
+  "selected_families": {
+    "calculus": 1469,
+    "caries": 4717,
+    "erythroplakia": 261,
+    "gingivitis": 1705,
+    "hypodontia": 1868,
+    "leukoplakia": 580,
+    "lichen_planus": 274,
+    "mouth_ulcer": 2398,
+    "plaque": 679,
+    "tooth_discoloration": 2002
+  },
+  "selected_pseudo_families": {
+    "calculus": 110,
+    "caries": 50,
+    "mouth_ulcer": 2,
+    "tooth_discoloration": 33
+  },
+  "source_entry_splits": {
+    "autooral": {
+      "test": 28,
+      "train": 377,
+      "valid": 15
+    },
+    "dental_dataset": {
+      "test": 1074,
+      "train": 7815,
+      "valid": 2068
+    },
+    "discoloration": {
+      "train": 315,
+      "valid": 81
+    },
+    "focused_calculus": {
+      "train": 156,
+      "valid": 8
+    },
+    "focused_discoloration": {
+      "train": 270,
+      "valid": 15
+    },
+    "gingivitisseg": {
+      "test": 145,
+      "train": 672,
+      "valid": 144
+    },
+    "hibogi": {
+      "test": 320,
+      "train": 2266,
+      "valid": 635
+    },
+    "hypodontia": {
+      "train": 105
+    },
+    "kaggle": {
+      "train": 1465,
+      "valid": 43
+    },
+    "lesi": {
+      "test": 312,
+      "train": 2339,
+      "valid": 468
+    },
+    "ods": {
+      "unspecified": 2602
+    },
+    "oral_diseases_2": {
+      "test": 1802,
+      "train": 2838,
+      "valid": 1804
+    },
+    "oraltrid": {
+      "train": 645,
+      "valid": 163
+    },
+    "school": {
+      "unspecified": 4375
+    }
+  },
+  "target_count_per_family": {
+    "0": 7762,
+    "1": 11926,
+    "2": 1255,
+    "3": 290,
+    "4": 119,
+    "5": 33,
+    "6": 1
+  },
+  "target_pair_families": {
+    "calculus + caries": 334,
+    "calculus + erythroplakia": 1,
+    "calculus + gingivitis": 282,
+    "calculus + hypodontia": 84,
+    "calculus + mouth_ulcer": 65,
+    "calculus + plaque": 57,
+    "calculus + tooth_discoloration": 343,
+    "caries + erythroplakia": 1,
+    "caries + gingivitis": 254,
+    "caries + hypodontia": 303,
+    "caries + leukoplakia": 3,
+    "caries + mouth_ulcer": 139,
+    "caries + plaque": 5,
+    "caries + tooth_discoloration": 441,
+    "erythroplakia + gingivitis": 1,
+    "erythroplakia + leukoplakia": 104,
+    "erythroplakia + mouth_ulcer": 13,
+    "erythroplakia + tooth_discoloration": 1,
+    "gingivitis + hypodontia": 208,
+    "gingivitis + leukoplakia": 1,
+    "gingivitis + mouth_ulcer": 18,
+    "gingivitis + tooth_discoloration": 248,
+    "hypodontia + mouth_ulcer": 7,
+    "hypodontia + tooth_discoloration": 156,
+    "leukoplakia + lichen_planus": 1,
+    "leukoplakia + mouth_ulcer": 21,
+    "leukoplakia + tooth_discoloration": 1,
+    "mouth_ulcer + tooth_discoloration": 92
+  },
+  "train_test_conflict_families": 1072,
+  "train_vs_valid_or_test_conflict_families": 2069,
+  "within_source_split_conflict_families": {
+    "dental_dataset": 553,
+    "discoloration": 58,
+    "gingivitisseg": 1,
+    "hibogi": 233,
+    "kaggle": 39,
+    "lesi": 305,
+    "oral_diseases_2": 756,
+    "oraltrid": 17
+  }
+}

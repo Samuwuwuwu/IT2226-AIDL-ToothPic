@@ -12,4 +12,15 @@ Last checked on 2026-12-16 against the local implementation. The [product goal a
 | Home care | Educational material covers home-care product categories. The app has no verified product catalog, prices, or comparison workflow. |
 | Accessibility and privacy | The interface includes keyboard controls, labelled actions, mobile layouts, and reduced motion support. Me offers a browser-local reading size preference and deletion of local conversation history. Multilingual assistance is unavailable. Selected report findings and messages are sent to the configured LLM endpoint. Raw PDFs and filenames are not retained. |
 
+## ML research status
+
+| Status | Capability |
+| --- | --- |
+| Implemented locally | Six-class CNN notebooks remain a baseline. Teacher adapters, HI BOGI caries evaluation, automated school pseudo-label selection and the candidate [annotation registry](DENTAL_REGISTRY.md) have local implementations. |
+| Experimental | Teacher localization and pseudo-label selection have limitations. Acceptance scores do not establish clinical accuracy. The [school results](../ml/results/school_teacher_full_v1/README.md) and [HI BOGI evaluation](HIBOGI_TEACHER_EVALUATION.md) record the measured scope. |
+| Planned | Patient-safe evaluation splits, source-supervised pathology detection, tooth-instance localization, structural assessment and condition-specific models. Integrated photo findings for the app and assistant remain unavailable. |
+
+See the [dataset register](DATASETS.md) and [architecture](ARCHITECTURE.md)
+for priorities and responsibility boundaries.
+
 See the [target user experience](PRODUCT_EXPERIENCE.md) for the proposed screens and delivery priorities. The audit is a heuristic review. It records no task-based user study or physical mobile-device testing.

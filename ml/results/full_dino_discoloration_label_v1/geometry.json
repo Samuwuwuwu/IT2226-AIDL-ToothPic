@@ -1,0 +1,24 @@
+{
+  "images": 1058,
+  "thresholds": {
+    "0.20": {
+      "dino_median_area_fraction": 0.6972049513842749,
+      "tooth_median_area_fraction": 0.028629053096562416,
+      "tooth_centers_covered": 1733,
+      "tooth_boxes": 1733
+    },
+    "0.30": {
+      "dino_median_area_fraction": 0.7875129692119536,
+      "tooth_median_area_fraction": 0.028629053096562416,
+      "tooth_centers_covered": 1723,
+      "tooth_boxes": 1733
+    },
+    "0.40": {
+      "dino_median_area_fraction": 0.8470391552335655,
+      "tooth_median_area_fraction": 0.028629053096562416,
+      "tooth_centers_covered": 1399,
+      "tooth_boxes": 1733
+    }
+  },
+  "note": "Teacher-center coverage is not clinical recall and favors broad boxes."
+}
