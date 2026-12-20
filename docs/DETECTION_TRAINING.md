@@ -1,5 +1,10 @@
 # Multi-condition detection training
 
+The [independent split audit](data/DENTAL_FAMILY_SPLITS.md#cross-split-copies-found)
+found many transformed copies across splits. Previous metrics and localization
+reviews describe the existing checkpoint and references. Their generalization
+estimates may be inflated. Keep training paused while rebuilding the split.
+
 Training is paused while the annotation conventions are investigated. The
 standard and partial-label runs reached validation mAP50:95 of 0.240 and 0.170
 respectively. Their [comparison metrics](../ml/results/detection_v1/standard_comparison_metrics.json)
@@ -88,6 +93,71 @@ ml\.venv\Scripts\python.exe -m aidl_ml.detection.calibration test --frozen ml\re
 
 Local per-image scores are in `ml/runs/detection/calibration_validation_v1/validation_scores.jsonl`
 and `ml/runs/detection/calibration_test_v1/test_scores.jsonl`.
+
+### Localization review
+
+The [validation audit](../ml/results/localization_audit_v1/summary.json) compares
+the standard checkpoint at 0.25 with the frozen image-level F2 thresholds on
+the same 1,185 photos. The [chart](../ml/results/localization_audit_v1/localization_tradeoff.png)
+shows box-level recall and scope-adjusted precision by class. The
+[coverage chart](../ml/results/localization_audit_v1/localization_coverage.png)
+separates strict, center-only and unmatched references. The
+[source chart](../ml/results/localization_audit_v1/localization_sources.png)
+attributes each merged reference to its recorded source. The
+[local contact sheets](../ml/runs/detection/localization_review_v3/index.html)
+show selected references and predictions. Green marks references and orange
+marks the selected prediction. Other predictions are hidden for readability.
+
+Strict agreement requires the same class and IoU of at least 0.50, with
+one-to-one matching by descending IoU. The center check additionally pairs
+remaining boxes when either center lies inside the other box. A large box can
+pass this check. Source coverage is assumed, and unmatched predictions outside
+that coverage are excluded from scope-adjusted precision. Even within scope,
+annotations may be incomplete. These measures describe agreement with the
+available references. They cannot establish clinical correctness.
+
+At 0.25, 2,738 predictions matched 1,780 of 3,774 references strictly. At the
+F2 thresholds, 9,635 predictions matched 2,652. Strict recall rose from 47.2%
+to 70.3%, while scope-adjusted precision fell from 66.4% to 29.0%. The center
+check recovered another 273 and 564 references respectively. Of the 564 F2
+center-only pairs, 295 predictions had over twice the reference area. Image
+recognition improved on the same predictions, from 71.9% to 95.7% recall.
+The F2 thresholds target presence in a photo and are unsuitable as default
+box-display thresholds without further validation.
+
+The two visual passes covered 224 cards from 151 distinct photos. Samples were
+stratified by class and outcome, with source diversity preferred. They include
+strict matches, low-score matches, center-only matches, unmatched predictions,
+out-of-scope predictions and missed references. The final gallery contains 168
+cards. The first pass is retained locally in `localization_review_v2`. Examples
+show broad gumline boxes against smaller references, ambiguous stains and
+deposits, and occasional predictions away from the mouth. This review was
+qualitative and has no clinician adjudication. The sample cannot estimate the
+frequency of genuine clinical errors.
+
+Examples in the gallery include `img_e692cd5ef80d` (caries, score 0.221,
+IoU 0.86), where a low-score prediction closely follows the reference, and
+`img_e657e826e752` (calculus, IoU 0.01), where a broad prediction covers a
+tiny reference near the crop edge. In `img_b42e30bbe151` a gingivitis box spans
+several teeth while the selected reference is much smaller. The caries image
+`img_ac12852f3c13` is a teaching illustration. The ulcer prediction in
+`img_4800cdc720e5` falls on the cheek outside the mouth. These are visual
+observations and carry no independent clinical labels.
+
+Reproduce from the repository root using new output paths. The checkpoint
+must match the frozen calibration hash. Analysis verifies the agreement view
+and reuses the saved predictions without training or evaluating the test set.
+
+```powershell
+$env:PYTHONPATH = "$PWD\ml\src"
+ml\.venv\Scripts\python.exe -m aidl_ml.detection.localization_audit infer --checkpoint ml\checkpoints\detection_calibration_v1\best.pt --output ml\runs\detection\localization_audit_new --device 0 --batch 16
+ml\.venv\Scripts\python.exe -m aidl_ml.detection.localization_audit analyze --checkpoint ml\checkpoints\detection_calibration_v1\best.pt --run ml\runs\detection\localization_audit_new --output ml\runs\detection\localization_review_new --per-group 4
+ml\.venv\Scripts\python.exe scripts\plot_localization_audit.py --report ml\runs\detection\localization_review_new\summary.json --output ml\runs\detection\localization_review_new\localization_tradeoff.png --coverage-output ml\runs\detection\localization_review_new\localization_coverage.png --source-output ml\runs\detection\localization_review_new\localization_sources.png
+```
+
+Use separate validation criteria for image alerts and displayed boxes. Review
+source-specific annotation coverage and box conventions before choosing box
+thresholds. Training remains paused.
 
 ## Data and supervision
 

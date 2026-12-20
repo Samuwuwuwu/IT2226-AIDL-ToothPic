@@ -1,0 +1,144 @@
+{
+  "scope": "Current agreement view across all splits. Counts overlap across sources.",
+  "geometry_rule": "A known same-source family has a nonidentical member whose relative transform moves a corner or center by more than 3% of normalized image coordinates.",
+  "limitations": "Known registry matches only. Geometry alone cannot prove how a copy was created.",
+  "sources": {
+    "autooral": {
+      "members": 393,
+      "families": 393,
+      "extra_members": 0,
+      "published_preprocessing": []
+    },
+    "dental_dataset": {
+      "members": 2811,
+      "families": 2477,
+      "extra_members": 334,
+      "repeated_families": 153,
+      "original_split_crossing_families": 83,
+      "geometrically_transformed_families": 113,
+      "published_preprocessing": [
+        "* Auto-orientation of pixel data (with EXIF-orientation stripping)",
+        "* Resize to 640x640 (Stretch)",
+        "No image augmentation techniques were applied."
+      ]
+    },
+    "discoloration": {
+      "members": 130,
+      "families": 88,
+      "extra_members": 42,
+      "repeated_families": 34,
+      "original_split_crossing_families": 17,
+      "published_preprocessing": [
+        "* Auto-orientation of pixel data (with EXIF-orientation stripping)",
+        "* Resize to 640x640 (Stretch)",
+        "* Auto-contrast via contrast stretching",
+        "No image augmentation techniques were applied."
+      ]
+    },
+    "focused_calculus": {
+      "members": 88,
+      "families": 86,
+      "extra_members": 2,
+      "repeated_families": 2,
+      "original_split_crossing_families": 0,
+      "geometrically_transformed_families": 2,
+      "published_preprocessing": [
+        "* Auto-orientation of pixel data (with EXIF-orientation stripping)",
+        "* Resize to 640x640 (Stretch)",
+        "The following augmentation was applied to create 2 versions of each source image:",
+        "* Random rotation of between -20 and +20 degrees"
+      ]
+    },
+    "focused_discoloration": {
+      "members": 166,
+      "families": 160,
+      "extra_members": 6,
+      "repeated_families": 6,
+      "original_split_crossing_families": 0,
+      "geometrically_transformed_families": 4,
+      "published_preprocessing": [
+        "* Auto-orientation of pixel data (with EXIF-orientation stripping)",
+        "* Resize to 640x640 (Stretch)",
+        "The following augmentation was applied to create 2 versions of each source image:",
+        "* Random rotation of between -20 and +20 degrees"
+      ]
+    },
+    "gingivitisseg": {
+      "members": 947,
+      "families": 942,
+      "extra_members": 5,
+      "repeated_families": 5,
+      "original_split_crossing_families": 1,
+      "published_preprocessing": []
+    },
+    "hibogi": {
+      "members": 2735,
+      "families": 2257,
+      "extra_members": 478,
+      "repeated_families": 471,
+      "original_split_crossing_families": 200,
+      "published_preprocessing": []
+    },
+    "hypodontia": {
+      "members": 96,
+      "families": 96,
+      "extra_members": 0,
+      "published_preprocessing": [
+        "* Auto-orientation of pixel data (with EXIF-orientation stripping)",
+        "* Resize to 640x640 (Stretch)",
+        "No image augmentation techniques were applied."
+      ]
+    },
+    "kaggle": {
+      "members": 941,
+      "families": 901,
+      "extra_members": 40,
+      "repeated_families": 33,
+      "original_split_crossing_families": 6,
+      "geometrically_transformed_families": 4,
+      "published_preprocessing": []
+    },
+    "lesi": {
+      "members": 1678,
+      "families": 1321,
+      "extra_members": 357,
+      "repeated_families": 259,
+      "original_split_crossing_families": 129,
+      "geometrically_transformed_families": 82,
+      "published_preprocessing": [
+        "* Auto-orientation of pixel data (with EXIF-orientation stripping)",
+        "* Resize to 640x432 (Stretch)",
+        "No image augmentation techniques were applied."
+      ]
+    },
+    "ods": {
+      "members": 1623,
+      "families": 1402,
+      "extra_members": 221,
+      "repeated_families": 122,
+      "original_split_crossing_families": 0,
+      "geometrically_transformed_families": 1,
+      "published_preprocessing": []
+    },
+    "oral_diseases_2": {
+      "members": 4827,
+      "families": 3506,
+      "extra_members": 1321,
+      "repeated_families": 702,
+      "original_split_crossing_families": 518,
+      "geometrically_transformed_families": 367,
+      "published_preprocessing": [
+        "No image augmentation techniques were applied."
+      ]
+    },
+    "oraltrid": {
+      "members": 227,
+      "families": 199,
+      "extra_members": 28,
+      "repeated_families": 28,
+      "original_split_crossing_families": 3,
+      "geometrically_transformed_families": 1,
+      "published_preprocessing": []
+    }
+  }
+}

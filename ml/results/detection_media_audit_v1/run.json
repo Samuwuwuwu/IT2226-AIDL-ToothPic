@@ -1,0 +1,21 @@
+{
+  "version": "orb-lsh-v1",
+  "manifest_digest": "dfca17d47704d45628a2caf820c7f0912c0fe743b6526c82407d5160e66949ed",
+  "view": "v3_family_agreement",
+  "queries": 2365,
+  "image_count": 11897,
+  "feature_size": 512,
+  "orb_features": 500,
+  "tables": 8,
+  "bits_per_table": 16,
+  "top_per_orientation": 15,
+  "workers": 4,
+  "scan_seconds_with_cached_features": 278.9,
+  "high_agreement": {
+    "correlation_min": 0.95,
+    "inliers_min": 35,
+    "inlier_fraction_min": 0.5
+  },
+  "candidate_pairs_sha256": "3424e2da4f430e42908c37b85a79f3d834a73a3fb8a5f9ac3c25daf0156147ce",
+  "notes": "Structural copy audit only. Validation and test labels were not used for model selection. Raw feature cache and private contact sheets remain local."
+}

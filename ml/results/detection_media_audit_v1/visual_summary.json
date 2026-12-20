@@ -1,0 +1,125 @@
+{
+  "sample_images": 156,
+  "per_source": {
+    "autooral": {
+      "R": 0,
+      "C": 0,
+      "D": 3,
+      "T": 5,
+      "N": 0,
+      "any_flag": 7
+    },
+    "dental_dataset": {
+      "R": 0,
+      "C": 1,
+      "D": 7,
+      "T": 0,
+      "N": 0,
+      "any_flag": 8
+    },
+    "discoloration": {
+      "R": 0,
+      "C": 2,
+      "D": 3,
+      "T": 0,
+      "N": 2,
+      "any_flag": 7
+    },
+    "focused_calculus": {
+      "R": 0,
+      "C": 3,
+      "D": 1,
+      "T": 0,
+      "N": 1,
+      "any_flag": 4
+    },
+    "focused_discoloration": {
+      "R": 0,
+      "C": 2,
+      "D": 5,
+      "T": 0,
+      "N": 0,
+      "any_flag": 7
+    },
+    "gingivitisseg": {
+      "R": 0,
+      "C": 0,
+      "D": 1,
+      "T": 0,
+      "N": 0,
+      "any_flag": 1
+    },
+    "hibogi": {
+      "R": 0,
+      "C": 0,
+      "D": 3,
+      "T": 0,
+      "N": 0,
+      "any_flag": 3
+    },
+    "hypodontia": {
+      "R": 0,
+      "C": 0,
+      "D": 3,
+      "T": 0,
+      "N": 0,
+      "any_flag": 3
+    },
+    "kaggle": {
+      "R": 1,
+      "C": 0,
+      "D": 5,
+      "T": 3,
+      "N": 1,
+      "any_flag": 10
+    },
+    "lesi": {
+      "R": 0,
+      "C": 2,
+      "D": 1,
+      "T": 0,
+      "N": 0,
+      "any_flag": 3
+    },
+    "ods": {
+      "R": 0,
+      "C": 0,
+      "D": 6,
+      "T": 1,
+      "N": 0,
+      "any_flag": 7
+    },
+    "oral_diseases_2": {
+      "R": 0,
+      "C": 1,
+      "D": 5,
+      "T": 2,
+      "N": 0,
+      "any_flag": 7
+    },
+    "oraltrid": {
+      "R": 0,
+      "C": 0,
+      "D": 1,
+      "T": 2,
+      "N": 0,
+      "any_flag": 2
+    }
+  },
+  "totals": {
+    "R": 1,
+    "C": 11,
+    "D": 44,
+    "T": 13,
+    "N": 4,
+    "any_flag": 69
+  },
+  "basis": "AI visual screening of the generated source contact sheets. Indices are the 1-based positions on each sheet. Flags are subjective, conservative observations at thumbnail size. Unflagged images have no recorded issue, and may still be unsuitable.",
+  "flags": {
+    "R": "Clear digital illustration or render",
+    "C": "Visible collage, text or watermark",
+    "D": "Strong blur, stretch or exposure loss",
+    "T": "No clearly visible teeth in an oral image",
+    "N": "No identifiable intraoral scene, including isolated dental objects"
+  }
+}

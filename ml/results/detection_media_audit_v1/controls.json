@@ -1,0 +1,31 @@
+{
+  "scope": "Synthetic variants of training images; original indexed as a positive control.",
+  "top_per_orientation": 15,
+  "variants": {
+    "original": {
+      "queries": 40,
+      "retrieved": 40,
+      "verified": 38
+    },
+    "rotation_20": {
+      "queries": 40,
+      "retrieved": 38,
+      "verified": 38
+    },
+    "flip": {
+      "queries": 40,
+      "retrieved": 40,
+      "verified": 38
+    },
+    "crop_67": {
+      "queries": 40,
+      "retrieved": 37,
+      "verified": 34
+    },
+    "brightness": {
+      "queries": 40,
+      "retrieved": 39,
+      "verified": 38
+    }
+  }
+}

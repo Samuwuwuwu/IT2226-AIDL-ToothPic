@@ -1,8 +1,54 @@
 # Dental photo splits
 
+## Cross-split copies found
+
+An independent local-feature audit found substantial potential leakage in
+`v3_family_agreement`. Of 1,185 validation and 1,180 test photos, 506 and 481
+respectively had a high-agreement match to a training photo. These are candidate
+counts. Visual review confirmed examples of the same photo with rotation,
+cropping and stretched borders. The [results](../../ml/results/detection_media_audit_v1/split_leakage_summary.json)
+and [source chart](../../ml/results/detection_media_audit_v1/split_leakage.png)
+record the scale. Existing validation and test scores may be inflated.
+Training remains paused until a new split is built and audited.
+
+The audit indexes ORB features, checks the top 15 candidates per orientation,
+and verifies geometry and pixel correlation. The high-agreement rule requires
+correlation at least 0.95, 35 inliers and an inlier fraction at least 0.5.
+The original matcher used dHash candidates, checked up to six and required
+near-full-frame alignment. It missed some transformed copies. The independent
+audit can also miss copies and may flag false matches. Patient identity remains
+unknown. The [synthetic controls](../../ml/results/detection_media_audit_v1/controls.json)
+verified 38/40 rotations and 34/40 crops. The
+[candidate pairs](../../ml/results/detection_media_audit_v1/candidate_pairs.json)
+and [local visual examples](../../ml/runs/detection/split_leakage_audit_v1/pair_review_1.jpg)
+preserve the evidence.
+
+The [source audit](../../ml/results/detection_media_audit_v1/source_transforms.json)
+records preprocessing and known same-source transformations. Focused calculus
+and focused discoloration explicitly report two versions with random rotation
+of -20 to +20 degrees. Dental Dataset and Lesi report stretch resizing. Oral
+Diseases 2 reports no augmentation in its export metadata, although many of its
+images have transformed matches. Their earlier origin remains unverified.
+
+Reproduce with new output paths. The feature cache uses about 215 MB locally.
+
+```powershell
+$env:OPENBLAS_NUM_THREADS = "1"
+$env:OMP_NUM_THREADS = "1"
+ml/.venv/Scripts/python.exe scripts/audit_dental_split_leakage.py --output ml/runs/detection/leakage_recheck --workers 4
+ml/.venv/Scripts/python.exe scripts/audit_dental_split_leakage.py --output ml/runs/detection/leakage_recheck --controls-only 40
+ml/.venv/Scripts/python.exe scripts/audit_dental_source_transforms.py --output ml/runs/detection/leakage_recheck/source_transforms.json
+ml/.venv/Scripts/python.exe scripts/plot_dental_split_leakage.py --pairs ml/runs/detection/leakage_recheck/pairs.json --output ml/runs/detection/leakage_recheck/leakage.png --summary ml/runs/detection/leakage_recheck/by_source.json
+```
+
+Group confirmed copies across all sources before assigning a replacement split.
+Keep transformed annotations and provenance, use one representative per photo
+family, and check the new split independently. An external patient-separated
+holdout remains necessary for a reliable final evaluation.
+
 ## Current disagreement-filtered view
 
-The default detector view `v3_family_agreement` keeps the frozen v3 split
+The historical detector view `v3_family_agreement` keeps the frozen v3 split
 assignments and excludes whole photo families with cross-source class or box
 extent disagreements. It has 9,532 training, 1,185 validation and 1,180 test
 families. The filter removed 449, 63 and 68 families respectively. Original
@@ -41,7 +87,8 @@ Finding counts overlap. The full training pool is the initial baseline. School
 pseudo-labels remain separate and optional. The 8,744 families without active
 source boxes are not treated as negative examples.
 
-Known photo copies stay together. Patient identities are unavailable, so
+Copies identified by the original matcher stay together. The independent audit
+above found additional cross-split copies. Patient identities are unavailable, so
 different photos of one patient can cross splits. Of 2,287 active families
 with a source-test copy, 1,818 moved to pooled training. Original source tests
 and historical v2 holdouts are no longer independent for a v3 model.
@@ -58,7 +105,8 @@ V1 and v2 remain reproducible. V2 protected supplied source holdouts and
 contained 6,156 training, 3,280 validation and 3,041 test source-positive
 families. Its training set contained 2,240 caries families. The
 [v2 summary](../../ml/results/dental_family_v2/summary.json) records source and
-class sampling comparisons. Use the filtered v3 view for current experiments.
+class sampling comparisons. The filtered v3 view is also affected by the
+cross-split copies described above. Rebuild and audit before training.
 
 ## Reproduce
 

@@ -1,0 +1,62 @@
+{
+  "queries_scanned": 2365,
+  "all_candidates": {
+    "pairs": 5383,
+    "unique_queries": 1151,
+    "queries_by_split_pair": {
+      "test/train": 555,
+      "test/valid": 248,
+      "valid/train": 578
+    },
+    "direct_train_linked_queries": {
+      "test": 555,
+      "valid": 578
+    },
+    "queries_connected_to_train": 1136,
+    "query_sources": {
+      "autooral": 25,
+      "dental_dataset": 257,
+      "discoloration": 5,
+      "focused_calculus": 11,
+      "focused_discoloration": 15,
+      "gingivitisseg": 3,
+      "hibogi": 15,
+      "hypodontia": 13,
+      "kaggle": 133,
+      "lesi": 80,
+      "ods": 16,
+      "oral_diseases_2": 577,
+      "oraltrid": 1
+    }
+  },
+  "high_agreement_candidates": {
+    "pairs": 3228,
+    "unique_queries": 1016,
+    "queries_by_split_pair": {
+      "test/train": 481,
+      "test/valid": 156,
+      "valid/train": 506
+    },
+    "direct_train_linked_queries": {
+      "test": 481,
+      "valid": 506
+    },
+    "queries_connected_to_train": 996,
+    "query_sources": {
+      "autooral": 19,
+      "dental_dataset": 223,
+      "discoloration": 5,
+      "focused_calculus": 7,
+      "focused_discoloration": 11,
+      "gingivitisseg": 2,
+      "hibogi": 12,
+      "hypodontia": 7,
+      "kaggle": 130,
+      "lesi": 51,
+      "ods": 12,
+      "oral_diseases_2": 537
+    }
+  },
+  "high_agreement_rule": "Correlation >= 0.95, at least 35 inliers and inlier fraction >= 0.5.",
+  "limitations": "Candidate retrieval and geometric thresholds can miss copies. Pairs require visual confirmation. Different photos of one patient remain undetected."
+}

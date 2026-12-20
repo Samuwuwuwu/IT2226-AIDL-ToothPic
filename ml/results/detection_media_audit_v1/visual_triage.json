@@ -1,0 +1,26 @@
+{
+  "selection": {"seed": 42, "per_primary_source": 12, "splits": ["train", "valid"]},
+  "basis": "AI visual screening of the generated source contact sheets. Indices are the 1-based positions on each sheet. Flags are subjective, conservative observations at thumbnail size. Unflagged images have no recorded issue, and may still be unsuitable.",
+  "flags": {
+    "R": "Clear digital illustration or render",
+    "C": "Visible collage, text or watermark",
+    "D": "Strong blur, stretch or exposure loss",
+    "T": "No clearly visible teeth in an oral image",
+    "N": "No identifiable intraoral scene, including isolated dental objects"
+  },
+  "observations": {
+    "autooral": {"D": [6, 7, 10], "T": [5, 7, 8, 9, 12]},
+    "dental_dataset": {"C": [4], "D": [1, 2, 5, 8, 9, 11, 12]},
+    "discoloration": {"C": [8, 11], "D": [7, 9, 12], "N": [5, 10]},
+    "focused_calculus": {"C": [2, 6, 8], "D": [6], "N": [10]},
+    "focused_discoloration": {"C": [7, 8], "D": [2, 3, 5, 9, 12]},
+    "gingivitisseg": {"D": [2]},
+    "hibogi": {"D": [7, 9, 11]},
+    "hypodontia": {"D": [6, 8, 10]},
+    "kaggle": {"R": [4], "D": [1, 2, 3, 5, 11], "T": [8, 9, 12], "N": [6]},
+    "lesi": {"C": [1, 9], "D": [12]},
+    "ods": {"D": [1, 3, 7, 10, 11, 12], "T": [5]},
+    "oral_diseases_2": {"C": [7], "D": [2, 3, 4, 9, 11], "T": [7, 10]},
+    "oraltrid": {"D": [10], "T": [7, 10]}
+  }
+}

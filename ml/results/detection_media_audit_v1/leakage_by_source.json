@@ -1,0 +1,132 @@
+{
+  "oral_diseases_2": {
+    "valid": {
+      "flagged": 268,
+      "total": 305
+    },
+    "test": {
+      "flagged": 254,
+      "total": 300
+    }
+  },
+  "dental_dataset": {
+    "valid": {
+      "flagged": 112,
+      "total": 165
+    },
+    "test": {
+      "flagged": 108,
+      "total": 155
+    }
+  },
+  "kaggle": {
+    "valid": {
+      "flagged": 61,
+      "total": 66
+    },
+    "test": {
+      "flagged": 65,
+      "total": 76
+    }
+  },
+  "lesi": {
+    "valid": {
+      "flagged": 26,
+      "total": 102
+    },
+    "test": {
+      "flagged": 21,
+      "total": 99
+    }
+  },
+  "autooral": {
+    "valid": {
+      "flagged": 9,
+      "total": 39
+    },
+    "test": {
+      "flagged": 10,
+      "total": 40
+    }
+  },
+  "hibogi": {
+    "valid": {
+      "flagged": 5,
+      "total": 226
+    },
+    "test": {
+      "flagged": 6,
+      "total": 226
+    }
+  },
+  "focused_discoloration": {
+    "valid": {
+      "flagged": 6,
+      "total": 11
+    },
+    "test": {
+      "flagged": 5,
+      "total": 11
+    }
+  },
+  "ods": {
+    "valid": {
+      "flagged": 6,
+      "total": 141
+    },
+    "test": {
+      "flagged": 4,
+      "total": 139
+    }
+  },
+  "hypodontia": {
+    "valid": {
+      "flagged": 5,
+      "total": 7
+    },
+    "test": {
+      "flagged": 2,
+      "total": 8
+    }
+  },
+  "focused_calculus": {
+    "valid": {
+      "flagged": 3,
+      "total": 7
+    },
+    "test": {
+      "flagged": 4,
+      "total": 9
+    }
+  },
+  "discoloration": {
+    "valid": {
+      "flagged": 3,
+      "total": 4
+    },
+    "test": {
+      "flagged": 2,
+      "total": 4
+    }
+  },
+  "gingivitisseg": {
+    "valid": {
+      "flagged": 2,
+      "total": 92
+    },
+    "test": {
+      "flagged": 0,
+      "total": 93
+    }
+  },
+  "oraltrid": {
+    "valid": {
+      "flagged": 0,
+      "total": 20
+    },
+    "test": {
+      "flagged": 0,
+      "total": 20
+    }
+  }
+}

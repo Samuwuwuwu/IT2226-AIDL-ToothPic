@@ -44,6 +44,26 @@ The original six-class CNN has its own coursework splits.
 instance source with FDI masks. Access and licensing must be checked before
 integration.
 
+## Media quality and split integrity
+
+The [independent copy audit](data/DENTAL_FAMILY_SPLITS.md#cross-split-copies-found)
+found many transformed copies crossing the current splits. Training remains
+paused pending a replacement split. Source exports also contain stretched,
+overlaid and nonclinical images. Preserve original files and provenance while
+screening their suitability for each class.
+
+The [visual triage chart](../ml/results/detection_media_audit_v1/visual_triage.png)
+summarizes 12 deterministic train/validation samples per primary source. Flags
+are subjective thumbnail observations and can overlap. A photo without visible
+teeth may still be useful for an oral soft-tissue finding. The
+[local gallery](../ml/runs/detection/media_audit_v1/index.html) contains the
+source sheets and examples showing all predicted boxes. No images were removed.
+
+```powershell
+ml/.venv/Scripts/python.exe scripts/audit_detection_media.py --predictions ml/runs/detection/localization_audit_v1/predictions.jsonl --output ml/runs/detection/media_recheck --per-source 12 --seed 42
+ml/.venv/Scripts/python.exe scripts/plot_detection_media_triage.py --triage ml/results/detection_media_audit_v1/visual_triage.json --output ml/runs/detection/media_recheck/triage.png --summary ml/runs/detection/media_recheck/triage.json
+```
+
 ## Historical classification ablations
 
 The Caries-Spectra addition was removed after a framing mismatch. In the
