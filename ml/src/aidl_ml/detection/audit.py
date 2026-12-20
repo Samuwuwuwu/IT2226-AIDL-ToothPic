@@ -13,8 +13,10 @@ from aidl_ml.detection import CLASSES
 from aidl_ml.detection.data import SOURCE_SCOPES, sha, yolo_line
 
 
-def audit(split_dir, export_dir):
+def audit(split_dir, export_dir, registry):
     run = json.loads((split_dir / "run.json").read_text(encoding="utf8"))
+    if sha(registry) != run["registry_sha256"]:
+        raise ValueError("Changed frozen registry")
     for file, expected in run["files_sha256"].items():
         if sha(split_dir / file) != expected:
             raise ValueError(f"Changed frozen file {file}")
@@ -72,6 +74,7 @@ def _audit_splits(split_dir, export_dir, run, provenance, assignments, seen,
     if set(provenance) != seen:
         raise ValueError("Unexpected provenance entries")
     return {"split": "dental_family_v3", "seed": run["seed"], "split_run_sha256": sha(split_dir / "run.json"),
+            "registry_sha256": run["registry_sha256"],
             "classes": CLASSES, "splits": splits, "cross_split_family_ids": 0,
             "source_boxes": source_boxes, "assumed_source_scopes": SOURCE_SCOPES,
             "limitations": "Photo families do not establish patient separation. Source scopes do not prove exhaustive annotation."}
@@ -81,9 +84,10 @@ def main():
     p = argparse.ArgumentParser()
     p.add_argument("--split-dir", type=Path, default=Path("data/splits/dental_family_v3"))
     p.add_argument("--export-dir", type=Path, default=Path("data/detection/v3_source"))
+    p.add_argument("--registry", type=Path, default=Path("data/curated/dental_registry_v1/manifest.jsonl"))
     p.add_argument("--report", type=Path, required=True)
     args = p.parse_args()
-    report = audit(args.split_dir, args.export_dir)
+    report = audit(args.split_dir, args.export_dir, args.registry)
     args.report.parent.mkdir(parents=True, exist_ok=True)
     args.report.write_text(json.dumps(report, indent=2), encoding="utf8")
 

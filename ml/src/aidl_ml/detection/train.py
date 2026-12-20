@@ -6,6 +6,7 @@ import json
 import platform
 import subprocess
 import time
+from datetime import datetime, timezone
 from pathlib import Path
 
 import yaml
@@ -16,6 +17,12 @@ from aidl_ml.detection import CLASSES
 def digest(path):
     with Path(path).open("rb") as stream:
         return hashlib.file_digest(stream, "sha256").hexdigest()
+
+
+def write_metadata(run, metadata):
+    temporary = run / "experiment.json.tmp"
+    temporary.write_text(json.dumps(metadata, indent=2), encoding="utf8")
+    temporary.replace(run / "experiment.json")
 
 
 def subset_yaml(dataset, train_count, val_count, seed):
@@ -111,24 +118,36 @@ def main():
     if args.resume:
         kwargs["resume"] = True
     started = time.monotonic()
+    checkpoint = Path(getattr(model, "ckpt_path", "") or args.resume or args.model)
+    git = subprocess.run(["git", "rev-parse", "HEAD"], capture_output=True, text=True).stdout.strip()
+    dirty = bool(subprocess.run(["git", "status", "--porcelain"], capture_output=True, text=True).stdout.strip())
+    metadata = {"arguments": {k: str(v) if isinstance(v, Path) else v for k, v in vars(args).items()},
+                "dataset_sha256": digest(dataset), "export_sha256": digest(args.data.parent / "export.json"),
+                "provenance_sha256": digest(args.data.parent / "provenance.json"),
+                "initial_checkpoint_sha256": digest(checkpoint) if checkpoint.is_file() else None,
+                "started_utc": datetime.now(timezone.utc).isoformat(), "git": git, "git_dirty": dirty,
+                "torch": torch.__version__, "ultralytics": ultralytics.__version__,
+                "hardware": torch.cuda.get_device_name(0) if torch.cuda.is_available() else platform.processor(),
+                "cuda": torch.version.cuda, "status": "running"}
+
+    def record_start(trainer):
+        run = Path(trainer.save_dir)
+        stamp = datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%S%fZ")
+        (run / ("launch_" + stamp + ".json")).write_text(json.dumps(metadata, indent=2), encoding="utf8")
+        write_metadata(run, metadata)
+
+    model.add_callback("on_pretrain_routine_start", record_start)
     try:
         model.train(**kwargs)
+        metadata["status"] = "completed"
+    except BaseException:
+        metadata["status"] = "interrupted_or_failed"
+        raise
     finally:
-        # Ultralytics creates the run directory before training starts.
-        run = Path(getattr(getattr(model, "trainer", None), "save_dir", args.project / args.name))
-        run.mkdir(parents=True, exist_ok=True)
-        checkpoint = Path(getattr(model, "ckpt_path", "") or args.resume or args.model)
-        git = subprocess.run(["git", "rev-parse", "HEAD"], capture_output=True, text=True).stdout.strip()
-        metadata = {"arguments": {k: str(v) if isinstance(v, Path) else v for k, v in vars(args).items()},
-                    "dataset_sha256": digest(dataset), "export_sha256": digest(args.data.parent / "export.json"),
-                    "initial_checkpoint_sha256": digest(checkpoint) if checkpoint.is_file() else None,
-                    "elapsed_seconds": round(time.monotonic() - started, 3), "git": git,
-                    "torch": torch.__version__, "ultralytics": ultralytics.__version__,
-                    "hardware": torch.cuda.get_device_name(0) if torch.cuda.is_available() else platform.processor(),
-                    "cuda": torch.version.cuda}
-        temporary = run / "experiment.json.tmp"
-        temporary.write_text(json.dumps(metadata, indent=2), encoding="utf8")
-        temporary.replace(run / "experiment.json")
+        trainer = getattr(model, "trainer", None)
+        if trainer is not None and Path(trainer.save_dir).is_dir():
+            metadata["elapsed_seconds"] = round(time.monotonic() - started, 3)
+            write_metadata(Path(trainer.save_dir), metadata)
 
 
 if __name__ == "__main__":

@@ -19,6 +19,8 @@ def summarize(metrics):
         rows[CLASSES[int(index)]] = {
             "precision": float(box.p[pos]), "recall": float(box.r[pos]),
             "ap50": float(box.ap50[pos]), "ap50_95": float(box.ap[pos])}
+        if metrics.nt_per_class is not None:
+            rows[CLASSES[int(index)]]["reference_boxes"] = int(metrics.nt_per_class[int(index)])
     return {"precision": float(box.mp), "recall": float(box.mr),
             "map50": float(box.map50), "map50_95": float(box.map), "classes": rows}
 
