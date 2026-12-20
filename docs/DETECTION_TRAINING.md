@@ -55,6 +55,11 @@ class-stratified gallery with `python -m aidl_ml.detection.diagnostics` using
 the checkpoint and output arguments in the audit. The gallery can contain
 private dental images and stays outside Git.
 
+The [box geometry audit](../ml/results/detection_v1/standard_box_geometry.md)
+compares source extents on shared photos and measures center agreement at a
+fixed confidence. Center agreement can reward oversized boxes. Tooth-level
+evaluation requires tooth-instance or arch-position references.
+
 ## Windows setup and export
 
 Run these PowerShell commands from the repository root. Existing local source

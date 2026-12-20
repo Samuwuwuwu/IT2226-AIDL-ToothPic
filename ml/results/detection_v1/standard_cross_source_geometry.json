@@ -1,0 +1,1087 @@
+{
+  "split": "val",
+  "families_with_shared_class": 118,
+  "groups": {
+    "dental_dataset / discoloration / tooth_discoloration": {
+      "a_boxes": 96,
+      "b_boxes": 64,
+      "iou50": 18,
+      "center_extra": 34,
+      "mutual_extra": 21,
+      "families": 15,
+      "best_iou_a": {
+        "p10": 0.0,
+        "median": 0.20788622779865884,
+        "p90": 0.566179520583143
+      },
+      "matched_area_b_over_a": {
+        "p10": 0.2412800213208106,
+        "median": 0.4957724151394694,
+        "p90": 1.9523503050381232
+      }
+    },
+    "dental_dataset / focused_discoloration / tooth_discoloration": {
+      "a_boxes": 69,
+      "b_boxes": 58,
+      "iou50": 38,
+      "center_extra": 6,
+      "mutual_extra": 4,
+      "families": 12,
+      "best_iou_a": {
+        "p10": 0.0,
+        "median": 0.6002376505344199,
+        "p90": 0.8525308821297874
+      },
+      "matched_area_b_over_a": {
+        "p10": 0.5452574400025,
+        "median": 0.9822618680471008,
+        "p90": 1.244573245663564
+      }
+    },
+    "dental_dataset / hypodontia / hypodontia": {
+      "a_boxes": 9,
+      "b_boxes": 9,
+      "iou50": 9,
+      "center_extra": 0,
+      "mutual_extra": 0,
+      "families": 4,
+      "best_iou_a": {
+        "p10": 0.5607776625767229,
+        "median": 0.6167467355280684,
+        "p90": 0.7532841537184842
+      },
+      "matched_area_b_over_a": {
+        "p10": 1.0119059216090291,
+        "median": 1.1176973051456662,
+        "p90": 1.3534445898117164
+      }
+    },
+    "dental_dataset / kaggle / tooth_discoloration": {
+      "a_boxes": 69,
+      "b_boxes": 22,
+      "iou50": 6,
+      "center_extra": 15,
+      "mutual_extra": 10,
+      "families": 12,
+      "best_iou_a": {
+        "p10": 0.0,
+        "median": 0.16906711698599078,
+        "p90": 0.4103764087476714
+      },
+      "matched_area_b_over_a": {
+        "p10": 0.6543620605072324,
+        "median": 1.7014595845447806,
+        "p90": 5.290168806566359
+      }
+    },
+    "dental_dataset / oral_diseases_2 / hypodontia": {
+      "a_boxes": 49,
+      "b_boxes": 37,
+      "iou50": 4,
+      "center_extra": 32,
+      "mutual_extra": 27,
+      "families": 31,
+      "best_iou_a": {
+        "p10": 0.05827254244039756,
+        "median": 0.199379157812055,
+        "p90": 0.4393153684522311
+      },
+      "matched_area_b_over_a": {
+        "p10": 1.8913972218561532,
+        "median": 3.684411874896699,
+        "p90": 7.547972231580673
+      }
+    },
+    "dental_dataset / oral_diseases_2 / tooth_discoloration": {
+      "a_boxes": 64,
+      "b_boxes": 88,
+      "iou50": 52,
+      "center_extra": 6,
+      "mutual_extra": 3,
+      "families": 12,
+      "best_iou_a": {
+        "p10": 0.24181478875997034,
+        "median": 0.703573897107336,
+        "p90": 0.8750576782021796
+      },
+      "matched_area_b_over_a": {
+        "p10": 0.5680515678077499,
+        "median": 0.9578593984277187,
+        "p90": 1.1578872671473204
+      }
+    },
+    "discoloration / focused_discoloration / tooth_discoloration": {
+      "a_boxes": 78,
+      "b_boxes": 73,
+      "iou50": 28,
+      "center_extra": 20,
+      "mutual_extra": 12,
+      "families": 18,
+      "best_iou_a": {
+        "p10": 0.0,
+        "median": 0.3190762601287048,
+        "p90": 0.6817035173280408
+      },
+      "matched_area_b_over_a": {
+        "p10": 0.5157211444751862,
+        "median": 1.7153958760782047,
+        "p90": 2.962329753248946
+      }
+    },
+    "discoloration / kaggle / tooth_discoloration": {
+      "a_boxes": 82,
+      "b_boxes": 40,
+      "iou50": 22,
+      "center_extra": 14,
+      "mutual_extra": 8,
+      "families": 19,
+      "best_iou_a": {
+        "p10": 0.0,
+        "median": 0.10016405562551806,
+        "p90": 0.9862129812260574
+      },
+      "matched_area_b_over_a": {
+        "p10": 0.9915976112502419,
+        "median": 1.1024771749316957,
+        "p90": 6.4790015052287995
+      }
+    },
+    "discoloration / oral_diseases_2 / tooth_discoloration": {
+      "a_boxes": 55,
+      "b_boxes": 81,
+      "iou50": 21,
+      "center_extra": 25,
+      "mutual_extra": 13,
+      "families": 12,
+      "best_iou_a": {
+        "p10": 0.020591699128910814,
+        "median": 0.4238100988733762,
+        "p90": 0.6411366687293344
+      },
+      "matched_area_b_over_a": {
+        "p10": 0.5522836749554424,
+        "median": 1.709621052925021,
+        "p90": 2.9581097954911244
+      }
+    },
+    "focused_calculus / lesi / calculus": {
+      "a_boxes": 63,
+      "b_boxes": 59,
+      "iou50": 58,
+      "center_extra": 1,
+      "mutual_extra": 0,
+      "families": 8,
+      "best_iou_a": {
+        "p10": 0.8637066796880154,
+        "median": 0.992200848351088,
+        "p90": 0.9983705349051382
+      },
+      "matched_area_b_over_a": {
+        "p10": 0.9019582763031203,
+        "median": 0.9997198444220201,
+        "p90": 1.0006437872876095
+      }
+    },
+    "focused_calculus / oral_diseases_2 / calculus": {
+      "a_boxes": 41,
+      "b_boxes": 27,
+      "iou50": 5,
+      "center_extra": 14,
+      "mutual_extra": 10,
+      "families": 6,
+      "best_iou_a": {
+        "p10": 0.0,
+        "median": 0.12895198993645923,
+        "p90": 0.5032382242345886
+      },
+      "matched_area_b_over_a": {
+        "p10": 1.2709761844360958,
+        "median": 2.2437066736376825,
+        "p90": 5.237264042611592
+      }
+    },
+    "focused_discoloration / kaggle / tooth_discoloration": {
+      "a_boxes": 73,
+      "b_boxes": 36,
+      "iou50": 6,
+      "center_extra": 19,
+      "mutual_extra": 9,
+      "families": 18,
+      "best_iou_a": {
+        "p10": 0.0,
+        "median": 0.11822162452285058,
+        "p90": 0.4547451720148259
+      },
+      "matched_area_b_over_a": {
+        "p10": 0.3011715535959817,
+        "median": 1.5371004783046407,
+        "p90": 8.225363371765043
+      }
+    },
+    "focused_discoloration / oral_diseases_2 / tooth_discoloration": {
+      "a_boxes": 47,
+      "b_boxes": 81,
+      "iou50": 35,
+      "center_extra": 8,
+      "mutual_extra": 6,
+      "families": 12,
+      "best_iou_a": {
+        "p10": 0.3379200785998131,
+        "median": 0.7742270044565778,
+        "p90": 0.9127397712350671
+      },
+      "matched_area_b_over_a": {
+        "p10": 0.8082203357351528,
+        "median": 0.9881748007629766,
+        "p90": 1.5132077668049984
+      }
+    },
+    "gingivitisseg / lesi / gingivitis": {
+      "a_boxes": 8,
+      "b_boxes": 18,
+      "iou50": 4,
+      "center_extra": 4,
+      "mutual_extra": 4,
+      "families": 4,
+      "best_iou_a": {
+        "p10": 0.28034474254293,
+        "median": 0.5115442018907744,
+        "p90": 0.722777915958459
+      },
+      "matched_area_b_over_a": {
+        "p10": 0.22884237474086827,
+        "median": 0.5299036440761067,
+        "p90": 0.8852813786093248
+      }
+    },
+    "hibogi / kaggle / caries": {
+      "a_boxes": 87,
+      "b_boxes": 41,
+      "iou50": 19,
+      "center_extra": 16,
+      "mutual_extra": 12,
+      "families": 17,
+      "best_iou_a": {
+        "p10": 0.0,
+        "median": 0.06600762719450827,
+        "p90": 0.6536215633493435
+      },
+      "matched_area_b_over_a": {
+        "p10": 0.7523797117766805,
+        "median": 1.4121518164898113,
+        "p90": 3.5507374650271735
+      }
+    },
+    "hibogi / lesi / caries": {
+      "a_boxes": 88,
+      "b_boxes": 58,
+      "iou50": 26,
+      "center_extra": 19,
+      "mutual_extra": 9,
+      "families": 18,
+      "best_iou_a": {
+        "p10": 0.0,
+        "median": 0.16491602923415466,
+        "p90": 0.734382545457592
+      },
+      "matched_area_b_over_a": {
+        "p10": 0.3530731490221379,
+        "median": 0.8516863375104585,
+        "p90": 2.385889322281191
+      }
+    },
+    "hibogi / oral_diseases_2 / caries": {
+      "a_boxes": 87,
+      "b_boxes": 77,
+      "iou50": 29,
+      "center_extra": 31,
+      "mutual_extra": 17,
+      "families": 17,
+      "best_iou_a": {
+        "p10": 0.0,
+        "median": 0.3344946551889239,
+        "p90": 0.6594765972666276
+      },
+      "matched_area_b_over_a": {
+        "p10": 0.765521890369806,
+        "median": 1.6382310383184766,
+        "p90": 3.4585983026490985
+      }
+    },
+    "hypodontia / oral_diseases_2 / hypodontia": {
+      "a_boxes": 8,
+      "b_boxes": 4,
+      "iou50": 1,
+      "center_extra": 3,
+      "mutual_extra": 2,
+      "families": 3,
+      "best_iou_a": {
+        "p10": 0.07397782068602125,
+        "median": 0.14614094475085948,
+        "p90": 0.4336931517588082
+      },
+      "matched_area_b_over_a": {
+        "p10": 1.6346464206965137,
+        "median": 3.5803378059392763,
+        "p90": 5.725932638410055
+      }
+    },
+    "kaggle / lesi / caries": {
+      "a_boxes": 46,
+      "b_boxes": 61,
+      "iou50": 20,
+      "center_extra": 16,
+      "mutual_extra": 11,
+      "families": 20,
+      "best_iou_a": {
+        "p10": 0.0,
+        "median": 0.4701005959229192,
+        "p90": 0.6882700822663722
+      },
+      "matched_area_b_over_a": {
+        "p10": 0.22958550906694314,
+        "median": 0.7168631004999745,
+        "p90": 1.6461949209514188
+      }
+    },
+    "kaggle / lesi / gingivitis": {
+      "a_boxes": 10,
+      "b_boxes": 10,
+      "iou50": 0,
+      "center_extra": 5,
+      "mutual_extra": 0,
+      "families": 5,
+      "best_iou_a": {
+        "p10": 0.0,
+        "median": 0.04736542935608837,
+        "p90": 0.16199095695869833
+      },
+      "matched_area_b_over_a": {
+        "p10": 3.6038191766039116,
+        "median": 6.830546585527376,
+        "p90": 30.02811326757424
+      }
+    },
+    "kaggle / lesi / mouth_ulcer": {
+      "a_boxes": 22,
+      "b_boxes": 38,
+      "iou50": 15,
+      "center_extra": 7,
+      "mutual_extra": 5,
+      "families": 17,
+      "best_iou_a": {
+        "p10": 0.26362725047441166,
+        "median": 0.6008859387519828,
+        "p90": 0.7936925572406999
+      },
+      "matched_area_b_over_a": {
+        "p10": 0.27133735627683375,
+        "median": 0.9237110567303639,
+        "p90": 1.468529980261234
+      }
+    },
+    "kaggle / oral_diseases_2 / caries": {
+      "a_boxes": 43,
+      "b_boxes": 79,
+      "iou50": 24,
+      "center_extra": 17,
+      "mutual_extra": 11,
+      "families": 19,
+      "best_iou_a": {
+        "p10": 0.19377408189610104,
+        "median": 0.5194250979078888,
+        "p90": 0.7612291633730883
+      },
+      "matched_area_b_over_a": {
+        "p10": 0.37823182785684484,
+        "median": 1.0716773656745369,
+        "p90": 2.448609806530095
+      }
+    },
+    "kaggle / oral_diseases_2 / gingivitis": {
+      "a_boxes": 10,
+      "b_boxes": 22,
+      "iou50": 0,
+      "center_extra": 3,
+      "mutual_extra": 3,
+      "families": 5,
+      "best_iou_a": {
+        "p10": 0.0,
+        "median": 0.0,
+        "p90": 0.4061446400430478
+      },
+      "matched_area_b_over_a": {
+        "p10": 1.5647771631621703,
+        "median": 2.0444673802811795,
+        "p90": 4.38380523120764
+      }
+    },
+    "kaggle / oral_diseases_2 / mouth_ulcer": {
+      "a_boxes": 20,
+      "b_boxes": 36,
+      "iou50": 14,
+      "center_extra": 6,
+      "mutual_extra": 4,
+      "families": 15,
+      "best_iou_a": {
+        "p10": 0.2921228707673966,
+        "median": 0.5618168363106897,
+        "p90": 0.7699180032279895
+      },
+      "matched_area_b_over_a": {
+        "p10": 0.3316250296107228,
+        "median": 0.7232104672051725,
+        "p90": 1.2620360042039809
+      }
+    },
+    "kaggle / oral_diseases_2 / tooth_discoloration": {
+      "a_boxes": 23,
+      "b_boxes": 81,
+      "iou50": 5,
+      "center_extra": 16,
+      "mutual_extra": 9,
+      "families": 12,
+      "best_iou_a": {
+        "p10": 0.09158390765331455,
+        "median": 0.31824959039503353,
+        "p90": 0.6517415388606405
+      },
+      "matched_area_b_over_a": {
+        "p10": 0.12246906319288925,
+        "median": 0.5182962569005266,
+        "p90": 1.2560934051375214
+      }
+    },
+    "lesi / oral_diseases_2 / calculus": {
+      "a_boxes": 45,
+      "b_boxes": 38,
+      "iou50": 5,
+      "center_extra": 18,
+      "mutual_extra": 13,
+      "families": 7,
+      "best_iou_a": {
+        "p10": 0.0,
+        "median": 0.15127921578363882,
+        "p90": 0.49629191457011296
+      },
+      "matched_area_b_over_a": {
+        "p10": 0.5381591235895994,
+        "median": 1.9391925104036727,
+        "p90": 4.721565762482054
+      }
+    },
+    "lesi / oral_diseases_2 / caries": {
+      "a_boxes": 69,
+      "b_boxes": 94,
+      "iou50": 30,
+      "center_extra": 31,
+      "mutual_extra": 21,
+      "families": 23,
+      "best_iou_a": {
+        "p10": 0.1625826874732611,
+        "median": 0.46412108060763746,
+        "p90": 0.6744996757958966
+      },
+      "matched_area_b_over_a": {
+        "p10": 0.7661112501782762,
+        "median": 1.6868353367466498,
+        "p90": 4.17683279968268
+      }
+    },
+    "lesi / oral_diseases_2 / gingivitis": {
+      "a_boxes": 30,
+      "b_boxes": 48,
+      "iou50": 7,
+      "center_extra": 13,
+      "mutual_extra": 7,
+      "families": 12,
+      "best_iou_a": {
+        "p10": 0.0,
+        "median": 0.21813255931817116,
+        "p90": 0.752462720721507
+      },
+      "matched_area_b_over_a": {
+        "p10": 0.07126658502179298,
+        "median": 0.5319627733850649,
+        "p90": 1.430176945406266
+      }
+    },
+    "lesi / oral_diseases_2 / mouth_ulcer": {
+      "a_boxes": 38,
+      "b_boxes": 38,
+      "iou50": 31,
+      "center_extra": 3,
+      "mutual_extra": 3,
+      "families": 17,
+      "best_iou_a": {
+        "p10": 0.27314887733424026,
+        "median": 0.7053716940810065,
+        "p90": 0.8734539516876195
+      },
+      "matched_area_b_over_a": {
+        "p10": 0.5860865441196015,
+        "median": 0.9036462743907709,
+        "p90": 1.3390978329465162
+      }
+    }
+  },
+  "examples": [
+    {
+      "source_a": "dental_dataset",
+      "source_b": "discoloration",
+      "class": "tooth_discoloration",
+      "id": "img_b36748c70c068c5b8e15e21e6b9019738f1e74b6072ae8b07e124544abc451f6",
+      "a_box": [
+        0.48116379976272583,
+        0.4210759699344635,
+        0.6406456232070923,
+        0.59453946352005
+      ],
+      "b_box": [
+        0.5023744106292725,
+        0.4203309416770935,
+        0.6352899670600891,
+        0.5297352075576782
+      ],
+      "iou": 0.520201236028352
+    },
+    {
+      "source_a": "dental_dataset",
+      "source_b": "focused_discoloration",
+      "class": "tooth_discoloration",
+      "id": "img_b36748c70c068c5b8e15e21e6b9019738f1e74b6072ae8b07e124544abc451f6",
+      "a_box": [
+        0.48116379976272583,
+        0.4210759699344635,
+        0.6406456232070923,
+        0.59453946352005
+      ],
+      "b_box": [
+        0.4887993633747101,
+        0.42664918303489685,
+        0.6355730295181274,
+        0.6000086665153503
+      ],
+      "iou": 0.865629113874938
+    },
+    {
+      "source_a": "dental_dataset",
+      "source_b": "hypodontia",
+      "class": "hypodontia",
+      "id": "img_33a981774d0efee75c627a440cc4f09b59967659815dd0b9235e89aa3ab209cc",
+      "a_box": [
+        0.6448018550872803,
+        0.38538697361946106,
+        0.7199061512947083,
+        0.5478460192680359
+      ],
+      "b_box": [
+        0.6496938467025757,
+        0.34156426787376404,
+        0.7295623421669006,
+        0.5360915064811707
+      ],
+      "iou": 0.6167467355280684
+    },
+    {
+      "source_a": "dental_dataset",
+      "source_b": "kaggle",
+      "class": "tooth_discoloration",
+      "id": "img_b36748c70c068c5b8e15e21e6b9019738f1e74b6072ae8b07e124544abc451f6",
+      "a_box": [
+        0.48116379976272583,
+        0.4210759699344635,
+        0.6406456232070923,
+        0.59453946352005
+      ],
+      "b_box": [
+        0.47808751463890076,
+        0.4103589951992035,
+        0.6792824864387512,
+        0.5597609877586365
+      ],
+      "iou": 0.6211894688910015
+    },
+    {
+      "source_a": "dental_dataset",
+      "source_b": "oral_diseases_2",
+      "class": "hypodontia",
+      "id": "img_f70d4cc954948422d2908d60585812ab2ec62046edbeed0d9aac8c6633abc884",
+      "a_box": [
+        0.38730648159980774,
+        0.3419300615787506,
+        0.599611759185791,
+        0.5401725769042969
+      ],
+      "b_box": [
+        0.32098937034606934,
+        0.30816373229026794,
+        0.6289491057395935,
+        0.5811721682548523
+      ],
+      "iou": 0.5005962418609978
+    },
+    {
+      "source_a": "dental_dataset",
+      "source_b": "oral_diseases_2",
+      "class": "tooth_discoloration",
+      "id": "img_b36748c70c068c5b8e15e21e6b9019738f1e74b6072ae8b07e124544abc451f6",
+      "a_box": [
+        0.48116379976272583,
+        0.4210759699344635,
+        0.6406456232070923,
+        0.59453946352005
+      ],
+      "b_box": [
+        0.4748593270778656,
+        0.40611428022384644,
+        0.6574243307113647,
+        0.6112940907478333
+      ],
+      "iou": 0.7385282745220035
+    },
+    {
+      "source_a": "discoloration",
+      "source_b": "focused_discoloration",
+      "class": "tooth_discoloration",
+      "id": "img_6970c0858cbced22c5425de0ea98375fc4a347f15d9360e1fc72131e28e47079",
+      "a_box": [
+        0.6526404023170471,
+        0.5622844696044922,
+        0.7362403273582458,
+        0.6948724985122681
+      ],
+      "b_box": [
+        0.6846033930778503,
+        0.6371704339981079,
+        0.7777182459831238,
+        0.7400967478752136
+      ],
+      "iou": 0.1684435590342558
+    },
+    {
+      "source_a": "discoloration",
+      "source_b": "kaggle",
+      "class": "tooth_discoloration",
+      "id": "img_6970c0858cbced22c5425de0ea98375fc4a347f15d9360e1fc72131e28e47079",
+      "a_box": [
+        0.6526404023170471,
+        0.5622844696044922,
+        0.7362403273582458,
+        0.6948724985122681
+      ],
+      "b_box": [
+        0.31858348846435547,
+        0.41371750831604004,
+        0.7433624863624573,
+        0.6946905255317688
+      ],
+      "iou": 0.09273223623225632
+    },
+    {
+      "source_a": "discoloration",
+      "source_b": "oral_diseases_2",
+      "class": "tooth_discoloration",
+      "id": "img_6970c0858cbced22c5425de0ea98375fc4a347f15d9360e1fc72131e28e47079",
+      "a_box": [
+        0.7045331597328186,
+        0.6444244980812073,
+        0.7727452516555786,
+        0.7395340800285339
+      ],
+      "b_box": [
+        0.7060620784759521,
+        0.6298651695251465,
+        0.7727287411689758,
+        0.7453308701515198
+      ],
+      "iou": 0.8082705520082268
+    },
+    {
+      "source_a": "focused_calculus",
+      "source_b": "lesi",
+      "class": "calculus",
+      "id": "img_25c10a23c206aa884833a43d2f26f17f2a12760826529b14d5d23c6e696404b7",
+      "a_box": [
+        0.6682780981063843,
+        0.5245030522346497,
+        0.7205759286880493,
+        0.6495022177696228
+      ],
+      "b_box": [
+        0.6682863235473633,
+        0.5245119333267212,
+        0.7205674648284912,
+        0.6495085954666138
+      ],
+      "iou": 0.999558870006042
+    },
+    {
+      "source_a": "focused_calculus",
+      "source_b": "oral_diseases_2",
+      "class": "calculus",
+      "id": "img_25c10a23c206aa884833a43d2f26f17f2a12760826529b14d5d23c6e696404b7",
+      "a_box": [
+        0.6649960875511169,
+        0.2352767437696457,
+        0.7516129612922668,
+        0.3137166202068329
+      ],
+      "b_box": [
+        0.675383985042572,
+        0.21895833313465118,
+        0.767067015171051,
+        0.3164828419685364
+      ],
+      "iou": 0.6128832091787413
+    },
+    {
+      "source_a": "focused_discoloration",
+      "source_b": "kaggle",
+      "class": "tooth_discoloration",
+      "id": "img_6970c0858cbced22c5425de0ea98375fc4a347f15d9360e1fc72131e28e47079",
+      "a_box": [
+        0.6846033930778503,
+        0.6371704339981079,
+        0.7777182459831238,
+        0.7400967478752136
+      ],
+      "b_box": [
+        0.31858348846435547,
+        0.41371750831604004,
+        0.7433624863624573,
+        0.6946905255317688
+      ],
+      "iou": 0.0269189828853382
+    },
+    {
+      "source_a": "focused_discoloration",
+      "source_b": "oral_diseases_2",
+      "class": "tooth_discoloration",
+      "id": "img_6970c0858cbced22c5425de0ea98375fc4a347f15d9360e1fc72131e28e47079",
+      "a_box": [
+        0.6846033930778503,
+        0.6371704339981079,
+        0.7777182459831238,
+        0.7400967478752136
+      ],
+      "b_box": [
+        0.7060620784759521,
+        0.6298651695251465,
+        0.7727287411689758,
+        0.7453308701515198
+      ],
+      "iou": 0.658522216681195
+    },
+    {
+      "source_a": "gingivitisseg",
+      "source_b": "lesi",
+      "class": "gingivitis",
+      "id": "img_3ef9ce117a7c60954ad9a71cc947faddd984816c3c14c456d7c501385a4c79a2",
+      "a_box": [
+        0.33763381838798523,
+        0.19535265862941742,
+        0.880592942237854,
+        0.4454040825366974
+      ],
+      "b_box": [
+        0.43419528007507324,
+        0.27335578203201294,
+        0.7263545393943787,
+        0.40675491094589233
+      ],
+      "iou": 0.28706231387220266
+    },
+    {
+      "source_a": "hibogi",
+      "source_b": "kaggle",
+      "class": "caries",
+      "id": "img_fc00b33c8fbb10f563ac195a89688beb88ef5169d2f624a4babfbb1ec75f7262",
+      "a_box": [
+        0.4468477964401245,
+        0.4343453645706177,
+        0.4968497157096863,
+        0.5077972412109375
+      ],
+      "b_box": [
+        0.43362799286842346,
+        0.4203544855117798,
+        0.5191739797592163,
+        0.5862835049629211
+      ],
+      "iou": 0.2587423886484399
+    },
+    {
+      "source_a": "hibogi",
+      "source_b": "lesi",
+      "class": "caries",
+      "id": "img_fc00b33c8fbb10f563ac195a89688beb88ef5169d2f624a4babfbb1ec75f7262",
+      "a_box": [
+        0.4624711871147156,
+        0.5030926465988159,
+        0.514035701751709,
+        0.5624818205833435
+      ],
+      "b_box": [
+        0.4460315406322479,
+        0.4337663948535919,
+        0.501596987247467,
+        0.5612481832504272
+      ],
+      "iou": 0.28909984823670276
+    },
+    {
+      "source_a": "hibogi",
+      "source_b": "oral_diseases_2",
+      "class": "caries",
+      "id": "img_fc00b33c8fbb10f563ac195a89688beb88ef5169d2f624a4babfbb1ec75f7262",
+      "a_box": [
+        0.4468477964401245,
+        0.4343453645706177,
+        0.4968497157096863,
+        0.5077972412109375
+      ],
+      "b_box": [
+        0.43873366713523865,
+        0.42643383145332336,
+        0.49446895718574524,
+        0.5007230639457703
+      ],
+      "iou": 0.6794476304702352
+    },
+    {
+      "source_a": "hypodontia",
+      "source_b": "oral_diseases_2",
+      "class": "hypodontia",
+      "id": "img_33a981774d0efee75c627a440cc4f09b59967659815dd0b9235e89aa3ab209cc",
+      "a_box": [
+        0.19528213143348694,
+        0.6822524070739746,
+        0.28399398922920227,
+        0.8175742626190186
+      ],
+      "b_box": [
+        0.2032160460948944,
+        0.4450742304325104,
+        0.3951795995235443,
+        0.8311026096343994
+      ],
+      "iou": 0.14540377359071802
+    },
+    {
+      "source_a": "kaggle",
+      "source_b": "lesi",
+      "class": "caries",
+      "id": "img_fc00b33c8fbb10f563ac195a89688beb88ef5169d2f624a4babfbb1ec75f7262",
+      "a_box": [
+        0.43362799286842346,
+        0.4203544855117798,
+        0.5191739797592163,
+        0.5862835049629211
+      ],
+      "b_box": [
+        0.4460315406322479,
+        0.4337663948535919,
+        0.501596987247467,
+        0.5612481832504272
+      ],
+      "iou": 0.4990349576073393
+    },
+    {
+      "source_a": "kaggle",
+      "source_b": "lesi",
+      "class": "gingivitis",
+      "id": "img_fdd79b3a9e42c14a8aa4a9be918f64fa1b186adaa660afe10ced1f5c9de92889",
+      "a_box": [
+        0.30358800292015076,
+        0.7690420150756836,
+        0.7086359858512878,
+        0.8415240049362183
+      ],
+      "b_box": [
+        0.05885498598217964,
+        0.6280737519264221,
+        0.9737851619720459,
+        0.8472553491592407
+      ],
+      "iou": 0.14640116826357777
+    },
+    {
+      "source_a": "kaggle",
+      "source_b": "lesi",
+      "class": "mouth_ulcer",
+      "id": "img_5c69027c3a615db5f9b1ec4c54910bf7094c7fd42f27d8fda409ca53fac8c31a",
+      "a_box": [
+        0.34366950392723083,
+        0.5537844896316528,
+        0.429810494184494,
+        0.7151395082473755
+      ],
+      "b_box": [
+        0.335018515586853,
+        0.5850170254707336,
+        0.42663905024528503,
+        0.7252959609031677
+      ],
+      "iou": 0.6766442551955334
+    },
+    {
+      "source_a": "kaggle",
+      "source_b": "oral_diseases_2",
+      "class": "caries",
+      "id": "img_fc00b33c8fbb10f563ac195a89688beb88ef5169d2f624a4babfbb1ec75f7262",
+      "a_box": [
+        0.43362799286842346,
+        0.4203544855117798,
+        0.5191739797592163,
+        0.5862835049629211
+      ],
+      "b_box": [
+        0.451821893453598,
+        0.5040073394775391,
+        0.5155963897705078,
+        0.5731495022773743
+      ],
+      "iou": 0.3106476052549049
+    },
+    {
+      "source_a": "kaggle",
+      "source_b": "oral_diseases_2",
+      "class": "gingivitis",
+      "id": "img_fdd79b3a9e42c14a8aa4a9be918f64fa1b186adaa660afe10ced1f5c9de92889",
+      "a_box": [
+        0.30358800292015076,
+        0.7690420150756836,
+        0.7086359858512878,
+        0.8415240049362183
+      ],
+      "b_box": [
+        0.27431079745292664,
+        0.3382556438446045,
+        0.39163944125175476,
+        0.4437229335308075
+      ],
+      "iou": 0.0
+    },
+    {
+      "source_a": "kaggle",
+      "source_b": "oral_diseases_2",
+      "class": "mouth_ulcer",
+      "id": "img_5c69027c3a615db5f9b1ec4c54910bf7094c7fd42f27d8fda409ca53fac8c31a",
+      "a_box": [
+        0.34366950392723083,
+        0.5537844896316528,
+        0.429810494184494,
+        0.7151395082473755
+      ],
+      "b_box": [
+        0.346716970205307,
+        0.5981001853942871,
+        0.41768360137939453,
+        0.7026376128196716
+      ],
+      "iou": 0.5337448037633222
+    },
+    {
+      "source_a": "kaggle",
+      "source_b": "oral_diseases_2",
+      "class": "tooth_discoloration",
+      "id": "img_6970c0858cbced22c5425de0ea98375fc4a347f15d9360e1fc72131e28e47079",
+      "a_box": [
+        0.31858348846435547,
+        0.41371750831604004,
+        0.7433624863624573,
+        0.6946905255317688
+      ],
+      "b_box": [
+        0.32308006286621094,
+        0.5718627572059631,
+        0.4221487045288086,
+        0.6859803795814514
+      ],
+      "iou": 0.09472427104447345
+    },
+    {
+      "source_a": "lesi",
+      "source_b": "oral_diseases_2",
+      "class": "calculus",
+      "id": "img_25c10a23c206aa884833a43d2f26f17f2a12760826529b14d5d23c6e696404b7",
+      "a_box": [
+        0.14546118676662445,
+        0.29407739639282227,
+        0.22389987111091614,
+        0.3553573787212372
+      ],
+      "b_box": [
+        0.22178921103477478,
+        0.2839338183403015,
+        0.32932189106941223,
+        0.40111520886421204
+      ],
+      "iou": 0.00748579974521782
+    },
+    {
+      "source_a": "lesi",
+      "source_b": "oral_diseases_2",
+      "class": "caries",
+      "id": "img_fc00b33c8fbb10f563ac195a89688beb88ef5169d2f624a4babfbb1ec75f7262",
+      "a_box": [
+        0.4460315406322479,
+        0.4337663948535919,
+        0.501596987247467,
+        0.5612481832504272
+      ],
+      "b_box": [
+        0.43873366713523865,
+        0.42643383145332336,
+        0.49446895718574524,
+        0.5007230639457703
+      ],
+      "iou": 0.40637089661928416
+    },
+    {
+      "source_a": "lesi",
+      "source_b": "oral_diseases_2",
+      "class": "gingivitis",
+      "id": "img_fdd79b3a9e42c14a8aa4a9be918f64fa1b186adaa660afe10ced1f5c9de92889",
+      "a_box": [
+        0.07355813682079315,
+        0.27334046363830566,
+        0.9200268387794495,
+        0.47292616963386536
+      ],
+      "b_box": [
+        0.27431079745292664,
+        0.3382556438446045,
+        0.39163944125175476,
+        0.4437229335308075
+      ],
+      "iou": 0.07324559257610576
+    },
+    {
+      "source_a": "lesi",
+      "source_b": "oral_diseases_2",
+      "class": "mouth_ulcer",
+      "id": "img_5c69027c3a615db5f9b1ec4c54910bf7094c7fd42f27d8fda409ca53fac8c31a",
+      "a_box": [
+        0.598847508430481,
+        0.5499914884567261,
+        0.7502952814102173,
+        0.7024667263031006
+      ],
+      "b_box": [
+        0.5899044871330261,
+        0.5743570923805237,
+        0.7404230237007141,
+        0.7042573094367981
+      ],
+      "iou": 0.7400747150369041
+    }
+  ],
+  "limitations": [
+    "Source pairs and classes can share families and are not independent.",
+    "Sources may republish the same annotations.",
+    "Boxes are projected to the canonical image using registry transforms.",
+    "One source image per source and class is selected by name within a family."
+  ]
+}

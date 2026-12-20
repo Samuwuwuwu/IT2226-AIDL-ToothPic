@@ -1,0 +1,1499 @@
+{
+  "split": "val",
+  "checkpoint_sha256": "2a6275c5b8367dbebe2a09ac252696eca4e97a064e1e4eab921c2bd63b4ad694",
+  "confidence": 0.25,
+  "nms_iou": 0.7,
+  "standard_match_iou": 0.5,
+  "groups": {
+    "autooral/mouth_ulcer": {
+      "boxes": 232,
+      "area": {
+        "p10": 0.0010162353515625001,
+        "median": 0.0035247802734375,
+        "p90": 0.021611022949218753
+      },
+      "width": {
+        "p10": 0.0390625,
+        "median": 0.078125,
+        "p90": 0.18671875000000004
+      },
+      "height": {
+        "p10": 0.0234375,
+        "median": 0.05078125,
+        "p90": 0.12460937500000002
+      },
+      "matching": {
+        "references": 232,
+        "iou50_matches": 122,
+        "center_recovered": 18,
+        "mutual_center": 17,
+        "center_smaller": 3,
+        "center_similar": 8,
+        "center_larger": 7
+      },
+      "projection_methods": {
+        "unique": 232
+      },
+      "envelope_expansion": {
+        "p10": 1.0,
+        "median": 1.0,
+        "p90": 1.0
+      }
+    },
+    "dental_dataset/hypodontia": {
+      "boxes": 90,
+      "area": {
+        "p10": 0.00542269876416448,
+        "median": 0.02004639067221481,
+        "p90": 0.07350829823641074
+      },
+      "width": {
+        "p10": 0.06196693181991577,
+        "median": 0.11797454953193665,
+        "p90": 0.32227020561695113
+      },
+      "height": {
+        "p10": 0.08218750506639481,
+        "median": 0.1718810498714447,
+        "p90": 0.29735516905784626
+      },
+      "matching": {
+        "references": 90,
+        "iou50_matches": 31,
+        "center_recovered": 13,
+        "mutual_center": 10,
+        "center_similar": 5,
+        "center_larger": 8
+      },
+      "projection_methods": {
+        "sift_homography": 33,
+        "aligned": 3,
+        "sha256": 2,
+        "unique": 52
+      },
+      "envelope_expansion": {
+        "p10": 0.9999999999999988,
+        "median": 1.0000000000000004,
+        "p90": 1.0005545641799962
+      }
+    },
+    "dental_dataset/tooth_discoloration": {
+      "boxes": 423,
+      "area": {
+        "p10": 0.010557772599763825,
+        "median": 0.02772460594773296,
+        "p90": 0.06996558145502317
+      },
+      "width": {
+        "p10": 0.07188075929880142,
+        "median": 0.11929625272750854,
+        "p90": 0.20467681288719178
+      },
+      "height": {
+        "p10": 0.131535542011261,
+        "median": 0.24687501788139343,
+        "p90": 0.390625
+      },
+      "matching": {
+        "references": 423,
+        "iou50_matches": 355,
+        "center_recovered": 3,
+        "center_larger": 2,
+        "mutual_center": 1,
+        "center_similar": 1
+      },
+      "projection_methods": {
+        "sift_homography": 227,
+        "aligned": 10,
+        "unique": 186
+      },
+      "envelope_expansion": {
+        "p10": 0.9999999999999993,
+        "median": 1.0000864184391933,
+        "p90": 1.000586549912179
+      }
+    },
+    "discoloration/tooth_discoloration": {
+      "boxes": 2,
+      "area": {
+        "p10": 0.08476972111821049,
+        "median": 0.15953570138737483,
+        "p90": 0.23430168165653917
+      },
+      "width": {
+        "p10": 0.25452229380607605,
+        "median": 0.3195262849330902,
+        "p90": 0.38453027606010437
+      },
+      "height": {
+        "p10": 0.3127161353826523,
+        "median": 0.45428673923015594,
+        "p90": 0.5958573430776597
+      },
+      "matching": {
+        "references": 2,
+        "center_recovered": 2,
+        "center_smaller": 1,
+        "mutual_center": 1,
+        "center_similar": 1
+      },
+      "projection_methods": {
+        "sift_homography": 1,
+        "unique": 1
+      },
+      "envelope_expansion": {
+        "p10": 1.0000074423465555,
+        "median": 1.0000372117327774,
+        "p90": 1.0000669811189993
+      }
+    },
+    "focused_calculus/calculus": {
+      "boxes": 34,
+      "area": {
+        "p10": 0.0024032464793858565,
+        "median": 0.006902734139890843,
+        "p90": 0.026336516359474246
+      },
+      "width": {
+        "p10": 0.027584299445152283,
+        "median": 0.06925519555807114,
+        "p90": 0.1374231368303299
+      },
+      "height": {
+        "p10": 0.06240942478179932,
+        "median": 0.1309983730316162,
+        "p90": 0.2024960711598396
+      },
+      "matching": {
+        "references": 34,
+        "iou50_matches": 1,
+        "center_recovered": 2,
+        "mutual_center": 1,
+        "center_similar": 1,
+        "center_larger": 1
+      },
+      "projection_methods": {
+        "unique": 34
+      },
+      "envelope_expansion": {
+        "p10": 0.9999999999999973,
+        "median": 1.0000000000000004,
+        "p90": 1.0000000000000062
+      }
+    },
+    "focused_discoloration/tooth_discoloration": {
+      "boxes": 58,
+      "area": {
+        "p10": 0.015395565677508011,
+        "median": 0.0385986377479588,
+        "p90": 0.11605411073621871
+      },
+      "width": {
+        "p10": 0.09034287258982658,
+        "median": 0.14949940145015717,
+        "p90": 0.2687234699726105
+      },
+      "height": {
+        "p10": 0.15622779130935668,
+        "median": 0.2844749540090561,
+        "p90": 0.4112795040011406
+      },
+      "matching": {
+        "references": 58,
+        "iou50_matches": 33,
+        "center_recovered": 2,
+        "center_smaller": 2,
+        "mutual_center": 1
+      },
+      "projection_methods": {
+        "unique": 58
+      },
+      "envelope_expansion": {
+        "p10": 0.9999999999999992,
+        "median": 1.0,
+        "p90": 1.0000000000000016
+      }
+    },
+    "gingivitisseg/gingivitis": {
+      "boxes": 219,
+      "area": {
+        "p10": 0.002910918367729565,
+        "median": 0.03153987153718685,
+        "p90": 0.0941385859130634
+      },
+      "width": {
+        "p10": 0.04423779547214508,
+        "median": 0.22289323806762695,
+        "p90": 0.5115289747714996
+      },
+      "height": {
+        "p10": 0.06477481722831727,
+        "median": 0.13078345358371735,
+        "p90": 0.22432190179824832
+      },
+      "matching": {
+        "references": 219,
+        "iou50_matches": 82,
+        "center_recovered": 28,
+        "mutual_center": 11,
+        "center_larger": 28
+      },
+      "projection_methods": {
+        "unique": 219
+      },
+      "envelope_expansion": {
+        "p10": 0.9999999999999981,
+        "median": 1.0,
+        "p90": 1.000000000000003
+      }
+    },
+    "hibogi/caries": {
+      "boxes": 634,
+      "area": {
+        "p10": 0.0006152341421693741,
+        "median": 0.0029174808878451586,
+        "p90": 0.01459057914838164
+      },
+      "width": {
+        "p10": 0.025000014901161195,
+        "median": 0.06093749403953552,
+        "p90": 0.11250001192092896
+      },
+      "height": {
+        "p10": 0.021874994039535522,
+        "median": 0.04531249403953552,
+        "p90": 0.15421874746680267
+      },
+      "matching": {
+        "references": 634,
+        "iou50_matches": 168,
+        "center_recovered": 40,
+        "mutual_center": 33,
+        "center_larger": 18,
+        "center_similar": 17,
+        "center_smaller": 5
+      },
+      "projection_methods": {
+        "unique": 615,
+        "aligned": 15,
+        "sift_homography": 4
+      },
+      "envelope_expansion": {
+        "p10": 0.9999999999999883,
+        "median": 1.0,
+        "p90": 1.000000000000015
+      }
+    },
+    "hypodontia/hypodontia": {
+      "boxes": 11,
+      "area": {
+        "p10": 0.010244789606795646,
+        "median": 0.03139882424909324,
+        "p90": 0.09520193330412008
+      },
+      "width": {
+        "p10": 0.07627645134925842,
+        "median": 0.1486150324344635,
+        "p90": 0.2619691789150238
+      },
+      "height": {
+        "p10": 0.1306781768798828,
+        "median": 0.21127623319625854,
+        "p90": 0.5008179089054465
+      },
+      "matching": {
+        "references": 11,
+        "iou50_matches": 8,
+        "center_recovered": 2,
+        "center_larger": 1,
+        "mutual_center": 1,
+        "center_similar": 1
+      },
+      "projection_methods": {
+        "sift_homography": 11
+      },
+      "envelope_expansion": {
+        "p10": 1.0002104262995248,
+        "median": 1.0004062613063451,
+        "p90": 1.0007367135536527
+      }
+    },
+    "kaggle/caries": {
+      "boxes": 197,
+      "area": {
+        "p10": 0.005343133448387505,
+        "median": 0.018364776239025993,
+        "p90": 0.051450518609971505
+      },
+      "width": {
+        "p10": 0.05824020504951477,
+        "median": 0.11553800106048584,
+        "p90": 0.2015429973602295
+      },
+      "height": {
+        "p10": 0.08233980536460876,
+        "median": 0.1592920422554016,
+        "p90": 0.25220581889152527
+      },
+      "matching": {
+        "references": 197,
+        "iou50_matches": 81,
+        "center_recovered": 24,
+        "mutual_center": 18,
+        "center_similar": 8,
+        "center_larger": 9,
+        "center_smaller": 7
+      },
+      "projection_methods": {
+        "sha256": 52,
+        "unique": 145
+      },
+      "envelope_expansion": {
+        "p10": 0.9999999999999977,
+        "median": 1.0,
+        "p90": 1.0000000000000018
+      }
+    },
+    "kaggle/gingivitis": {
+      "boxes": 10,
+      "area": {
+        "p10": 0.006766399755733232,
+        "median": 0.016194347217815874,
+        "p90": 0.04936529688792141
+      },
+      "width": {
+        "p10": 0.06574159860610962,
+        "median": 0.10944250971078873,
+        "p90": 0.26477400362491604
+      },
+      "height": {
+        "p10": 0.09610881805419921,
+        "median": 0.13392099738121033,
+        "p90": 0.2430994912981987
+      },
+      "matching": {
+        "references": 10
+      },
+      "projection_methods": {
+        "unique": 10
+      },
+      "envelope_expansion": {
+        "p10": 0.9999999999999902,
+        "median": 0.9999999999999993,
+        "p90": 1.0000000000000018
+      }
+    },
+    "kaggle/mouth_ulcer": {
+      "boxes": 28,
+      "area": {
+        "p10": 0.006260004883886694,
+        "median": 0.015347256706004897,
+        "p90": 0.07596679129863865
+      },
+      "width": {
+        "p10": 0.052006962895393374,
+        "median": 0.09787251055240631,
+        "p90": 0.2446902021765709
+      },
+      "height": {
+        "p10": 0.09346449524164199,
+        "median": 0.1526549756526947,
+        "p90": 0.3240009918808937
+      },
+      "matching": {
+        "references": 28,
+        "center_recovered": 7,
+        "center_smaller": 6,
+        "iou50_matches": 15,
+        "mutual_center": 6,
+        "center_larger": 1
+      },
+      "projection_methods": {
+        "sha256": 23,
+        "unique": 5
+      },
+      "envelope_expansion": {
+        "p10": 0.9999999999999982,
+        "median": 1.0,
+        "p90": 1.0000000000000027
+      }
+    },
+    "kaggle/tooth_discoloration": {
+      "boxes": 40,
+      "area": {
+        "p10": 0.008921528448541771,
+        "median": 0.03772266084627596,
+        "p90": 0.2722543153369612
+      },
+      "width": {
+        "p10": 0.06430700421333313,
+        "median": 0.22698649764060974,
+        "p90": 0.6281713038682938
+      },
+      "height": {
+        "p10": 0.11043775081634521,
+        "median": 0.17664751410484314,
+        "p90": 0.43020767569541946
+      },
+      "matching": {
+        "references": 40,
+        "center_recovered": 17,
+        "mutual_center": 14,
+        "center_smaller": 10,
+        "center_similar": 6,
+        "iou50_matches": 9,
+        "center_larger": 1
+      },
+      "projection_methods": {
+        "sha256": 40
+      },
+      "envelope_expansion": {
+        "p10": 0.9999999999999988,
+        "median": 1.0,
+        "p90": 1.0000000000000018
+      }
+    },
+    "lesi/calculus": {
+      "boxes": 272,
+      "area": {
+        "p10": 0.0009466995294344472,
+        "median": 0.004684398375974119,
+        "p90": 0.027112375513092337
+      },
+      "width": {
+        "p10": 0.012953391671180725,
+        "median": 0.046550169587135315,
+        "p90": 0.13401559293270113
+      },
+      "height": {
+        "p10": 0.048771786689758304,
+        "median": 0.1042279601097107,
+        "p90": 0.23869814276695253
+      },
+      "matching": {
+        "references": 272,
+        "center_recovered": 31,
+        "center_smaller": 4,
+        "iou50_matches": 48,
+        "mutual_center": 15,
+        "center_larger": 25,
+        "center_similar": 2
+      },
+      "projection_methods": {
+        "sift_homography": 84,
+        "sha256": 2,
+        "unique": 186
+      },
+      "envelope_expansion": {
+        "p10": 0.9999999999999928,
+        "median": 1.0000000000000036,
+        "p90": 1.0007460098267529
+      }
+    },
+    "lesi/caries": {
+      "boxes": 136,
+      "area": {
+        "p10": 0.0015154340994820714,
+        "median": 0.00660862051249933,
+        "p90": 0.04239142571025045
+      },
+      "width": {
+        "p10": 0.04117871820926666,
+        "median": 0.08158516883850098,
+        "p90": 0.19810311496257782
+      },
+      "height": {
+        "p10": 0.03249765932559967,
+        "median": 0.08487142529338598,
+        "p90": 0.24929141998291016
+      },
+      "matching": {
+        "references": 136,
+        "center_recovered": 28,
+        "mutual_center": 19,
+        "center_smaller": 9,
+        "iou50_matches": 61,
+        "center_similar": 4,
+        "center_larger": 15
+      },
+      "projection_methods": {
+        "sift_homography": 7,
+        "unique": 129
+      },
+      "envelope_expansion": {
+        "p10": 0.9999999999999922,
+        "median": 1.0,
+        "p90": 1.0000000000000089
+      }
+    },
+    "lesi/gingivitis": {
+      "boxes": 93,
+      "area": {
+        "p10": 0.011582148115461079,
+        "median": 0.035854437057176725,
+        "p90": 0.25628770773924375
+      },
+      "width": {
+        "p10": 0.07987610697746278,
+        "median": 0.2379896640777588,
+        "p90": 0.7927244171500205
+      },
+      "height": {
+        "p10": 0.1113069474697113,
+        "median": 0.15752184391021729,
+        "p90": 0.29636982977390286
+      },
+      "matching": {
+        "references": 93,
+        "iou50_matches": 19,
+        "center_recovered": 11,
+        "center_larger": 8,
+        "mutual_center": 9,
+        "center_similar": 2,
+        "center_smaller": 1
+      },
+      "projection_methods": {
+        "sift_homography": 25,
+        "unique": 68
+      },
+      "envelope_expansion": {
+        "p10": 0.999999999999999,
+        "median": 1.0000000000000002,
+        "p90": 1.0005761161406284
+      }
+    },
+    "lesi/mouth_ulcer": {
+      "boxes": 13,
+      "area": {
+        "p10": 0.005152429122529512,
+        "median": 0.02205294626764953,
+        "p90": 0.07044922882154055
+      },
+      "width": {
+        "p10": 0.061819469928741454,
+        "median": 0.1474509835243225,
+        "p90": 0.3183615803718567
+      },
+      "height": {
+        "p10": 0.08149442672729493,
+        "median": 0.19238394498825073,
+        "p90": 0.2644526600837708
+      },
+      "matching": {
+        "references": 13,
+        "iou50_matches": 9
+      },
+      "projection_methods": {
+        "sift_homography": 3,
+        "unique": 10
+      },
+      "envelope_expansion": {
+        "p10": 0.9999999999999996,
+        "median": 1.0000000000000002,
+        "p90": 1.0001716131206555
+      }
+    },
+    "ods/calculus": {
+      "boxes": 55,
+      "area": {
+        "p10": 0.019208526611328127,
+        "median": 0.14397430419921875,
+        "p90": 0.621892547607422
+      },
+      "width": {
+        "p10": 0.13671875,
+        "median": 0.44140625,
+        "p90": 0.9769531250000001
+      },
+      "height": {
+        "p10": 0.12003042697906495,
+        "median": 0.3359375,
+        "p90": 0.68840891122818
+      },
+      "matching": {
+        "references": 55,
+        "iou50_matches": 16,
+        "center_recovered": 4,
+        "mutual_center": 2,
+        "center_smaller": 1,
+        "center_similar": 1,
+        "center_larger": 2
+      },
+      "projection_methods": {
+        "unique": 55
+      },
+      "envelope_expansion": {
+        "p10": 1.0,
+        "median": 1.0,
+        "p90": 1.0
+      }
+    },
+    "ods/caries": {
+      "boxes": 85,
+      "area": {
+        "p10": 0.0024230957031250006,
+        "median": 0.02455902099609375,
+        "p90": 0.24801788330078156
+      },
+      "width": {
+        "p10": 0.041796875,
+        "median": 0.15625,
+        "p90": 0.5101562500000001
+      },
+      "height": {
+        "p10": 0.051171875000000006,
+        "median": 0.169921875,
+        "p90": 0.48242187500000017
+      },
+      "matching": {
+        "references": 85,
+        "iou50_matches": 27,
+        "center_recovered": 13,
+        "center_larger": 12,
+        "mutual_center": 5,
+        "center_smaller": 1
+      },
+      "projection_methods": {
+        "unique": 85
+      },
+      "envelope_expansion": {
+        "p10": 1.0,
+        "median": 1.0,
+        "p90": 1.0
+      }
+    },
+    "ods/plaque": {
+      "boxes": 121,
+      "area": {
+        "p10": 0.00336456298828125,
+        "median": 0.06054664694896417,
+        "p90": 0.361175537109375
+      },
+      "width": {
+        "p10": 0.04109589010477066,
+        "median": 0.2661448121070862,
+        "p90": 0.5655577182769775
+      },
+      "height": {
+        "p10": 0.04892367124557495,
+        "median": 0.230919748544693,
+        "p90": 0.564453125
+      },
+      "matching": {
+        "references": 121,
+        "iou50_matches": 44,
+        "center_recovered": 16,
+        "center_smaller": 3,
+        "center_larger": 10,
+        "mutual_center": 5,
+        "center_similar": 3
+      },
+      "projection_methods": {
+        "aligned": 22,
+        "unique": 99
+      },
+      "envelope_expansion": {
+        "p10": 0.9999999999999999,
+        "median": 1.0,
+        "p90": 1.0000000000000002
+      }
+    },
+    "oral_diseases_2/calculus": {
+      "boxes": 158,
+      "area": {
+        "p10": 0.0035690796172356265,
+        "median": 0.012307178031369936,
+        "p90": 0.03220708027959654
+      },
+      "width": {
+        "p10": 0.04540746510028839,
+        "median": 0.0836380273103714,
+        "p90": 0.14392124712467194
+      },
+      "height": {
+        "p10": 0.07975411713123322,
+        "median": 0.14487770944833755,
+        "p90": 0.25491668432950976
+      },
+      "matching": {
+        "references": 158,
+        "center_recovered": 2,
+        "center_smaller": 1,
+        "iou50_matches": 11,
+        "mutual_center": 1,
+        "center_similar": 1
+      },
+      "projection_methods": {
+        "sift_homography": 26,
+        "aligned": 26,
+        "unique": 106
+      },
+      "envelope_expansion": {
+        "p10": 0.9999999999999971,
+        "median": 1.0000000000000004,
+        "p90": 1.0003941058599313
+      }
+    },
+    "oral_diseases_2/caries": {
+      "boxes": 255,
+      "area": {
+        "p10": 0.0028328211834993677,
+        "median": 0.00890019165501954,
+        "p90": 0.02883183392905857
+      },
+      "width": {
+        "p10": 0.042081582546234134,
+        "median": 0.08047059178352356,
+        "p90": 0.14368977546691894
+      },
+      "height": {
+        "p10": 0.05628739297389984,
+        "median": 0.11561904847621918,
+        "p90": 0.20528506636619567
+      },
+      "matching": {
+        "references": 255,
+        "iou50_matches": 130,
+        "center_recovered": 24,
+        "center_larger": 14,
+        "mutual_center": 11,
+        "center_smaller": 7,
+        "center_similar": 3
+      },
+      "projection_methods": {
+        "aligned": 23,
+        "sift_homography": 14,
+        "unique": 218
+      },
+      "envelope_expansion": {
+        "p10": 0.9999999999999969,
+        "median": 1.0000000000000002,
+        "p90": 1.000000000000008
+      }
+    },
+    "oral_diseases_2/gingivitis": {
+      "boxes": 128,
+      "area": {
+        "p10": 0.0069462243087265564,
+        "median": 0.016390530594562414,
+        "p90": 0.030967239731730697
+      },
+      "width": {
+        "p10": 0.055348703265190126,
+        "median": 0.0987129658460617,
+        "p90": 0.14965423345565795
+      },
+      "height": {
+        "p10": 0.10655941665172577,
+        "median": 0.1578996330499649,
+        "p90": 0.247533243894577
+      },
+      "matching": {
+        "references": 128,
+        "iou50_matches": 15,
+        "center_recovered": 1,
+        "mutual_center": 1,
+        "center_larger": 1
+      },
+      "projection_methods": {
+        "sift_homography": 22,
+        "aligned": 20,
+        "unique": 86
+      },
+      "envelope_expansion": {
+        "p10": 0.9999999999999982,
+        "median": 1.0000000000000004,
+        "p90": 1.0009846801954765
+      }
+    },
+    "oral_diseases_2/hypodontia": {
+      "boxes": 148,
+      "area": {
+        "p10": 0.03341355145623668,
+        "median": 0.0760661338151758,
+        "p90": 0.17734194207743814
+      },
+      "width": {
+        "p10": 0.17300904393196107,
+        "median": 0.26693709194660187,
+        "p90": 0.3985226601362229
+      },
+      "height": {
+        "p10": 0.16672713160514832,
+        "median": 0.2738870233297348,
+        "p90": 0.49745736683253206
+      },
+      "matching": {
+        "references": 148,
+        "iou50_matches": 117,
+        "center_recovered": 10,
+        "center_similar": 7,
+        "mutual_center": 5,
+        "center_larger": 3
+      },
+      "projection_methods": {
+        "sift_homography": 29,
+        "aligned": 26,
+        "unique": 93
+      },
+      "envelope_expansion": {
+        "p10": 0.9999999999999997,
+        "median": 1.0000000000000002,
+        "p90": 1.0017656124141907
+      }
+    },
+    "oral_diseases_2/mouth_ulcer": {
+      "boxes": 275,
+      "area": {
+        "p10": 0.0027687003213053177,
+        "median": 0.008780559454919512,
+        "p90": 0.047622371004235824
+      },
+      "width": {
+        "p10": 0.04341765344142914,
+        "median": 0.08320516347885132,
+        "p90": 0.21541998386383057
+      },
+      "height": {
+        "p10": 0.057122027873992925,
+        "median": 0.1052061915397644,
+        "p90": 0.251437305426225
+      },
+      "matching": {
+        "references": 275,
+        "iou50_matches": 229,
+        "center_recovered": 17,
+        "center_similar": 4,
+        "center_larger": 4,
+        "mutual_center": 12,
+        "center_smaller": 9
+      },
+      "projection_methods": {
+        "unique": 275
+      },
+      "envelope_expansion": {
+        "p10": 0.9999999999999964,
+        "median": 1.0,
+        "p90": 1.0000000000000042
+      }
+    },
+    "oral_diseases_2/tooth_discoloration": {
+      "boxes": 393,
+      "area": {
+        "p10": 0.005466629572014714,
+        "median": 0.018006665375025932,
+        "p90": 0.04134187694737505
+      },
+      "width": {
+        "p10": 0.05213992595672608,
+        "median": 0.09411895275115967,
+        "p90": 0.15296303033828737
+      },
+      "height": {
+        "p10": 0.09177736043930054,
+        "median": 0.194911390542984,
+        "p90": 0.30317212343215943
+      },
+      "matching": {
+        "references": 393,
+        "iou50_matches": 243,
+        "center_recovered": 8,
+        "center_larger": 5,
+        "mutual_center": 4,
+        "center_similar": 3
+      },
+      "projection_methods": {
+        "aligned": 52,
+        "sift_homography": 78,
+        "unique": 263
+      },
+      "envelope_expansion": {
+        "p10": 0.999999999999998,
+        "median": 1.0000000000000002,
+        "p90": 1.0006991142122212
+      }
+    },
+    "oraltrid/mouth_ulcer": {
+      "boxes": 26,
+      "area": {
+        "p10": 0.0008952755801652224,
+        "median": 0.003552364002294084,
+        "p90": 0.022056669066703005
+      },
+      "width": {
+        "p10": 0.030517563223838806,
+        "median": 0.053595930337905884,
+        "p90": 0.13306912779808044
+      },
+      "height": {
+        "p10": 0.027342066168785095,
+        "median": 0.0635080635547638,
+        "p90": 0.19027778506278992
+      },
+      "matching": {
+        "references": 26,
+        "iou50_matches": 21,
+        "center_recovered": 1,
+        "mutual_center": 1,
+        "center_smaller": 1
+      },
+      "projection_methods": {
+        "unique": 26
+      },
+      "envelope_expansion": {
+        "p10": 0.9999999999999818,
+        "median": 0.9999999999999992,
+        "p90": 1.000000000000007
+      }
+    }
+  },
+  "reference_examples": [
+    {
+      "id": "img_2d6d8309f649797e1e207d7e66cc055dbeb2585a910dbe715202b28553dda942",
+      "index": 1,
+      "source": "autooral",
+      "class": "mouth_ulcer",
+      "label": "Reference area 1.5% of image"
+    },
+    {
+      "id": "img_b152ce1a08fa94c1bb5a40747db4d02a1324e13101831b6dc40bcdc53cc15553",
+      "index": 0,
+      "source": "autooral",
+      "class": "mouth_ulcer",
+      "label": "Reference area 3.2% of image"
+    },
+    {
+      "id": "img_f2f7e3fb5d80c248ab09f76a9f46265c124e2df6a835a2f0d7c25096ff6d1060",
+      "index": 0,
+      "source": "dental_dataset",
+      "class": "hypodontia",
+      "label": "Reference area 0.5% of image"
+    },
+    {
+      "id": "img_820f10aea3e752733e0d6a04ae852b4c581ef9e4798dfcf8f651aa3b5e1b7a0b",
+      "index": 13,
+      "source": "dental_dataset",
+      "class": "hypodontia",
+      "label": "Reference area 1.4% of image"
+    },
+    {
+      "id": "img_773040cd0b83e3507e5760855d150b06acd73eb9aea9d4a5c1a0c3b8c6a406f4",
+      "index": 0,
+      "source": "dental_dataset",
+      "class": "tooth_discoloration",
+      "label": "Reference area 0.5% of image"
+    },
+    {
+      "id": "img_24ece696bd0e8ab53f5f24e13b5240c46072004a38807ca14744b767b579b7fb",
+      "index": 0,
+      "source": "dental_dataset",
+      "class": "tooth_discoloration",
+      "label": "Reference area 2.8% of image"
+    },
+    {
+      "id": "img_a80afdff2b29f740b4ae4cd18f20b9c3283210ef49d1fe7c0a828415e314dc43",
+      "index": 0,
+      "source": "discoloration",
+      "class": "tooth_discoloration",
+      "label": "Reference area 6.6% of image"
+    },
+    {
+      "id": "img_7455fe67b7ce210d098ef1726fce2a0c447b62c596eee7cffdd4338fb7eeea49",
+      "index": 0,
+      "source": "discoloration",
+      "class": "tooth_discoloration",
+      "label": "Reference area 25.3% of image"
+    },
+    {
+      "id": "img_151748ba2b8517d6816e05d7725b072f3f4e8e2abffdd23a0d47b822f0547cdd",
+      "index": 3,
+      "source": "focused_calculus",
+      "class": "calculus",
+      "label": "Reference area 0.5% of image"
+    },
+    {
+      "id": "img_17d9ee55d8edd7e652ac2db4bd6f82267fbad579b636955c7f1d847b7d8df8a5",
+      "index": 1,
+      "source": "focused_calculus",
+      "class": "calculus",
+      "label": "Reference area 0.6% of image"
+    },
+    {
+      "id": "img_d79e10f4be703120c8333b012b39c61a45e54bdcc7adf867eaf7d987dc407fd4",
+      "index": 3,
+      "source": "focused_discoloration",
+      "class": "tooth_discoloration",
+      "label": "Reference area 6.3% of image"
+    },
+    {
+      "id": "img_bc9213cba4abc5f70912bf2235622052d75bc19134f8cb09373b4996496c2038",
+      "index": 7,
+      "source": "focused_discoloration",
+      "class": "tooth_discoloration",
+      "label": "Reference area 1.8% of image"
+    },
+    {
+      "id": "img_eae5ec54567c6367dbc84b9ce890df3e667b922df234d3a794cd150e35d97ab3",
+      "index": 1,
+      "source": "gingivitisseg",
+      "class": "gingivitis",
+      "label": "Reference area 4.1% of image"
+    },
+    {
+      "id": "img_1cf800cc25d35f705437defb4cbcb620ac50321659b794d6f23d2dc6a611e318",
+      "index": 0,
+      "source": "gingivitisseg",
+      "class": "gingivitis",
+      "label": "Reference area 14.0% of image"
+    },
+    {
+      "id": "img_04c163819af43ddd81dc25c74796492579137b58bcf88803e4a3e8388c7bf9e4",
+      "index": 8,
+      "source": "hibogi",
+      "class": "caries",
+      "label": "Reference area 0.3% of image"
+    },
+    {
+      "id": "img_1c31c8441bec37034259a45462cef1b274b38f6ddb57ee7f3c1874822e1822b5",
+      "index": 0,
+      "source": "hibogi",
+      "class": "caries",
+      "label": "Reference area 0.3% of image"
+    },
+    {
+      "id": "img_8ad484b4376fcdffe5e5061a6b465576060b76182cf28170521762697b5a931f",
+      "index": 0,
+      "source": "hypodontia",
+      "class": "hypodontia",
+      "label": "Reference area 3.1% of image"
+    },
+    {
+      "id": "img_8a7f23e055f6d9d7bb37f04a70a7d1b1bf91af5caf5c51a7502bcf490669b5ee",
+      "index": 0,
+      "source": "hypodontia",
+      "class": "hypodontia",
+      "label": "Reference area 3.2% of image"
+    },
+    {
+      "id": "img_5a060a03221c5fb4d380d68048b73dca56a188d6ebf22beb82390ede43f75467",
+      "index": 0,
+      "source": "kaggle",
+      "class": "caries",
+      "label": "Reference area 4.4% of image"
+    },
+    {
+      "id": "img_251798da34ae8f2b6493d839959160aa689f4e13702ba0cc64ac1531a3893858",
+      "index": 0,
+      "source": "kaggle",
+      "class": "caries",
+      "label": "Reference area 0.5% of image"
+    },
+    {
+      "id": "img_152acb20fe7d0658d2400bd2fe5c00c2b5997bd6d9ad0991067b16367e72765f",
+      "index": 11,
+      "source": "kaggle",
+      "class": "gingivitis",
+      "label": "Reference area 0.7% of image"
+    },
+    {
+      "id": "img_797fd0790e14915f2af2a8c07e8d1f65d3cc82a8bb301a607febd7072fff0a14",
+      "index": 7,
+      "source": "kaggle",
+      "class": "gingivitis",
+      "label": "Reference area 0.9% of image"
+    },
+    {
+      "id": "img_4f9e9adff0a921918457755dc14db8e7784068538febd15d777c9011613af226",
+      "index": 1,
+      "source": "kaggle",
+      "class": "mouth_ulcer",
+      "label": "Reference area 1.4% of image"
+    },
+    {
+      "id": "img_b58aa0e5b9caeab90c990a5c25c45cbe796aefc67e2bcf415bf7fe18f598a097",
+      "index": 1,
+      "source": "kaggle",
+      "class": "mouth_ulcer",
+      "label": "Reference area 0.9% of image"
+    },
+    {
+      "id": "img_7b9ec4371dd1b2fac0c26610adb8b3f2d77ffae0c68fd76b131f02607cbddce8",
+      "index": 0,
+      "source": "kaggle",
+      "class": "tooth_discoloration",
+      "label": "Reference area 6.5% of image"
+    },
+    {
+      "id": "img_20215830ef156f0f963cfb7babbf43694118bf273029d6963e1a3dc4463f60df",
+      "index": 9,
+      "source": "kaggle",
+      "class": "tooth_discoloration",
+      "label": "Reference area 1.4% of image"
+    },
+    {
+      "id": "img_5528a032d88368c4b7e1564bbacb9016d9cfe13f9b2ce39b13afaaf31b59db72",
+      "index": 5,
+      "source": "lesi",
+      "class": "calculus",
+      "label": "Reference area 1.2% of image"
+    },
+    {
+      "id": "img_91a81b79a4c866eea8a1d0988c2fb9a6a57a3046ce2acef7a8c67f69b8f56c8f",
+      "index": 5,
+      "source": "lesi",
+      "class": "calculus",
+      "label": "Reference area 0.1% of image"
+    },
+    {
+      "id": "img_c9c02896353a449d69298da9c8160eab80a7fb4c5a2e72aac6f098596a19d7d9",
+      "index": 0,
+      "source": "lesi",
+      "class": "caries",
+      "label": "Reference area 0.1% of image"
+    },
+    {
+      "id": "img_a8fb0abb86dae1d3dd9425011d984e3ac568c621b50bb4d878bc8827545e2387",
+      "index": 0,
+      "source": "lesi",
+      "class": "caries",
+      "label": "Reference area 3.8% of image"
+    },
+    {
+      "id": "img_2cebed3d7ce02d057761182e9877d6cb6de00f72591a4be19f2a7cc54b639b45",
+      "index": 6,
+      "source": "lesi",
+      "class": "gingivitis",
+      "label": "Reference area 1.7% of image"
+    },
+    {
+      "id": "img_e4b2c23222bbbd14c8f88a0d00c2427d86d00a5454dcecfabe26dc09c9d016d9",
+      "index": 2,
+      "source": "lesi",
+      "class": "gingivitis",
+      "label": "Reference area 18.6% of image"
+    },
+    {
+      "id": "img_748587bdeacd262dd367869fbd920383e57a7cef1c6affef60b8e6eb1ba12c66",
+      "index": 2,
+      "source": "lesi",
+      "class": "mouth_ulcer",
+      "label": "Reference area 10.0% of image"
+    },
+    {
+      "id": "img_77506b7966ea2411978a7b97bbe761c711da92af208097f8b027b1637a3aab75",
+      "index": 0,
+      "source": "lesi",
+      "class": "mouth_ulcer",
+      "label": "Reference area 0.2% of image"
+    },
+    {
+      "id": "img_08f1fb2a8679fe71984e3d1539ef3fc1de503aaaced17d42c485fca952edf5a6",
+      "index": 0,
+      "source": "ods",
+      "class": "calculus",
+      "label": "Reference area 90.4% of image"
+    },
+    {
+      "id": "img_531b97dfadbf27bd12e00e60befc996831421096a4942abb2d32635d4e28bb3b",
+      "index": 0,
+      "source": "ods",
+      "class": "calculus",
+      "label": "Reference area 26.4% of image"
+    },
+    {
+      "id": "img_407da696d39e44c7e067e1d46cb5edea4f61aedbdce8ddcad9bea469d47770d7",
+      "index": 0,
+      "source": "ods",
+      "class": "caries",
+      "label": "Reference area 26.2% of image"
+    },
+    {
+      "id": "img_63ecde913d93d627d20ca3cb3d017a81f377ac57b0ab11f914311aeb11849518",
+      "index": 1,
+      "source": "ods",
+      "class": "caries",
+      "label": "Reference area 7.2% of image"
+    },
+    {
+      "id": "img_f29ed7d1704e851bea9a216495a955a7c5a15756b8699e8a72c969adc9846988",
+      "index": 1,
+      "source": "ods",
+      "class": "plaque",
+      "label": "Reference area 5.6% of image"
+    },
+    {
+      "id": "img_70e5c32d0fc32958b705b062147941db88b2d29b2a539da7999e2724ce6f62f8",
+      "index": 0,
+      "source": "ods",
+      "class": "plaque",
+      "label": "Reference area 11.5% of image"
+    },
+    {
+      "id": "img_786690a745f52f56cde9cb4c080e7264c1cb8092d137ca002c3afc67329f64e6",
+      "index": 0,
+      "source": "oral_diseases_2",
+      "class": "calculus",
+      "label": "Reference area 0.6% of image"
+    },
+    {
+      "id": "img_6086dab3b4f4c9608076a4d9097b83f6df67ff9bc632ad070f4ba8d86e700c71",
+      "index": 2,
+      "source": "oral_diseases_2",
+      "class": "calculus",
+      "label": "Reference area 2.5% of image"
+    },
+    {
+      "id": "img_5476fe3fa86e0dfdf4abbd81fb5183f23d392af185651becb70ad7cf3c71bbc7",
+      "index": 1,
+      "source": "oral_diseases_2",
+      "class": "caries",
+      "label": "Reference area 3.8% of image"
+    },
+    {
+      "id": "img_e170d57b4f368aa92daa3fd445e4c08380eb70bb29825b19bb1ae20efba0924c",
+      "index": 2,
+      "source": "oral_diseases_2",
+      "class": "caries",
+      "label": "Reference area 0.5% of image"
+    },
+    {
+      "id": "img_5a171d9268ecddc88798309ffc30d3932e3f11281a40afcc8b894e5fccc99d45",
+      "index": 15,
+      "source": "oral_diseases_2",
+      "class": "gingivitis",
+      "label": "Reference area 1.7% of image"
+    },
+    {
+      "id": "img_ef1312854c5ee3790b6fde4e99115c51bcb4d363b2ccfa74f10f4ae7e4cdfc33",
+      "index": 11,
+      "source": "oral_diseases_2",
+      "class": "gingivitis",
+      "label": "Reference area 1.7% of image"
+    },
+    {
+      "id": "img_5e5d472413e146852899932e413b03b8005d537e4dffa0a9fb3ffd472024464e",
+      "index": 1,
+      "source": "oral_diseases_2",
+      "class": "hypodontia",
+      "label": "Reference area 8.3% of image"
+    },
+    {
+      "id": "img_09a7f50a5b828bc2294e4072138af39f1c6606dde6c38712229ddb85999f4857",
+      "index": 0,
+      "source": "oral_diseases_2",
+      "class": "hypodontia",
+      "label": "Reference area 3.4% of image"
+    },
+    {
+      "id": "img_65d6f5b08eb81b0b21fe8f0194cb6e43487d597605f6faadb540f6d8548e5731",
+      "index": 4,
+      "source": "oral_diseases_2",
+      "class": "mouth_ulcer",
+      "label": "Reference area 0.3% of image"
+    },
+    {
+      "id": "img_87ec8b54cc4adcf0139d0fc8a89e576b6d30474103e3efbd0ed7ca2b619171b4",
+      "index": 1,
+      "source": "oral_diseases_2",
+      "class": "mouth_ulcer",
+      "label": "Reference area 0.2% of image"
+    },
+    {
+      "id": "img_123ae92270df0015d640434852ec81be5ca751f103973b13d6fb8e4f3e34e995",
+      "index": 9,
+      "source": "oral_diseases_2",
+      "class": "tooth_discoloration",
+      "label": "Reference area 1.9% of image"
+    },
+    {
+      "id": "img_f5ca4683036789c522b57fee14f092a9fdb62d508f074acca8de42cb0a3218a2",
+      "index": 10,
+      "source": "oral_diseases_2",
+      "class": "tooth_discoloration",
+      "label": "Reference area 1.0% of image"
+    },
+    {
+      "id": "img_7b0a2ca1a8ba0ed903c4f014caaf9c3e9e33cf4583672a8fd358d04b6f1b1b47",
+      "index": 0,
+      "source": "oraltrid",
+      "class": "mouth_ulcer",
+      "label": "Reference area 0.9% of image"
+    },
+    {
+      "id": "img_a082d7732c845a4e9429e12978e093f9f096bd6e1fac6e1aef1104fcd78e5303",
+      "index": 0,
+      "source": "oraltrid",
+      "class": "mouth_ulcer",
+      "label": "Reference area 0.9% of image"
+    }
+  ],
+  "mismatch_examples": [
+    {
+      "id": "img_224a4c2b394889438ef63dd7bd178984953821d64f7ddd6c9244a73d8594317c",
+      "index": 2,
+      "prediction": 2,
+      "source": "lesi",
+      "class": "calculus",
+      "label": "IoU 0.22 | prediction/reference area 4.5x"
+    },
+    {
+      "id": "img_57d23fef2d9258210f0b5e7db3df59ef480efbe532fe1ae68b270ca5e64cea64",
+      "index": 0,
+      "prediction": 0,
+      "source": "lesi",
+      "class": "calculus",
+      "label": "IoU 0.50 | prediction/reference area 1.6x"
+    },
+    {
+      "id": "img_797fd0790e14915f2af2a8c07e8d1f65d3cc82a8bb301a607febd7072fff0a14",
+      "index": 1,
+      "prediction": 1,
+      "source": "lesi",
+      "class": "calculus",
+      "label": "IoU 0.25 | prediction/reference area 0.3x"
+    },
+    {
+      "id": "img_5675dee559ee2121026507cb357778e8a683ad4fba41e703529c81925342220e",
+      "index": 1,
+      "prediction": 1,
+      "source": "oral_diseases_2",
+      "class": "caries",
+      "label": "IoU 0.44 | prediction/reference area 2.3x"
+    },
+    {
+      "id": "img_d4d73b637c9138b85cfc9d21f40ebd4cb438ff3735ffaf26fee0296c9d7bced3",
+      "index": 6,
+      "prediction": 6,
+      "source": "lesi",
+      "class": "caries",
+      "label": "IoU 0.33 | prediction/reference area 0.8x"
+    },
+    {
+      "id": "img_b56ad21c5cb8c1f138862b3d667bb837d0f3a0cf12e5ad804d6410e93d296f2e",
+      "index": 0,
+      "prediction": 0,
+      "source": "oral_diseases_2",
+      "class": "caries",
+      "label": "IoU 0.24 | prediction/reference area 0.3x"
+    },
+    {
+      "id": "img_246a7208e7eee422aca44f38b01509209c64a79bb7fdd80c62ed0e5e0ee9a100",
+      "index": 2,
+      "prediction": 2,
+      "source": "lesi",
+      "class": "gingivitis",
+      "label": "IoU 0.34 | prediction/reference area 2.9x"
+    },
+    {
+      "id": "img_4b9d92c18b9bf5469b882c174feb24351d295ccf3e3e2a6e9c14026a9adbff39",
+      "index": 2,
+      "prediction": 1,
+      "source": "lesi",
+      "class": "gingivitis",
+      "label": "IoU 0.42 | prediction/reference area 1.6x"
+    },
+    {
+      "id": "img_6bf7c0612f85ff93e36cdc6717d4bc238d1afebae7a7449f25d0dfce2613e142",
+      "index": 0,
+      "prediction": 0,
+      "source": "lesi",
+      "class": "gingivitis",
+      "label": "IoU 0.43 | prediction/reference area 0.4x"
+    },
+    {
+      "id": "img_ba8bae205d41a9a547377cf72d729f824da52488a591fcf62ae20e8c6c8816e1",
+      "index": 2,
+      "prediction": 0,
+      "source": "dental_dataset",
+      "class": "hypodontia",
+      "label": "IoU 0.27 | prediction/reference area 3.6x"
+    },
+    {
+      "id": "img_89c7a1d3001ddcee75935bde385cc75871c90ac3cc093f1bd860b4999e7fce85",
+      "index": 0,
+      "prediction": 2,
+      "source": "oral_diseases_2",
+      "class": "hypodontia",
+      "label": "IoU 0.14 | prediction/reference area 1.5x"
+    },
+    {
+      "id": "img_7c789454b42d5644a0743eff818575005ef577502dfb2162e97173208a96da6f",
+      "index": 3,
+      "prediction": 0,
+      "source": "autooral",
+      "class": "mouth_ulcer",
+      "label": "IoU 0.43 | prediction/reference area 2.0x"
+    },
+    {
+      "id": "img_2d6d8309f649797e1e207d7e66cc055dbeb2585a910dbe715202b28553dda942",
+      "index": 11,
+      "prediction": 8,
+      "source": "autooral",
+      "class": "mouth_ulcer",
+      "label": "IoU 0.46 | prediction/reference area 0.9x"
+    },
+    {
+      "id": "img_f9e42592ce2dbc4add18102ee4ff3ca7ffd4f11192ce2e42a6306074ad8cae18",
+      "index": 5,
+      "prediction": 9,
+      "source": "oral_diseases_2",
+      "class": "mouth_ulcer",
+      "label": "IoU 0.45 | prediction/reference area 0.4x"
+    },
+    {
+      "id": "img_b2e028ada65940fdc6f4c6726a2e124b3ff24cbd6a90b5c33ea82db104bfd93f",
+      "index": 0,
+      "prediction": 0,
+      "source": "ods",
+      "class": "plaque",
+      "label": "IoU 0.14 | prediction/reference area 7.0x"
+    },
+    {
+      "id": "img_798bbc0a32a32d08c6827b6ec08d97ad337bf5f1e0ef118478252834f4ccc0d3",
+      "index": 0,
+      "prediction": 0,
+      "source": "ods",
+      "class": "plaque",
+      "label": "IoU 0.49 | prediction/reference area 2.0x"
+    },
+    {
+      "id": "img_291a878b1e959eb51bc627ca1c13f2a99fcc5dc4ba3ce09e0829a3c01e61f614",
+      "index": 4,
+      "prediction": 1,
+      "source": "ods",
+      "class": "plaque",
+      "label": "IoU 0.42 | prediction/reference area 0.4x"
+    },
+    {
+      "id": "img_123ae92270df0015d640434852ec81be5ca751f103973b13d6fb8e4f3e34e995",
+      "index": 9,
+      "prediction": 1,
+      "source": "oral_diseases_2",
+      "class": "tooth_discoloration",
+      "label": "IoU 0.32 | prediction/reference area 3.1x"
+    },
+    {
+      "id": "img_a9cc0c12a1a4c9dcd7388b4cc97762431bce89d825a0eaad2186156c14a5e48b",
+      "index": 5,
+      "prediction": 9,
+      "source": "dental_dataset",
+      "class": "tooth_discoloration",
+      "label": "IoU 0.20 | prediction/reference area 1.9x"
+    },
+    {
+      "id": "img_7b9ec4371dd1b2fac0c26610adb8b3f2d77ffae0c68fd76b131f02607cbddce8",
+      "index": 0,
+      "prediction": 3,
+      "source": "kaggle",
+      "class": "tooth_discoloration",
+      "label": "IoU 0.34 | prediction/reference area 0.4x"
+    }
+  ],
+  "elapsed_seconds": 46.7,
+  "limitations": [
+    "Centers are a localization diagnostic and can reward oversized boxes.",
+    "Source annotations lack a consistent tooth-instance mask or lesion extent label.",
+    "Projected rectangles enclose transformed source boxes and can expand under rotation.",
+    "Source/class groups count reference boxes from that source only."
+  ]
+}
