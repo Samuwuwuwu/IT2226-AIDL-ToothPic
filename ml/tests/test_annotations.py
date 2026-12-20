@@ -115,6 +115,23 @@ def test_zip_manifest_preserves_splits_and_ignores_documents(tmp_path):
         pass
 
 
+def test_zip_accepts_identical_duplicate_members_and_rejects_conflicts(tmp_path):
+    path = tmp_path / "duplicates.zip"
+    with zipfile.ZipFile(path, "w") as archive:
+        archive.writestr("data.yaml", b"names: [caries]")
+        with pytest.warns(UserWarning, match="Duplicate name"):
+            archive.writestr("data.yaml", b"names: [caries]")
+        archive.writestr("image.png", image_bytes())
+    with ImageStore(path) as store, store.open("data.yaml") as member:
+        assert member.read() == b"names: [caries]"
+    with zipfile.ZipFile(path, "w") as archive:
+        archive.writestr("image.png", b"first")
+        with pytest.warns(UserWarning, match="Duplicate name"):
+            archive.writestr("image.png", b"other")
+    with pytest.raises(ValueError, match="Conflicting duplicate"), ImageStore(path):
+        pass
+
+
 def test_coco_import_export_and_yolo_review_guard(tmp_path, labels):
     coco = {
         "images": [{"id": 7, "file_name": "train/caries/a.png", "width": 100, "height": 80}],

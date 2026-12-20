@@ -124,6 +124,10 @@ used to train or evaluate a model.
 
 See the [balance and quality audit](DENTAL_REGISTRY_ANALYSIS.md) for measured
 split conflicts, source overlap, class counts, teacher scores and limitations.
+The [family-safe splits](DENTAL_FAMILY_SPLITS.md) keep known photo copies
+together and compare training samples. Both the v2 source-holdout and v3
+pooled splits exclude erythroplakia, leukoplakia and lichen planus from active
+detection targets. The registry and its chart retain the original annotations.
 
 ## Windows commands
 

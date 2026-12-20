@@ -53,13 +53,25 @@ class ImageStore:
         if self.path.is_file() and self.path.suffix.lower() == ".zip":
             self.archive = zipfile.ZipFile(self.path)
             try:
+                seen = {}
                 for item in self.archive.infolist():
                     if item.is_dir():
                         continue
                     name = safe_relative(item.filename)
                     if name in self.members:
-                        raise ValueError(f"Duplicate archive path: {name}")
+                        previous = seen[name]
+                        if previous.file_size != item.file_size or previous.CRC != item.CRC:
+                            raise ValueError(f"Conflicting duplicate archive path: {name}")
+                        with self.archive.open(previous) as first, self.archive.open(item) as second:
+                            while True:
+                                a, b = first.read(1024 * 1024), second.read(1024 * 1024)
+                                if a != b:
+                                    raise ValueError(f"Conflicting duplicate archive path: {name}")
+                                if not a:
+                                    break
+                        continue
                     self.members[name] = item.filename
+                    seen[name] = item
             except Exception:
                 self.archive.close()
                 raise

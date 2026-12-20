@@ -24,6 +24,10 @@ HI BOGI and Lesi_Intraoral for pathology, followed by IOP-Compass for tooth
 instances. The [local registry](../docs/DENTAL_REGISTRY.md) retains provenance
 and candidate image families. Patient-safe splits remain to be established.
 The [balance audit](../docs/DENTAL_REGISTRY_ANALYSIS.md) describes its limits.
+The [family-safe splits](../docs/DENTAL_FAMILY_SPLITS.md) provide source-only
+training and evaluation manifests and compare sampling strategies. v2 protects
+source holdouts. The [v3 pooled option](../docs/DENTAL_FAMILY_SPLITS.md) uses
+80/10/10 across photo groups. The registry retains all original source labels.
 The school teacher pipeline produces supplementary
 pseudo-label candidates using automated quality checks. Acceptance does not
 establish ground truth. Evaluate any detection student on independent source
