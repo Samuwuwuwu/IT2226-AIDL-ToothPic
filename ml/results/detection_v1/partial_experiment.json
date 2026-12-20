@@ -1,0 +1,33 @@
+{
+  "arguments": {
+    "data": "data\\detection\\v3_source\\dataset.yaml",
+    "model": "ml/checkpoints/yolo11/yolo11s.pt",
+    "mode": "partial",
+    "epochs": 15,
+    "batch": 16,
+    "imgsz": 640,
+    "device": "0",
+    "seed": 42,
+    "patience": 15,
+    "save_period": 10,
+    "project": "ml\\runs\\detection",
+    "name": "source_partial",
+    "sample_train": null,
+    "sample_val": null,
+    "resume": null,
+    "allow_pseudo": false
+  },
+  "dataset_sha256": "506e16147df761a0bb56e1ad6a361359b98d7cb4aa9fda83d78cb30f8d359633",
+  "export_sha256": "83382d33ffefa9584d835454eeb6d223124a74d72ef51933b48c8991898f2f7b",
+  "provenance_sha256": "8710c598635c43c0d924ba976f3e0cc279e238d05c5c8157281b78482715804a",
+  "initial_checkpoint_sha256": "85a76fe86dd8afe384648546b56a7a78580c7cb7b404fc595f97969322d502d5",
+  "started_utc": "2026-12-20T09:11:08.795869+00:00",
+  "git": "46b6e463ee5cda9f2fac5aeb0c01bfd35d66ce84",
+  "git_dirty": false,
+  "torch": "2.6.0+cu124",
+  "ultralytics": "8.4.245",
+  "hardware": "NVIDIA GeForce RTX 3060",
+  "cuda": "12.4",
+  "status": "completed",
+  "elapsed_seconds": 4220.422
+}

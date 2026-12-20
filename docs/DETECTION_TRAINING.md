@@ -1,5 +1,12 @@
 # Multi-condition detection training
 
+Training is paused while the annotation conventions are investigated. The
+standard and partial-label runs reached validation mAP50:95 of 0.240 and 0.170
+respectively. Their [comparison metrics](../ml/results/detection_v1/standard_comparison_metrics.json)
+and [partial metrics](../ml/results/detection_v1/partial_validation_metrics.json)
+are available for reference. Commands below preserve the earlier protocol for
+reproduction. Do not start another training run until the dataset plan is agreed.
+
 ToothPic trains a seven-class YOLO11 detector from spatial annotations. The
 six-class school CNN remains a separate image-classification baseline.
 Detection is experimental and requires independent clinical evaluation.
@@ -114,13 +121,13 @@ Plot recorded validation metrics by epoch with the local Pillow installation.
 ml\.venv\Scripts\python.exe scripts\plot_detection_epochs.py --run "Standard=ml/runs/detection/source_baseline/results.csv" --run "Partial=ml/runs/detection/source_partial/results.csv" --output ml/results/detection_v1/epoch_metrics.png
 ```
 
-After choosing the better source-only mode on validation, build and train the
-optional supplement using that same mode and settings. This example uses the
-partial mode.
+After the dataset review and a new validation decision, the optional supplement
+can be tested using the selected source-only mode. The previous selection
+favored standard mode.
 
 ```powershell
 ml\.venv\Scripts\python.exe -m aidl_ml.detection.supplement --output data\detection\v3_supplement
-ml\.venv\Scripts\python.exe -m aidl_ml.detection.train --data data\detection\v3_supplement\dataset.yaml --allow-pseudo --model ml\checkpoints\yolo11\yolo11s.pt --mode partial --epochs 15 --batch 16 --imgsz 640 --name school_supplement
+ml\.venv\Scripts\python.exe -m aidl_ml.detection.train --data data\detection\v3_supplement\dataset.yaml --allow-pseudo --model ml\checkpoints\yolo11\yolo11s.pt --mode standard --epochs 15 --batch 16 --imgsz 640 --name school_supplement
 ```
 
 Evaluate the supplement against the same source-only validation set. Only
