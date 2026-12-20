@@ -1,7 +1,7 @@
 """Run and review dental teachers on the fixed HI Bogi benchmark.
 
 The external checkpoints and source trees are local, gitignored assets. See
-docs/DATASETS.md for provenance and reproduction notes.
+docs/data/DATASETS.md for provenance and reproduction notes.
 """
 
 from __future__ import annotations

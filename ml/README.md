@@ -1,21 +1,18 @@
 # ML and teacher annotations
 
-The [multi-condition detection guide](../docs/DETECTION_TRAINING.md) covers the
+The [multi-condition detection guide](../docs/ml/DETECTION_TRAINING.md) covers the
 official v3 export, YOLO11 training, partial-label comparison, evaluation and
 optional Scan inference. The six-class CNN remains a separate baseline.
 
-The [full school teacher pipeline](../docs/SCHOOL_TEACHER_PIPELINE.md) runs
+The [full school teacher pipeline](../docs/ml/SCHOOL_TEACHER_PIPELINE.md) runs
 independent media screening, detection and automated pseudo-label selection.
 
 For the HI Bogi caries bounding-box benchmark, see
-[HI Bogi teacher evaluation](../docs/HIBOGI_TEACHER_EVALUATION.md). The notebook
+[HI Bogi teacher evaluation](../docs/ml/HIBOGI_TEACHER_EVALUATION.md). The notebook
 and local scripts share the same evaluation code.
-The [crop and prompt experiment](../docs/HIBOGI_SPATIAL_EXPERIMENT.md) tests
-tooth regions, overlapping tiles and two-pass VLM zooming.
-The [school dataset pilot](../docs/TOOTHVLM_SCHOOL_PILOT.md) reviews ToothVLM
-highlights and tests local Qwen oral-region screening on a stratified sample.
-The [anatomy crop experiment](../docs/TOOTHVLM_ANATOMY_EXPERIMENT.md) compares
-cropped ToothVLM predictions with full-image predictions and HI Bogi references.
+The HI BOGI evaluation includes crop comparisons. The
+[school experiments](../docs/ml/SCHOOL_TEACHER_EXPERIMENTS.md) summarize ToothVLM,
+DINO, Qwen, confidence and crop findings.
 
 The existing six-class classification notebooks remain in `ml/notebooks/` as
 a baseline. The target direction is multi-condition analysis. A detector can
@@ -23,20 +20,20 @@ propose several findings and locations in one image. Hypodontia and missing
 tooth share one canonical detection class. Normal and zero predictions do not
 establish a negative example.
 
-The [dataset register](../docs/DATASETS.md) prioritizes source annotations from
+The [dataset register](../docs/data/DATASETS.md) prioritizes source annotations from
 HI BOGI and Lesi_Intraoral for pathology, followed by IOP-Compass for tooth
-instances. The [local registry](../docs/DENTAL_REGISTRY.md) retains provenance
+instances. The [local registry](../docs/data/DENTAL_REGISTRY.md) retains provenance
 and candidate image families. Patient-safe splits remain to be established.
-The [balance audit](../docs/DENTAL_REGISTRY_ANALYSIS.md) describes its limits.
-The [family-safe splits](../docs/DENTAL_FAMILY_SPLITS.md) provide source-only
+The [registry guide](../docs/data/DENTAL_REGISTRY.md) describes its limits.
+The [family-safe splits](../docs/data/DENTAL_FAMILY_SPLITS.md) provide source-only
 training and evaluation manifests and compare sampling strategies. V2 is a
-historical source-holdout experiment. The [official v3 split](../docs/DENTAL_FAMILY_SPLITS.md)
+historical source-holdout experiment. The [official v3 split](../docs/data/DENTAL_FAMILY_SPLITS.md)
 uses 80/10/10 across photo groups. The registry retains all original source labels.
 The school teacher pipeline produces supplementary
 pseudo-label candidates using automated quality checks. Acceptance does not
 establish ground truth. Evaluate any detection student on independent source
 annotations and account for missing pseudo-labels. The
-[architecture](../docs/ARCHITECTURE.md) describes the planned inference handoff.
+[architecture](../docs/engineering/ARCHITECTURE.md) describes the planned inference handoff.
 
 ## Local setup
 
@@ -150,7 +147,7 @@ verified boxes or Hibogi annotations.
 
 ## Observed pilot
 
-See [Local teacher study](../docs/TEACHER_STUDY.md) for visual review, prompt and
+See [Local teacher study](../docs/ml/TEACHER_STUDY.md) for visual review, prompt and
 threshold experiments, crop results and limitations.
 
 On this machine, the pinned DINO Base checkpoint ran in float32 on CUDA with

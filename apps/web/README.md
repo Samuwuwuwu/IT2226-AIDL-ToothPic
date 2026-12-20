@@ -2,7 +2,7 @@
 
 Run `start-dev.bat` from the repository root. The Vite development server proxies `/api` to the local FastAPI service. Use `npm run build` from this directory for TypeScript and the production bundle.
 
-- Home opens a question, report upload, or the latest activity. The raised Camera action opens the focused screening entry. Photo screening is currently unavailable.
+- Home opens a question, report upload, or the latest activity. Camera opens Scan, which uses a configured local detection checkpoint when available.
 - Explore opens report review and starts editable questions about dental concerns, treatments, and oral care.
 - Records shows reports before chats and supports filtering and search. Report detail shows findings and their PDF page numbers. Open a finding to draft a question in the report's existing conversation.
 - Me saves reading size in the browser and can delete the local conversation history and attached reports after confirmation.
@@ -16,4 +16,7 @@ Use Mantine's `xs`, `sm`, `md`, `lg` and `xl` size and spacing ramps. Shared but
 
 Shared controls trim label leading where supported and center block SVGs. Pointer focus leaves fields unchanged. Keyboard focus remains visible through the input mode tracked by `AppShell`. Motion uses shared press timing and overlay transitions, with reduced-motion support. The app shell coordinates the conversation viewport and navigation space while the keyboard is open.
 
-Keep feature CSS focused on layout and unique illustrations. Use the theme for control appearance and states, and the shared list and disclosure styles for repeated rows. Record current visual checks and limitations in `docs/FRONTEND_AUDIT.md`.
+Keep feature CSS focused on layout and unique illustrations. Use the theme for
+control appearance and states, and shared list and disclosure styles for
+repeated rows. The [capability register](../../docs/product/PRODUCT_STATUS.md) records
+current limitations.

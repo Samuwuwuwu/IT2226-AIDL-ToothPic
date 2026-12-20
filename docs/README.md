@@ -1,0 +1,37 @@
+# ToothPic documentation
+
+Use these guides for the current project. The [historical archive](archive/README.md)
+preserves earlier experiments and audits for reference.
+
+## Product
+
+- [Product status](product/PRODUCT_STATUS.md) - implemented capabilities and limits
+- [Target experience](product/PRODUCT_EXPERIENCE.md) - planned user journeys
+
+## Engineering
+
+- [Architecture](engineering/ARCHITECTURE.md) - code boundaries and extension points
+- [Assistant decisions](engineering/ASSISTANT_DECISIONS.md) - design tradeoffs and evidence
+- [LLM endpoints](engineering/LLM_PROVIDERS.md) - provider setup and evaluation
+- [Mantine LLM guide](engineering/MANTINE_LLM_GUIDE.md) - UI documentation and conventions
+
+## Data
+
+- [Dataset register](data/DATASETS.md) - sources, labels and rights
+- [Dental registry](data/DENTAL_REGISTRY.md) - matching, selection and coverage
+- [Photo splits](data/DENTAL_FAMILY_SPLITS.md) - official v3 and historical splits
+
+## Machine learning
+
+- [Detection training](ml/DETECTION_TRAINING.md) - YOLO export, training and Scan
+- [School teacher pipeline](ml/SCHOOL_TEACHER_PIPELINE.md) - local processing
+- [School teacher experiments](ml/SCHOOL_TEACHER_EXPERIMENTS.md) - results and limits
+- [HI BOGI evaluation](ml/HIBOGI_TEACHER_EVALUATION.md) - caries benchmark
+- [DINO and Florence pilot](ml/TEACHER_STUDY.md) - early teacher study
+
+## Contributions
+
+- [Contribution guide](contributions/CONTRIBUTING.md)
+- [AI-use log template](contributions/AI_USE_LOG_TEMPLATE.md)
+- Individual logs [Samuel Siu](contributions/ai_use_log_samuel_siu.md) and
+  [Htet Aung](contributions/ai_use_log_htet_aung.md)
