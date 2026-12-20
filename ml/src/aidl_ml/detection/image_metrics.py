@@ -77,7 +77,8 @@ def image_records(model, dataset, split, confidence, device, imgsz, batch):
         raise ValueError("Duplicate or misplaced evaluation image")
     seen = set()
     results = model.predict(source=str(location), stream=True, conf=confidence, device=device,
-                            imgsz=imgsz, batch=batch, verbose=False, save=False)
+                            imgsz=imgsz, batch=batch, iou=0.5, max_det=1000,
+                            agnostic_nms=False, augment=False, verbose=False, save=False)
     for result in results:
         ident = Path(result.path).stem
         if ident not in expected or ident in seen:

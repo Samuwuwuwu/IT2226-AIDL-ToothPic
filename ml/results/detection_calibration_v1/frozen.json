@@ -1,0 +1,36 @@
+{
+  "version": 1,
+  "objective": "f2",
+  "thresholds": {
+    "caries": 0.03,
+    "calculus": 0.05,
+    "hypodontia": 0.05,
+    "mouth_ulcer": 0.03,
+    "tooth_discoloration": 0.07,
+    "gingivitis": 0.05,
+    "plaque": 0.01
+  },
+  "selection": "Per-class validation grid 0.01 to 1.00 by 0.01, highest threshold on ties. Use 0.25 if no true positives are achievable.",
+  "checkpoint_sha256": "2a6275c5b8367dbebe2a09ac252696eca4e97a064e1e4eab921c2bd63b4ad694",
+  "dataset_hashes": {
+    "dataset": "7957b5dfc2ce59561597ad6f655c5aafb4b059ee0287014975c1a3da67f5dd7b",
+    "export": "83e7e579239c866db263488cd6670c55bc36714d4e3e8d6db5e8fc226c71bedd",
+    "provenance": "b70c308524bd35bb3b9d5ea9b34209c8be9277e038f0e27f4ac99af8511a9652"
+  },
+  "validation_predictions_sha256": "c6cee43cce80b23bc5d4b7fa5852f427f1afc92218282949c44c7a409d8373bf",
+  "validation_report_sha256": "a819042c04de396e3123315fd8335389db0741d7740d339b8d7c18f5dde1938a",
+  "sweep_sha256": "7dadcf2d66aa9e094012ad3c1dc9e40b43d97ed5df3724e64facb89d3eb65bf7",
+  "inference": {
+    "confidence_floor": 0.01,
+    "imgsz": 640,
+    "device": "0",
+    "batch": 16,
+    "nms_iou": 0.5,
+    "max_det": 1000,
+    "agnostic_nms": false,
+    "augment": false,
+    "ultralytics": "8.4.245",
+    "torch": "2.6.0+cu124"
+  },
+  "frozen_utc": "2026-12-20T14:19:04.337603+00:00"
+}

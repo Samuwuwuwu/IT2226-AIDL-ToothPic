@@ -51,6 +51,44 @@ The regular evaluator also reports image-level metrics by default. Use
 `--skip-image-level` to omit the extra prediction pass. Test evaluation requires
 `--split test --confirm-final-test` after model selection.
 
+### Image-level threshold selection
+
+The [calibration results](../ml/results/detection_calibration_v1/frozen.json)
+freeze the standard checkpoint by SHA-256 and select one threshold per class
+using validation F2. The checkpoint copy is in
+`ml/checkpoints/detection_calibration_v1/best.pt`. F2 gives recall more weight
+than precision. The [validation comparison](../ml/results/detection_calibration_v1/validation_metrics.json)
+includes fixed 0.25, F1-selected and F2-selected thresholds. The
+[sweep](../ml/results/detection_calibration_v1/validation_sweep.csv) uses
+0.01 increments from 0.01 to 1.00 and favors the higher threshold on ties.
+Classes with no achievable true positives fall back to 0.25.
+
+Scores are the maximum confidence per class after class-aware NMS. A null
+in the local score files means no box for that class survived the 0.01 floor
+and postprocessing. Thresholds cannot recover detections below the floor.
+The fixed and tuned scores use the same predictions. Unknown image-class pairs
+are excluded, and missing labels within assumed source coverage count as
+negatives. These estimates depend on incomplete annotations.
+
+The [single test comparison](../ml/results/detection_calibration_v1/test_metrics.json)
+was run after the freeze. The test-start record prevents a repeat with this
+frozen artifact. Filtered test families were selected using annotation
+disagreements, and patient independence is unverified. Do not use test results
+to select new thresholds. A new comparison needs a fresh independent holdout.
+
+The commands below record the run. The output directories already exist locally.
+For a new experiment, use new output paths and a fresh holdout for final testing.
+
+```powershell
+$env:PYTHONPATH = "$PWD\ml\src"
+ml\.venv\Scripts\python.exe -m aidl_ml.detection.image_metrics --checkpoint ml\runs\detection\source_baseline\weights\best.pt --output ml\runs\detection\calibration_validation_v1 --device 0 --batch 16 --imgsz 640 --confidence 0.01 --by-source
+ml\.venv\Scripts\python.exe -m aidl_ml.detection.calibration freeze --validation ml\runs\detection\calibration_validation_v1 --checkpoint ml\runs\detection\source_baseline\weights\best.pt --output ml\results\detection_calibration_v1 --objective f2 --device 0 --batch 16
+ml\.venv\Scripts\python.exe -m aidl_ml.detection.calibration test --frozen ml\results\detection_calibration_v1\frozen.json --checkpoint ml\checkpoints\detection_calibration_v1\best.pt --output ml\runs\detection\calibration_test_v1
+```
+
+Local per-image scores are in `ml/runs/detection/calibration_validation_v1/validation_scores.jsonl`
+and `ml/runs/detection/calibration_test_v1/test_scores.jsonl`.
+
 ## Data and supervision
 
 The frozen parent protocol is [dental_family_v3](data/DENTAL_FAMILY_SPLITS.md),
