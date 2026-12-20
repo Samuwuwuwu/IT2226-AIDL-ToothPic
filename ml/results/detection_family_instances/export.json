@@ -1,0 +1,87 @@
+{
+  "policy": "aligned-family-instances-v1",
+  "include_pseudo": false,
+  "image_source": "D:\\Projects\\IT2226-AIDL-ToothPic\\data\\detection\\v3_source",
+  "iou_threshold": 0.5,
+  "containment_threshold": 0.8,
+  "registry_sha256": "09eb82e76fe2c8f735103240f846dccde95bc605df3066505f7cdd9bf26c544a",
+  "split_run_sha256": "fa2d5abca815eb4175c46d9c7ec8fc8e4d23456dcc74c252fb5cf19b779668cf",
+  "base_export_sha256": "83382d33ffefa9584d835454eeb6d223124a74d72ef51933b48c8991898f2f7b",
+  "test": "untouched and excluded",
+  "counts": {
+    "valid": {
+      "source_boxes": 6721,
+      "matched_source_boxes": 1644,
+      "output_boxes": 4507,
+      "base_boxes": 4136,
+      "ambiguous_source_boxes": 570
+    },
+    "train": {
+      "source_boxes": 52846,
+      "output_boxes": 35307,
+      "base_boxes": 32151,
+      "matched_source_boxes": 12982,
+      "ambiguous_source_boxes": 4556,
+      "exact_duplicate_outputs": 1
+    }
+  },
+  "classes": {
+    "train/calculus": {
+      "output_boxes": 4232,
+      "source_boxes": 6129
+    },
+    "train/caries": {
+      "output_boxes": 11438,
+      "source_boxes": 15313
+    },
+    "train/gingivitis": {
+      "output_boxes": 4024,
+      "source_boxes": 5520
+    },
+    "train/hypodontia": {
+      "output_boxes": 2142,
+      "source_boxes": 3957
+    },
+    "train/mouth_ulcer": {
+      "output_boxes": 4569,
+      "source_boxes": 5223
+    },
+    "train/plaque": {
+      "output_boxes": 1060,
+      "source_boxes": 1105
+    },
+    "train/tooth_discoloration": {
+      "output_boxes": 7842,
+      "source_boxes": 11043
+    },
+    "valid/calculus": {
+      "output_boxes": 577,
+      "source_boxes": 841
+    },
+    "valid/caries": {
+      "output_boxes": 1403,
+      "source_boxes": 1860
+    },
+    "valid/gingivitis": {
+      "output_boxes": 495,
+      "source_boxes": 646
+    },
+    "valid/hypodontia": {
+      "output_boxes": 266,
+      "source_boxes": 486
+    },
+    "valid/mouth_ulcer": {
+      "output_boxes": 589,
+      "source_boxes": 664
+    },
+    "valid/plaque": {
+      "output_boxes": 121,
+      "source_boxes": 122
+    },
+    "valid/tooth_discoloration": {
+      "output_boxes": 1056,
+      "source_boxes": 1532
+    }
+  },
+  "note": "Only unambiguous aligned matches are enclosed together. Separate source instances remain separate. Ambiguous matches are saved in related_evidence. Images are read from the base export using the ToothPic label-view loader. Source annotations may still disagree."
+}

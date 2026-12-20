@@ -1,0 +1,49 @@
+"""Use an alternate label directory with existing source images in Ultralytics."""
+
+import json
+from contextlib import contextmanager
+from pathlib import Path
+from unittest.mock import patch
+
+import yaml
+
+from aidl_ml.detection.data import sha
+
+
+def image_source(root):
+    export = json.loads((root / 'export.json').read_text(encoding='utf8'))
+    if 'image_source' not in export:
+        return None
+    source = Path(export['image_source']).resolve()
+    if export.get('policy') not in ('aligned-family-instances-v1', 'aligned-family-instances-v2') or sha(source / 'export.json') != export['base_export_sha256']:
+        raise ValueError('The label view or its source export changed')
+    return source
+
+
+def label_paths(paths, source, root):
+    result = []
+    for path in paths:
+        relative = Path(path).resolve().relative_to(source / 'images')
+        if len(relative.parts) != 2 or relative.parts[0] not in ('train', 'valid'):
+            raise ValueError(f'Image outside the label view: {path}')
+        label = root / 'labels' / relative.with_suffix('.txt')
+        if not label.is_file():
+            raise ValueError(f'Missing merged label: {label}')
+        result.append(str(label))
+    return result
+
+
+@contextmanager
+def use_label_view(dataset):
+    config = yaml.safe_load(Path(dataset).read_text(encoding='utf8'))
+    root = Path(config['path']).resolve()
+    source = image_source(root)
+    if source is None:
+        yield
+        return
+    import ultralytics.data.dataset as dataset_module
+
+    # Ultralytics normally infers labels next to each image. Redirect only
+    # during ToothPic training/evaluation and only for this verified view.
+    with patch.object(dataset_module, 'img2label_paths', side_effect=lambda paths: label_paths(paths, source, root)):
+        yield

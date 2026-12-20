@@ -29,8 +29,10 @@ def subset_yaml(dataset, train_count, val_count, seed):
     """Create deterministic lists referencing the existing exported images."""
     root = dataset.resolve().parent
     config = yaml.safe_load(dataset.read_text(encoding="utf8"))
+    from aidl_ml.detection.label_view import image_source
+    source = image_source(root) or root
     for key, folder, count in (("train", "train", train_count), ("val", "valid", val_count)):
-        files = sorted((root / "images" / folder).iterdir(),
+        files = sorted((source / "images" / folder).iterdir(),
                        key=lambda p: hashlib.sha256(f"{seed}:{p.name}".encode()).digest())
         if not 0 < count <= len(files):
             raise ValueError(f"Invalid {key} subset size {count}")
@@ -56,6 +58,8 @@ def validate_training_yaml(dataset, allow_pseudo=False):
         source_root = Path(export["source_export"]).resolve()
         if digest(source_root / "export.json") != export["source_export_sha256"]:
             raise ValueError("Source export changed")
+    from aidl_ml.detection.label_view import image_source
+    view_source = image_source(root)
     provenance = json.loads((root / "provenance.json").read_text(encoding="utf8"))
     for key, split in (("train", "train"), ("val", "valid")):
         location = (root / config[key]).resolve()
@@ -64,7 +68,7 @@ def validate_training_yaml(dataset, allow_pseudo=False):
         if not files:
             raise ValueError(f"Empty {key} split")
         for file in files:
-            allowed = {source_root / "images" / split}
+            allowed = {(view_source or source_root) / "images" / split}
             if export["include_pseudo"] and split == "train":
                 allowed.add(root / "images/train")
             if file.parent not in allowed or provenance[file.stem]["split"] != split:
@@ -148,7 +152,9 @@ def main():
 
     model.add_callback("on_pretrain_routine_start", record_start)
     try:
-        model.train(**kwargs)
+        from aidl_ml.detection.label_view import use_label_view
+        with use_label_view(dataset):
+            model.train(**kwargs)
         metadata["status"] = "completed"
     except BaseException:
         metadata["status"] = "interrupted_or_failed"

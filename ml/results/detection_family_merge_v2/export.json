@@ -1,0 +1,103 @@
+{
+  "policy": "aligned-family-instances-v2",
+  "include_pseudo": false,
+  "image_source": "D:\\Projects\\IT2226-AIDL-ToothPic\\data\\detection\\v3_source",
+  "iou_threshold": 0.5,
+  "containment_threshold": 0.8,
+  "coarse_rule": {
+    "min_containment": 0.85,
+    "max_child_area_ratio": 0.65,
+    "distinct_child_iou": 0.15,
+    "distinct_child_overlap": 0.25
+  },
+  "registry_sha256": "09eb82e76fe2c8f735103240f846dccde95bc605df3066505f7cdd9bf26c544a",
+  "split_run_sha256": "fa2d5abca815eb4175c46d9c7ec8fc8e4d23456dcc74c252fb5cf19b779668cf",
+  "base_export_sha256": "83382d33ffefa9584d835454eeb6d223124a74d72ef51933b48c8991898f2f7b",
+  "test": "untouched and excluded",
+  "counts": {
+    "valid": {
+      "source_boxes": 6721,
+      "variant_source_boxes": 1652,
+      "coarse_source_boxes": 67,
+      "linked_variant_boxes": 1473,
+      "matched_source_boxes": 514,
+      "unresolved_variant_boxes": 179,
+      "output_boxes": 4465,
+      "base_boxes": 4136,
+      "ambiguous_source_boxes": 26,
+      "restored_coarse_boxes": 3
+    },
+    "train": {
+      "source_boxes": 52846,
+      "variant_source_boxes": 13558,
+      "coarse_source_boxes": 490,
+      "output_boxes": 34921,
+      "base_boxes": 32151,
+      "linked_variant_boxes": 12209,
+      "matched_source_boxes": 3699,
+      "unresolved_variant_boxes": 1349,
+      "ambiguous_source_boxes": 185,
+      "exact_duplicate_outputs": 1,
+      "restored_coarse_boxes": 8
+    }
+  },
+  "classes": {
+    "train/calculus": {
+      "output_boxes": 4067,
+      "source_boxes": 6564
+    },
+    "train/caries": {
+      "output_boxes": 11362,
+      "source_boxes": 16486
+    },
+    "train/gingivitis": {
+      "output_boxes": 3975,
+      "source_boxes": 6508
+    },
+    "train/hypodontia": {
+      "output_boxes": 2060,
+      "source_boxes": 4215
+    },
+    "train/mouth_ulcer": {
+      "output_boxes": 4626,
+      "source_boxes": 5462
+    },
+    "train/plaque": {
+      "output_boxes": 1050,
+      "source_boxes": 1124
+    },
+    "train/tooth_discoloration": {
+      "output_boxes": 7781,
+      "source_boxes": 12487
+    },
+    "valid/calculus": {
+      "output_boxes": 550,
+      "source_boxes": 890
+    },
+    "valid/caries": {
+      "output_boxes": 1404,
+      "source_boxes": 1979
+    },
+    "valid/gingivitis": {
+      "output_boxes": 495,
+      "source_boxes": 770
+    },
+    "valid/hypodontia": {
+      "output_boxes": 263,
+      "source_boxes": 552
+    },
+    "valid/mouth_ulcer": {
+      "output_boxes": 593,
+      "source_boxes": 701
+    },
+    "valid/plaque": {
+      "output_boxes": 121,
+      "source_boxes": 122
+    },
+    "valid/tooth_discoloration": {
+      "output_boxes": 1039,
+      "source_boxes": 1707
+    }
+  },
+  "note": "Separate source instances remain separate. Related source evidence is retained. V2 recovers distinct fine instances inside a broad annotation. Geometry is heuristic. Images are read from the base export using the ToothPic label-view loader. Source annotations may still disagree."
+}

@@ -40,9 +40,11 @@ def evaluate(checkpoint, dataset, split, output, device, imgsz, batch, by_source
     started = time.monotonic()
 
     def validate(data, name, classes=None, plots=False):
-        return model.val(data=str(data.resolve()), split=split, device=device, imgsz=imgsz,
-                         batch=batch, workers=0, classes=classes, plots=plots,
-                         project=str(output.resolve()), name=name, exist_ok=True, verbose=False)
+        from aidl_ml.detection.label_view import use_label_view
+        with use_label_view(data):
+            return model.val(data=str(data.resolve()), split=split, device=device, imgsz=imgsz,
+                             batch=batch, workers=0, classes=classes, plots=plots,
+                             project=str(output.resolve()), name=name, exist_ok=True, verbose=False)
 
     metrics = validate(dataset, "overall", plots=True)
     report = {"split": split, "checkpoint_sha256": digest(checkpoint), "dataset_sha256": digest(dataset),

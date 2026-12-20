@@ -67,6 +67,47 @@ compares source extents on shared photos and measures center agreement at a
 fixed confidence. Center agreement can reward oversized boxes. Tooth-level
 evaluation requires tooth-instance or arch-position references.
 
+## Family-merged annotations
+
+The separate `v3_family_merged` view combines aligned source annotations for
+each photo family. One representative per source and class supplies training
+targets. Other copies remain linked evidence or are saved in
+`unresolved_source_evidence`. This avoids counting augmented copies as new
+findings. Separate instances stay separate. A broad box can be replaced by
+multiple mostly contained, spatially distinct boxes from another source.
+Strong one-to-one matches can combine extents. Ambiguous matches remain in
+`related_evidence`. Geometry alone cannot establish tooth identity or clinical
+correctness. The original registry and v3 splits remain unchanged. Test labels
+are excluded from this view.
+
+The merge retained 1,349 training and 179 validation variant boxes as unresolved
+evidence. A further 185 training and 26 validation representative boxes had
+ambiguous matches. These boxes do not become separate targets. Visual samples
+still showed overlapping gingivitis regions and uncertain gap boundaries.
+
+The [export summary](../ml/results/detection_family_merge_v2/export.json) records
+34,921 training and 4,465 validation boxes across 9,981 and 1,248 images.
+The unchanged standard checkpoint scored 0.475 mAP50 and 0.237 mAP50:95 on
+these labels, compared with 0.483 and 0.240 on the original labels. Changing
+references changes the score. This comparison cannot establish which labels
+are clinically correct. Training remains paused.
+
+The earlier [instance merge](../ml/results/detection_family_instances/export.json)
+is reproducible with `--policy instances-v1`. Its validation metrics remain
+available as a historical comparison.
+
+Generate and evaluate the current view from the repository root. It reuses v3
+images and requires the ToothPic entrypoints to load its separate labels.
+
+```powershell
+$env:PYTHONPATH = "$PWD\ml\src"
+ml\.venv\Scripts\python.exe -m aidl_ml.detection.family_merge --output data\detection\v3_family_merged
+ml\.venv\Scripts\python.exe -m aidl_ml.detection.evaluate --checkpoint ml\runs\detection\source_baseline\weights\best.pt --data data\detection\v3_family_merged\dataset.yaml --output ml\runs\detection\family_merged_by_source_eval --device 0 --batch 16 --by-source
+```
+
+Use new output names when rerunning. The merged view is experimental and is not
+the default training input. Inspect source disagreements before resuming training.
+
 ## Windows setup and export
 
 Run these PowerShell commands from the repository root. Existing local source
