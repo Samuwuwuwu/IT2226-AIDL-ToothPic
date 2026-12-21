@@ -39,6 +39,26 @@ def label_paths(paths, source, root, allow_test=False):
 def use_label_view(dataset):
     config = yaml.safe_load(Path(dataset).read_text(encoding='utf8'))
     root = Path(config['path']).resolve()
+    from aidl_ml.detection.dataset_export import POLICY
+    export = json.loads((root / 'export.json').read_text(encoding='utf8'))
+    if export.get('policy') == POLICY:
+        import ultralytics.data.dataset as dataset_module
+        provenance = json.loads((root / 'provenance.json').read_text(encoding='utf8'))
+        labels = {Path(row['image_path']).resolve(): root / 'labels' / row['split'] / (ident + '.txt')
+                  for ident, row in provenance.items()}
+
+        def canonical_labels(paths):
+            result = []
+            for path in paths:
+                label = labels.get(Path(path).resolve())
+                if label is None or not label.is_file():
+                    raise ValueError(f'Image outside the canonical label view: {path}')
+                result.append(str(label))
+            return result
+
+        with patch.object(dataset_module, 'img2label_paths', canonical_labels):
+            yield
+        return
     source = image_source(root)
     if source is None:
         yield

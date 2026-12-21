@@ -127,6 +127,12 @@ def freeze(validation, checkpoint, dataset, output, objective="f2", device="0", 
         raise FileExistsError(output)
     if objective not in ("f1", "f2"):
         raise ValueError("Choose f1 or f2")
+    from aidl_ml.detection.dataset_export import POLICY, validate_export
+    config = yaml.safe_load(dataset.read_text(encoding="utf8"))
+    root = Path(config["path"]).resolve()
+    if json.loads((root / "export.json").read_text(encoding="utf8")).get("policy") == POLICY:
+        validate_export(root)
+        raise ValueError("Canonical references are positive-only. F1/F2 threshold selection needs negative evidence.")
     validate_view(dataset)
     report = json.loads((validation / "image_metrics.json").read_text(encoding="utf8"))
     if (report["split"] != "val" or report["confidence"] != FLOOR

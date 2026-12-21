@@ -33,6 +33,12 @@ def evaluate(checkpoint, dataset, split, output, device, imgsz, batch, by_source
     root = Path(config["path"]).resolve()
     provenance = json.loads((root / "provenance.json").read_text(encoding="utf8"))
     export_path = root / "export.json"
+    from aidl_ml.detection.dataset_export import POLICY, validate_export
+    export = json.loads(export_path.read_text(encoding="utf8")) if export_path.exists() else {}
+    if export.get("policy") == POLICY:
+        if dataset.resolve() != root / "dataset.yaml":
+            raise ValueError("Use the frozen canonical dataset.yaml")
+        validate_export(root)
     if export_path.exists() and json.loads(export_path.read_text(encoding="utf8")).get("policy") == "aligned-family-agreement-v1":
         from aidl_ml.detection.agreement_split import validate_view
         validate_view(dataset)
@@ -47,7 +53,7 @@ def evaluate(checkpoint, dataset, split, output, device, imgsz, batch, by_source
     def validate(data, name, classes=None, plots=False):
         from aidl_ml.detection.label_view import use_label_view
         with use_label_view(data):
-            return model.val(data=str(data.resolve()), split=split, device=device, imgsz=imgsz,
+            return model.val(data=str(data.resolve()), split=split, device=device, imgsz=imgsz, augment=False,
                              batch=batch, workers=0, classes=classes, plots=plots,
                              project=str(output.resolve()), name=name, exist_ok=True, verbose=False)
 
@@ -55,6 +61,9 @@ def evaluate(checkpoint, dataset, split, output, device, imgsz, batch, by_source
     report = {"split": split, "checkpoint_sha256": digest(checkpoint), "dataset_sha256": digest(dataset),
               "overall": summarize(metrics), "sources": {},
               "limitations": "Metrics use available boxes. Missing annotations can appear as false positives. Source subsets may share images."}
+    if export.get("policy") == POLICY:
+        report["manifest_sha256"] = export["files_sha256"]["manifest.jsonl"]
+        report["provenance_sha256"] = export["files_sha256"]["provenance.json"]
     confusion = getattr(getattr(metrics, "confusion_matrix", None), "matrix", None)
     if confusion is not None:
         report["confusion_matrix"] = confusion.tolist()
@@ -90,7 +99,7 @@ def evaluate(checkpoint, dataset, split, output, device, imgsz, batch, by_source
 def main():
     p = argparse.ArgumentParser()
     p.add_argument("--checkpoint", type=Path, required=True)
-    p.add_argument("--data", type=Path, default=Path("data/detection/v3_family_agreement/dataset.yaml"))
+    p.add_argument("--data", type=Path, default=Path("data/detection/dental_canonical/dataset.yaml"))
     p.add_argument("--output", type=Path, required=True)
     p.add_argument("--split", choices=("val", "test"), default="val")
     p.add_argument("--confirm-final-test", action="store_true")

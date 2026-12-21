@@ -2,12 +2,11 @@
 
 ## Current protocol
 
-The [disagreement-filtered v3 view](data/DENTAL_FAMILY_SPLITS.md) contains 9,532
-training, 1,185 validation and 1,180 test photo families. It retains assignments
-from the frozen pooled v3 split and excludes flagged families. Patient
-independence remains unverified. The [registry](data/DENTAL_REGISTRY.md) preserves source labels,
-geometry and provenance. The [detection guide](DETECTION_TRAINING.md) covers
-export, training and evaluation.
+The [canonical dental pipeline](data/DENTAL_CANONICAL.md) builds a source-only,
+quality-screened dataset with a new family-aware split. The
+[registry](data/DENTAL_REGISTRY.md) preserves source labels, geometry and
+provenance. The [detection guide](DETECTION_TRAINING.md) covers training and
+evaluation. Patient independence remains unverified.
 
 Active classes are caries, calculus, hypodontia including missing tooth,
 mouth ulcer, tooth discoloration, gingivitis and plaque. Erythroplakia,
@@ -44,7 +43,10 @@ The original six-class CNN has its own coursework splits.
 instance source with FDI masks. Access and licensing must be checked before
 integration.
 
-## Media quality and split integrity
+## Historical media quality and split experiments
+
+The views and commands below describe earlier experiments and their original
+populations. Use the canonical pipeline above for new dataset builds.
 
 The [candidate merge and quality sweep](../ml/results/dental_candidate_merge_v1/report.md)
 adds selected source annotations to a separate experimental view. It contains

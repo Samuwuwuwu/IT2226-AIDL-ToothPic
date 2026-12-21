@@ -5,7 +5,7 @@ ToothPic is a local IT2226 dental-health prototype for Singapore. Its conversati
 The ML direction is multi-condition dental analysis. The original six-class
 image classifier remains a baseline in `ml/`. Teacher experiments and automated
 school pseudo-label selection are available locally. The detection pipeline
-uses the official pooled v3 source annotations and supports an optional local
+uses the [canonical dental dataset](docs/data/DENTAL_CANONICAL.md) and supports an optional local
 checkpoint in Scan. Tooth localization and structural assessment remain
 planned. See the [detection guide](docs/DETECTION_TRAINING.md), [dataset register](docs/DATASETS.md),
 [architecture](docs/ARCHITECTURE.md) and [ML guide](ml/README.md).

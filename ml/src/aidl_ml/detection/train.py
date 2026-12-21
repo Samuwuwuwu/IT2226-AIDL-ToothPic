@@ -52,6 +52,12 @@ def validate_training_yaml(dataset, allow_pseudo=False):
         raise ValueError("Dataset class order does not match the model interface")
     root = Path(config["path"]).resolve()
     export = json.loads((root / "export.json").read_text(encoding="utf8"))
+    from aidl_ml.detection.dataset_export import POLICY, validate_export
+    if export.get("policy") == POLICY:
+        if dataset.resolve() != root / "dataset.yaml":
+            raise ValueError("Use the frozen canonical dataset.yaml")
+        validate_export(root)
+        return root
     if export["include_pseudo"] and not allow_pseudo:
         raise ValueError("Pseudo-label export requires --allow-pseudo")
     source_root = root
@@ -91,9 +97,9 @@ def validate_resume(checkpoint, dataset, args):
 
 def main():
     parser = argparse.ArgumentParser()
-    parser.add_argument("--data", type=Path, default=Path("data/detection/v3_family_agreement/dataset.yaml"))
+    parser.add_argument("--data", type=Path, default=Path("data/detection/dental_canonical/dataset.yaml"))
     parser.add_argument("--model", default="yolo11s.pt")
-    parser.add_argument("--mode", choices=("standard", "partial"), default="standard")
+    parser.add_argument("--mode", choices=("standard", "partial"))
     parser.add_argument("--epochs", type=int, default=50)
     parser.add_argument("--batch", type=int, default=8)
     parser.add_argument("--imgsz", type=int, default=640)
@@ -114,6 +120,11 @@ def main():
 
     config = yaml.safe_load(args.data.read_text(encoding="utf8"))
     export = json.loads((Path(config["path"]).resolve() / "export.json").read_text(encoding="utf8"))
+    from aidl_ml.detection.dataset_export import POLICY
+    canonical = export.get("policy") == POLICY
+    args.mode = args.mode or ("partial" if canonical else "standard")
+    if canonical and args.sample_train:
+        parser.error("Canonical splits are frozen. Use an explicitly recorded experiment view for subsets.")
     if export.get("policy") == "aligned-family-agreement-v1":
         from aidl_ml.detection.agreement_split import validate_view
         validate_view(args.data)
@@ -137,6 +148,12 @@ def main():
                   project=str(args.project.resolve()), name=args.name, workers=0,
                   save_period=args.save_period, mosaic=0.0, mixup=0.0, copy_paste=0.0,
                   close_mosaic=0, plots=False, deterministic=True)
+    if canonical:
+        # Preserve color cues for the discoloration class. Geometric transforms
+        # remain in the training loader and transform boxes with the image.
+        kwargs.update(hsv_h=0.0, hsv_s=0.0, hsv_v=0.0, degrees=0.0,
+                      translate=0.1, scale=0.5, shear=0.0, perspective=0.0,
+                      flipud=0.0, fliplr=0.5)
     if args.mode == "partial":
         from aidl_ml.detection.partial import ScopeTrainer
         kwargs["trainer"] = ScopeTrainer

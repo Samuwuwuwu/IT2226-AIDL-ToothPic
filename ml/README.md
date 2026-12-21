@@ -1,6 +1,7 @@
 # ML and teacher annotations
 
-The [multi-condition detection guide](../docs/DETECTION_TRAINING.md) covers the
+The [canonical dental dataset](../docs/data/DENTAL_CANONICAL.md) covers the current
+source-only build. The [multi-condition detection guide](../docs/DETECTION_TRAINING.md) covers the
 filtered v3 view, YOLO11 training, partial-label comparison, evaluation and
 optional Scan inference. The six-class CNN remains a separate baseline.
 

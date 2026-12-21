@@ -1,16 +1,19 @@
 # Multi-condition detection training
 
-The [independent split audit](data/DENTAL_FAMILY_SPLITS.md#cross-split-copies-found)
-found many transformed copies across splits. Previous metrics and localization
-reviews describe the existing checkpoint and references. Their generalization
-estimates may be inflated. Keep training paused while rebuilding the split.
+The current source-only dataset is built and verified with the
+[canonical dental pipeline](data/DENTAL_CANONICAL.md). The commands and metrics
+below describe earlier experiments and their original populations.
 
-Training is paused while the annotation conventions are investigated. The
-standard and partial-label runs reached validation mAP50:95 of 0.240 and 0.170
+The [independent split audit](data/DENTAL_FAMILY_SPLITS.md#cross-split-copies-found)
+found transformed copies across earlier splits. Previous metrics and localization
+reviews describe the existing checkpoint and references. Their generalization
+estimates may be inflated. No training has been run on the canonical dataset.
+
+The historical standard and partial-label runs reached validation mAP50:95 of 0.240 and 0.170
 respectively. Their [comparison metrics](../ml/results/detection_v1/standard_comparison_metrics.json)
 and [partial metrics](../ml/results/detection_v1/partial_validation_metrics.json)
 are available for reference. Commands below preserve the earlier protocol for
-reproduction. The current quality gate fails, so training remains paused.
+reproduction. Use the canonical guide for the new dataset.
 
 ToothPic trains a seven-class YOLO11 detector from spatial annotations. The
 six-class school CNN remains a separate image-classification baseline.
@@ -35,7 +38,7 @@ commands require new output paths if these directories already exist.
 $env:PYTHONPATH = "$PWD\ml\src"
 ml\.venv\Scripts\python.exe -m aidl_ml.detection.agreement_split build --output data\splits\dental_family_agreement_v1
 ml\.venv\Scripts\python.exe -m aidl_ml.detection.agreement_split view --split-dir data\splits\dental_family_agreement_v1 --base data\detection\v3_source --output data\detection\v3_family_agreement
-ml\.venv\Scripts\python.exe -m aidl_ml.detection.image_metrics --checkpoint ml\runs\detection\source_baseline\weights\best.pt --output ml\runs\detection\agreement_image_validation_new --device 0 --batch 16 --confidence 0.25 --by-source
+ml\.venv\Scripts\python.exe -m aidl_ml.detection.image_metrics --data data\detection\v3_family_agreement\dataset.yaml --checkpoint ml\runs\detection\source_baseline\weights\best.pt --output ml\runs\detection\agreement_image_validation_new --device 0 --batch 16 --confidence 0.25 --by-source
 ```
 
 Image-level multilabel evaluation counts a class once per photo when any box
@@ -86,7 +89,7 @@ For a new experiment, use new output paths and a fresh holdout for final testing
 
 ```powershell
 $env:PYTHONPATH = "$PWD\ml\src"
-ml\.venv\Scripts\python.exe -m aidl_ml.detection.image_metrics --checkpoint ml\runs\detection\source_baseline\weights\best.pt --output ml\runs\detection\calibration_validation_v1 --device 0 --batch 16 --imgsz 640 --confidence 0.01 --by-source
+ml\.venv\Scripts\python.exe -m aidl_ml.detection.image_metrics --data data\detection\v3_family_agreement\dataset.yaml --checkpoint ml\runs\detection\source_baseline\weights\best.pt --output ml\runs\detection\calibration_validation_v1 --device 0 --batch 16 --imgsz 640 --confidence 0.01 --by-source
 ml\.venv\Scripts\python.exe -m aidl_ml.detection.calibration freeze --validation ml\runs\detection\calibration_validation_v1 --checkpoint ml\runs\detection\source_baseline\weights\best.pt --output ml\results\detection_calibration_v1 --objective f2 --device 0 --batch 16
 ml\.venv\Scripts\python.exe -m aidl_ml.detection.calibration test --frozen ml\results\detection_calibration_v1\frozen.json --checkpoint ml\checkpoints\detection_calibration_v1\best.pt --output ml\runs\detection\calibration_test_v1
 ```
@@ -359,8 +362,8 @@ pending the quality checks above.
 ml\.venv\Scripts\python.exe -m aidl_ml.detection.train --data data\detection\v3_source\dataset.yaml --model ml\checkpoints\yolo11\yolo11n.pt --epochs 1 --batch 4 --imgsz 416 --sample-train 64 --sample-val 16 --name smoke
 ml\.venv\Scripts\python.exe -m aidl_ml.detection.train --data data\detection\v3_source\dataset.yaml --model ml\checkpoints\yolo11\yolo11s.pt --mode standard --epochs 15 --batch 16 --imgsz 640 --name source_baseline
 ml\.venv\Scripts\python.exe -m aidl_ml.detection.train --data data\detection\v3_source\dataset.yaml --model ml\checkpoints\yolo11\yolo11s.pt --mode partial --epochs 15 --batch 16 --imgsz 640 --name source_partial
-ml\.venv\Scripts\python.exe -m aidl_ml.detection.evaluate --checkpoint ml\runs\detection\source_baseline\weights\best.pt --output ml\runs\detection\baseline_eval --by-source
-ml\.venv\Scripts\python.exe -m aidl_ml.detection.evaluate --checkpoint ml\runs\detection\source_partial\weights\best.pt --output ml\runs\detection\partial_eval --by-source
+ml\.venv\Scripts\python.exe -m aidl_ml.detection.evaluate --data data\detection\v3_family_agreement\dataset.yaml --checkpoint ml\runs\detection\source_baseline\weights\best.pt --output ml\runs\detection\baseline_eval --by-source
+ml\.venv\Scripts\python.exe -m aidl_ml.detection.evaluate --data data\detection\v3_family_agreement\dataset.yaml --checkpoint ml\runs\detection\source_partial\weights\best.pt --output ml\runs\detection\partial_eval --by-source
 ml\.venv\Scripts\python.exe -m aidl_ml.detection.compare ml\runs\detection\baseline_eval\metrics.json ml\runs\detection\partial_eval\metrics.json --output ml\runs\detection\comparison.json
 ml\.venv\Scripts\python.exe -m aidl_ml.detection.review --checkpoint ml\runs\detection\source_baseline\weights\best.pt --output ml\runs\detection\baseline_review
 ```

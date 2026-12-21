@@ -18,8 +18,9 @@ preserves earlier experiments and audits for reference.
 ## Data
 
 - [Dataset register](DATASETS.md) - sources, labels and rights
+- [Canonical dental dataset](data/DENTAL_CANONICAL.md) - build, quality policy and verification
 - [Dental registry](data/DENTAL_REGISTRY.md) - matching, selection and coverage
-- [Photo splits](data/DENTAL_FAMILY_SPLITS.md) - official v3 and historical splits
+- [Photo splits](data/DENTAL_FAMILY_SPLITS.md) - earlier v3 and historical splits
 
 ## Machine learning
 

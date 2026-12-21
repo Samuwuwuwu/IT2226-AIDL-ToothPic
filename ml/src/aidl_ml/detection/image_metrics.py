@@ -18,7 +18,7 @@ def rates(tp, fp, fn):
     return {"precision": precision, "recall": recall, "f1": f1}
 
 
-def summarize_images(records, confidence, source_scope=None):
+def summarize_images(records, confidence, source_scope=None, positive_only=False):
     """Score image-class pairs, keeping out-of-scope pairs unknown."""
     if not 0 < confidence <= 1:
         raise ValueError("Confidence must be greater than zero and at most one")
@@ -38,7 +38,7 @@ def summarize_images(records, confidence, source_scope=None):
             c = counts[cls]
             if cls in positives:
                 c["tp" if predicted else "fn"] += 1
-            elif cls in scope:
+            elif cls in scope and not positive_only:
                 # A source scope is an assumption, so these are proxy negatives.
                 c["fp" if predicted else "tn"] += 1
             else:
@@ -54,12 +54,19 @@ def summarize_images(records, confidence, source_scope=None):
     supported = [c for c in per_class.values() if c["positive_images"]]
     macro = {key: sum(c[key] for c in supported) / len(supported) if supported else 0.0
              for key in ("precision", "recall", "f1")}
+    micro = rates(total["tp"], total["fp"], total["fn"])
+    if positive_only:
+        for row in [*per_class.values(), micro, macro]:
+            row["precision"] = None
+            row["f1"] = None
     return {"images": len(seen), "confidence": confidence, "classes": per_class,
-            "micro": rates(total["tp"], total["fp"], total["fn"]), "macro": macro,
+            "micro": micro, "macro": macro,
             "macro_classes": len(supported),
-            "interpretation": "Image-level reference agreement. Missing labels inside a source scope "
+            "interpretation": ("Positive-only references support recall. Unlabelled classes are unknown; "
+                "precision and F1 require negative evidence." if positive_only else
+                "Image-level reference agreement. Missing labels inside a source scope "
                 "are assumed negatives for these proxy metrics. Out-of-scope pairs are unknown "
-                "and excluded. A correct class anywhere in the image counts as a match."}
+                "and excluded. A correct class anywhere in the image counts as a match.")}
 
 
 def image_records(model, dataset, split, confidence, device, imgsz, batch):
@@ -102,20 +109,27 @@ def evaluate_images(model, checkpoint, dataset, split, output, confidence, devic
     if list(model.names.values()) != list(CLASSES):
         raise ValueError("Unexpected checkpoint classes")
     output.mkdir(parents=True, exist_ok=False)
+    from aidl_ml.detection.dataset_export import POLICY
+    config = yaml.safe_load(dataset.read_text(encoding="utf8"))
+    export = json.loads((Path(config["path"]) / "export.json").read_text(encoding="utf8"))
+    positive_only = export.get("policy") == POLICY
     records = []
     with (output / "image_predictions.jsonl").open("w", encoding="utf8") as stream:
         for record in image_records(model, dataset, split, confidence, device, imgsz, batch):
             records.append(record)
             stream.write(json.dumps(record) + "\n")
     report = {"split": split, "checkpoint_sha256": sha(checkpoint), "dataset_sha256": sha(dataset),
-              "confidence": confidence, "imgsz": imgsz, "overall": summarize_images(records, confidence),
+              "confidence": confidence, "imgsz": imgsz,
+              "overall": summarize_images(records, confidence, positive_only=positive_only),
               "sources": {}}
+    if positive_only:
+        report["manifest_sha256"] = export["files_sha256"]["manifest.jsonl"]
     if by_source:
         sources = SOURCE_SCOPES if by_source is True else {s: SOURCE_SCOPES[s] for s in by_source}
         for source, scope in sources.items():
             selected = [r for r in records if source in r["sources"]]
             if selected:
-                report["sources"][source] = summarize_images(selected, confidence, scope)
+                report["sources"][source] = summarize_images(selected, confidence, scope, positive_only)
     (output / "image_metrics.json").write_text(json.dumps(report, indent=2), encoding="utf8")
     return report
 
@@ -123,7 +137,7 @@ def evaluate_images(model, checkpoint, dataset, split, output, confidence, devic
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--checkpoint", type=Path, required=True)
-    parser.add_argument("--data", type=Path, default=Path("data/detection/v3_family_agreement/dataset.yaml"))
+    parser.add_argument("--data", type=Path, default=Path("data/detection/dental_canonical/dataset.yaml"))
     parser.add_argument("--output", type=Path, required=True)
     parser.add_argument("--split", choices=("val", "test"), default="val")
     parser.add_argument("--confirm-final-test", action="store_true")
@@ -141,6 +155,12 @@ def main():
     export = json.loads((Path(config["path"]) / "export.json").read_text(encoding="utf8"))
     if export.get("policy") == POLICY:
         validate_view(args.data)
+    else:
+        from aidl_ml.detection.dataset_export import POLICY as CANONICAL_POLICY, validate_export
+        if export.get("policy") == CANONICAL_POLICY:
+            if args.data.resolve() != Path(config["path"]).resolve() / "dataset.yaml":
+                raise ValueError("Use the frozen canonical dataset.yaml")
+            validate_export(Path(config["path"]))
     report = evaluate_images(YOLO(str(args.checkpoint)), args.checkpoint, args.data, args.split,
                              args.output, args.confidence, args.device, args.imgsz, args.batch, args.by_source)
     print(json.dumps(report["overall"], indent=2))
