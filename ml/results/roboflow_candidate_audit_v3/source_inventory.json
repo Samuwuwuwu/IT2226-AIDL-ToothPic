@@ -1,0 +1,352 @@
+{
+  "method": "Registry links cover all registry image records, including inactive ones. Candidate group counts are heuristic and can overlap across sources.",
+  "sources": {
+    "missing_tooth": {
+      "active_boxes": {
+        "hypodontia": 2305
+      },
+      "active_positive_images": {
+        "hypodontia": 1153
+      },
+      "agreement_with_selected": {
+        "hypodontia": {
+          "iou50_boxes": 111,
+          "paired_boxes": 382
+        }
+      },
+      "archive_bytes": 43916125,
+      "archive_sha256": "562ebebb11d3fe4239035549cfac18b9e291d746f43387400143469fae8aef3c",
+      "candidate_photo_groups": 396,
+      "empty_active_images": 0,
+      "geometry_formats": {
+        "yolo_box": 2305
+      },
+      "images_scanned": 1153,
+      "invalid_annotations": 0,
+      "median_box_area": {
+        "hypodontia": 0.0282
+      },
+      "missing_label_files": 0,
+      "original_box_labels": {
+        "missing-tooth": 2305
+      },
+      "registry_image_records_linked": 243,
+      "registry_linked_images": 399
+    },
+    "oral_detector": {
+      "active_boxes": {
+        "calculus": 81,
+        "caries": 5939,
+        "gingivitis": 1212,
+        "mouth_ulcer": 997,
+        "plaque": 87,
+        "tooth_discoloration": 876
+      },
+      "active_positive_images": {
+        "calculus": 24,
+        "caries": 2428,
+        "gingivitis": 416,
+        "mouth_ulcer": 715,
+        "plaque": 30,
+        "tooth_discoloration": 505
+      },
+      "agreement_with_selected": {
+        "calculus": {
+          "iou50_boxes": 33,
+          "paired_boxes": 56
+        },
+        "caries": {
+          "iou50_boxes": 555,
+          "paired_boxes": 885
+        },
+        "gingivitis": {
+          "iou50_boxes": 190,
+          "paired_boxes": 296
+        },
+        "mouth_ulcer": {
+          "iou50_boxes": 343,
+          "paired_boxes": 495
+        },
+        "tooth_discoloration": {
+          "iou50_boxes": 88,
+          "paired_boxes": 383
+        }
+      },
+      "archive_bytes": 144094368,
+      "archive_sha256": "c9880a9de2ee6b05dbb8696d773eaa75e00f5fdccd117bfe9d1425c2a5c400b9",
+      "candidate_photo_groups": 1025,
+      "empty_active_images": 40,
+      "geometry_formats": {
+        "yolo_box": 9261
+      },
+      "images_scanned": 4131,
+      "invalid_annotations": 0,
+      "median_box_area": {
+        "calculus": 0.0492,
+        "caries": 0.021,
+        "gingivitis": 0.0219,
+        "mouth_ulcer": 0.0183,
+        "plaque": 0.0313,
+        "tooth_discoloration": 0.0708
+      },
+      "missing_label_files": 0,
+      "original_box_labels": {
+        "calculus": 81,
+        "caries": 5939,
+        "gingivitis": 1212,
+        "lessions": 51,
+        "plaque": 87,
+        "tooth discoloration": 876,
+        "ulcer": 997,
+        "xerostomia": 18
+      },
+      "registry_image_records_linked": 1423,
+      "registry_linked_images": 3164
+    },
+    "oral_diseases": {
+      "active_boxes": {
+        "caries": 991,
+        "gingivitis": 2297,
+        "mouth_ulcer": 409,
+        "tooth_discoloration": 929
+      },
+      "active_positive_images": {
+        "caries": 384,
+        "gingivitis": 922,
+        "mouth_ulcer": 197,
+        "tooth_discoloration": 219
+      },
+      "agreement_with_selected": {
+        "caries": {
+          "iou50_boxes": 50,
+          "paired_boxes": 84
+        },
+        "gingivitis": {
+          "iou50_boxes": 640,
+          "paired_boxes": 1177
+        },
+        "mouth_ulcer": {
+          "iou50_boxes": 195,
+          "paired_boxes": 277
+        },
+        "tooth_discoloration": {
+          "iou50_boxes": 153,
+          "paired_boxes": 325
+        }
+      },
+      "archive_bytes": 53093181,
+      "archive_sha256": "66bc35981de93e7f7b77370c20d0a8ef8d164aca675501866248cf899322ec92",
+      "candidate_photo_groups": 643,
+      "empty_active_images": 87,
+      "geometry_formats": {
+        "yolo_box": 3785,
+        "yolo_polygon_bounds": 842
+      },
+      "images_scanned": 1777,
+      "invalid_annotations": 0,
+      "median_box_area": {
+        "caries": 0.0133,
+        "gingivitis": 0.026,
+        "mouth_ulcer": 0.0072,
+        "tooth_discoloration": 0.0153
+      },
+      "missing_label_files": 0,
+      "original_box_labels": {
+        "Caries": 991,
+        "Gingivitis": 2297,
+        "Tooth Discoloration": 930,
+        "Ulcer": 409
+      },
+      "registry_image_records_linked": 704,
+      "registry_linked_images": 1583
+    },
+    "seer": {
+      "active_boxes": {
+        "caries": 10,
+        "gingivitis": 161,
+        "tooth_discoloration": 1044
+      },
+      "active_positive_images": {
+        "caries": 6,
+        "gingivitis": 76,
+        "tooth_discoloration": 158
+      },
+      "agreement_with_selected": {
+        "caries": {
+          "iou50_boxes": 2,
+          "paired_boxes": 5
+        },
+        "gingivitis": {
+          "iou50_boxes": 2,
+          "paired_boxes": 24
+        },
+        "tooth_discoloration": {
+          "iou50_boxes": 98,
+          "paired_boxes": 248
+        }
+      },
+      "archive_bytes": 4588501,
+      "archive_sha256": "f53e56135ae55e3669fea97d53b23fb275b61b58be162734d210a5dcf5226c54",
+      "candidate_photo_groups": 151,
+      "empty_active_images": 0,
+      "geometry_formats": {
+        "yolo_box": 1215
+      },
+      "images_scanned": 160,
+      "invalid_annotations": 0,
+      "median_box_area": {
+        "caries": 0.0058,
+        "gingivitis": 0.0228,
+        "tooth_discoloration": 0.0087
+      },
+      "missing_label_files": 0,
+      "original_box_labels": {
+        "Caries": 10,
+        "Gingivitis": 161,
+        "Tooth Discoloration": 1044
+      },
+      "registry_image_records_linked": 141,
+      "registry_linked_images": 147
+    },
+    "sultan": {
+      "active_boxes": {
+        "tooth_discoloration": 3223
+      },
+      "active_positive_images": {
+        "tooth_discoloration": 1000
+      },
+      "agreement_with_selected": {
+        "tooth_discoloration": {
+          "iou50_boxes": 89,
+          "paired_boxes": 407
+        }
+      },
+      "archive_bytes": 32519966,
+      "archive_sha256": "08fda14d6035a84c1007804058d079acaa6cee5a4bbfbbe6338e8580e8277b90",
+      "candidate_photo_groups": 385,
+      "empty_active_images": 0,
+      "geometry_formats": {
+        "coco_bbox": 3223
+      },
+      "images_scanned": 1000,
+      "invalid_annotations": 0,
+      "median_box_area": {
+        "tooth_discoloration": 0.226
+      },
+      "missing_label_files": 0,
+      "original_box_labels": {
+        "Tooth discoloration": 3223
+      },
+      "registry_image_records_linked": 540,
+      "registry_linked_images": 844
+    },
+    "teeth_calculus": {
+      "active_boxes": {
+        "calculus": 7195
+      },
+      "active_positive_images": {
+        "calculus": 1552
+      },
+      "agreement_with_selected": {
+        "calculus": {
+          "iou50_boxes": 1536,
+          "paired_boxes": 2573
+        }
+      },
+      "archive_bytes": 66036502,
+      "archive_sha256": "933effebc3c87cd46d12f8847fea09cea758814b4b5787e5d735c69bd06867a2",
+      "candidate_photo_groups": 290,
+      "empty_active_images": 0,
+      "geometry_formats": {
+        "yolo_box": 7003,
+        "yolo_polygon_bounds": 192
+      },
+      "images_scanned": 1552,
+      "invalid_annotations": 0,
+      "median_box_area": {
+        "calculus": 0.0111
+      },
+      "missing_label_files": 0,
+      "original_box_labels": {
+        "calculus": 7195
+      },
+      "registry_image_records_linked": 448,
+      "registry_linked_images": 1402
+    },
+    "yolo_dental": {
+      "active_boxes": {
+        "caries": 6219,
+        "gingivitis": 454,
+        "mouth_ulcer": 336,
+        "tooth_discoloration": 304
+      },
+      "active_positive_images": {
+        "caries": 2005,
+        "gingivitis": 150,
+        "mouth_ulcer": 242,
+        "tooth_discoloration": 175
+      },
+      "agreement_with_selected": {
+        "caries": {
+          "iou50_boxes": 184,
+          "paired_boxes": 705
+        },
+        "gingivitis": {
+          "iou50_boxes": 97,
+          "paired_boxes": 134
+        },
+        "mouth_ulcer": {
+          "iou50_boxes": 148,
+          "paired_boxes": 185
+        },
+        "tooth_discoloration": {
+          "iou50_boxes": 39,
+          "paired_boxes": 142
+        }
+      },
+      "archive_bytes": 180898724,
+      "archive_sha256": "3af5fd9f087351f9d3779c97d3a8add6adb9d437fed3917c63f9acb0fa16fd80",
+      "candidate_photo_groups": 4273,
+      "empty_active_images": 2387,
+      "geometry_formats": {
+        "yolo_box": 18243,
+        "yolo_polygon_bounds": 28916
+      },
+      "images_scanned": 4950,
+      "invalid_annotations": 0,
+      "median_box_area": {
+        "caries": 0.0021,
+        "gingivitis": 0.0187,
+        "mouth_ulcer": 0.015,
+        "tooth_discoloration": 0.0643
+      },
+      "missing_label_files": 0,
+      "original_box_labels": {
+        "0": 1082,
+        "1": 1082,
+        "2": 304,
+        "3": 1827,
+        "4": 3811,
+        "5": 4787,
+        "6": 2252,
+        "Caries": 4215,
+        "Cavity": 1781,
+        "Crack": 180,
+        "Tooth": 22740,
+        "caries": 2004,
+        "gingivitis": 454,
+        "tooth discoloration": 304,
+        "ulcer": 336
+      },
+      "registry_image_records_linked": 1950,
+      "registry_linked_images": 2311
+    }
+  },
+  "totals": {
+    "candidate_images": 14723,
+    "candidate_photo_groups": 5470,
+    "groups_linked_to_registry": 2465,
+    "groups_without_verified_registry_link": 3005,
+    "registry_image_records": 21386
+  }
+}

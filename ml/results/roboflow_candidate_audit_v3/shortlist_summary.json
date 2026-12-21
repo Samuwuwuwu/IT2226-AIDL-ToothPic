@@ -1,0 +1,476 @@
+{
+  "active_image_class_counts": {
+    "calculus": 1154,
+    "caries": 4381,
+    "gingivitis": 1489,
+    "hypodontia": 1703,
+    "mouth_ulcer": 2332,
+    "plaque": 679,
+    "tooth_discoloration": 1681
+  },
+  "active_images": 11897,
+  "active_photo_families": 7264,
+  "additions_by_source_in_export_order": {
+    "missing_tooth": {
+      "hypodontia": 236
+    },
+    "oral_diseases": {
+      "caries": 42,
+      "gingivitis": 103,
+      "mouth_ulcer": 1,
+      "tooth_discoloration": 34
+    },
+    "seer": {
+      "caries": 1,
+      "gingivitis": 45,
+      "tooth_discoloration": 13
+    },
+    "teeth_calculus": {
+      "calculus": 65
+    }
+  },
+  "ambiguous_active_family_groups_withheld": 67,
+  "before": {
+    "calculus": 951,
+    "caries": 3193,
+    "gingivitis": 1325,
+    "hypodontia": 626,
+    "mouth_ulcer": 875,
+    "plaque": 670,
+    "tooth_discoloration": 591
+  },
+  "families_crossing_active_splits": 575,
+  "hypothetical_after": {
+    "calculus": 1016,
+    "caries": 3236,
+    "gingivitis": 1473,
+    "hypodontia": 862,
+    "mouth_ulcer": 876,
+    "plaque": 670,
+    "tooth_discoloration": 638
+  },
+  "included_sources": [
+    "missing_tooth",
+    "teeth_calculus",
+    "oral_diseases",
+    "seer"
+  ],
+  "linked_inactive_groups_withheld": 114,
+  "method": "One class per detected photo family in the active filtered split. Candidate links are heuristic. New classes are attributed in export order. Linked inactive and ambiguous groups are withheld. Coverage requires a transform to the active representative; all_iou50 requires all reference boxes for that source/class in every active representative of the family to match a candidate image at IoU >= 0.5. Counts are evidence for review, not automatic replacements.",
+  "potential_additions": {
+    "calculus": 65,
+    "caries": 43,
+    "gingivitis": 148,
+    "hypodontia": 236,
+    "mouth_ulcer": 1,
+    "tooth_discoloration": 47
+  },
+  "replacement_coverage": [
+    {
+      "all_iou50_families": 66,
+      "candidate": "oral_diseases",
+      "class": "mouth_ulcer",
+      "existing_families": 144,
+      "existing_source": "kaggle",
+      "iou50_families": 81,
+      "location_families": 98
+    },
+    {
+      "all_iou50_families": 51,
+      "candidate": "teeth_calculus",
+      "class": "calculus",
+      "existing_families": 182,
+      "existing_source": "oral_diseases_2",
+      "iou50_families": 102,
+      "location_families": 104
+    },
+    {
+      "all_iou50_families": 15,
+      "candidate": "oral_diseases",
+      "class": "gingivitis",
+      "existing_families": 260,
+      "existing_source": "lesi",
+      "iou50_families": 23,
+      "location_families": 42
+    },
+    {
+      "all_iou50_families": 12,
+      "candidate": "missing_tooth",
+      "class": "hypodontia",
+      "existing_families": 69,
+      "existing_source": "hypodontia",
+      "iou50_families": 20,
+      "location_families": 25
+    },
+    {
+      "all_iou50_families": 12,
+      "candidate": "oral_diseases",
+      "class": "gingivitis",
+      "existing_families": 13,
+      "existing_source": "kaggle",
+      "iou50_families": 13,
+      "location_families": 13
+    },
+    {
+      "all_iou50_families": 11,
+      "candidate": "oral_diseases",
+      "class": "mouth_ulcer",
+      "existing_families": 136,
+      "existing_source": "lesi",
+      "iou50_families": 16,
+      "location_families": 27
+    },
+    {
+      "all_iou50_families": 10,
+      "candidate": "missing_tooth",
+      "class": "hypodontia",
+      "existing_families": 389,
+      "existing_source": "dental_dataset",
+      "iou50_families": 15,
+      "location_families": 27
+    },
+    {
+      "all_iou50_families": 8,
+      "candidate": "seer",
+      "class": "tooth_discoloration",
+      "existing_families": 116,
+      "existing_source": "focused_discoloration",
+      "iou50_families": 23,
+      "location_families": 25
+    },
+    {
+      "all_iou50_families": 7,
+      "candidate": "seer",
+      "class": "tooth_discoloration",
+      "existing_families": 51,
+      "existing_source": "kaggle",
+      "iou50_families": 11,
+      "location_families": 25
+    },
+    {
+      "all_iou50_families": 4,
+      "candidate": "missing_tooth",
+      "class": "hypodontia",
+      "existing_families": 255,
+      "existing_source": "oral_diseases_2",
+      "iou50_families": 21,
+      "location_families": 50
+    },
+    {
+      "all_iou50_families": 4,
+      "candidate": "oral_diseases",
+      "class": "tooth_discoloration",
+      "existing_families": 362,
+      "existing_source": "oral_diseases_2",
+      "iou50_families": 19,
+      "location_families": 23
+    },
+    {
+      "all_iou50_families": 4,
+      "candidate": "seer",
+      "class": "tooth_discoloration",
+      "existing_families": 38,
+      "existing_source": "discoloration",
+      "iou50_families": 7,
+      "location_families": 7
+    },
+    {
+      "all_iou50_families": 3,
+      "candidate": "oral_diseases",
+      "class": "tooth_discoloration",
+      "existing_families": 51,
+      "existing_source": "kaggle",
+      "iou50_families": 6,
+      "location_families": 13
+    },
+    {
+      "all_iou50_families": 2,
+      "candidate": "teeth_calculus",
+      "class": "calculus",
+      "existing_families": 410,
+      "existing_source": "lesi",
+      "iou50_families": 5,
+      "location_families": 7
+    },
+    {
+      "all_iou50_families": 2,
+      "candidate": "oral_diseases",
+      "class": "caries",
+      "existing_families": 296,
+      "existing_source": "lesi",
+      "iou50_families": 3,
+      "location_families": 6
+    },
+    {
+      "all_iou50_families": 2,
+      "candidate": "oral_diseases",
+      "class": "tooth_discoloration",
+      "existing_families": 38,
+      "existing_source": "discoloration",
+      "iou50_families": 2,
+      "location_families": 2
+    },
+    {
+      "all_iou50_families": 1,
+      "candidate": "teeth_calculus",
+      "class": "calculus",
+      "existing_families": 65,
+      "existing_source": "focused_calculus",
+      "iou50_families": 34,
+      "location_families": 43
+    },
+    {
+      "all_iou50_families": 1,
+      "candidate": "seer",
+      "class": "tooth_discoloration",
+      "existing_families": 362,
+      "existing_source": "oral_diseases_2",
+      "iou50_families": 7,
+      "location_families": 10
+    },
+    {
+      "all_iou50_families": 1,
+      "candidate": "oral_diseases",
+      "class": "caries",
+      "existing_families": 351,
+      "existing_source": "oral_diseases_2",
+      "iou50_families": 3,
+      "location_families": 4
+    },
+    {
+      "all_iou50_families": 1,
+      "candidate": "oral_diseases",
+      "class": "caries",
+      "existing_families": 406,
+      "existing_source": "ods",
+      "iou50_families": 1,
+      "location_families": 1
+    },
+    {
+      "all_iou50_families": 1,
+      "candidate": "oral_diseases",
+      "class": "caries",
+      "existing_families": 206,
+      "existing_source": "kaggle",
+      "iou50_families": 1,
+      "location_families": 1
+    },
+    {
+      "all_iou50_families": 0,
+      "candidate": "oral_diseases",
+      "class": "mouth_ulcer",
+      "existing_families": 228,
+      "existing_source": "oral_diseases_2",
+      "iou50_families": 22,
+      "location_families": 22
+    },
+    {
+      "all_iou50_families": 0,
+      "candidate": "seer",
+      "class": "tooth_discoloration",
+      "existing_families": 285,
+      "existing_source": "dental_dataset",
+      "iou50_families": 8,
+      "location_families": 13
+    },
+    {
+      "all_iou50_families": 0,
+      "candidate": "oral_diseases",
+      "class": "gingivitis",
+      "existing_families": 172,
+      "existing_source": "oral_diseases_2",
+      "iou50_families": 4,
+      "location_families": 11
+    },
+    {
+      "all_iou50_families": 0,
+      "candidate": "oral_diseases",
+      "class": "tooth_discoloration",
+      "existing_families": 285,
+      "existing_source": "dental_dataset",
+      "iou50_families": 2,
+      "location_families": 4
+    },
+    {
+      "all_iou50_families": 0,
+      "candidate": "oral_diseases",
+      "class": "caries",
+      "existing_families": 2235,
+      "existing_source": "hibogi",
+      "iou50_families": 1,
+      "location_families": 5
+    },
+    {
+      "all_iou50_families": 0,
+      "candidate": "oral_diseases",
+      "class": "tooth_discoloration",
+      "existing_families": 116,
+      "existing_source": "focused_discoloration",
+      "iou50_families": 1,
+      "location_families": 3
+    },
+    {
+      "all_iou50_families": 0,
+      "candidate": "seer",
+      "class": "caries",
+      "existing_families": 351,
+      "existing_source": "oral_diseases_2",
+      "iou50_families": 1,
+      "location_families": 1
+    },
+    {
+      "all_iou50_families": 0,
+      "candidate": "seer",
+      "class": "gingivitis",
+      "existing_families": 172,
+      "existing_source": "oral_diseases_2",
+      "iou50_families": 0,
+      "location_families": 4
+    }
+  ],
+  "source_replacement_coverage": [
+    {
+      "all_boxes_iou50_families": 81,
+      "any_overlap_families": 125,
+      "candidate": "oral_diseases",
+      "existing_families": 399,
+      "existing_source": "kaggle"
+    },
+    {
+      "all_boxes_iou50_families": 26,
+      "any_overlap_families": 75,
+      "candidate": "oral_diseases",
+      "existing_families": 980,
+      "existing_source": "lesi"
+    },
+    {
+      "all_boxes_iou50_families": 12,
+      "any_overlap_families": 25,
+      "candidate": "missing_tooth",
+      "existing_families": 69,
+      "existing_source": "hypodontia"
+    },
+    {
+      "all_boxes_iou50_families": 9,
+      "any_overlap_families": 27,
+      "candidate": "missing_tooth",
+      "existing_families": 662,
+      "existing_source": "dental_dataset"
+    },
+    {
+      "all_boxes_iou50_families": 8,
+      "any_overlap_families": 25,
+      "candidate": "seer",
+      "existing_families": 116,
+      "existing_source": "focused_discoloration"
+    },
+    {
+      "all_boxes_iou50_families": 7,
+      "any_overlap_families": 25,
+      "candidate": "seer",
+      "existing_families": 399,
+      "existing_source": "kaggle"
+    },
+    {
+      "all_boxes_iou50_families": 4,
+      "any_overlap_families": 50,
+      "candidate": "missing_tooth",
+      "existing_families": 911,
+      "existing_source": "oral_diseases_2"
+    },
+    {
+      "all_boxes_iou50_families": 4,
+      "any_overlap_families": 7,
+      "candidate": "seer",
+      "existing_families": 38,
+      "existing_source": "discoloration"
+    },
+    {
+      "all_boxes_iou50_families": 3,
+      "any_overlap_families": 104,
+      "candidate": "teeth_calculus",
+      "existing_families": 911,
+      "existing_source": "oral_diseases_2"
+    },
+    {
+      "all_boxes_iou50_families": 2,
+      "any_overlap_families": 2,
+      "candidate": "oral_diseases",
+      "existing_families": 38,
+      "existing_source": "discoloration"
+    },
+    {
+      "all_boxes_iou50_families": 1,
+      "any_overlap_families": 43,
+      "candidate": "teeth_calculus",
+      "existing_families": 65,
+      "existing_source": "focused_calculus"
+    },
+    {
+      "all_boxes_iou50_families": 1,
+      "any_overlap_families": 13,
+      "candidate": "seer",
+      "existing_families": 911,
+      "existing_source": "oral_diseases_2"
+    },
+    {
+      "all_boxes_iou50_families": 1,
+      "any_overlap_families": 7,
+      "candidate": "teeth_calculus",
+      "existing_families": 980,
+      "existing_source": "lesi"
+    },
+    {
+      "all_boxes_iou50_families": 1,
+      "any_overlap_families": 1,
+      "candidate": "oral_diseases",
+      "existing_families": 1358,
+      "existing_source": "ods"
+    },
+    {
+      "all_boxes_iou50_families": 0,
+      "any_overlap_families": 56,
+      "candidate": "oral_diseases",
+      "existing_families": 911,
+      "existing_source": "oral_diseases_2"
+    },
+    {
+      "all_boxes_iou50_families": 0,
+      "any_overlap_families": 13,
+      "candidate": "seer",
+      "existing_families": 662,
+      "existing_source": "dental_dataset"
+    },
+    {
+      "all_boxes_iou50_families": 0,
+      "any_overlap_families": 5,
+      "candidate": "oral_diseases",
+      "existing_families": 2235,
+      "existing_source": "hibogi"
+    },
+    {
+      "all_boxes_iou50_families": 0,
+      "any_overlap_families": 4,
+      "candidate": "oral_diseases",
+      "existing_families": 662,
+      "existing_source": "dental_dataset"
+    },
+    {
+      "all_boxes_iou50_families": 0,
+      "any_overlap_families": 3,
+      "candidate": "oral_diseases",
+      "existing_families": 116,
+      "existing_source": "focused_discoloration"
+    }
+  ],
+  "split_combinations": {
+    "test": 643,
+    "test/train": 188,
+    "test/train/valid": 170,
+    "test/valid": 9,
+    "train": 5413,
+    "train/valid": 208,
+    "valid": 633
+  },
+  "unlinked_candidate_groups": 357
+}

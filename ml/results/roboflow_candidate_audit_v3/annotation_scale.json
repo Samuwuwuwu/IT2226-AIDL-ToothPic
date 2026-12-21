@@ -1,0 +1,328 @@
+{
+  "active": {
+    "autooral": {
+      "mouth_ulcer": {
+        "boxes": 1807,
+        "median_pct": 0.348,
+        "p25_pct": 0.142,
+        "p75_pct": 0.875
+      }
+    },
+    "dental_dataset": {
+      "hypodontia": {
+        "boxes": 882,
+        "median_pct": 1.802,
+        "p25_pct": 0.919,
+        "p75_pct": 3.538
+      },
+      "tooth_discoloration": {
+        "boxes": 3836,
+        "median_pct": 3.011,
+        "p25_pct": 1.859,
+        "p75_pct": 4.943
+      }
+    },
+    "discoloration": {
+      "tooth_discoloration": {
+        "boxes": 99,
+        "median_pct": 2.183,
+        "p25_pct": 0.846,
+        "p75_pct": 4.499
+      }
+    },
+    "focused_calculus": {
+      "calculus": {
+        "boxes": 420,
+        "median_pct": 0.734,
+        "p25_pct": 0.336,
+        "p75_pct": 1.312
+      }
+    },
+    "focused_discoloration": {
+      "tooth_discoloration": {
+        "boxes": 497,
+        "median_pct": 2.619,
+        "p25_pct": 1.461,
+        "p75_pct": 5.434
+      }
+    },
+    "gingivitisseg": {
+      "gingivitis": {
+        "boxes": 2172,
+        "median_pct": 3.224,
+        "p25_pct": 0.879,
+        "p75_pct": 6.499
+      }
+    },
+    "hibogi": {
+      "caries": {
+        "boxes": 6641,
+        "median_pct": 0.242,
+        "p25_pct": 0.112,
+        "p75_pct": 0.531
+      }
+    },
+    "hypodontia": {
+      "hypodontia": {
+        "boxes": 120,
+        "median_pct": 2.66,
+        "p25_pct": 1.431,
+        "p75_pct": 4.908
+      }
+    },
+    "kaggle": {
+      "caries": {
+        "boxes": 1593,
+        "median_pct": 1.827,
+        "p25_pct": 0.987,
+        "p75_pct": 3.421
+      },
+      "gingivitis": {
+        "boxes": 24,
+        "median_pct": 2.181,
+        "p25_pct": 1.281,
+        "p75_pct": 3.932
+      },
+      "mouth_ulcer": {
+        "boxes": 219,
+        "median_pct": 1.835,
+        "p25_pct": 1.015,
+        "p75_pct": 4.063
+      },
+      "tooth_discoloration": {
+        "boxes": 74,
+        "median_pct": 4.153,
+        "p25_pct": 1.991,
+        "p75_pct": 8.258
+      }
+    },
+    "lesi": {
+      "calculus": {
+        "boxes": 2027,
+        "median_pct": 0.646,
+        "p25_pct": 0.266,
+        "p75_pct": 1.595
+      },
+      "caries": {
+        "boxes": 1375,
+        "median_pct": 0.758,
+        "p25_pct": 0.288,
+        "p75_pct": 1.79
+      },
+      "gingivitis": {
+        "boxes": 803,
+        "median_pct": 4.296,
+        "p25_pct": 1.756,
+        "p75_pct": 11.356
+      },
+      "mouth_ulcer": {
+        "boxes": 217,
+        "median_pct": 1.395,
+        "p25_pct": 0.51,
+        "p75_pct": 4.091
+      }
+    },
+    "ods": {
+      "calculus": {
+        "boxes": 476,
+        "median_pct": 16.066,
+        "p25_pct": 4.758,
+        "p75_pct": 46.0
+      },
+      "caries": {
+        "boxes": 770,
+        "median_pct": 4.205,
+        "p25_pct": 0.925,
+        "p75_pct": 13.727
+      },
+      "plaque": {
+        "boxes": 1303,
+        "median_pct": 5.984,
+        "p25_pct": 1.392,
+        "p75_pct": 16.197
+      }
+    },
+    "oral_diseases_2": {
+      "calculus": {
+        "boxes": 1031,
+        "median_pct": 0.97,
+        "p25_pct": 0.537,
+        "p75_pct": 1.686
+      },
+      "caries": {
+        "boxes": 2132,
+        "median_pct": 1.029,
+        "p25_pct": 0.549,
+        "p75_pct": 1.781
+      },
+      "gingivitis": {
+        "boxes": 843,
+        "median_pct": 1.404,
+        "p25_pct": 0.806,
+        "p75_pct": 2.173
+      },
+      "hypodontia": {
+        "boxes": 1297,
+        "median_pct": 7.23,
+        "p25_pct": 4.424,
+        "p75_pct": 11.409
+      },
+      "mouth_ulcer": {
+        "boxes": 2942,
+        "median_pct": 0.803,
+        "p25_pct": 0.433,
+        "p75_pct": 1.745
+      },
+      "tooth_discoloration": {
+        "boxes": 3402,
+        "median_pct": 1.902,
+        "p25_pct": 1.163,
+        "p75_pct": 3.16
+      }
+    },
+    "oraltrid": {
+      "mouth_ulcer": {
+        "boxes": 351,
+        "median_pct": 0.26,
+        "p25_pct": 0.118,
+        "p75_pct": 0.674
+      }
+    }
+  },
+  "candidate": {
+    "missing_tooth": {
+      "hypodontia": {
+        "boxes": 2305,
+        "median_pct": 2.817,
+        "p25_pct": 1.882,
+        "p75_pct": 4.222
+      }
+    },
+    "oral_detector": {
+      "calculus": {
+        "boxes": 81,
+        "median_pct": 4.922,
+        "p25_pct": 3.114,
+        "p75_pct": 7.046
+      },
+      "caries": {
+        "boxes": 5939,
+        "median_pct": 2.102,
+        "p25_pct": 1.143,
+        "p75_pct": 3.926
+      },
+      "gingivitis": {
+        "boxes": 1212,
+        "median_pct": 2.193,
+        "p25_pct": 1.23,
+        "p75_pct": 3.701
+      },
+      "mouth_ulcer": {
+        "boxes": 997,
+        "median_pct": 1.834,
+        "p25_pct": 0.996,
+        "p75_pct": 3.889
+      },
+      "plaque": {
+        "boxes": 87,
+        "median_pct": 3.131,
+        "p25_pct": 2.051,
+        "p75_pct": 5.745
+      },
+      "tooth_discoloration": {
+        "boxes": 876,
+        "median_pct": 7.08,
+        "p25_pct": 2.714,
+        "p75_pct": 19.348
+      }
+    },
+    "oral_diseases": {
+      "caries": {
+        "boxes": 991,
+        "median_pct": 1.328,
+        "p25_pct": 0.623,
+        "p75_pct": 3.301
+      },
+      "gingivitis": {
+        "boxes": 2297,
+        "median_pct": 2.597,
+        "p25_pct": 1.046,
+        "p75_pct": 13.218
+      },
+      "mouth_ulcer": {
+        "boxes": 409,
+        "median_pct": 0.721,
+        "p25_pct": 0.361,
+        "p75_pct": 1.6
+      },
+      "tooth_discoloration": {
+        "boxes": 929,
+        "median_pct": 1.533,
+        "p25_pct": 0.949,
+        "p75_pct": 2.663
+      }
+    },
+    "seer": {
+      "caries": {
+        "boxes": 10,
+        "median_pct": 0.583,
+        "p25_pct": 0.444,
+        "p75_pct": 1.082
+      },
+      "gingivitis": {
+        "boxes": 161,
+        "median_pct": 2.279,
+        "p25_pct": 0.879,
+        "p75_pct": 4.405
+      },
+      "tooth_discoloration": {
+        "boxes": 1044,
+        "median_pct": 0.87,
+        "p25_pct": 0.499,
+        "p75_pct": 1.481
+      }
+    },
+    "sultan": {
+      "tooth_discoloration": {
+        "boxes": 3223,
+        "median_pct": 22.605,
+        "p25_pct": 6.459,
+        "p75_pct": 56.476
+      }
+    },
+    "teeth_calculus": {
+      "calculus": {
+        "boxes": 7195,
+        "median_pct": 1.114,
+        "p25_pct": 0.547,
+        "p75_pct": 2.184
+      }
+    },
+    "yolo_dental": {
+      "caries": {
+        "boxes": 6219,
+        "median_pct": 0.207,
+        "p25_pct": 0.028,
+        "p75_pct": 1.342
+      },
+      "gingivitis": {
+        "boxes": 454,
+        "median_pct": 1.873,
+        "p25_pct": 1.094,
+        "p75_pct": 3.18
+      },
+      "mouth_ulcer": {
+        "boxes": 336,
+        "median_pct": 1.498,
+        "p25_pct": 0.866,
+        "p75_pct": 3.369
+      },
+      "tooth_discoloration": {
+        "boxes": 304,
+        "median_pct": 6.427,
+        "p25_pct": 2.186,
+        "p75_pct": 16.064
+      }
+    }
+  }
+}

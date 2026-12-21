@@ -1,0 +1,188 @@
+{
+  "finalizer_sha256": "3ace962faf393ce73b98ca6321111f116b4ec7b1f231e673db68a6b0f9ef9cbc",
+  "note": "Image matching was computed independently of labels. Finalization reparses YOLO polygons as bounding boxes and recomputes box agreement using saved image transforms.",
+  "parser_sha256": "2a0c01ef8ff1d1b8f8f76eaf9ad20f80fcdc504734900ce10c4992097aa63ef0",
+  "parts": [
+    {
+      "checkpoint_sha256": "6f1029c47f605c006e95dcbcfb888c75b0896ce4d4c92f3fad6af00cec8e0b32",
+      "config": {
+        "archive_sha256": {
+          "missing_tooth": "562ebebb11d3fe4239035549cfac18b9e291d746f43387400143469fae8aef3c",
+          "oral_detector": "c9880a9de2ee6b05dbb8696d773eaa75e00f5fdccd117bfe9d1425c2a5c400b9",
+          "oral_diseases": "66bc35981de93e7f7b77370c20d0a8ef8d164aca675501866248cf899322ec92",
+          "seer": "f53e56135ae55e3669fea97d53b23fb275b61b58be162734d210a5dcf5226c54",
+          "sultan": "08fda14d6035a84c1007804058d079acaa6cee5a4bbfbbe6338e8580e8277b90",
+          "teeth_calculus": "933effebc3c87cd46d12f8847fea09cea758814b4b5787e5d735c69bd06867a2",
+          "yolo_dental": "3af5fd9f087351f9d3779c97d3a8add6adb9d437fed3917c63f9acb0fa16fd80"
+        },
+        "feature_metadata": {
+          "assignments_sha256": "a8ef511c504ddbd41bff929014969e329ac99b0c87732292fc943a83be88e07d",
+          "audit_sha256": "4b16bf4abe5accfa8c37027a8317f458c245d20beacf3b7e88e55728b5b7836b",
+          "features": 500,
+          "registry_sha256": "09eb82e76fe2c8f735103240f846dccde95bc605df3066505f7cdd9bf26c544a",
+          "script_sha256": "d25ce3753a6ad816bb029a63bbe36d2e66ba05268b033ea1f669ad3dc316075b",
+          "size": 512,
+          "top": 15,
+          "version": "registry-orb-lsh-v1"
+        },
+        "limit": null,
+        "registry_sha256": "09eb82e76fe2c8f735103240f846dccde95bc605df3066505f7cdd9bf26c544a",
+        "script_sha256": "2a158b894f2e813ca1b5c584c84cdeee37511bbf97bbe3dda7de952ddb71a0dd",
+        "workers": 6
+      },
+      "directory": "data\\audits\\roboflow_candidate_audit_v2",
+      "range": [
+        0,
+        5000
+      ]
+    },
+    {
+      "checkpoint_sha256": "24601a222e22a5464b747eddee9d0dc4813fa91767b7ddd4f1a9bc3b8c2ae68a",
+      "config": {
+        "archive_sha256": {
+          "missing_tooth": "562ebebb11d3fe4239035549cfac18b9e291d746f43387400143469fae8aef3c",
+          "oral_detector": "c9880a9de2ee6b05dbb8696d773eaa75e00f5fdccd117bfe9d1425c2a5c400b9",
+          "oral_diseases": "66bc35981de93e7f7b77370c20d0a8ef8d164aca675501866248cf899322ec92",
+          "seer": "f53e56135ae55e3669fea97d53b23fb275b61b58be162734d210a5dcf5226c54",
+          "sultan": "08fda14d6035a84c1007804058d079acaa6cee5a4bbfbbe6338e8580e8277b90",
+          "teeth_calculus": "933effebc3c87cd46d12f8847fea09cea758814b4b5787e5d735c69bd06867a2",
+          "yolo_dental": "3af5fd9f087351f9d3779c97d3a8add6adb9d437fed3917c63f9acb0fa16fd80"
+        },
+        "feature_metadata": {
+          "assignments_sha256": "a8ef511c504ddbd41bff929014969e329ac99b0c87732292fc943a83be88e07d",
+          "audit_sha256": "4b16bf4abe5accfa8c37027a8317f458c245d20beacf3b7e88e55728b5b7836b",
+          "features": 500,
+          "registry_sha256": "09eb82e76fe2c8f735103240f846dccde95bc605df3066505f7cdd9bf26c544a",
+          "script_sha256": "d25ce3753a6ad816bb029a63bbe36d2e66ba05268b033ea1f669ad3dc316075b",
+          "size": 512,
+          "top": 15,
+          "version": "registry-orb-lsh-v1"
+        },
+        "limit": null,
+        "query_range": [
+          5000,
+          10000
+        ],
+        "registry_sha256": "09eb82e76fe2c8f735103240f846dccde95bc605df3066505f7cdd9bf26c544a",
+        "script_sha256": "5fc6012a4748115dfb77754c802ceee51099b36a2f3f2f253b3f3c9a33563343",
+        "workers": 4
+      },
+      "directory": "data\\audits\\roboflow_candidate_shard_2b",
+      "range": [
+        5000,
+        7800
+      ]
+    },
+    {
+      "checkpoint_sha256": "c09118608e8b87deb2e548e980527f39c1da0d57b9709402a86acc9c731ebf8a",
+      "config": {
+        "archive_sha256": {
+          "missing_tooth": "562ebebb11d3fe4239035549cfac18b9e291d746f43387400143469fae8aef3c",
+          "oral_detector": "c9880a9de2ee6b05dbb8696d773eaa75e00f5fdccd117bfe9d1425c2a5c400b9",
+          "oral_diseases": "66bc35981de93e7f7b77370c20d0a8ef8d164aca675501866248cf899322ec92",
+          "seer": "f53e56135ae55e3669fea97d53b23fb275b61b58be162734d210a5dcf5226c54",
+          "sultan": "08fda14d6035a84c1007804058d079acaa6cee5a4bbfbbe6338e8580e8277b90",
+          "teeth_calculus": "933effebc3c87cd46d12f8847fea09cea758814b4b5787e5d735c69bd06867a2",
+          "yolo_dental": "3af5fd9f087351f9d3779c97d3a8add6adb9d437fed3917c63f9acb0fa16fd80"
+        },
+        "feature_metadata": {
+          "assignments_sha256": "a8ef511c504ddbd41bff929014969e329ac99b0c87732292fc943a83be88e07d",
+          "audit_sha256": "4b16bf4abe5accfa8c37027a8317f458c245d20beacf3b7e88e55728b5b7836b",
+          "features": 500,
+          "registry_sha256": "09eb82e76fe2c8f735103240f846dccde95bc605df3066505f7cdd9bf26c544a",
+          "script_sha256": "d25ce3753a6ad816bb029a63bbe36d2e66ba05268b033ea1f669ad3dc316075b",
+          "size": 512,
+          "top": 15,
+          "version": "registry-orb-lsh-v1"
+        },
+        "limit": null,
+        "query_range": [
+          7800,
+          10000
+        ],
+        "registry_sha256": "09eb82e76fe2c8f735103240f846dccde95bc605df3066505f7cdd9bf26c544a",
+        "script_sha256": "5fc6012a4748115dfb77754c802ceee51099b36a2f3f2f253b3f3c9a33563343",
+        "workers": 4
+      },
+      "directory": "data\\audits\\roboflow_candidate_shard_2c",
+      "range": [
+        7800,
+        10000
+      ]
+    },
+    {
+      "checkpoint_sha256": "3e53acfa14cfe40ce3af525cfb434a299fff15e3f25688a73e1221d8f77493e8",
+      "config": {
+        "archive_sha256": {
+          "missing_tooth": "562ebebb11d3fe4239035549cfac18b9e291d746f43387400143469fae8aef3c",
+          "oral_detector": "c9880a9de2ee6b05dbb8696d773eaa75e00f5fdccd117bfe9d1425c2a5c400b9",
+          "oral_diseases": "66bc35981de93e7f7b77370c20d0a8ef8d164aca675501866248cf899322ec92",
+          "seer": "f53e56135ae55e3669fea97d53b23fb275b61b58be162734d210a5dcf5226c54",
+          "sultan": "08fda14d6035a84c1007804058d079acaa6cee5a4bbfbbe6338e8580e8277b90",
+          "teeth_calculus": "933effebc3c87cd46d12f8847fea09cea758814b4b5787e5d735c69bd06867a2",
+          "yolo_dental": "3af5fd9f087351f9d3779c97d3a8add6adb9d437fed3917c63f9acb0fa16fd80"
+        },
+        "feature_metadata": {
+          "assignments_sha256": "a8ef511c504ddbd41bff929014969e329ac99b0c87732292fc943a83be88e07d",
+          "audit_sha256": "4b16bf4abe5accfa8c37027a8317f458c245d20beacf3b7e88e55728b5b7836b",
+          "features": 500,
+          "registry_sha256": "09eb82e76fe2c8f735103240f846dccde95bc605df3066505f7cdd9bf26c544a",
+          "script_sha256": "d25ce3753a6ad816bb029a63bbe36d2e66ba05268b033ea1f669ad3dc316075b",
+          "size": 512,
+          "top": 15,
+          "version": "registry-orb-lsh-v1"
+        },
+        "limit": null,
+        "query_range": [
+          10000,
+          14723
+        ],
+        "registry_sha256": "09eb82e76fe2c8f735103240f846dccde95bc605df3066505f7cdd9bf26c544a",
+        "script_sha256": "5fc6012a4748115dfb77754c802ceee51099b36a2f3f2f253b3f3c9a33563343",
+        "workers": 4
+      },
+      "directory": "data\\audits\\roboflow_candidate_shard_3b",
+      "range": [
+        10000,
+        12600
+      ]
+    },
+    {
+      "checkpoint_sha256": "ea03e5e1fa4c83d5dfd058dc7748bc495b99981524ee374c1aeceefcfd52f7b7",
+      "config": {
+        "archive_sha256": {
+          "missing_tooth": "562ebebb11d3fe4239035549cfac18b9e291d746f43387400143469fae8aef3c",
+          "oral_detector": "c9880a9de2ee6b05dbb8696d773eaa75e00f5fdccd117bfe9d1425c2a5c400b9",
+          "oral_diseases": "66bc35981de93e7f7b77370c20d0a8ef8d164aca675501866248cf899322ec92",
+          "seer": "f53e56135ae55e3669fea97d53b23fb275b61b58be162734d210a5dcf5226c54",
+          "sultan": "08fda14d6035a84c1007804058d079acaa6cee5a4bbfbbe6338e8580e8277b90",
+          "teeth_calculus": "933effebc3c87cd46d12f8847fea09cea758814b4b5787e5d735c69bd06867a2",
+          "yolo_dental": "3af5fd9f087351f9d3779c97d3a8add6adb9d437fed3917c63f9acb0fa16fd80"
+        },
+        "feature_metadata": {
+          "assignments_sha256": "a8ef511c504ddbd41bff929014969e329ac99b0c87732292fc943a83be88e07d",
+          "audit_sha256": "4b16bf4abe5accfa8c37027a8317f458c245d20beacf3b7e88e55728b5b7836b",
+          "features": 500,
+          "registry_sha256": "09eb82e76fe2c8f735103240f846dccde95bc605df3066505f7cdd9bf26c544a",
+          "script_sha256": "d25ce3753a6ad816bb029a63bbe36d2e66ba05268b033ea1f669ad3dc316075b",
+          "size": 512,
+          "top": 15,
+          "version": "registry-orb-lsh-v1"
+        },
+        "limit": null,
+        "query_range": [
+          12600,
+          14723
+        ],
+        "registry_sha256": "09eb82e76fe2c8f735103240f846dccde95bc605df3066505f7cdd9bf26c544a",
+        "script_sha256": "5fc6012a4748115dfb77754c802ceee51099b36a2f3f2f253b3f3c9a33563343",
+        "workers": 4
+      },
+      "directory": "data\\audits\\roboflow_candidate_shard_3c",
+      "range": [
+        12600,
+        14723
+      ]
+    }
+  ]
+}
