@@ -1,0 +1,670 @@
+{
+  "bands": {
+    "dark_fraction [0, 0.1)": {
+      "labels": {
+        "clear": 5,
+        "severe": 4,
+        "unclear": 1
+      },
+      "population": 7198,
+      "reviewed": 10,
+      "severe_wilson_95": [
+        0.16817758120350967,
+        0.6873304525498135
+      ]
+    },
+    "dark_fraction [0.1, 0.25)": {
+      "labels": {
+        "clear": 1,
+        "severe": 7,
+        "unclear": 2
+      },
+      "population": 219,
+      "reviewed": 10,
+      "severe_wilson_95": [
+        0.39677321997956516,
+        0.892210712513788
+      ]
+    },
+    "dark_fraction [0.25, 0.5)": {
+      "labels": {
+        "clear": 3,
+        "severe": 4,
+        "unclear": 3
+      },
+      "population": 61,
+      "reviewed": 10,
+      "severe_wilson_95": [
+        0.16817758120350967,
+        0.6873304525498135
+      ]
+    },
+    "dark_fraction [0.5, 0.75)": {
+      "labels": {
+        "unclear": 10
+      },
+      "population": 51,
+      "reviewed": 10,
+      "severe_wilson_95": [
+        0.0,
+        0.2775401687666166
+      ]
+    },
+    "dark_fraction [0.75, inf)": {
+      "labels": {},
+      "population": 0,
+      "reviewed": 0,
+      "severe_wilson_95": [
+        0.0,
+        1.0
+      ]
+    },
+    "grid_excess [-inf, 1)": {
+      "labels": {
+        "clear": 4,
+        "severe": 3,
+        "unclear": 3
+      },
+      "population": 3821,
+      "reviewed": 10,
+      "severe_wilson_95": [
+        0.10778928748621183,
+        0.6032267800204347
+      ]
+    },
+    "grid_excess [1, 2)": {
+      "labels": {
+        "clear": 9,
+        "unclear": 1
+      },
+      "population": 3536,
+      "reviewed": 10,
+      "severe_wilson_95": [
+        0.0,
+        0.2775401687666166
+      ]
+    },
+    "grid_excess [2, 4)": {
+      "labels": {
+        "clear": 8,
+        "severe": 2
+      },
+      "population": 150,
+      "reviewed": 10,
+      "severe_wilson_95": [
+        0.056680947980693314,
+        0.5098431532792765
+      ]
+    },
+    "grid_excess [4, 8)": {
+      "labels": {
+        "clear": 2,
+        "severe": 5,
+        "unclear": 3
+      },
+      "population": 22,
+      "reviewed": 10,
+      "severe_wilson_95": [
+        0.23658959361548731,
+        0.7634104063845126
+      ]
+    },
+    "grid_excess [8, inf)": {
+      "labels": {},
+      "population": 0,
+      "reviewed": 0,
+      "severe_wilson_95": [
+        0.0,
+        1.0
+      ]
+    },
+    "high_saturation_fraction [0, 0.1)": {
+      "labels": {
+        "clear": 3,
+        "severe": 1,
+        "unclear": 6
+      },
+      "population": 7079,
+      "reviewed": 10,
+      "severe_wilson_95": [
+        0.01787574951572113,
+        0.4041563854975721
+      ]
+    },
+    "high_saturation_fraction [0.1, 0.25)": {
+      "labels": {
+        "clear": 6,
+        "severe": 1,
+        "unclear": 3
+      },
+      "population": 257,
+      "reviewed": 10,
+      "severe_wilson_95": [
+        0.01787574951572113,
+        0.4041563854975721
+      ]
+    },
+    "high_saturation_fraction [0.25, 0.45)": {
+      "labels": {
+        "clear": 4,
+        "severe": 5,
+        "unclear": 1
+      },
+      "population": 145,
+      "reviewed": 10,
+      "severe_wilson_95": [
+        0.23658959361548731,
+        0.7634104063845126
+      ]
+    },
+    "high_saturation_fraction [0.45, 0.65)": {
+      "labels": {
+        "clear": 1,
+        "severe": 8,
+        "unclear": 1
+      },
+      "population": 43,
+      "reviewed": 10,
+      "severe_wilson_95": [
+        0.49015684672072335,
+        0.9433190520193067
+      ]
+    },
+    "high_saturation_fraction [0.65, inf)": {
+      "labels": {
+        "severe": 5
+      },
+      "population": 5,
+      "reviewed": 5,
+      "severe_wilson_95": [
+        0.5655085052479191,
+        1.0
+      ]
+    },
+    "min_side [0, 64)": {
+      "labels": {
+        "severe": 3,
+        "unclear": 7
+      },
+      "population": 33,
+      "reviewed": 10,
+      "severe_wilson_95": [
+        0.10778928748621183,
+        0.6032267800204347
+      ]
+    },
+    "min_side [128, 256)": {
+      "labels": {
+        "clear": 6,
+        "severe": 2,
+        "unclear": 2
+      },
+      "population": 512,
+      "reviewed": 10,
+      "severe_wilson_95": [
+        0.056680947980693314,
+        0.5098431532792765
+      ]
+    },
+    "min_side [256, 512)": {
+      "labels": {
+        "clear": 7,
+        "severe": 1,
+        "unclear": 2
+      },
+      "population": 1828,
+      "reviewed": 10,
+      "severe_wilson_95": [
+        0.01787574951572113,
+        0.4041563854975721
+      ]
+    },
+    "min_side [512, inf)": {
+      "labels": {
+        "clear": 4,
+        "severe": 2,
+        "unclear": 4
+      },
+      "population": 5050,
+      "reviewed": 10,
+      "severe_wilson_95": [
+        0.056680947980693314,
+        0.5098431532792765
+      ]
+    },
+    "min_side [64, 128)": {
+      "labels": {
+        "clear": 3,
+        "severe": 3,
+        "unclear": 4
+      },
+      "population": 106,
+      "reviewed": 10,
+      "severe_wilson_95": [
+        0.10778928748621183,
+        0.6032267800204347
+      ]
+    },
+    "sharpness_laplacian [0, 2)": {
+      "labels": {
+        "severe": 5,
+        "unclear": 5
+      },
+      "population": 242,
+      "reviewed": 10,
+      "severe_wilson_95": [
+        0.23658959361548731,
+        0.7634104063845126
+      ]
+    },
+    "sharpness_laplacian [2, 5)": {
+      "labels": {
+        "clear": 5,
+        "unclear": 5
+      },
+      "population": 669,
+      "reviewed": 10,
+      "severe_wilson_95": [
+        0.0,
+        0.2775401687666166
+      ]
+    },
+    "sharpness_laplacian [20, 60)": {
+      "labels": {
+        "clear": 4,
+        "unclear": 6
+      },
+      "population": 2099,
+      "reviewed": 10,
+      "severe_wilson_95": [
+        0.0,
+        0.2775401687666166
+      ]
+    },
+    "sharpness_laplacian [5, 20)": {
+      "labels": {
+        "clear": 5,
+        "unclear": 5
+      },
+      "population": 1258,
+      "reviewed": 10,
+      "severe_wilson_95": [
+        0.0,
+        0.2775401687666166
+      ]
+    },
+    "sharpness_laplacian [60, inf)": {
+      "labels": {
+        "clear": 6,
+        "severe": 1,
+        "unclear": 3
+      },
+      "population": 3261,
+      "reviewed": 10,
+      "severe_wilson_95": [
+        0.01787574951572113,
+        0.4041563854975721
+      ]
+    },
+    "tier:balanced": {
+      "labels": {
+        "clear": 3,
+        "severe": 10,
+        "unclear": 11
+      },
+      "population": 139,
+      "reviewed": 24,
+      "severe_wilson_95": [
+        0.24467347246538232,
+        0.6116566235061137
+      ]
+    },
+    "tier:broad": {
+      "labels": {
+        "clear": 9,
+        "severe": 3,
+        "unclear": 12
+      },
+      "population": 2593,
+      "reviewed": 24,
+      "severe_wilson_95": [
+        0.04344255039315584,
+        0.3100428814785757
+      ]
+    },
+    "tier:conservative": {
+      "labels": {
+        "severe": 3,
+        "unclear": 10
+      },
+      "population": 13,
+      "reviewed": 13,
+      "severe_wilson_95": [
+        0.08179379092465713,
+        0.5025687399512693
+      ]
+    },
+    "tier:none": {
+      "labels": {
+        "clear": 14,
+        "severe": 2,
+        "unclear": 8
+      },
+      "population": 4784,
+      "reviewed": 24,
+      "severe_wilson_95": [
+        0.023158327842973503,
+        0.258492152014506
+      ]
+    },
+    "white_fraction [0, 0.1)": {
+      "labels": {
+        "clear": 6,
+        "severe": 1,
+        "unclear": 3
+      },
+      "population": 7055,
+      "reviewed": 10,
+      "severe_wilson_95": [
+        0.01787574951572113,
+        0.4041563854975721
+      ]
+    },
+    "white_fraction [0.1, 0.25)": {
+      "labels": {
+        "clear": 6,
+        "severe": 3,
+        "unclear": 1
+      },
+      "population": 216,
+      "reviewed": 10,
+      "severe_wilson_95": [
+        0.10778928748621183,
+        0.6032267800204347
+      ]
+    },
+    "white_fraction [0.25, 0.5)": {
+      "labels": {
+        "clear": 6,
+        "severe": 2,
+        "unclear": 2
+      },
+      "population": 208,
+      "reviewed": 10,
+      "severe_wilson_95": [
+        0.056680947980693314,
+        0.5098431532792765
+      ]
+    },
+    "white_fraction [0.5, 0.75)": {
+      "labels": {
+        "clear": 2,
+        "severe": 7,
+        "unclear": 1
+      },
+      "population": 45,
+      "reviewed": 10,
+      "severe_wilson_95": [
+        0.39677321997956516,
+        0.892210712513788
+      ]
+    },
+    "white_fraction [0.75, inf)": {
+      "labels": {
+        "severe": 5
+      },
+      "population": 5,
+      "reviewed": 5,
+      "severe_wilson_95": [
+        0.5655085052479191,
+        1.0
+      ]
+    }
+  },
+  "limitations": "Single-observer visual quality judgments, not clinical labels. Unclear cases are excluded from precision/recall estimates. Tier-weighted estimates are exploratory; small strata and source differences can make them unstable. Bootstrap intervals can miss unseen errors. Visual estimates are per image record, and linked records can be correlated. Group counts retain a group when any record passes. No filters were applied.",
+  "reviewed_unique_images": 339,
+  "rules": {
+    "balanced": "saturation >= .65, white/dark >= .75, sharpness <= 5 and gray std <= 18, or side < 96",
+    "broad": "saturation >= .45, white/dark >= .50, sharpness <= 20, side < 256, or grid excess >= 4",
+    "conservative": "saturation >= .80, white/dark >= .90, sharpness <= 2 and gray std <= 10, or side < 48"
+  },
+  "sample_sha256": "18a4bccbd26587aaa43bdc86d3a5462717666894a054ea45d857f6cb88bc676a",
+  "scenarios": {
+    "balanced": {
+      "classes": {
+        "calculus": 797,
+        "caries": 3054,
+        "gingivitis": 1293,
+        "hypodontia": 594,
+        "mouth_ulcer": 850,
+        "plaque": 641,
+        "tooth_discoloration": 413
+      },
+      "families_flagged": 115,
+      "families_kept": 6968,
+      "records_flagged": 152,
+      "records_kept": 7377,
+      "sources": {
+        "autooral": 316,
+        "dental_dataset": 411,
+        "discoloration": 5,
+        "focused_calculus": 17,
+        "focused_discoloration": 55,
+        "gingivitisseg": 903,
+        "hibogi": 2186,
+        "hypodontia": 17,
+        "kaggle": 136,
+        "lesi": 701,
+        "missing_tooth": 200,
+        "ods": 1275,
+        "oral_detector": 58,
+        "oral_diseases": 86,
+        "oral_diseases_2": 500,
+        "oraltrid": 195,
+        "seer": 6,
+        "teeth_calculus": 17
+      },
+      "weighted_visual_estimate": {
+        "bootstrap_95": {
+          "precision_among_decidable": [
+            0.524623803009576,
+            1.0
+          ],
+          "recall_among_decidable": [
+            0.033496375229277675,
+            0.2614639703788094
+          ],
+          "specificity_among_decidable": [
+            0.9897767807891736,
+            1.0
+          ]
+        },
+        "clear_flagged": 17,
+        "clear_kept": 3763,
+        "precision_among_decidable": 0.7780734433209154,
+        "recall_among_decidable": 0.0777287468764953,
+        "severe_flagged": 61,
+        "severe_kept": 723,
+        "specificity_among_decidable": 0.9954039457731731,
+        "unclear_flagged": 74,
+        "unclear_kept": 2891
+      }
+    },
+    "broad": {
+      "classes": {
+        "calculus": 439,
+        "caries": 2240,
+        "gingivitis": 1184,
+        "hypodontia": 422,
+        "mouth_ulcer": 343,
+        "plaque": 74,
+        "tooth_discoloration": 222
+      },
+      "families_flagged": 2497,
+      "families_kept": 4586,
+      "records_flagged": 2745,
+      "records_kept": 4784,
+      "sources": {
+        "autooral": 8,
+        "dental_dataset": 300,
+        "discoloration": 2,
+        "focused_calculus": 15,
+        "focused_discoloration": 55,
+        "gingivitisseg": 895,
+        "hibogi": 1914,
+        "hypodontia": 4,
+        "kaggle": 44,
+        "lesi": 578,
+        "missing_tooth": 167,
+        "ods": 190,
+        "oral_detector": 51,
+        "oral_diseases": 69,
+        "oral_diseases_2": 124,
+        "oraltrid": 194,
+        "seer": 5,
+        "teeth_calculus": 17
+      },
+      "weighted_visual_estimate": {
+        "bootstrap_95": {
+          "precision_among_decidable": [
+            0.052311435523114354,
+            0.5270576991996178
+          ],
+          "recall_among_decidable": [
+            0.13964571531337108,
+            1.0
+          ],
+          "specificity_among_decidable": [
+            0.6075902598977034,
+            0.8489332368719201
+          ]
+        },
+        "clear_flagged": 990,
+        "clear_kept": 2791,
+        "precision_among_decidable": 0.2800727382936809,
+        "recall_among_decidable": 0.4913073528629911,
+        "severe_flagged": 385,
+        "severe_kept": 399,
+        "specificity_among_decidable": 0.7381902347624821,
+        "unclear_flagged": 1370,
+        "unclear_kept": 1595
+      }
+    },
+    "conservative": {
+      "classes": {
+        "calculus": 814,
+        "caries": 3082,
+        "gingivitis": 1301,
+        "hypodontia": 630,
+        "mouth_ulcer": 866,
+        "plaque": 653,
+        "tooth_discoloration": 416
+      },
+      "families_flagged": 13,
+      "families_kept": 7070,
+      "records_flagged": 13,
+      "records_kept": 7516,
+      "sources": {
+        "autooral": 329,
+        "dental_dataset": 429,
+        "discoloration": 5,
+        "focused_calculus": 17,
+        "focused_discoloration": 55,
+        "gingivitisseg": 903,
+        "hibogi": 2186,
+        "hypodontia": 18,
+        "kaggle": 146,
+        "lesi": 702,
+        "missing_tooth": 201,
+        "ods": 1313,
+        "oral_detector": 58,
+        "oral_diseases": 88,
+        "oral_diseases_2": 521,
+        "oraltrid": 195,
+        "seer": 6,
+        "teeth_calculus": 17
+      },
+      "weighted_visual_estimate": {
+        "bootstrap_95": {
+          "precision_among_decidable": [
+            1.0,
+            1.0
+          ],
+          "recall_among_decidable": [
+            0.0,
+            0.015157894736842105
+          ],
+          "specificity_among_decidable": [
+            1.0,
+            1.0
+          ]
+        },
+        "clear_flagged": 0,
+        "clear_kept": 3780,
+        "precision_among_decidable": 1.0,
+        "recall_among_decidable": 0.003827954702536019,
+        "severe_flagged": 3,
+        "severe_kept": 781,
+        "specificity_among_decidable": 1.0,
+        "unclear_flagged": 10,
+        "unclear_kept": 2955
+      }
+    },
+    "none": {
+      "classes": {
+        "calculus": 814,
+        "caries": 3083,
+        "gingivitis": 1301,
+        "hypodontia": 643,
+        "mouth_ulcer": 866,
+        "plaque": 653,
+        "tooth_discoloration": 417
+      },
+      "families_flagged": 0,
+      "families_kept": 7083,
+      "records_flagged": 0,
+      "records_kept": 7529,
+      "sources": {
+        "autooral": 329,
+        "dental_dataset": 429,
+        "discoloration": 5,
+        "focused_calculus": 17,
+        "focused_discoloration": 55,
+        "gingivitisseg": 903,
+        "hibogi": 2186,
+        "hypodontia": 18,
+        "kaggle": 146,
+        "lesi": 702,
+        "missing_tooth": 201,
+        "ods": 1313,
+        "oral_detector": 58,
+        "oral_diseases": 88,
+        "oral_diseases_2": 534,
+        "oraltrid": 195,
+        "seer": 6,
+        "teeth_calculus": 17
+      },
+      "weighted_visual_estimate": {
+        "bootstrap_95": {
+          "recall_among_decidable": [
+            0.0,
+            0.0
+          ],
+          "specificity_among_decidable": [
+            1.0,
+            1.0
+          ]
+        },
+        "clear_flagged": 0,
+        "clear_kept": 3780,
+        "precision_among_decidable": null,
+        "recall_among_decidable": 0.0,
+        "severe_flagged": 0,
+        "severe_kept": 784,
+        "specificity_among_decidable": 1.0,
+        "unclear_flagged": 0,
+        "unclear_kept": 2965
+      }
+    }
+  }
+}

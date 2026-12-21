@@ -1,0 +1,53 @@
+{
+  "bands": {
+    "accepted": {
+      "labels": {
+        "same": 15,
+        "unclear": 2
+      },
+      "population_pairs": 17,
+      "reviewed": 17,
+      "same_wilson_95_among_decidable": [
+        0.7961107336956521,
+        1.0
+      ]
+    },
+    "high_correlation_other": {
+      "labels": {
+        "same": 20
+      },
+      "population_pairs": 36,
+      "reviewed": 20,
+      "same_wilson_95_among_decidable": [
+        0.8388698745050667,
+        1.0
+      ]
+    },
+    "lower_correlation": {
+      "labels": {
+        "same": 19,
+        "unclear": 1
+      },
+      "population_pairs": 243,
+      "reviewed": 20,
+      "same_wilson_95_among_decidable": [
+        0.8318156346315496,
+        1.0
+      ]
+    },
+    "near_correlation": {
+      "labels": {
+        "same": 18,
+        "unclear": 2
+      },
+      "population_pairs": 186,
+      "reviewed": 20,
+      "same_wilson_95_among_decidable": [
+        0.8241154494176252,
+        1.0
+      ]
+    }
+  },
+  "note": "Single-observer visual pair judgments. Unclear pairs excluded from intervals. Sampled pairs may share photos and are not independent.",
+  "query_sha256": "8e2feef12928cd949d77370facdb467d53b2e19d01ec4455b0251ad9895b4423"
+}

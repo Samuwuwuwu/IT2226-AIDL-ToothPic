@@ -1,5 +1,41 @@
 # Dental photo splits
 
+## Experimental candidate regrouping
+
+The [candidate merge report](../../ml/results/dental_candidate_merge_v1/report.md)
+documents a separate 80/10/10 photo-grouped view. It co-splits recorded geometric
+matches and preserves each record's source annotations. Its split is not a
+patient-level holdout, and it has been inspected during development. The official
+protocol remains unchanged. Training is paused.
+
+## Full-registry photo matching and media screening
+
+The local pipeline searches all retained registry images for transformed copies,
+then screens each retained image with Qwen and summarizes the results by detected
+family. It preserves the registry and existing splits. The matcher links are
+candidates and can miss copies or join unrelated images. The screening results
+are quality suggestions, with no automatic deletion or split replacement.
+
+The [worker benchmark](../../ml/results/dental_qwen_worker_benchmark_v1/summary.json)
+compared 1, 4 and 6 workers on the same 24 images using a dedicated six-slot
+Ollama server. Six workers reached 0.949 images/sec, compared with 0.711 for
+four and 0.294 for one. All 24 statuses and issue sets matched the one-worker
+outputs. This measures consistency on a small sample, and clinical accuracy
+remains unmeasured. The RTX 3060 peaked at about 9.5 GiB used.
+
+From the repository root, run or resume both stages with
+
+```cmd
+scripts\run_dental_family_pipeline.bat
+```
+
+The launcher uses local port 11436, six Qwen workers, Flash Attention and a
+`q8_0` KV cache. Results and resumable checkpoints live under
+`data/audits/dental_photo_families_v1/` and
+`data/audits/dental_qwen_families_v1/`. At the benchmark rate, screening
+21,386 retained images takes about 6.3 hours before retries and overhead.
+Different transformed images receive individual judgments.
+
 ## Cross-split copies found
 
 An independent local-feature audit found substantial potential leakage in

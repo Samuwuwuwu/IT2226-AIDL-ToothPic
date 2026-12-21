@@ -1,0 +1,13 @@
+{
+  "cross_split_links": 0,
+  "geometrically_verified_links": 482,
+  "groups_by_split": {
+    "test": 708,
+    "train": 5667,
+    "valid": 708
+  },
+  "limitations": "Checks recorded links only. Unmatched duplicates and patient overlap can remain.",
+  "photo_groups_verified": 7083,
+  "records_verified": 7529,
+  "ungrouped_links": 0
+}

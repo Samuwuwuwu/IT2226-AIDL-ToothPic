@@ -1,0 +1,48 @@
+{
+  "candidate_groups": 5470,
+  "candidate_records": 14723,
+  "groups_by_selection": {
+    "linked_active": 725,
+    "linked_inactive": 113,
+    "multiple_registry_families": 88,
+    "no_registry_link": 418,
+    "no_selected_source_or_class": 4126
+  },
+  "note": "Groups are heuristic and source counts can overlap. Linked groups may add classes without adding photos. Evidence counts are observations, not unique lesions.",
+  "retained_family_evidence": {
+    "projected_candidate_class_observations_with_another_source_selected": 298,
+    "unprojected_candidate_records_on_retained_families": 2646
+  },
+  "source_group_counts": {
+    "missing_tooth": {
+      "linked_active": 140,
+      "linked_inactive": 4,
+      "multiple_registry_families": 16,
+      "no_registry_link": 236
+    },
+    "oral_detector": {
+      "linked_active": 153,
+      "linked_inactive": 3,
+      "multiple_registry_families": 3,
+      "no_registry_link": 61
+    },
+    "oral_diseases": {
+      "linked_active": 406,
+      "linked_inactive": 104,
+      "multiple_registry_families": 36,
+      "no_registry_link": 97
+    },
+    "seer": {
+      "linked_active": 103,
+      "linked_inactive": 2,
+      "multiple_registry_families": 39,
+      "no_registry_link": 6
+    },
+    "teeth_calculus": {
+      "linked_active": 202,
+      "linked_inactive": 30,
+      "multiple_registry_families": 35,
+      "no_registry_link": 23
+    }
+  }
+}

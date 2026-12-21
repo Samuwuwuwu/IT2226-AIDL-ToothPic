@@ -1,0 +1,141 @@
+{
+  "added_labels_on_existing_families": {
+    "calculus": 15,
+    "caries": 3,
+    "gingivitis": 14,
+    "plaque": 2,
+    "tooth_discoloration": 4
+  },
+  "after": {
+    "calculus": 898,
+    "caries": 3137,
+    "gingivitis": 1334,
+    "hypodontia": 812,
+    "mouth_ulcer": 906,
+    "plaque": 675,
+    "tooth_discoloration": 509
+  },
+  "after_families": 7529,
+  "before": {
+    "calculus": 951,
+    "caries": 3193,
+    "gingivitis": 1325,
+    "hypodontia": 626,
+    "mouth_ulcer": 875,
+    "plaque": 670,
+    "tooth_discoloration": 591
+  },
+  "before_families": 7264,
+  "lost_families_by_reason": {
+    "extent_disagreement": 67,
+    "unresolved_class_alignment": 86
+  },
+  "lost_labels_by_reason": {
+    "extent_disagreement/calculus": 37,
+    "extent_disagreement/caries": 22,
+    "extent_disagreement/gingivitis": 39,
+    "extent_disagreement/hypodontia": 13,
+    "extent_disagreement/mouth_ulcer": 8,
+    "extent_disagreement/plaque": 1,
+    "extent_disagreement/tooth_discoloration": 31,
+    "unresolved_class_alignment/calculus": 52,
+    "unresolved_class_alignment/caries": 69,
+    "unresolved_class_alignment/gingivitis": 33,
+    "unresolved_class_alignment/hypodontia": 37,
+    "unresolved_class_alignment/mouth_ulcer": 16,
+    "unresolved_class_alignment/plaque": 2,
+    "unresolved_class_alignment/tooth_discoloration": 62
+  },
+  "new_families": 418,
+  "new_family_labels": {
+    "calculus": 21,
+    "caries": 32,
+    "gingivitis": 67,
+    "hypodontia": 236,
+    "mouth_ulcer": 55,
+    "plaque": 6,
+    "tooth_discoloration": 7
+  },
+  "note": "Counts are photo-family/class pairs. Source counts can overlap. Candidate links and source labels are heuristic. The rebuilt test is not independent of earlier runs.",
+  "removed_labels_on_existing_families": {},
+  "source_class_families": {
+    "autooral": {
+      "mouth_ulcer": 341
+    },
+    "dental_dataset": {
+      "hypodontia": 323,
+      "tooth_discoloration": 183
+    },
+    "discoloration": {
+      "tooth_discoloration": 7
+    },
+    "focused_calculus": {
+      "calculus": 21
+    },
+    "focused_discoloration": {
+      "tooth_discoloration": 57
+    },
+    "gingivitisseg": {
+      "gingivitis": 913
+    },
+    "hibogi": {
+      "caries": 2203
+    },
+    "hypodontia": {
+      "hypodontia": 18
+    },
+    "kaggle": {
+      "caries": 104,
+      "gingivitis": 6,
+      "mouth_ulcer": 35,
+      "tooth_discoloration": 10
+    },
+    "lesi": {
+      "calculus": 385,
+      "caries": 191,
+      "gingivitis": 221,
+      "mouth_ulcer": 90
+    },
+    "missing_tooth": {
+      "hypodontia": 236
+    },
+    "ods": {
+      "calculus": 344,
+      "caries": 399,
+      "plaque": 667
+    },
+    "oral_detector": {
+      "mouth_ulcer": 55,
+      "plaque": 8
+    },
+    "oral_diseases": {
+      "caries": 35,
+      "gingivitis": 74,
+      "tooth_discoloration": 5
+    },
+    "oral_diseases_2": {
+      "calculus": 114,
+      "caries": 233,
+      "gingivitis": 127,
+      "hypodontia": 238,
+      "mouth_ulcer": 193,
+      "tooth_discoloration": 254
+    },
+    "oraltrid": {
+      "mouth_ulcer": 199
+    },
+    "seer": {
+      "gingivitis": 7,
+      "tooth_discoloration": 6
+    },
+    "teeth_calculus": {
+      "calculus": 37
+    }
+  },
+  "split_counts": {
+    "test": 753,
+    "train": 6025,
+    "valid": 751
+  },
+  "split_groups": 7458
+}

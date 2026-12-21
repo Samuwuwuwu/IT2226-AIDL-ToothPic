@@ -24,6 +24,9 @@ SOURCE_SCOPES = {
     "dental_dataset": ["hypodontia", "tooth_discoloration"], "hypodontia": ["hypodontia"],
     "discoloration": ["tooth_discoloration"], "focused_calculus": ["calculus"],
     "focused_discoloration": ["tooth_discoloration"],
+    "missing_tooth": ["hypodontia"], "teeth_calculus": ["calculus"],
+    "oral_diseases": ["caries", "mouth_ulcer", "tooth_discoloration", "gingivitis"],
+    "seer": ["tooth_discoloration", "gingivitis"], "oral_detector": ["mouth_ulcer", "plaque"],
 }
 
 
@@ -53,11 +56,17 @@ def materialize_image(store, ref, expected_sha, destination):
             image.convert("RGB").save(destination.with_suffix(".png"))
 
 
-def export(split_dir, output):
+def export(split_dir, output, allow_experimental=False):
     run = json.loads((split_dir / "run.json").read_text(encoding="utf8"))
-    if run["version"] != 3:
-        raise ValueError("Use the frozen pooled v3 split")
-    for name, expected in run["files_sha256"].items():
+    if run.get("version") == 3:
+        hashes = run["files_sha256"]
+    elif allow_experimental and run.get("policy") in {"experimental_regrouped_candidates_v1", "experimental_regrouped_candidates_v2"}:
+        hashes = run["outputs"]
+    else:
+        raise ValueError("Use frozen pooled v3 or explicitly enable the experimental grouped view")
+    if not {"train.jsonl", "valid.jsonl", "test.jsonl"}.issubset(hashes):
+        raise ValueError("Split manifest is missing required checksums")
+    for name, expected in hashes.items():
         if sha(split_dir / name) != expected:
             raise ValueError(f"Split checksum mismatch: {name}")
     if output.exists():
@@ -100,6 +109,7 @@ def export(split_dir, output):
     (stage / "dataset.yaml").write_text(yaml.safe_dump(config, sort_keys=False), encoding="utf8")
     (stage / "provenance.json").write_text(json.dumps(provenance), encoding="utf8")
     (stage / "export.json").write_text(json.dumps({"split_run_sha256": sha(split_dir / "run.json"),
+        "experimental": run.get("policy", "").startswith("experimental_regrouped_candidates_"),
         "classes": CLASSES, "include_pseudo": False, "images": len(seen),
         "coverage_note": "Source scopes are assumptions; unlabelled findings remain unknown."}, indent=2), encoding="utf8")
     os.replace(stage, output)
@@ -109,8 +119,9 @@ def main():
     p = argparse.ArgumentParser()
     p.add_argument("--split-dir", type=Path, default=Path("data/splits/dental_family_v3"))
     p.add_argument("--output", type=Path, required=True)
+    p.add_argument("--allow-experimental", action="store_true")
     args = p.parse_args()
-    export(args.split_dir, args.output)
+    export(args.split_dir, args.output, args.allow_experimental)
 
 
 if __name__ == "__main__":

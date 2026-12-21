@@ -46,11 +46,41 @@ integration.
 
 ## Media quality and split integrity
 
+The [candidate merge and quality sweep](../ml/results/dental_candidate_merge_v1/report.md)
+adds selected source annotations to a separate experimental view. It contains
+7,529 records in 7,083 probable photo groups. The official split stays unchanged.
+The report compares class balance, visual quality bands and proposed thresholds.
+No automatic quality removal or training has been performed.
+
 The [independent copy audit](data/DENTAL_FAMILY_SPLITS.md#cross-split-copies-found)
 found many transformed copies crossing the current splits. Training remains
 paused pending a replacement split. Source exports also contain stretched,
 overlaid and nonclinical images. Preserve original files and provenance while
 screening their suitability for each class.
+
+The local pixel-quality audit measures exposure, saturation, sharpness,
+brightness variation, entropy, 8px grid edges and image size. It also retains
+existing candidate photo-family links. These signals support visual triage.
+Their cutoffs have no validated rejection meaning and do not identify oral
+anatomy. The audit leaves images, annotations and splits unchanged.
+
+From the repository root in PowerShell
+
+```powershell
+$env:PYTHONPATH = "ml/src"
+ml/.venv/Scripts/python.exe scripts/audit_dental_pixel_quality.py --workers 4
+```
+
+Open `data/audits/dental_pixel_quality_v1/index.html` for distributions,
+threshold sweeps and contact sheets. The audit measures distinct accessible
+image hashes from the registry, including school originals. Its coverage file
+records unavailable source copies. Use a new `--output` directory for a
+fresh run, or `--render-only` to rebuild charts from saved measurements.
+The [aggregate results](../ml/results/dental_pixel_quality_v1/summary.json)
+include [cutoff sweeps](../ml/results/dental_pixel_quality_v1/threshold_sweeps.png),
+[distributions](../ml/results/dental_pixel_quality_v1/distributions.png) and
+[source flags](../ml/results/dental_pixel_quality_v1/flags_by_source.png).
+Rotated image borders can trigger exposure flags. Review sheets remain local.
 
 The [visual triage chart](../ml/results/detection_media_audit_v1/visual_triage.png)
 summarizes 12 deterministic train/validation samples per primary source. Flags

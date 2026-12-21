@@ -1,0 +1,27 @@
+{
+  "class_group_counts": {
+    "calculus": 814,
+    "caries": 3083,
+    "gingivitis": 1301,
+    "hypodontia": 643,
+    "mouth_ulcer": 866,
+    "plaque": 653,
+    "tooth_discoloration": 417
+  },
+  "groups_with_multiple_records": 305,
+  "note": "All geometrically verified links share a split. Separate records remain in a group; their boxes were not automatically combined. Patient separation is unknown.",
+  "photo_groups": 7083,
+  "policy": "experimental_regrouped_candidates_v2",
+  "prior_split_groups": 7458,
+  "records": 7529,
+  "split_groups": {
+    "test": 708,
+    "train": 5667,
+    "valid": 708
+  },
+  "split_records": {
+    "test": 767,
+    "train": 6014,
+    "valid": 748
+  }
+}
