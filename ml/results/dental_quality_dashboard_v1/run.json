@@ -1,0 +1,23 @@
+{
+  "created_utc": "2026-12-21T07:39:10.719709+00:00",
+  "groups": 7083,
+  "inputs": {
+    "data\\audits\\dental_health_parent_v1\\run.json": "4e5d6cb78912c047d7743d244eb9f993bbd3becd1be2b5af7a2815099c04ec09",
+    "data\\splits\\dental_family_candidate_grouped_v2\\run.json": "e2161bd6730e5e0db8c7f38be5aad97461d6c1d228f3a721968320eb1586ada1",
+    "data\\splits\\dental_family_color_screened_v1\\run.json": "826c3528c4a8e8755441a4d1de7e3d51e946bd9aa690aef3ea5086893a95d12c",
+    "data\\splits\\dental_padding_reduction_v1\\family_preferred\\run.json": "2435582b938cbf68e94d0ef3d10f1fe34366db963408487819be6ba6b17e1cf7",
+    "data\\splits\\dental_padding_reduction_v1\\strict\\run.json": "d8ee89936454362c9414680dae9a12086fa8397e17d2c551f12bdeb106319fbf",
+    "ml\\results\\dental_augmentation_filter_v1\\method_comparison.json": "98b7d24b147dc6d7707dc09b526392812eae9856baab5dd3c08aa73d477e5661",
+    "ml\\results\\dental_candidate_merge_v1\\grouped_comparison.json": "a50da11487bacf21cfd652c42491128845ef74935d9200949b901fe608c79524",
+    "ml\\results\\dental_discoloration_candidates.json": "bdf0816aa2d83d38271e1103bc6d0f819f92eee27f3aa7f483170dcb2ec933f2",
+    "ml\\results\\dental_health_parent_v1\\summary.json": "570aab0512a7e0c66ad386c01b54c7f306c1bce80837e8e21272ee06b8d6aa27"
+  },
+  "outputs": {
+    "index.html": "abd0e05f463b684ca9a218690a09c8427f84d77c7105e33f02734d2ed6dcc108",
+    "overview.png": "472cdf6d4f1f04c9fe2742990e6fa9aee5b497026e28e259223c57edf42f7bb7",
+    "stats.json": "569c5e808e8e98f4a7e2ce9bf4207b070aebc4ab4035247502ac5d9ddc50cc5e"
+  },
+  "records": 7529,
+  "run_id": "dental_quality_dashboard_v1",
+  "script_sha256": "0113a967e7b6e4245286e17f318d63c4c96a5cc5cb5665efc77f2bfe99dd94ac"
+}

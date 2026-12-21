@@ -1,0 +1,218 @@
+{
+  "comparison": {
+    "final_union": {
+      "flagged": 93,
+      "unviewed_flagged": 0,
+      "viewed_flagged": {
+        "fried": 93
+      },
+      "viewed_unflagged": {
+        "clear": 151,
+        "fried": 5,
+        "unclear": 31
+      }
+    },
+    "global_rank_0.9": {
+      "flagged": 753,
+      "unviewed_flagged": 584,
+      "viewed_flagged": {
+        "clear": 50,
+        "fried": 98,
+        "unclear": 21
+      },
+      "viewed_unflagged": {
+        "clear": 101,
+        "unclear": 10
+      }
+    },
+    "global_rank_0.95": {
+      "flagged": 376,
+      "unviewed_flagged": 250,
+      "viewed_flagged": {
+        "clear": 23,
+        "fried": 97,
+        "unclear": 6
+      },
+      "viewed_unflagged": {
+        "clear": 128,
+        "fried": 1,
+        "unclear": 25
+      }
+    },
+    "global_rank_0.975": {
+      "flagged": 188,
+      "unviewed_flagged": 85,
+      "viewed_flagged": {
+        "clear": 6,
+        "fried": 97
+      },
+      "viewed_unflagged": {
+        "clear": 145,
+        "fried": 1,
+        "unclear": 31
+      }
+    },
+    "global_rank_0.99": {
+      "flagged": 75,
+      "unviewed_flagged": 0,
+      "viewed_flagged": {
+        "fried": 75
+      },
+      "viewed_unflagged": {
+        "clear": 151,
+        "fried": 23,
+        "unclear": 31
+      }
+    },
+    "global_rank_0.995": {
+      "flagged": 38,
+      "unviewed_flagged": 0,
+      "viewed_flagged": {
+        "fried": 38
+      },
+      "viewed_unflagged": {
+        "clear": 151,
+        "fried": 60,
+        "unclear": 31
+      }
+    },
+    "guarded_and_source_top_5pct": {
+      "flagged": 57,
+      "unviewed_flagged": 0,
+      "viewed_flagged": {
+        "fried": 57
+      },
+      "viewed_unflagged": {
+        "clear": 151,
+        "fried": 41,
+        "unclear": 31
+      }
+    },
+    "guarded_color": {
+      "flagged": 66,
+      "unviewed_flagged": 0,
+      "viewed_flagged": {
+        "fried": 66
+      },
+      "viewed_unflagged": {
+        "clear": 151,
+        "fried": 32,
+        "unclear": 31
+      }
+    },
+    "saturation_45": {
+      "flagged": 48,
+      "unviewed_flagged": 0,
+      "viewed_flagged": {
+        "clear": 3,
+        "fried": 39,
+        "unclear": 6
+      },
+      "viewed_unflagged": {
+        "clear": 148,
+        "fried": 59,
+        "unclear": 25
+      }
+    },
+    "saturation_65": {
+      "flagged": 5,
+      "unviewed_flagged": 0,
+      "viewed_flagged": {
+        "fried": 5
+      },
+      "viewed_unflagged": {
+        "clear": 151,
+        "fried": 93,
+        "unclear": 31
+      }
+    },
+    "source_rank_0.9": {
+      "flagged": 862,
+      "unviewed_flagged": 663,
+      "viewed_flagged": {
+        "clear": 75,
+        "fried": 98,
+        "unclear": 26
+      },
+      "viewed_unflagged": {
+        "clear": 76,
+        "unclear": 5
+      }
+    },
+    "source_rank_0.95": {
+      "flagged": 461,
+      "unviewed_flagged": 310,
+      "viewed_flagged": {
+        "clear": 53,
+        "fried": 80,
+        "unclear": 18
+      },
+      "viewed_unflagged": {
+        "clear": 98,
+        "fried": 18,
+        "unclear": 13
+      }
+    },
+    "source_rank_0.975": {
+      "flagged": 231,
+      "unviewed_flagged": 128,
+      "viewed_flagged": {
+        "clear": 33,
+        "fried": 58,
+        "unclear": 12
+      },
+      "viewed_unflagged": {
+        "clear": 118,
+        "fried": 40,
+        "unclear": 19
+      }
+    },
+    "source_rank_0.99": {
+      "flagged": 88,
+      "unviewed_flagged": 27,
+      "viewed_flagged": {
+        "clear": 24,
+        "fried": 33,
+        "unclear": 4
+      },
+      "viewed_unflagged": {
+        "clear": 127,
+        "fried": 65,
+        "unclear": 27
+      }
+    },
+    "source_rank_0.995": {
+      "flagged": 46,
+      "unviewed_flagged": 17,
+      "viewed_flagged": {
+        "clear": 11,
+        "fried": 17,
+        "unclear": 1
+      },
+      "viewed_unflagged": {
+        "clear": 140,
+        "fried": 81,
+        "unclear": 30
+      }
+    },
+    "warm_clip_04": {
+      "flagged": 74,
+      "unviewed_flagged": 0,
+      "viewed_flagged": {
+        "fried": 74
+      },
+      "viewed_unflagged": {
+        "clear": 151,
+        "fried": 24,
+        "unclear": 31
+      }
+    }
+  },
+  "limitations": "Thumbnail judgments are subjective and stratified, not a random gold standard. Flagged counts do not establish augmentation or clinical quality.",
+  "records": 7529,
+  "visual_judgments": {
+    "clear": 151,
+    "fried": 98,
+    "unclear": 31
+  }
+}

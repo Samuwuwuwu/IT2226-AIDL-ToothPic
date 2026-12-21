@@ -1,0 +1,534 @@
+{
+  "box_area_by_source_class": {
+    "autooral/mouth_ulcer": {
+      "boxes": 1519,
+      "p10_p50_p90": [
+        0.0006652832031250003,
+        0.0033721923828125,
+        0.02507324218750001
+      ]
+    },
+    "dental_dataset/hypodontia": {
+      "boxes": 486,
+      "p10_p50_p90": [
+        0.0036828631628305075,
+        0.017852284498870163,
+        0.07166781815759915
+      ]
+    },
+    "dental_dataset/tooth_discoloration": {
+      "boxes": 753,
+      "p10_p50_p90": [
+        0.012079025515026843,
+        0.03237304007634556,
+        0.08155294265391248
+      ]
+    },
+    "discoloration/tooth_discoloration": {
+      "boxes": 21,
+      "p10_p50_p90": [
+        0.010390459088487347,
+        0.024035648663994102,
+        0.45395128900592496
+      ]
+    },
+    "focused_calculus/calculus": {
+      "boxes": 116,
+      "p10_p50_p90": [
+        0.0018744226942057907,
+        0.008516899232179131,
+        0.024416991590594073
+      ]
+    },
+    "focused_discoloration/tooth_discoloration": {
+      "boxes": 265,
+      "p10_p50_p90": [
+        0.007185254347465531,
+        0.029714266143012757,
+        0.0775415727338947
+      ]
+    },
+    "gingivitisseg/gingivitis": {
+      "boxes": 2159,
+      "p10_p50_p90": [
+        0.0032817602548181673,
+        0.03216482773241314,
+        0.10838037052845063
+      ]
+    },
+    "hibogi/caries": {
+      "boxes": 6506,
+      "p10_p50_p90": [
+        0.000546874981373513,
+        0.002363280840217641,
+        0.011799317859113145
+      ]
+    },
+    "hypodontia/hypodontia": {
+      "boxes": 26,
+      "p10_p50_p90": [
+        0.009254477191725341,
+        0.02625817462339919,
+        0.09650765240612447
+      ]
+    },
+    "kaggle/caries": {
+      "boxes": 211,
+      "p10_p50_p90": [
+        0.00730963853724953,
+        0.01910191094998348,
+        0.0680042395705911
+      ]
+    },
+    "kaggle/gingivitis": {
+      "boxes": 11,
+      "p10_p50_p90": [
+        0.008452252622699774,
+        0.021606170371808342,
+        0.08523923102556807
+      ]
+    },
+    "kaggle/mouth_ulcer": {
+      "boxes": 40,
+      "p10_p50_p90": [
+        0.005602328856155125,
+        0.01724613867095659,
+        0.1284665915236418
+      ]
+    },
+    "kaggle/tooth_discoloration": {
+      "boxes": 24,
+      "p10_p50_p90": [
+        0.003886195926349956,
+        0.017802085837577586,
+        0.12001404767209256
+      ]
+    },
+    "lesi/calculus": {
+      "boxes": 1747,
+      "p10_p50_p90": [
+        0.0010014434681927754,
+        0.006271363096741922,
+        0.029707310372366732
+      ]
+    },
+    "lesi/caries": {
+      "boxes": 622,
+      "p10_p50_p90": [
+        0.0011048705953855542,
+        0.006891829896912949,
+        0.045476007053402524
+      ]
+    },
+    "lesi/gingivitis": {
+      "boxes": 665,
+      "p10_p50_p90": [
+        0.009494910557097568,
+        0.03973013670024961,
+        0.23402533231344985
+      ]
+    },
+    "lesi/mouth_ulcer": {
+      "boxes": 123,
+      "p10_p50_p90": [
+        0.0033793691655418455,
+        0.02205294626764953,
+        0.08679069373956451
+      ]
+    },
+    "missing_tooth/hypodontia": {
+      "boxes": 446,
+      "p10_p50_p90": [
+        0.015307922363281257,
+        0.03299926757812499,
+        0.06425628662109376
+      ]
+    },
+    "ods/calculus": {
+      "boxes": 455,
+      "p10_p50_p90": [
+        0.008378601074218752,
+        0.154296875,
+        0.6895874023437503
+      ]
+    },
+    "ods/caries": {
+      "boxes": 676,
+      "p10_p50_p90": [
+        0.0023746490478515625,
+        0.045650482177734375,
+        0.270599365234375
+      ]
+    },
+    "ods/plaque": {
+      "boxes": 1268,
+      "p10_p50_p90": [
+        0.0034555197152645436,
+        0.060001373291015625,
+        0.36535568237304683
+      ]
+    },
+    "oral_detector/mouth_ulcer": {
+      "boxes": 77,
+      "p10_p50_p90": [
+        0.0046459960937500055,
+        0.01795166015625001,
+        0.10236083984375009
+      ]
+    },
+    "oral_detector/plaque": {
+      "boxes": 24,
+      "p10_p50_p90": [
+        0.015317871093750001,
+        0.030549316406250006,
+        0.08431797569740869
+      ]
+    },
+    "oral_diseases/caries": {
+      "boxes": 83,
+      "p10_p50_p90": [
+        0.003284153455190259,
+        0.017670898437500002,
+        0.09819140624999996
+      ]
+    },
+    "oral_diseases/gingivitis": {
+      "boxes": 105,
+      "p10_p50_p90": [
+        0.004080543410515602,
+        0.12164062500000002,
+        0.2991855468750001
+      ]
+    },
+    "oral_diseases/tooth_discoloration": {
+      "boxes": 24,
+      "p10_p50_p90": [
+        0.014588277171333638,
+        0.024312333077044217,
+        0.04194185993863582
+      ]
+    },
+    "oral_diseases_2/calculus": {
+      "boxes": 398,
+      "p10_p50_p90": [
+        0.0032568435985408373,
+        0.008958631031315889,
+        0.029630548242833777
+      ]
+    },
+    "oral_diseases_2/caries": {
+      "boxes": 657,
+      "p10_p50_p90": [
+        0.0022491358692985136,
+        0.00929085314278133,
+        0.024008206471092204
+      ]
+    },
+    "oral_diseases_2/gingivitis": {
+      "boxes": 328,
+      "p10_p50_p90": [
+        0.005175931930242328,
+        0.012195833127356226,
+        0.02680967261896896
+      ]
+    },
+    "oral_diseases_2/hypodontia": {
+      "boxes": 294,
+      "p10_p50_p90": [
+        0.025161906444851743,
+        0.06719637525842437,
+        0.16709380294655846
+      ]
+    },
+    "oral_diseases_2/mouth_ulcer": {
+      "boxes": 380,
+      "p10_p50_p90": [
+        0.001448553171268685,
+        0.007399090646629802,
+        0.056973999631337216
+      ]
+    },
+    "oral_diseases_2/tooth_discoloration": {
+      "boxes": 1162,
+      "p10_p50_p90": [
+        0.006216603689915523,
+        0.018227045704380718,
+        0.04618429006715523
+      ]
+    },
+    "oraltrid/mouth_ulcer": {
+      "boxes": 351,
+      "p10_p50_p90": [
+        0.0005695537324790223,
+        0.0025971668926043634,
+        0.020835641134160365
+      ]
+    },
+    "seer/gingivitis": {
+      "boxes": 10,
+      "p10_p50_p90": [
+        0.01575439453125001,
+        0.03948949501768184,
+        0.09596751914983413
+      ]
+    },
+    "seer/tooth_discoloration": {
+      "boxes": 32,
+      "p10_p50_p90": [
+        0.0030908203124999996,
+        0.010080566406249998,
+        0.026629150390625016
+      ]
+    },
+    "teeth_calculus/calculus": {
+      "boxes": 164,
+      "p10_p50_p90": [
+        0.004238481541797513,
+        0.012787475585937501,
+        0.04159313964843753
+      ]
+    }
+  },
+  "box_flag_events": {
+    "cross_class_overlap": 3,
+    "large_focal": 249,
+    "near_full_frame": 34,
+    "related_low_iou": 270,
+    "tiny": 869
+  },
+  "boxes": 22228,
+  "extra_records_in_groups": 446,
+  "flags_by_class": {
+    "calculus": {
+      "box_disagreement": 29,
+      "extreme_exposure": 4,
+      "large_box": 130,
+      "low_sharpness": 214,
+      "qwen_media": 6,
+      "records": 898,
+      "rotated_white": 80,
+      "small_image": 1,
+      "white_border": 2
+    },
+    "caries": {
+      "box_disagreement": 32,
+      "extreme_exposure": 2,
+      "large_box": 51,
+      "low_sharpness": 215,
+      "near_uniform": 2,
+      "qwen_media": 12,
+      "records": 3137,
+      "rotated_white": 167,
+      "small_image": 22,
+      "white_border": 5
+    },
+    "gingivitis": {
+      "box_disagreement": 23,
+      "extreme_exposure": 3,
+      "low_sharpness": 3,
+      "qwen_media": 2,
+      "records": 1334,
+      "rotated_white": 74,
+      "small_image": 10,
+      "white_border": 8
+    },
+    "hypodontia": {
+      "box_disagreement": 6,
+      "extreme_exposure": 95,
+      "large_box": 4,
+      "low_sharpness": 4,
+      "qwen_media": 11,
+      "records": 812,
+      "rotated_black": 32,
+      "rotated_white": 123,
+      "small_image": 72,
+      "white_border": 14
+    },
+    "mouth_ulcer": {
+      "box_disagreement": 4,
+      "low_sharpness": 148,
+      "qwen_media": 2,
+      "records": 906,
+      "rotated_white": 95,
+      "small_image": 3,
+      "white_border": 2
+    },
+    "plaque": {
+      "box_disagreement": 17,
+      "large_box": 91,
+      "low_sharpness": 328,
+      "qwen_media": 11,
+      "records": 675
+    },
+    "tooth_discoloration": {
+      "box_disagreement": 14,
+      "extreme_exposure": 2,
+      "large_box": 1,
+      "low_sharpness": 2,
+      "qwen_media": 4,
+      "records": 509,
+      "rotated_white": 180,
+      "small_image": 4,
+      "white_border": 2
+    }
+  },
+  "flags_by_primary_source": {
+    "autooral": {
+      "low_sharpness": 139,
+      "records": 341
+    },
+    "dental_dataset": {
+      "box_disagreement": 1,
+      "extreme_exposure": 19,
+      "large_box": 4,
+      "low_sharpness": 4,
+      "qwen_media": 8,
+      "records": 458,
+      "rotated_black": 3,
+      "rotated_white": 1,
+      "small_image": 18,
+      "white_border": 2
+    },
+    "discoloration": {
+      "box_disagreement": 1,
+      "large_box": 1,
+      "records": 5
+    },
+    "focused_calculus": {
+      "extreme_exposure": 2,
+      "records": 17
+    },
+    "focused_discoloration": {
+      "records": 55
+    },
+    "gingivitisseg": {
+      "box_disagreement": 1,
+      "records": 907
+    },
+    "hibogi": {
+      "box_disagreement": 3,
+      "extreme_exposure": 1,
+      "large_box": 11,
+      "low_sharpness": 1,
+      "qwen_media": 2,
+      "records": 2192,
+      "white_border": 1
+    },
+    "hypodontia": {
+      "extreme_exposure": 6,
+      "records": 18,
+      "rotated_black": 2,
+      "small_image": 1
+    },
+    "kaggle": {
+      "box_disagreement": 2,
+      "low_sharpness": 3,
+      "qwen_media": 3,
+      "records": 151,
+      "small_image": 13,
+      "white_border": 1
+    },
+    "lesi": {
+      "box_disagreement": 37,
+      "extreme_exposure": 2,
+      "large_box": 6,
+      "low_sharpness": 25,
+      "qwen_media": 2,
+      "records": 770,
+      "white_border": 1
+    },
+    "missing_tooth": {
+      "extreme_exposure": 23,
+      "records": 236,
+      "rotated_black": 27,
+      "white_border": 2
+    },
+    "ods": {
+      "box_disagreement": 18,
+      "large_box": 218,
+      "low_sharpness": 726,
+      "near_uniform": 2,
+      "qwen_media": 20,
+      "records": 1347
+    },
+    "oral_detector": {
+      "records": 61
+    },
+    "oral_diseases": {
+      "low_sharpness": 2,
+      "records": 97,
+      "small_image": 2,
+      "white_border": 6
+    },
+    "oral_diseases_2": {
+      "box_disagreement": 10,
+      "extreme_exposure": 47,
+      "low_sharpness": 11,
+      "qwen_media": 7,
+      "records": 651,
+      "rotated_white": 403,
+      "small_image": 55,
+      "white_border": 14
+    },
+    "oraltrid": {
+      "box_disagreement": 3,
+      "records": 199
+    },
+    "seer": {
+      "extreme_exposure": 1,
+      "records": 6
+    },
+    "teeth_calculus": {
+      "records": 18,
+      "rotated_white": 6
+    }
+  },
+  "flags_by_record": {
+    "box_disagreement": 76,
+    "extreme_exposure": 101,
+    "large_box": 240,
+    "low_sharpness": 911,
+    "near_uniform": 2,
+    "qwen_media": 42,
+    "rotated_black": 32,
+    "rotated_white": 410,
+    "small_image": 89,
+    "white_border": 27
+  },
+  "groups": 7083,
+  "limitations": "Flags overlap. Padding and geometry are heuristic. Qwen covers exact matched records only. Source annotations and absent boxes cannot establish clinical completeness.",
+  "multi_class_records": 562,
+  "multi_record_groups": 305,
+  "qwen_issues": {
+    "blur": 74,
+    "collage": 1,
+    "exposure": 38,
+    "illustration": 4,
+    "no_oral_region": 5,
+    "render": 2,
+    "stretch": 24,
+    "text_overlay": 14,
+    "watermark": 24
+  },
+  "qwen_matched": 372,
+  "qwen_status": {
+    "limited": 89,
+    "uncertain": 1,
+    "unusable": 7,
+    "usable": 275
+  },
+  "records": 7529,
+  "sample_counts": {
+    "box_disagreement": 16,
+    "extreme_exposure": 16,
+    "large_box": 16,
+    "low_sharpness": 16,
+    "near_uniform": 2,
+    "qwen_media": 16,
+    "random": 16,
+    "rotated_black": 16,
+    "rotated_white": 16,
+    "small_image": 16,
+    "white_border": 16
+  }
+}

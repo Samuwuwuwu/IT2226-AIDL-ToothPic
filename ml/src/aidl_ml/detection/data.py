@@ -60,7 +60,11 @@ def export(split_dir, output, allow_experimental=False):
     run = json.loads((split_dir / "run.json").read_text(encoding="utf8"))
     if run.get("version") == 3:
         hashes = run["files_sha256"]
-    elif allow_experimental and run.get("policy") in {"experimental_regrouped_candidates_v1", "experimental_regrouped_candidates_v2"}:
+    elif allow_experimental and run.get("policy") in {
+        "experimental_regrouped_candidates_v1", "experimental_regrouped_candidates_v2",
+        "experimental_color_screened_v1",
+        "experimental_padding_strict_v1", "experimental_padding_family_preferred_v1",
+    }:
         hashes = run["outputs"]
     else:
         raise ValueError("Use frozen pooled v3 or explicitly enable the experimental grouped view")
@@ -109,7 +113,7 @@ def export(split_dir, output, allow_experimental=False):
     (stage / "dataset.yaml").write_text(yaml.safe_dump(config, sort_keys=False), encoding="utf8")
     (stage / "provenance.json").write_text(json.dumps(provenance), encoding="utf8")
     (stage / "export.json").write_text(json.dumps({"split_run_sha256": sha(split_dir / "run.json"),
-        "experimental": run.get("policy", "").startswith("experimental_regrouped_candidates_"),
+        "experimental": run.get("policy", "").startswith("experimental_"),
         "classes": CLASSES, "include_pseudo": False, "images": len(seen),
         "coverage_note": "Source scopes are assumptions; unlabelled findings remain unknown."}, indent=2), encoding="utf8")
     os.replace(stage, output)

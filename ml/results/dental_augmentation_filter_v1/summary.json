@@ -1,0 +1,92 @@
+{
+  "before": {
+    "classes": {
+      "calculus": 814,
+      "caries": 3083,
+      "gingivitis": 1301,
+      "hypodontia": 643,
+      "mouth_ulcer": 866,
+      "plaque": 653,
+      "tooth_discoloration": 417
+    },
+    "groups": 7083,
+    "records": 7529,
+    "splits": {
+      "test": 767,
+      "train": 6014,
+      "valid": 748
+    }
+  },
+  "class_groups_lost": {
+    "calculus": 1,
+    "caries": 3,
+    "gingivitis": 4,
+    "hypodontia": 39,
+    "mouth_ulcer": 0,
+    "plaque": 0,
+    "tooth_discoloration": 3
+  },
+  "excluded": {
+    "classes": {
+      "calculus": 1,
+      "caries": 3,
+      "gingivitis": 5,
+      "hypodontia": 85,
+      "tooth_discoloration": 9
+    },
+    "groups": 93,
+    "records": 93,
+    "splits": {
+      "test": 9,
+      "train": 73,
+      "valid": 11
+    }
+  },
+  "excluded_by_source": {
+    "dental_dataset": 25,
+    "missing_tooth": 29,
+    "oral_diseases": 1,
+    "oral_diseases_2": 38
+  },
+  "extreme_warm_clip": 0.04,
+  "global_forest_rank_cutoff": 0.99,
+  "groups_fully_removed": 40,
+  "guard": {
+    "min_warm_clipped": 0.01,
+    "min_warm_share": 0.5
+  },
+  "kept": {
+    "classes": {
+      "calculus": 813,
+      "caries": 3080,
+      "gingivitis": 1297,
+      "hypodontia": 604,
+      "mouth_ulcer": 866,
+      "plaque": 653,
+      "tooth_discoloration": 414
+    },
+    "groups": 7043,
+    "records": 7436,
+    "splits": {
+      "test": 758,
+      "train": 5941,
+      "valid": 737
+    }
+  },
+  "note": "Class counts use photo-group/class pairs. Excluded records remain in the parent. Flags indicate extreme color damage, with unverified augmentation origin. No pixels are changed.",
+  "reasons": {
+    "color_outlier_against_aligned_copy": 1,
+    "extreme_color_clipping": 66,
+    "extreme_warm_channel_clipping": 74,
+    "global_color_forest_extreme": 75
+  },
+  "rules": {
+    "absolute_chroma_clipped": 0.01,
+    "absolute_high_saturation": 0.3,
+    "reference_max_high_saturation": 0.35,
+    "relative_clip_gap": 0.04,
+    "relative_high_saturation": 0.3,
+    "relative_saturation_gap": 0.15
+  },
+  "unguarded_flags": 70
+}

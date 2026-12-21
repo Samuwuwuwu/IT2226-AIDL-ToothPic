@@ -1,0 +1,78 @@
+{
+  "checked_utc": "2026-12-21",
+  "scope": "Public metadata and local registry comparison. New candidate images were not downloaded or deduplicated.",
+  "candidates": [
+    {
+      "name": "Hypodontia tooth discolor",
+      "url": "https://universe.roboflow.com/hypodontia/tooth-discolor-bisrc/dataset/1",
+      "reported_images": 102,
+      "annotation": "Object detection, tooth-discoloration",
+      "license": "CC BY 4.0 listed",
+      "status": "export_unavailable",
+      "overlap": "Unknown. Version 1 reports 640x640 stretching and no version augmentation. The browser ZIP export returned Download Unavailable on retry. Check provenance and overlap before inclusion."
+    },
+    {
+      "name": "Rakshitha Dental Disease Detection",
+      "url": "https://universe.roboflow.com/rakshitha-m-s-nefdj/dental-disease-detection-uxk3n/dataset/1",
+      "reported_images": 433,
+      "annotation": "Object detection, multiple classes including discoloration",
+      "license": "CC BY 4.0 listed",
+      "status": "candidate",
+      "overlap": "Unknown. Version 1 reports 224x224 stretching and no version augmentation. Total includes other classes and is not a count of discoloration images."
+    },
+    {
+      "name": "Dental Fluorosis",
+      "url": "https://universe.roboflow.com/dental-iex5i/fluorosis/dataset/1",
+      "reported_images": 353,
+      "annotation": "Object detection, fluorosis",
+      "license": "CC BY 4.0 listed",
+      "status": "conditional",
+      "overlap": "Fluorosis is a narrower finding. Keep separate unless a mapping is explicitly chosen; overlap is unknown."
+    },
+    {
+      "name": "Seer tooth discoloration",
+      "url": "https://universe.roboflow.com/seer-jtb9k/tooth-discoloration/dataset/20",
+      "reported_images": 160,
+      "annotation": "Object detection",
+      "license": "See source",
+      "status": "already_audited",
+      "overlap": "Local audit linked 147 of 160 exports to the registry; six group-class additions were attributed to the source."
+    },
+    {
+      "name": "Sultan tooth discoloration",
+      "url": "https://universe.roboflow.com/sultannadaf/tooth-discoloration-hinrq/dataset/1",
+      "reported_images": 1000,
+      "annotation": "COCO segmentation",
+      "license": "See source",
+      "status": "already_audited",
+      "overlap": "Local audit linked 844 of 1,000 to the registry. Broad boxes and visible stretching/text limit wholesale use."
+    },
+    {
+      "name": "Image Segmentation tooth discoloration",
+      "url": "https://universe.roboflow.com/image-segmentation-ltmbq/tooth-discoloration-dataset-6lviy",
+      "reported_images": 150,
+      "annotation": "Segmentation",
+      "license": "See source",
+      "status": "already_audited",
+      "overlap": "Local focused_discoloration source contributed 56 group-class pairs in the grouped candidate."
+    },
+    {
+      "name": "Skripsi YOLO11 tooth discoloritation",
+      "url": "https://universe.roboflow.com/skripsi-yolo11-sdj44/tooth-discoloritation-i8nq2",
+      "reported_images": 396,
+      "annotation": "Object detection",
+      "license": "See source",
+      "status": "already_audited",
+      "overlap": "Local discoloration source contributed seven group-class pairs in the grouped candidate."
+    },
+    {
+      "name": "DentUnity",
+      "url": "https://github.com/Zangir/dentunity",
+      "reported_images": null,
+      "annotation": "Build kit claims 303 discoloration boxes",
+      "license": "CC BY-NC build kit; upstream rights require checking",
+      "status": "same_upstream",
+      "overlap": "Uses the Kaggle oral-diseases upstream already used locally. Boxes and provenance may help audit matching; no independent images established."
+    }
+  ]
+}

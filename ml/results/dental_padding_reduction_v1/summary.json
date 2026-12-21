@@ -1,0 +1,122 @@
+{
+  "note": "Padding flags are heuristic. No source pixels or annotations were changed.",
+  "padded_records_with_clean_proof": 5,
+  "views": {
+    "family_preferred": {
+      "before": {
+        "classes": {
+          "calculus": 813,
+          "caries": 3080,
+          "gingivitis": 1297,
+          "hypodontia": 604,
+          "mouth_ulcer": 866,
+          "plaque": 653,
+          "tooth_discoloration": 414
+        },
+        "groups": 7043,
+        "records": 7436,
+        "splits": {
+          "test": 758,
+          "train": 5941,
+          "valid": 737
+        }
+      },
+      "excluded": {
+        "classes": {
+          "caries": 1,
+          "hypodontia": 1,
+          "mouth_ulcer": 2,
+          "tooth_discoloration": 1
+        },
+        "groups": 4,
+        "records": 5,
+        "splits": {
+          "test": 2,
+          "train": 3
+        }
+      },
+      "excluded_by_kind": {
+        "white": 5
+      },
+      "kept": {
+        "classes": {
+          "calculus": 813,
+          "caries": 3080,
+          "gingivitis": 1297,
+          "hypodontia": 604,
+          "mouth_ulcer": 866,
+          "plaque": 653,
+          "tooth_discoloration": 414
+        },
+        "groups": 7043,
+        "records": 7431,
+        "splits": {
+          "test": 756,
+          "train": 5938,
+          "valid": 737
+        }
+      },
+      "padded_retained": 431
+    },
+    "strict": {
+      "before": {
+        "classes": {
+          "calculus": 813,
+          "caries": 3080,
+          "gingivitis": 1297,
+          "hypodontia": 604,
+          "mouth_ulcer": 866,
+          "plaque": 653,
+          "tooth_discoloration": 414
+        },
+        "groups": 7043,
+        "records": 7436,
+        "splits": {
+          "test": 758,
+          "train": 5941,
+          "valid": 737
+        }
+      },
+      "excluded": {
+        "classes": {
+          "calculus": 78,
+          "caries": 157,
+          "gingivitis": 67,
+          "hypodontia": 119,
+          "mouth_ulcer": 92,
+          "tooth_discoloration": 166
+        },
+        "groups": 389,
+        "records": 436,
+        "splits": {
+          "test": 39,
+          "train": 355,
+          "valid": 42
+        }
+      },
+      "excluded_by_kind": {
+        "black": 32,
+        "white": 404
+      },
+      "kept": {
+        "classes": {
+          "calculus": 739,
+          "caries": 2936,
+          "gingivitis": 1236,
+          "hypodontia": 506,
+          "mouth_ulcer": 781,
+          "plaque": 653,
+          "tooth_discoloration": 279
+        },
+        "groups": 6717,
+        "records": 7000,
+        "splits": {
+          "test": 719,
+          "train": 5586,
+          "valid": 695
+        }
+      },
+      "padded_retained": 0
+    }
+  }
+}

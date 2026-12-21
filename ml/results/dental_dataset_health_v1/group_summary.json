@@ -1,0 +1,266 @@
+{
+  "cross_split_group_count": 0,
+  "flags": {
+    "box_disagreement": {
+      "by_class": {
+        "calculus": 29,
+        "caries": 32,
+        "gingivitis": 23,
+        "hypodontia": 6,
+        "mouth_ulcer": 4,
+        "plaque": 17,
+        "tooth_discoloration": 14
+      },
+      "by_primary_source": {
+        "dental_dataset": 1,
+        "discoloration": 1,
+        "gingivitisseg": 1,
+        "hibogi": 3,
+        "kaggle": 2,
+        "lesi": 37,
+        "ods": 18,
+        "oral_diseases_2": 10,
+        "oraltrid": 3
+      },
+      "by_split": {
+        "test": 9,
+        "train": 58,
+        "valid": 9
+      },
+      "groups_all_flagged": 71,
+      "groups_touched": 76,
+      "records": 76
+    },
+    "extreme_exposure": {
+      "by_class": {
+        "calculus": 4,
+        "caries": 2,
+        "gingivitis": 3,
+        "hypodontia": 87,
+        "tooth_discoloration": 2
+      },
+      "by_primary_source": {
+        "dental_dataset": 19,
+        "focused_calculus": 2,
+        "hibogi": 1,
+        "hypodontia": 6,
+        "lesi": 2,
+        "missing_tooth": 23,
+        "oral_diseases_2": 39,
+        "seer": 1
+      },
+      "by_split": {
+        "test": 14,
+        "train": 72,
+        "valid": 7
+      },
+      "groups_all_flagged": 68,
+      "groups_touched": 88,
+      "records": 93
+    },
+    "large_box": {
+      "by_class": {
+        "calculus": 130,
+        "caries": 51,
+        "hypodontia": 4,
+        "plaque": 91,
+        "tooth_discoloration": 1
+      },
+      "by_primary_source": {
+        "dental_dataset": 4,
+        "discoloration": 1,
+        "hibogi": 11,
+        "lesi": 6,
+        "ods": 218
+      },
+      "by_split": {
+        "test": 19,
+        "train": 199,
+        "valid": 22
+      },
+      "groups_all_flagged": 227,
+      "groups_touched": 229,
+      "records": 240
+    },
+    "low_sharpness": {
+      "by_class": {
+        "calculus": 214,
+        "caries": 215,
+        "gingivitis": 3,
+        "hypodontia": 4,
+        "mouth_ulcer": 148,
+        "plaque": 328,
+        "tooth_discoloration": 2
+      },
+      "by_primary_source": {
+        "autooral": 139,
+        "dental_dataset": 4,
+        "hibogi": 1,
+        "kaggle": 3,
+        "lesi": 25,
+        "ods": 726,
+        "oral_diseases": 2,
+        "oral_diseases_2": 11
+      },
+      "by_split": {
+        "test": 92,
+        "train": 732,
+        "valid": 87
+      },
+      "groups_all_flagged": 895,
+      "groups_touched": 900,
+      "records": 911
+    },
+    "near_uniform": {
+      "by_class": {
+        "caries": 2
+      },
+      "by_primary_source": {
+        "ods": 2
+      },
+      "by_split": {
+        "test": 1,
+        "train": 1
+      },
+      "groups_all_flagged": 2,
+      "groups_touched": 2,
+      "records": 2
+    },
+    "qwen_media": {
+      "by_class": {
+        "calculus": 6,
+        "caries": 12,
+        "gingivitis": 2,
+        "hypodontia": 8,
+        "mouth_ulcer": 2,
+        "plaque": 11,
+        "tooth_discoloration": 4
+      },
+      "by_primary_source": {
+        "dental_dataset": 7,
+        "hibogi": 2,
+        "kaggle": 3,
+        "lesi": 2,
+        "ods": 20,
+        "oral_diseases_2": 5
+      },
+      "by_split": {
+        "test": 3,
+        "train": 32,
+        "valid": 4
+      },
+      "groups_all_flagged": 38,
+      "groups_touched": 39,
+      "records": 39
+    },
+    "rotated_black": {
+      "by_class": {
+        "hypodontia": 32
+      },
+      "by_primary_source": {
+        "dental_dataset": 3,
+        "hypodontia": 2,
+        "missing_tooth": 27
+      },
+      "by_split": {
+        "test": 5,
+        "train": 24,
+        "valid": 3
+      },
+      "groups_all_flagged": 32,
+      "groups_touched": 32,
+      "records": 32
+    },
+    "rotated_white": {
+      "by_class": {
+        "calculus": 80,
+        "caries": 167,
+        "gingivitis": 74,
+        "hypodontia": 117,
+        "mouth_ulcer": 95,
+        "tooth_discoloration": 180
+      },
+      "by_primary_source": {
+        "dental_dataset": 1,
+        "oral_diseases_2": 397,
+        "teeth_calculus": 6
+      },
+      "by_split": {
+        "test": 34,
+        "train": 331,
+        "valid": 39
+      },
+      "groups_all_flagged": 294,
+      "groups_touched": 357,
+      "records": 404
+    },
+    "small_image": {
+      "by_class": {
+        "calculus": 1,
+        "caries": 21,
+        "gingivitis": 9,
+        "hypodontia": 66,
+        "mouth_ulcer": 3,
+        "tooth_discoloration": 3
+      },
+      "by_primary_source": {
+        "dental_dataset": 18,
+        "hypodontia": 1,
+        "kaggle": 13,
+        "oral_diseases": 2,
+        "oral_diseases_2": 49
+      },
+      "by_split": {
+        "test": 7,
+        "train": 66,
+        "valid": 10
+      },
+      "groups_all_flagged": 57,
+      "groups_touched": 65,
+      "records": 83
+    },
+    "white_border": {
+      "by_class": {
+        "calculus": 2,
+        "caries": 5,
+        "gingivitis": 8,
+        "hypodontia": 13,
+        "mouth_ulcer": 2,
+        "tooth_discoloration": 2
+      },
+      "by_primary_source": {
+        "dental_dataset": 2,
+        "hibogi": 1,
+        "kaggle": 1,
+        "lesi": 1,
+        "missing_tooth": 2,
+        "oral_diseases": 6,
+        "oral_diseases_2": 13
+      },
+      "by_split": {
+        "test": 2,
+        "train": 22,
+        "valid": 2
+      },
+      "groups_all_flagged": 18,
+      "groups_touched": 25,
+      "records": 26
+    }
+  },
+  "groups": 7043,
+  "groups_with_multiple_annotation_sources": 211,
+  "lineage": {
+    "boxes_with_multiple_merged_from": 306,
+    "boxes_with_related_evidence": 2564,
+    "boxes_without_merged_from": 909,
+    "output_boxes": 22040,
+    "related_evidence_entries": 3508
+  },
+  "multi_box_records": 4816,
+  "note": "Flags overlap and are review signals. Groups are inferred photo families, not patients. No absence of a source label establishes a negative.",
+  "records": 7436,
+  "single_class_records": 6882,
+  "supervision": {
+    "source_positive_only": 7436
+  }
+}

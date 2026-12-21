@@ -50,7 +50,40 @@ The [candidate merge and quality sweep](../ml/results/dental_candidate_merge_v1/
 adds selected source annotations to a separate experimental view. It contains
 7,529 records in 7,083 probable photo groups. The official split stays unchanged.
 The report compares class balance, visual quality bands and proposed thresholds.
-No automatic quality removal or training has been performed.
+The candidate merge retained quality-flagged records.
+
+The separate [color-screened view](../ml/results/dental_augmentation_filter_v1/report.md)
+excludes 93 extreme-color records while preserving source files and existing
+photo groups. RGB clipping and an isolation forest support the screen. Its
+thresholds were developed with subjective visual checks. The official split
+remains unchanged and training stays paused.
+
+The [dataset health audit](../ml/results/dental_dataset_health_v1/report.md)
+examines padding, image quality and box consistency. The
+[padding reduction experiment](../ml/results/dental_padding_reduction_v1/report.md)
+compares strict filtering with keeping padded records that lack a verified
+clean sibling. Both are separate experimental views. Neither changes source
+images or replaces the official split.
+
+The [combined quality dashboard](../ml/results/dental_quality_dashboard_v2/index.html)
+brings color, padding, sharpness, exposure, box and partial Qwen flags together
+on the same 7,529-image candidate population. The [overview](../ml/results/dental_quality_dashboard_v2/overview.png)
+compares class balance across the alternative views. Flags overlap and do not
+establish that an image is unusable. The [run manifest](../ml/results/dental_quality_dashboard_v2/run.json)
+records input and output hashes, and the [history](../ml/results/dental_quality_history.jsonl)
+tracks successive dashboard runs. Qwen coverage is partial. The dashboard
+includes threshold sweeps, source counts, pixel distributions and
+[discoloration leads](../ml/results/dental_discoloration_candidates.json).
+Roboflow version exports can include stretched images even when the version
+reports no augmentation. The new leads remain outside the dataset until their
+annotations and overlap are checked.
+
+Rebuild from the repository root with the local audited views present. Choose a
+fresh output name to preserve earlier runs.
+
+~~~powershell
+ml/.venv/Scripts/python.exe scripts/build_dental_quality_dashboard.py --output ml/results/dental_quality_dashboard_v3
+~~~
 
 The [independent copy audit](data/DENTAL_FAMILY_SPLITS.md#cross-split-copies-found)
 found many transformed copies crossing the current splits. Training remains
