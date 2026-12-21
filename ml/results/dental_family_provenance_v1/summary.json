@@ -1,0 +1,183 @@
+{
+  "after": {
+    "by_class_all_sources": {
+      "calculus": {
+        "focused_calculus": 64,
+        "lesi": 474,
+        "ods": 345,
+        "oral_diseases_2": 238
+      },
+      "caries": {
+        "hibogi": 2210,
+        "kaggle": 217,
+        "lesi": 323,
+        "ods": 404,
+        "oral_diseases_2": 387
+      },
+      "gingivitis": {
+        "gingivitisseg": 908,
+        "kaggle": 79,
+        "lesi": 312,
+        "oral_diseases_2": 186
+      },
+      "hypodontia": {
+        "dental_dataset": 395,
+        "hypodontia": 68,
+        "oral_diseases_2": 263
+      },
+      "mouth_ulcer": {
+        "autooral": 341,
+        "kaggle": 189,
+        "lesi": 111,
+        "oral_diseases_2": 234,
+        "oraltrid": 199
+      },
+      "plaque": {
+        "ods": 670
+      },
+      "tooth_discoloration": {
+        "dental_dataset": 288,
+        "discoloration": 23,
+        "focused_discoloration": 108,
+        "kaggle": 162,
+        "oral_diseases_2": 471
+      }
+    },
+    "by_class_primary_source": {
+      "calculus": {
+        "focused_calculus": 15,
+        "lesi": 474,
+        "ods": 344,
+        "oral_diseases_2": 203
+      },
+      "caries": {
+        "hibogi": 2209,
+        "kaggle": 217,
+        "lesi": 228,
+        "ods": 392,
+        "oral_diseases_2": 214
+      },
+      "gingivitis": {
+        "gingivitisseg": 908,
+        "kaggle": 79,
+        "lesi": 291,
+        "oral_diseases_2": 145
+      },
+      "hypodontia": {
+        "dental_dataset": 365,
+        "hypodontia": 17,
+        "oral_diseases_2": 263
+      },
+      "mouth_ulcer": {
+        "autooral": 341,
+        "kaggle": 189,
+        "lesi": 96,
+        "oral_diseases_2": 59,
+        "oraltrid": 199
+      },
+      "plaque": {
+        "ods": 670
+      },
+      "tooth_discoloration": {
+        "dental_dataset": 149,
+        "discoloration": 3,
+        "focused_discoloration": 48,
+        "kaggle": 162,
+        "oral_diseases_2": 350
+      }
+    },
+    "positive_images": 7339
+  },
+  "before": {
+    "by_class_all_sources": {
+      "calculus": {
+        "focused_calculus": 64,
+        "lesi": 537,
+        "ods": 362,
+        "oral_diseases_2": 396
+      },
+      "caries": {
+        "hibogi": 2224,
+        "kaggle": 807,
+        "lesi": 429,
+        "ods": 422,
+        "oral_diseases_2": 785
+      },
+      "gingivitis": {
+        "gingivitisseg": 915,
+        "kaggle": 87,
+        "lesi": 347,
+        "oral_diseases_2": 356
+      },
+      "hypodontia": {
+        "dental_dataset": 655,
+        "hypodontia": 72,
+        "oral_diseases_2": 1141
+      },
+      "mouth_ulcer": {
+        "autooral": 393,
+        "kaggle": 225,
+        "lesi": 118,
+        "oral_diseases_2": 1461,
+        "oraltrid": 199
+      },
+      "plaque": {
+        "ods": 679
+      },
+      "tooth_discoloration": {
+        "dental_dataset": 845,
+        "discoloration": 25,
+        "focused_discoloration": 113,
+        "kaggle": 169,
+        "oral_diseases_2": 817
+      }
+    },
+    "by_class_primary_source": {
+      "calculus": {
+        "focused_calculus": 64,
+        "lesi": 537,
+        "ods": 362,
+        "oral_diseases_2": 396
+      },
+      "caries": {
+        "hibogi": 2224,
+        "kaggle": 807,
+        "lesi": 429,
+        "ods": 422,
+        "oral_diseases_2": 785
+      },
+      "gingivitis": {
+        "gingivitisseg": 915,
+        "kaggle": 87,
+        "lesi": 347,
+        "oral_diseases_2": 356
+      },
+      "hypodontia": {
+        "dental_dataset": 655,
+        "hypodontia": 72,
+        "oral_diseases_2": 1141
+      },
+      "mouth_ulcer": {
+        "autooral": 393,
+        "kaggle": 225,
+        "lesi": 118,
+        "oral_diseases_2": 1461,
+        "oraltrid": 199
+      },
+      "plaque": {
+        "ods": 679
+      },
+      "tooth_discoloration": {
+        "dental_dataset": 845,
+        "discoloration": 25,
+        "focused_discoloration": 113,
+        "kaggle": 169,
+        "oral_diseases_2": 817
+      }
+    },
+    "positive_images": 12477
+  },
+  "candidate_families": 13458,
+  "note": "Active source annotations only. Each image or family counts once per class. Stacked colors use registry source priority for overlapping sources. All-source counts overlap. Candidate groups can contain errors. Qwen is not applied.",
+  "retained_registry_images": 21386
+}

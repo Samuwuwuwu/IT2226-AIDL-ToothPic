@@ -156,7 +156,7 @@ def verify(pa, da, image_a, pb, db, shape_b, path_b):
     overlap = (float(mask_a.mean()), float(mask_b.mean()))
     if min(overlap) < .15 or max(overlap) < .60:
         return None
-    image_b = read_gray(path_b)
+    image_b = path_b() if callable(path_b) else path_b if isinstance(path_b, np.ndarray) else read_gray(path_b)
     warped = cv2.warpPerspective(image_a, h, (bw, bh))
     valid = cv2.erode(mask_b, np.ones((5, 5), np.uint8)).astype(bool)
     corr = correlation(warped[valid], image_b[valid])

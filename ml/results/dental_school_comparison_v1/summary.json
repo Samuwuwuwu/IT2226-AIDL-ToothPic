@@ -1,0 +1,28 @@
+{
+  "note": "School labels are folder-level, source labels are spatial. Families can overlap across series. Candidate groups may contain false matches. Qwen filtering is not applied.",
+  "school_candidate_families": {
+    "calculus": 147,
+    "caries": 182,
+    "hypodontia": 259,
+    "mouth_ulcer": 197,
+    "normal": 282,
+    "tooth_discoloration": 199
+  },
+  "school_original": {
+    "calculus": 1296,
+    "caries": 219,
+    "hypodontia": 1251,
+    "mouth_ulcer": 265,
+    "normal": 286,
+    "tooth_discoloration": 1058
+  },
+  "source_spatial_candidate_families": {
+    "calculus": 1036,
+    "caries": 3260,
+    "gingivitis": 1423,
+    "hypodontia": 645,
+    "mouth_ulcer": 884,
+    "plaque": 670,
+    "tooth_discoloration": 712
+  }
+}
