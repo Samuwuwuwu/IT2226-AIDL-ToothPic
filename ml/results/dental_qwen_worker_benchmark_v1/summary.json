@@ -1,0 +1,66 @@
+{
+  "decision": "Use 6 workers for the full local screening run.",
+  "endpoint": "http://127.0.0.1:11436",
+  "hardware": "NVIDIA GeForce RTX 3060 12 GB",
+  "limitations": "Small benchmark. Agreement compares outputs to the one-worker run and does not measure clinical accuracy. Runtime varies with server load and retries.",
+  "model": {
+    "details": {
+      "families": [
+        "qwen3vl",
+        "clip"
+      ],
+      "family": "qwen3vl",
+      "format": "gguf",
+      "parameter_size": "8.2B",
+      "parent_model": "dhiltgen/qwen3-vl:8b-instruct-q4_K_M-llamacpp",
+      "quantization_level": "Q4_K_M",
+      "runner": "llamacpp"
+    },
+    "digest": "70e58e37beb15464e19aa903dedb2cba828b89c0fb186f75ff2738c7347b96eb",
+    "name": "qwen3-vl:8b-instruct"
+  },
+  "prompt_sha256": "3736f2ab6ea6e537862ea9297df8eb3cb4e03d49d5f1d4ed313b1e4f14a3ebac",
+  "results": [
+    {
+      "compared": 24,
+      "images": 24,
+      "images_per_second": 0.2936,
+      "issue_set_agreement": 24,
+      "peak_gpu_used_mib": 9713,
+      "status_agreement": 24,
+      "successes": 24,
+      "wall_seconds": 81.735,
+      "workers": 1
+    },
+    {
+      "compared": 24,
+      "images": 24,
+      "images_per_second": 0.7114,
+      "issue_set_agreement": 24,
+      "peak_gpu_used_mib": 9687,
+      "status_agreement": 24,
+      "successes": 24,
+      "wall_seconds": 33.734,
+      "workers": 4
+    },
+    {
+      "compared": 24,
+      "images": 24,
+      "images_per_second": 0.9487,
+      "issue_set_agreement": 24,
+      "peak_gpu_used_mib": 9686,
+      "status_agreement": 24,
+      "successes": 24,
+      "wall_seconds": 25.297,
+      "workers": 6
+    }
+  ],
+  "scope": "24 deterministic source-stratified retained registry images, same inputs at each worker count. Matcher ran concurrently.",
+  "screen_adapter_sha256": "b615a0315dc48655f03d1baf96b1de6946f008d075a2750fd773dc13ca1fbfcd",
+  "script_sha256": "4c3bc7f0dc7ee5dfca5034b2df961d8a24b18180072f52ae465a8ce46f35f738",
+  "server": {
+    "flash_attention": true,
+    "kv_cache": "q8_0",
+    "parallel_slots": 6
+  }
+}

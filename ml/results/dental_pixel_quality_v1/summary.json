@@ -1,0 +1,493 @@
+{
+  "candidate_families_with_multiple_distinct_hashes": 2304,
+  "candidate_flag_cutoffs": {
+    "dark_fraction": 0.5,
+    "gray_std": 5,
+    "grid_excess": 4,
+    "high_saturation_fraction": 0.65,
+    "min_side": 128,
+    "sharpness_laplacian": 5,
+    "white_fraction": 0.5
+  },
+  "candidate_photo_families": 13458,
+  "coverage": {
+    "accessible_distinct_hashes": 25185,
+    "distinct_hashes_in_registry": 33261,
+    "family_links_present": true,
+    "missing_original_references_by_source": {
+      "dental_dataset": 10957,
+      "discoloration": 396,
+      "hypodontia": 105,
+      "oral_diseases_2": 6444
+    },
+    "read_errors": 0,
+    "unavailable_distinct_hashes": 8076,
+    "unavailable_hashes_by_source_may_overlap": {
+      "dental_dataset": 4204,
+      "discoloration": 200,
+      "hypodontia": 102,
+      "oral_diseases_2": 3570
+    }
+  },
+  "flag_counts": {
+    "grid_artifacts": 94,
+    "high_saturation": 19,
+    "low_resolution": 842,
+    "low_sharpness": 2128,
+    "overexposed": 300,
+    "underexposed": 90
+  },
+  "images_in_multi_hash_candidate_families": 14031,
+  "images_with_any_candidate_flag": 3373,
+  "limitations": [
+    "Flags are unvalidated candidates, never automatic exclusions.",
+    "Source counts can overlap for byte-identical images.",
+    "Existing family links are candidates; image statistics cannot identify anatomy.",
+    "Grid excess is a heuristic and can respond to genuine edges.",
+    "Sharpness and saturation use images resized to a 512px longest side."
+  ],
+  "measured": 25185,
+  "percentiles": {
+    "brightness_mean": {
+      "max": 247.11342087338812,
+      "median": 131.5289306640625,
+      "min": 16.677490512061457,
+      "p01": 58.058238677978515,
+      "p05": 81.91295944330575,
+      "p25": 111.96310402199074,
+      "p75": 152.55653935185185,
+      "p95": 186.93622525435515,
+      "p99": 212.12814175332318
+    },
+    "channel_clip_fraction": {
+      "max": 0.9489581882072478,
+      "median": 0.005257936507936508,
+      "min": 0.0,
+      "p01": 0.0,
+      "p05": 0.0,
+      "p25": 0.0006396484375,
+      "p75": 0.043044341919774444,
+      "p95": 0.40830817774413636,
+      "p99": 0.7432726311356007
+    },
+    "dark_fraction": {
+      "max": 0.8059722222222222,
+      "median": 5.829782024450106e-06,
+      "min": 0.0,
+      "p01": 0.0,
+      "p05": 0.0,
+      "p25": 0.0,
+      "p75": 0.001943359375,
+      "p95": 0.08586527228528561,
+      "p99": 0.29576923828125
+    },
+    "entropy_bits": {
+      "max": 7.947300493227878,
+      "median": 7.152338272449338,
+      "min": 1.9711989109404928,
+      "p01": 4.526002296914892,
+      "p05": 6.100501235879104,
+      "p25": 6.806457795723525,
+      "p75": 7.417659634037506,
+      "p95": 7.6712663454668295,
+      "p99": 7.794402959057496
+    },
+    "gray_std": {
+      "max": 120.145394993836,
+      "median": 45.36029590961952,
+      "min": 5.291283713998178,
+      "p01": 19.3142236149179,
+      "p05": 26.54038779517294,
+      "p25": 36.375241734794024,
+      "p75": 56.253694314274526,
+      "p95": 75.37769921579945,
+      "p99": 89.97486258595806
+    },
+    "grid_excess": {
+      "max": 9.892884691455697,
+      "median": 0.9873714398734177,
+      "min": -4.078318260499302,
+      "p01": -0.9747650316455686,
+      "p05": -0.0066452752976190015,
+      "p25": 0.6592316060126582,
+      "p75": 1.1727126769626768,
+      "p95": 1.9121183499690204,
+      "p99": 3.2162835931229194
+    },
+    "high_saturation_fraction": {
+      "max": 0.998046875,
+      "median": 0.0016781983137829912,
+      "min": 0.0,
+      "p01": 0.0,
+      "p05": 0.0,
+      "p25": 2.6702880859375e-05,
+      "p75": 0.014759063720703125,
+      "p95": 0.1293429921164002,
+      "p99": 0.3902625549853372
+    },
+    "min_side": {
+      "max": 4863.0,
+      "median": 512.0,
+      "min": 33.0,
+      "p01": 70.0,
+      "p05": 159.0,
+      "p25": 408.0,
+      "p75": 640.0,
+      "p95": 2000.0,
+      "p99": 4863.0
+    },
+    "saturation_mean": {
+      "max": 0.9980403376560585,
+      "median": 0.3942089299062733,
+      "min": 0.0,
+      "p01": 0.13071497838637408,
+      "p05": 0.2029306679791945,
+      "p25": 0.3127533108580346,
+      "p75": 0.4697447329995828,
+      "p95": 0.5980798886022588,
+      "p99": 0.7137062303262987
+    },
+    "sharpness_laplacian": {
+      "max": 7024.294242018564,
+      "median": 40.03982028530704,
+      "min": 0.7644080014288193,
+      "p01": 1.7022480404161615,
+      "p05": 3.487967541202101,
+      "p25": 15.286134418756864,
+      "p75": 91.66567117761588,
+      "p95": 474.09644827798536,
+      "p99": 2600.4956157251454
+    },
+    "white_fraction": {
+      "max": 0.8458880397152002,
+      "median": 2.6702880859375e-05,
+      "min": 0.0,
+      "p01": 0.0,
+      "p05": 0.0,
+      "p25": 0.0,
+      "p75": 0.001028877811624973,
+      "p95": 0.2392679551112898,
+      "p99": 0.5169078924394608
+    }
+  },
+  "source_counts_may_overlap": {
+    "autooral": {
+      "images": 420,
+      "low_sharpness": 170
+    },
+    "dental_dataset": {
+      "grid_artifacts": 5,
+      "high_saturation": 4,
+      "images": 6671,
+      "low_sharpness": 387,
+      "overexposed": 2,
+      "underexposed": 7
+    },
+    "discoloration": {
+      "images": 18
+    },
+    "focused_calculus": {
+      "images": 163,
+      "underexposed": 4
+    },
+    "focused_discoloration": {
+      "images": 283,
+      "low_sharpness": 1
+    },
+    "gingivitisseg": {
+      "images": 961
+    },
+    "hibogi": {
+      "grid_artifacts": 1,
+      "images": 3221,
+      "low_sharpness": 1,
+      "underexposed": 2
+    },
+    "hypodontia": {
+      "images": 3,
+      "underexposed": 3
+    },
+    "kaggle": {
+      "grid_artifacts": 2,
+      "images": 1373,
+      "low_resolution": 140,
+      "low_sharpness": 29,
+      "underexposed": 1
+    },
+    "lesi": {
+      "images": 2891,
+      "low_sharpness": 78,
+      "underexposed": 3
+    },
+    "ods": {
+      "grid_artifacts": 7,
+      "high_saturation": 1,
+      "images": 2545,
+      "low_sharpness": 1281
+    },
+    "oral_diseases_2": {
+      "grid_artifacts": 19,
+      "high_saturation": 2,
+      "images": 2873,
+      "low_resolution": 186,
+      "low_sharpness": 156,
+      "overexposed": 285
+    },
+    "oraltrid": {
+      "images": 766
+    },
+    "school": {
+      "grid_artifacts": 62,
+      "high_saturation": 12,
+      "images": 3822,
+      "low_resolution": 542,
+      "low_sharpness": 30,
+      "overexposed": 13,
+      "underexposed": 70
+    }
+  },
+  "threshold_sweeps": {
+    "brightness_mean": [
+      {
+        "count": 13,
+        "operator": "<=",
+        "threshold": 30
+      },
+      {
+        "count": 280,
+        "operator": "<=",
+        "threshold": 60
+      },
+      {
+        "count": 2156,
+        "operator": "<=",
+        "threshold": 90
+      },
+      {
+        "count": 8624,
+        "operator": "<=",
+        "threshold": 120
+      }
+    ],
+    "channel_clip_fraction": [
+      {
+        "count": 4496,
+        "operator": ">=",
+        "threshold": 0.1
+      },
+      {
+        "count": 3068,
+        "operator": ">=",
+        "threshold": 0.25
+      },
+      {
+        "count": 915,
+        "operator": ">=",
+        "threshold": 0.5
+      },
+      {
+        "count": 241,
+        "operator": ">=",
+        "threshold": 0.75
+      }
+    ],
+    "dark_fraction": [
+      {
+        "count": 1077,
+        "operator": ">=",
+        "threshold": 0.1
+      },
+      {
+        "count": 327,
+        "operator": ">=",
+        "threshold": 0.25
+      },
+      {
+        "count": 90,
+        "operator": ">=",
+        "threshold": 0.5
+      },
+      {
+        "count": 2,
+        "operator": ">=",
+        "threshold": 0.75
+      }
+    ],
+    "entropy_bits": [
+      {
+        "count": 1,
+        "operator": "<=",
+        "threshold": 2
+      },
+      {
+        "count": 101,
+        "operator": "<=",
+        "threshold": 4
+      },
+      {
+        "count": 445,
+        "operator": "<=",
+        "threshold": 5
+      },
+      {
+        "count": 1067,
+        "operator": "<=",
+        "threshold": 6
+      }
+    ],
+    "gray_std": [
+      {
+        "count": 0,
+        "operator": "<=",
+        "threshold": 2
+      },
+      {
+        "count": 0,
+        "operator": "<=",
+        "threshold": 5
+      },
+      {
+        "count": 24,
+        "operator": "<=",
+        "threshold": 10
+      },
+      {
+        "count": 307,
+        "operator": "<=",
+        "threshold": 20
+      }
+    ],
+    "grid_excess": [
+      {
+        "count": 12210,
+        "operator": ">=",
+        "threshold": 1
+      },
+      {
+        "count": 1134,
+        "operator": ">=",
+        "threshold": 2
+      },
+      {
+        "count": 94,
+        "operator": ">=",
+        "threshold": 4
+      },
+      {
+        "count": 2,
+        "operator": ">=",
+        "threshold": 8
+      }
+    ],
+    "high_saturation_fraction": [
+      {
+        "count": 612,
+        "operator": ">=",
+        "threshold": 0.25
+      },
+      {
+        "count": 159,
+        "operator": ">=",
+        "threshold": 0.45
+      },
+      {
+        "count": 19,
+        "operator": ">=",
+        "threshold": 0.65
+      },
+      {
+        "count": 1,
+        "operator": ">=",
+        "threshold": 0.85
+      }
+    ],
+    "min_side": [
+      {
+        "count": 160,
+        "operator": "<=",
+        "threshold": 64
+      },
+      {
+        "count": 842,
+        "operator": "<=",
+        "threshold": 128
+      },
+      {
+        "count": 5172,
+        "operator": "<=",
+        "threshold": 256
+      },
+      {
+        "count": 13104,
+        "operator": "<=",
+        "threshold": 512
+      }
+    ],
+    "saturation_mean": [
+      {
+        "count": 7737,
+        "operator": ">=",
+        "threshold": 0.45
+      },
+      {
+        "count": 2464,
+        "operator": ">=",
+        "threshold": 0.55
+      },
+      {
+        "count": 641,
+        "operator": ">=",
+        "threshold": 0.65
+      },
+      {
+        "count": 125,
+        "operator": ">=",
+        "threshold": 0.75
+      }
+    ],
+    "sharpness_laplacian": [
+      {
+        "count": 427,
+        "operator": "<=",
+        "threshold": 2
+      },
+      {
+        "count": 2128,
+        "operator": "<=",
+        "threshold": 5
+      },
+      {
+        "count": 7885,
+        "operator": "<=",
+        "threshold": 20
+      },
+      {
+        "count": 15723,
+        "operator": "<=",
+        "threshold": 60
+      }
+    ],
+    "white_fraction": [
+      {
+        "count": 1936,
+        "operator": ">=",
+        "threshold": 0.1
+      },
+      {
+        "count": 1057,
+        "operator": ">=",
+        "threshold": 0.25
+      },
+      {
+        "count": 300,
+        "operator": ">=",
+        "threshold": 0.5
+      },
+      {
+        "count": 10,
+        "operator": ">=",
+        "threshold": 0.75
+      }
+    ]
+  }
+}
