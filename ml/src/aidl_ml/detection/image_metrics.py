@@ -2,13 +2,23 @@
 
 import argparse
 import json
-from collections import Counter
+from collections import Counter, defaultdict
 from pathlib import Path
 
 import yaml
 
 from aidl_ml.detection import CLASSES
 from aidl_ml.detection.data import SOURCE_SCOPES, sha
+
+
+def observed_source_scopes(provenance, split):
+    """List classes actually exported for each source in this split."""
+    observed = defaultdict(set)
+    for row in provenance.values():
+        if row["split"] == split:
+            for annotation in row["source_annotations"]:
+                observed[annotation["source"]].add(annotation["target"])
+    return {source: [c for c in CLASSES if c in targets] for source, targets in sorted(observed.items())}
 
 
 def rates(tp, fp, fn):
@@ -111,7 +121,9 @@ def evaluate_images(model, checkpoint, dataset, split, output, confidence, devic
     output.mkdir(parents=True, exist_ok=False)
     from aidl_ml.detection.dataset_export import POLICY
     config = yaml.safe_load(dataset.read_text(encoding="utf8"))
-    export = json.loads((Path(config["path"]) / "export.json").read_text(encoding="utf8"))
+    root = Path(config["path"])
+    export = json.loads((root / "export.json").read_text(encoding="utf8"))
+    provenance = json.loads((root / "provenance.json").read_text(encoding="utf8"))
     positive_only = export.get("policy") == POLICY
     records = []
     with (output / "image_predictions.jsonl").open("w", encoding="utf8") as stream:
@@ -125,7 +137,10 @@ def evaluate_images(model, checkpoint, dataset, split, output, confidence, devic
     if positive_only:
         report["manifest_sha256"] = export["files_sha256"]["manifest.jsonl"]
     if by_source:
-        sources = SOURCE_SCOPES if by_source is True else {s: SOURCE_SCOPES[s] for s in by_source}
+        assigned = "valid" if split == "val" else split
+        scopes = observed_source_scopes(provenance, assigned) if positive_only else SOURCE_SCOPES
+        sources = scopes if by_source is True else {s: scopes[s] for s in by_source if s in scopes}
+        report["source_scope_basis"] = "Classes in exported boxes for each source and split" if positive_only else "Historical source scopes"
         for source, scope in sources.items():
             selected = [r for r in records if source in r["sources"]]
             if selected:
@@ -150,17 +165,15 @@ def main():
     if args.split == "test" and not args.confirm_final_test:
         parser.error("Test evaluation requires --confirm-final-test after model selection")
     from ultralytics import YOLO
-    from aidl_ml.detection.agreement_split import POLICY, validate_view
+    from aidl_ml.detection.dataset_export import OFFICIAL_ROOT, POLICY, validate_export
+    from aidl_ml.detection.checkpoint_provenance import verify_checkpoint
     config = yaml.safe_load(args.data.read_text(encoding="utf8"))
-    export = json.loads((Path(config["path"]) / "export.json").read_text(encoding="utf8"))
-    if export.get("policy") == POLICY:
-        validate_view(args.data)
-    else:
-        from aidl_ml.detection.dataset_export import POLICY as CANONICAL_POLICY, validate_export
-        if export.get("policy") == CANONICAL_POLICY:
-            if args.data.resolve() != Path(config["path"]).resolve() / "dataset.yaml":
-                raise ValueError("Use the frozen canonical dataset.yaml")
-            validate_export(Path(config["path"]))
+    root = Path(config["path"]).resolve()
+    export = json.loads((root / "export.json").read_text(encoding="utf8"))
+    if export.get("policy") != POLICY or root != OFFICIAL_ROOT.resolve() or args.data.resolve() != root / "dataset.yaml":
+        raise ValueError("Use the frozen canonical dataset.yaml")
+    validate_export(root)
+    verify_checkpoint(args.checkpoint)
     report = evaluate_images(YOLO(str(args.checkpoint)), args.checkpoint, args.data, args.split,
                              args.output, args.confidence, args.device, args.imgsz, args.batch, args.by_source)
     print(json.dumps(report["overall"], indent=2))

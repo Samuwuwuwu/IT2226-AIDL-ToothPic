@@ -87,7 +87,7 @@ def validate_resume(checkpoint, dataset, args):
     previous = json.loads((checkpoint.parent.parent / "experiment.json").read_text(encoding="utf8"))
     if previous["dataset_sha256"] != digest(dataset):
         raise ValueError("Resume dataset differs from the original run")
-    for key in ("mode", "epochs", "batch", "imgsz", "seed", "patience", "save_period", "allow_pseudo"):
+    for key in ("mode", "epochs", "batch", "imgsz", "seed", "patience", "save_period"):
         if previous["arguments"].get(key, False) != getattr(args, key):
             raise ValueError(f"Resume setting differs: {key}")
     provenance_hash = previous.get("provenance_sha256")
@@ -109,35 +109,23 @@ def main():
     parser.add_argument("--save-period", type=int, default=10)
     parser.add_argument("--project", type=Path, default=Path("ml/runs/detection"))
     parser.add_argument("--name", required=True)
-    parser.add_argument("--sample-train", type=int)
-    parser.add_argument("--sample-val", type=int)
     parser.add_argument("--resume", type=Path, help="Resume from a trusted last.pt")
-    parser.add_argument("--allow-pseudo", action="store_true", help="Explicit training-only pseudo experiment")
-    parser.add_argument("--quality-report", type=Path, help="Passing audit required for family-merged labels")
     args = parser.parse_args()
-    if bool(args.sample_train) != bool(args.sample_val):
-        parser.error("Provide both subset sizes")
 
     config = yaml.safe_load(args.data.read_text(encoding="utf8"))
     export = json.loads((Path(config["path"]).resolve() / "export.json").read_text(encoding="utf8"))
-    from aidl_ml.detection.dataset_export import POLICY
+    from aidl_ml.detection.dataset_export import OFFICIAL_ROOT, POLICY
     canonical = export.get("policy") == POLICY
-    args.mode = args.mode or ("partial" if canonical else "standard")
-    if canonical and args.sample_train:
-        parser.error("Canonical splits are frozen. Use an explicitly recorded experiment view for subsets.")
-    if export.get("policy") == "aligned-family-agreement-v1":
-        from aidl_ml.detection.agreement_split import validate_view
-        validate_view(args.data)
-    if export.get("policy") in ("aligned-family-instances-v1", "aligned-family-instances-v2", "aligned-family-quality-v1"):
-        from aidl_ml.detection.quality import validate_quality_gate
-        validate_quality_gate(args.data, args.quality_report)
+    if not canonical or args.data.resolve() != (OFFICIAL_ROOT / "dataset.yaml").resolve():
+        parser.error("Training requires the official frozen dental dataset.")
+    args.mode = args.mode or "partial"
 
     import torch
     import ultralytics
     from ultralytics import YOLO
 
-    dataset = subset_yaml(args.data, args.sample_train, args.sample_val, args.seed) if args.sample_train else args.data
-    validate_training_yaml(dataset, args.allow_pseudo)
+    dataset = args.data
+    validate_training_yaml(dataset)
     if not args.resume and (args.project / args.name).exists():
         raise FileExistsError("Choose a new experiment name")
     if args.resume:
@@ -148,12 +136,10 @@ def main():
                   project=str(args.project.resolve()), name=args.name, workers=0,
                   save_period=args.save_period, mosaic=0.0, mixup=0.0, copy_paste=0.0,
                   close_mosaic=0, plots=False, deterministic=True)
-    if canonical:
-        # Preserve color cues for the discoloration class. Geometric transforms
-        # remain in the training loader and transform boxes with the image.
-        kwargs.update(hsv_h=0.0, hsv_s=0.0, hsv_v=0.0, degrees=0.0,
-                      translate=0.1, scale=0.5, shear=0.0, perspective=0.0,
-                      flipud=0.0, fliplr=0.5)
+    # Preserve color cues while transforming the image and its boxes together.
+    kwargs.update(hsv_h=0.0, hsv_s=0.0, hsv_v=0.0, degrees=0.0,
+                  translate=0.1, scale=0.5, shear=0.0, perspective=0.0,
+                  flipud=0.0, fliplr=0.5)
     if args.mode == "partial":
         from aidl_ml.detection.partial import ScopeTrainer
         kwargs["trainer"] = ScopeTrainer
@@ -165,6 +151,7 @@ def main():
     dirty = bool(subprocess.run(["git", "status", "--porcelain"], capture_output=True, text=True).stdout.strip())
     metadata = {"arguments": {k: str(v) if isinstance(v, Path) else v for k, v in vars(args).items()},
                 "dataset_sha256": digest(dataset), "export_sha256": digest(args.data.parent / "export.json"),
+                "manifest_sha256": export["files_sha256"]["manifest.jsonl"], "dataset_policy": POLICY,
                 "provenance_sha256": digest(args.data.parent / "provenance.json"),
                 "initial_checkpoint_sha256": digest(checkpoint) if checkpoint.is_file() else None,
                 "started_utc": datetime.now(timezone.utc).isoformat(), "git": git, "git_dirty": dirty,
@@ -183,6 +170,12 @@ def main():
         from aidl_ml.detection.label_view import use_label_view
         with use_label_view(dataset):
             model.train(**kwargs)
+        from aidl_ml.detection.checkpoint_provenance import record_checkpoint
+        metadata["checkpoints"] = {}
+        for checkpoint_path in (model.trainer.best, model.trainer.last):
+            if checkpoint_path and Path(checkpoint_path).is_file():
+                path = Path(checkpoint_path)
+                metadata["checkpoints"][path.name] = record_checkpoint(path, metadata["manifest_sha256"])
         metadata["status"] = "completed"
     except BaseException:
         metadata["status"] = "interrupted_or_failed"

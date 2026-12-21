@@ -39,6 +39,10 @@ def paths():
     return checkpoint.resolve(), Path(os.getenv("TOOTHPIC_ML_PYTHON", str(default_python))).resolve()
 
 
+def detector_available(checkpoint, python):
+    return checkpoint.is_file() and checkpoint.with_suffix(".provenance.json").is_file() and python.is_file()
+
+
 def error(status, code, message):
     return JSONResponse(status_code=status, content={"error": {"code": code, "message": message}})
 
@@ -46,7 +50,7 @@ def error(status, code, message):
 @router.get("/status")
 async def status():
     checkpoint, python = paths()
-    return {"available": checkpoint.is_file() and python.is_file()}
+    return {"available": detector_available(checkpoint, python)}
 
 
 async def run_detector(content: bytes):
@@ -74,7 +78,7 @@ async def run_detector(content: bytes):
 @router.post("", response_model=ScreeningResult)
 async def screen(request: Request):
     checkpoint, python = paths()
-    if not checkpoint.is_file() or not python.is_file():
+    if not detector_available(checkpoint, python):
         return error(503, "screening_unavailable", "Photo screening is unavailable.")
     if request.headers.get("content-type", "").split(";")[0] not in {"image/jpeg", "image/png", "image/webp"}:
         return error(415, "unsupported_image", "Choose a JPEG, PNG or WebP image.")

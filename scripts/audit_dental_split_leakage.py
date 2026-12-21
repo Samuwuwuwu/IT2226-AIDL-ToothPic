@@ -56,10 +56,11 @@ def manifest(data):
 
 def cache_features(rows, digest, output):
     path, meta = output / "features.npz", output / "features.json"
-    if path.exists() or meta.exists():
-        if not path.exists() or not meta.exists() or json.loads(meta.read_text())["digest"] != digest:
-            raise ValueError("Feature cache does not match the view")
-    else:
+    if path.exists() and not meta.exists():
+        raise ValueError("Feature cache metadata is missing")
+    if meta.exists() and json.loads(meta.read_text())["digest"] != digest:
+        raise ValueError("Feature cache does not match the view")
+    if not path.exists():
         points, descriptors, shapes, offsets = [], [], [], [0]
         for i, row in enumerate(rows):
             image = read_gray(row["path"])

@@ -21,7 +21,7 @@ from PIL import Image, ImageDraw, ImageFont, ImageOps
 
 from aidl_ml.datasets.manifest import ImageStore
 from audit_dental_split_leakage import SIZE, build_tables, correlation, describe, votes_for
-from build_dental_registry import ALIASES, TRANSFORMS, canonical_class, project_boxes
+from build_dental_registry import TRANSFORMS, canonical_class, project_boxes
 
 
 ARCHIVES = {
@@ -60,9 +60,9 @@ def load_lines(path):
 
 
 def target(label):
-    normalized = " ".join(str(label).lower().replace("_", " ").replace("-", " ").split())
-    # The source spelling is preserved. Ambiguous combined and numeric labels stay unmapped.
-    value = ALIASES.get(normalized)
+    # Numeric and generic tooth labels still stay unmapped. Explicit policy
+    # aliases retain their original spelling in each recovered annotation.
+    value, _ = canonical_class(label)
     return value if value in CLASSES else None
 
 

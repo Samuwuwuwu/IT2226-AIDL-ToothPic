@@ -2,7 +2,7 @@
 
 ## Current protocol
 
-The [canonical dental pipeline](data/DENTAL_CANONICAL.md) builds a source-only,
+The [canonical dental pipeline](data/DENTAL_CANONICAL.md) builds a
 quality-screened dataset with a new family-aware split. The
 [registry](data/DENTAL_REGISTRY.md) preserves source labels, geometry and
 provenance. The [detection guide](DETECTION_TRAINING.md) covers training and
@@ -21,7 +21,7 @@ An absent box is unknown. The six-class school CNN remains a separate baseline.
 | [Lesi Intraoral](https://universe.roboflow.com/oelya-s/lesi_intraoral/dataset/2) | Instance polygons for caries, calculus, ulcer, gingivitis and excluded lesions. Bounds are used for detection. | Source splits and images overlap. Patient identity is unverified. |
 | [Kaggle Oral Diseases](https://www.kaggle.com/datasets/salmansajid05/oral-diseases) | Paired YOLO boxes for caries, ulcer, discoloration and gingivitis. Preferred on overlap. | Only paired nonempty labels were retained. License is unknown. |
 | [Oral Diseases 2](https://universe.roboflow.com/14thlab/oral-diseases-2-2atky/dataset/1) | YOLO boxes for six active classes including hypodontia. | Substantial overlap across original splits and sources. |
-| [Dental Dataset](https://universe.roboflow.com/dental-dataset-6wcff/dental-dataset-wq8vm/dataset/1) | Boxes and polygons. Missing tooth maps to hypodontia. | Combined caries/decay and calculus/stain labels remain separate. |
+| [Dental Dataset](https://universe.roboflow.com/dental-dataset-6wcff/dental-dataset-wq8vm/dataset/1) | Boxes and polygons. Missing tooth maps to hypodontia, caries/decay to caries, and calculus/stain to calculus. | The combined calculus/stain label can include stain alone. Original labels remain in provenance. |
 | [Hypodontia](https://universe.roboflow.com/hypodontia/hypodontia-wb6lf/dataset/1) and [Tooth Discoloritation](https://universe.roboflow.com/skripsi-yolo11-sdj44/tooth-discoloritation-i8nq2/dataset/1) | Polygon or box bounds for hypodontia and discoloration. | Many images overlap school photos. Hypodontia export terms say Private. |
 | [Focused calculus](https://universe.roboflow.com/image-segmentation-ltmbq/calculus-dataset/dataset/1) and [discoloration](https://universe.roboflow.com/image-segmentation-ltmbq/tooth-discoloration-dataset-6lviy/dataset/1) | Polygon bounds. | Augmented exports contain repeated images. |
 | [ODS](https://github.com/LintaoPeng/Oralformer) | Masks for caries, calculus and plaque. | Explicit dataset permission was not established. |
@@ -36,98 +36,82 @@ are recorded as provenance. Missing annotations remain unknown.
 
 The school `data/dataset.zip` has 4,375 images in six folders. It has no
 bounding boxes or supplied train, validation and test partitions. The
-[teacher pipeline](ml/SCHOOL_TEACHER_PIPELINE.md) produces optional pseudo-labels.
+[teacher pipeline](ml/SCHOOL_TEACHER_PIPELINE.md) produces pseudo-labels used in
+canonical training only. Validation and test use source annotations.
 The original six-class CNN has its own coursework splits.
 
 [IOP-Compass](https://ditto.ing.unimore.it/iop-compass/) is a planned tooth
 instance source with FDI masks. Access and licensing must be checked before
 integration.
 
-## Historical media quality and split experiments
+## Candidate research
 
-The views and commands below describe earlier experiments and their original
-populations. Use the canonical pipeline above for new dataset builds.
+These sources are outside the frozen export. A new source needs photo-family
+matching and a new explicit lock before it can change evaluation populations.
 
-The [candidate merge and quality sweep](../ml/results/dental_candidate_merge_v1/report.md)
-adds selected source annotations to a separate experimental view. It contains
-7,529 records in 7,083 probable photo groups. The official split stays unchanged.
-The report compares class balance, visual quality bands and proposed thresholds.
-The candidate merge retained quality-flagged records.
+- [DentalModel v2](https://universe.roboflow.com/rflowworkspace/dentalmodel-whoje/dataset/2)
+  declares CC BY 4.0. The local `DentalModel.v2i.yolov8.zip` in
+  `data/external/roboflow/` has SHA-256
+  `63b6f0980ecaec5c3fbd9a061c2a32cbbe986d0f266ee4156509e2aa62bd8b35`.
+  It contains 933 entries, including 253 hypodontia-positive and 88
+  discoloration-positive images. The export stretches images to 512x512.
+  The [local audit](../data/audits/dentalmodel_v2_candidate_audit/summary.json)
+  grouped 625 photo candidates, 472 linked to the registry and 153 without a
+  verified registry link.
+- [Dental Data LnA v6](https://universe.roboflow.com/meetridentalodmv1/dental-data-lna/dataset/6)
+  declares MIT. The local `Dental_Data_LnA.v6i.coco-segmentation.zip` in
+  `data/external/roboflow/` has SHA-256
+  `1665cc9e00261b8adf07a19b0d79d866b74e95ee3dbaa27d793e8e23aa40178b`.
+  The export contains 741 entries, including augmented training copies, with
+  233 hypodontia-positive and 122 discoloration-positive entries. It stretches
+  images to 640x640. The [local audit](../data/audits/lna_v6_candidate_audit/summary.json)
+  grouped 315 photo candidates, 217 linked to the registry and 98 without a
+  verified registry link. For this audit, `discoloration` maps to tooth
+  discoloration and `cavity` maps to caries. The ZIP retains the polygons.
+- A cross-source ORB check grouped the two exports together and found 176
+  groups without a verified registry link, including 81 hypodontia and 18
+  discoloration groups. Classes can overlap. These are provisional photo
+  groups, and the search can miss copies. Existing mechanical quality checks
+  flagged none of the entries, but they do not verify the labels or detect
+  every bad image. Neither stretched export qualifies as an original for
+  validation or test under the current policy. Both remain outside the frozen
+  dataset.
+- [Missing Tooth v6](https://universe.roboflow.com/tooth-problem/missing-tooth-hod1j/dataset/6)
+  and [Seer v20](https://universe.roboflow.com/seer-jtb9k/tooth-discoloration/dataset/20)
+  are already in the frozen pipeline. The older candidate audit found 399/1,153
+  and 147/160 entries linked to the registry, respectively. Do not count them
+  again as new sources.
+- [Prediksi Penyakit Gigi](https://github.com/bagas331/Prediksi-Penyakit-Gigi)
+  contains 192 paired discoloration images and 333 boxes in its YOLO export.
+  All 150 sampled images matched the local Kaggle source by SHA-256.
+  The boxes sometimes cover several teeth, and dataset reuse terms were not
+  found. Its four-class YOLO export has no hypodontia class. The temporary
+  download was removed.
+- [OralSDv1](https://github.com/enderXM249/OralSDv1/tree/b5898c20ec9333da74befbd7cc3d6d00ebe0f7f8)
+  has 204 hypodontia and 181 discoloration entries. All matched local source
+  hashes. It provides image labels, and no dataset license was specified.
+  The temporary download was removed.
+- [Teeth Detection v2](https://github.com/amiraijaz/Plaque-Segmentation/tree/322a9030fae3e9e16db347a79ed027f1a20eb8ff/Teeth%20Detection.v2i.yolov8)
+  supplies plaque polygons only. The upstream export declares CC BY 4.0.
+  The local copy is `data/external/roboflow/Teeth_Detection.v2i.yolov8.zip`,
+  SHA-256 `3e888d2993c2fa58abd3046f0718ba3e386b55e05c825998398de08ed46ca107`.
+  It contains the original export files, excluding caches and repository
+  models. Its 8,158 entries collapse to 649 filename groups, 267 of which span
+  source splits. One representative per group was checked against the frozen
+  images with the existing `Index.candidates` and `verified_transform`.
+  They verified 52 matches, all without existing plaque boxes. The remaining
+  597 groups are unverified, and filename groups are not confirmed patients or
+  unique photos. Some polygons span multiple teeth and gum margins. The source
+  declares stretching and augmentation, so its splits cannot be reused.
 
-The separate [color-screened view](../ml/results/dental_augmentation_filter_v1/report.md)
-excludes 93 extreme-color records while preserving source files and existing
-photo groups. RGB clipping and an isolation forest support the screen. Its
-thresholds were developed with subjective visual checks. The official split
-remains unchanged and training stays paused.
+Hypodontia and generic missing-tooth labels share a detector class today.
+[Hypodontia means a tooth failed to develop](https://www.uclh.nhs.uk/our-services/find-service/dental-services/hypodontia-clinic).
+The source labels can also describe acquired tooth loss. Photos alone may
+not distinguish those causes. The original label names remain in provenance.
 
-The [dataset health audit](../ml/results/dental_dataset_health_v1/report.md)
-examines padding, image quality and box consistency. The
-[padding reduction experiment](../ml/results/dental_padding_reduction_v1/report.md)
-compares strict filtering with keeping padded records that lack a verified
-clean sibling. Both are separate experimental views. Neither changes source
-images or replaces the official split.
+## Historical detection experiments
 
-The [combined quality dashboard](../ml/results/dental_quality_dashboard_v2/index.html)
-brings color, padding, sharpness, exposure, box and partial Qwen flags together
-on the same 7,529-image candidate population. The [overview](../ml/results/dental_quality_dashboard_v2/overview.png)
-compares class balance across the alternative views. Flags overlap and do not
-establish that an image is unusable. The [run manifest](../ml/results/dental_quality_dashboard_v2/run.json)
-records input and output hashes, and the [history](../ml/results/dental_quality_history.jsonl)
-tracks successive dashboard runs. Qwen coverage is partial. The dashboard
-includes threshold sweeps, source counts, pixel distributions and
-[discoloration leads](../ml/results/dental_discoloration_candidates.json).
-Roboflow version exports can include stretched images even when the version
-reports no augmentation. The new leads remain outside the dataset until their
-annotations and overlap are checked.
-
-Rebuild from the repository root with the local audited views present. Choose a
-fresh output name to preserve earlier runs.
-
-~~~powershell
-ml/.venv/Scripts/python.exe scripts/build_dental_quality_dashboard.py --output ml/results/dental_quality_dashboard_v3
-~~~
-
-The [independent copy audit](data/DENTAL_FAMILY_SPLITS.md#cross-split-copies-found)
-found many transformed copies crossing the current splits. Training remains
-paused pending a replacement split. Source exports also contain stretched,
-overlaid and nonclinical images. Preserve original files and provenance while
-screening their suitability for each class.
-
-The local pixel-quality audit measures exposure, saturation, sharpness,
-brightness variation, entropy, 8px grid edges and image size. It also retains
-existing candidate photo-family links. These signals support visual triage.
-Their cutoffs have no validated rejection meaning and do not identify oral
-anatomy. The audit leaves images, annotations and splits unchanged.
-
-From the repository root in PowerShell
-
-```powershell
-$env:PYTHONPATH = "ml/src"
-ml/.venv/Scripts/python.exe scripts/audit_dental_pixel_quality.py --workers 4
-```
-
-Open `data/audits/dental_pixel_quality_v1/index.html` for distributions,
-threshold sweeps and contact sheets. The audit measures distinct accessible
-image hashes from the registry, including school originals. Its coverage file
-records unavailable source copies. Use a new `--output` directory for a
-fresh run, or `--render-only` to rebuild charts from saved measurements.
-The [aggregate results](../ml/results/dental_pixel_quality_v1/summary.json)
-include [cutoff sweeps](../ml/results/dental_pixel_quality_v1/threshold_sweeps.png),
-[distributions](../ml/results/dental_pixel_quality_v1/distributions.png) and
-[source flags](../ml/results/dental_pixel_quality_v1/flags_by_source.png).
-Rotated image borders can trigger exposure flags. Review sheets remain local.
-
-The [visual triage chart](../ml/results/detection_media_audit_v1/visual_triage.png)
-summarizes 12 deterministic train/validation samples per primary source. Flags
-are subjective thumbnail observations and can overlap. A photo without visible
-teeth may still be useful for an oral soft-tissue finding. The
-[local gallery](../ml/runs/detection/media_audit_v1/index.html) contains the
-source sheets and examples showing all predicted boxes. No images were removed.
-
-```powershell
-ml/.venv/Scripts/python.exe scripts/audit_detection_media.py --predictions ml/runs/detection/localization_audit_v1/predictions.jsonl --output ml/runs/detection/media_recheck --per-source 12 --seed 42
-ml/.venv/Scripts/python.exe scripts/plot_detection_media_triage.py --triage ml/results/detection_media_audit_v1/visual_triage.json --output ml/runs/detection/media_recheck/triage.png --summary ml/runs/detection/media_recheck/triage.json
-```
+Earlier detection views and their results are superseded. Historical reports remain in ml/results/ and source manifests in data/splits/. Use the [canonical pipeline](data/DENTAL_CANONICAL.md) for all current work.
 
 ## Historical classification ablations
 

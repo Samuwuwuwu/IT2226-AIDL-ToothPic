@@ -15,11 +15,10 @@ from aidl_ml.detection import CLASSES
 from audit_dental_dataset_health import image_metrics
 from audit_dental_pixel_quality import measure
 from audit_dental_split_leakage import describe
-from audit_roboflow_candidates import ARCHIVES, ROOT, gray, strong, verify_alignment
-from build_dental_registry import project_boxes
+from audit_roboflow_candidates import ARCHIVES, ROOT, gray, read_export, strong, verify_alignment
+from build_dental_registry import canonical_class, project_boxes
 from filter_dental_augmentations import preview
 from match_dental_photo_families import file_hash
-from merge_dental_candidates import ALLOWED
 
 REGISTRY = Path("data/curated/dental_registry_v1/manifest.jsonl")
 FAMILIES = Path("data/audits/dental_photo_families_v1/families.jsonl")
@@ -56,26 +55,47 @@ class Inputs:
             raise ValueError("Candidate indices are incomplete or reordered")
         self.nodes = {}
         for r in self.registry:
+            for evidence in r["evidence"]:
+                for key in ("original", "projected"):
+                    for annotation in evidence.get(key) or []:
+                        if annotation["target"].startswith("extra:"):
+                            target, basis = canonical_class(annotation["original_label"])
+                            if basis != "source_mapping" and target in CLASSES:
+                                annotation["original_target"] = annotation["target"]
+                                annotation["target"], annotation["mapping"] = target, basis
             self.nodes[r["image_id"]] = {
                 "id": r["image_id"], "sha256": r["sha256"], "ref": r["image_ref"],
                 "source": r["source"], "name": r["name"], "evidence": r["evidence"],
                 "selectable": True,
             }
+        # The saved match index discarded unknown labels. Re-read the pinned
+        # archives to recover labels covered by the current class policy.
+        import zipfile
+        recovered = {}
+        for source, filename in ARCHIVES.items():
+            with zipfile.ZipFile(ROOT / "archives" / filename) as archive:
+                records, _ = read_export(source, archive)
+            recovered.update({(source, row["member"]): row["boxes"] for row in records})
         self.candidate_ids = []
         for r in self.candidates:
+            key = (r["source"], r["member"])
+            if key not in recovered:
+                raise ValueError(f"Candidate missing from pinned archive: {key}")
+            r["boxes"] = recovered[key]
             key = hashlib.sha256(f'{r["source"]}\n{r["member"]}\n{r["sha256"]}'.encode()).hexdigest()
             ident = "candidate_" + key
             if ident in self.nodes:
                 raise ValueError("Duplicate candidate identity")
             self.candidate_ids.append(ident)
             boxes = [{"target": a["target"], "original_label": a["label"], "box": a["box"],
-                      "kind": a["kind"], "annotation_ref": r["member"]}
-                     for a in r["boxes"] if a["target"] in ALLOWED.get(r["source"], set())]
+                      "kind": a["kind"], "annotation_ref": r["member"],
+                      "mapping": canonical_class(a["label"])[1]}
+                     for a in r["boxes"] if a["target"] in CLASSES]
             self.nodes[ident] = {
                 "id": ident, "sha256": r["sha256"], "source": r["source"], "name": r["member"],
                 "ref": {"type": "zip", "path": (ROOT / "archives" / ARCHIVES[r["source"]]).as_posix(),
                         "member": r["member"]},
-                "selectable": r["source"] in ALLOWED,
+                "selectable": True,
                 "evidence": [{"source": r["source"], "name": r["member"], "projected": boxes,
                               "original": boxes, "split": r["member"].split("/")[0],
                               "sha256": r["sha256"]}],
@@ -210,7 +230,7 @@ class Inputs:
         return None
 
     def projected_evidence(self, members, selected):
-        evidence, unresolved = [], []
+        evidence, unresolved, pseudo = [], [], []
         for ident in members:
             node = self.nodes[ident]
             for e in node["evidence"]:
@@ -219,9 +239,9 @@ class Inputs:
                                 for a in (e.get("original") or []))):
                     unresolved.append({"source": e["source"], "name": e["name"], "node": ident,
                                        "reason": "unprojected_source", "annotations": e["original"]})
-            active = [(e, [a for a in (e.get("projected") or [])
-                            if a["target"] in CLASSES and a.get("kind") != "pseudo"])
-                      for e in node["evidence"] if e["source"] != "school"]
+            active = [(e, [a for a in (e.get("projected") or []) if a["target"] in CLASSES
+                            and ((e["source"] == "school") == (a.get("kind") == "pseudo"))])
+                      for e in node["evidence"]]
             active = [(e, boxes) for e, boxes in active if boxes]
             if not active:
                 continue
@@ -233,8 +253,12 @@ class Inputs:
                                        "node": ident, "reason": "unverified_or_clipped_transform",
                                        "annotations": boxes})
                 else:
-                    evidence.append({"source": e["source"], "name": e["name"], "projected": projected})
-        return evidence, unresolved
+                    if e["source"] == "school":
+                        pseudo.extend({**a, "source": "school_pseudo", "source_image": e["name"]}
+                                      for a in projected)
+                    else:
+                        evidence.append({"source": e["source"], "name": e["name"], "projected": projected})
+        return evidence, unresolved, pseudo
 
     def fingerprints(self):
         paths = [REGISTRY, FAMILIES, QUERIES, MATCHES, PIXELS, HEALTH, COLORS, DECLARATIONS,

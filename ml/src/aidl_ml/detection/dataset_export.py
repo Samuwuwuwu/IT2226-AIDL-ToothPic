@@ -1,5 +1,6 @@
 """Write and verify a YOLO view of the frozen canonical manifest."""
 
+import hashlib
 import json
 from collections import Counter
 from pathlib import Path
@@ -12,6 +13,33 @@ from aidl_ml.detection.dataset_pipeline import validate_splits
 
 POLICY = "dental-canonical-v1"
 SPLITS = ("train", "valid", "test")
+REPOSITORY = Path(__file__).resolve().parents[4]
+OFFICIAL_ROOT = REPOSITORY / "data/detection/dental_canonical"
+OFFICIAL_LOCK = REPOSITORY / "docs/data/dental_canonical_v1.lock.json"
+
+
+def portable_provenance_sha256(provenance):
+    """Hash supervision and raster identities independently of local paths."""
+    digest = hashlib.sha256()
+    for ident, row in sorted(provenance.items()):
+        portable = {k: v for k, v in row.items() if k not in {"image_path", "image_file"}}
+        digest.update((json.dumps([ident, portable], sort_keys=True, separators=(",", ":")) + "\n").encode())
+    return digest.hexdigest()
+
+
+def frozen_contract(export, provenance, records):
+    return {"policy": export["policy"], "seed": export["seed"], "classes": export["classes"],
+              "splits": dict(Counter(r["split"] for r in records if r["status"] == "accepted")),
+              "manifest_sha256": export["files_sha256"]["manifest.jsonl"],
+              "leakage_links_sha256": export["files_sha256"]["leakage_links.jsonl"],
+              "portable_provenance_sha256": portable_provenance_sha256(provenance)}
+
+
+def validate_frozen_contract(export, provenance, records, lock):
+    actual = frozen_contract(export, provenance, records)
+    if actual != lock:
+        changed = [key for key in actual if actual[key] != lock.get(key)]
+        raise ValueError(f"Official dental dataset differs from the frozen lock: {changed}")
 
 
 def write_json(path, value):
@@ -50,7 +78,8 @@ def write_export(stage, destination, records, materialize, inputs, links, metada
         if not labels:
             raise ValueError(f"Empty positive image: {ident}")
         (stage / "labels" / split / (ident + ".txt")).write_text("\n".join(labels) + "\n", encoding="utf8")
-        annotations = [{k: a[k] for k in ("target", "box", "source")} for a in row["annotations"]]
+        annotations = [{k: a[k] for k in ("target", "box", "source", "kind") if k in a}
+                       for a in row["annotations"]]
         sources = sorted({a["source"] for a in annotations})
         provenance[ident] = {"split": split, "sources": sources, "coverage_assumed": row["coverage_assumed"],
                              "supervision": row["supervision"], "source_annotations": annotations,
@@ -65,13 +94,14 @@ def write_export(stage, destination, records, materialize, inputs, links, metada
     (stage / "dataset.yaml").write_text(yaml.safe_dump(config, sort_keys=False), encoding="utf8")
     write_json(stage / "provenance.json", provenance)
     metadata = {**metadata, "policy": POLICY, "classes": list(CLASSES), "images": len(provenance),
-                "include_pseudo": False, "files_sha256": {name: sha(stage / name) for name in
+                "include_pseudo": any(r["supervision"] != "source_positive_only" for r in provenance.values()),
+                "files_sha256": {name: sha(stage / name) for name in
                 ("manifest.jsonl", "leakage_links.jsonl", "dataset.yaml", "provenance.json",
                  *(s + ".txt" for s in SPLITS))}}
     write_json(stage / "export.json", metadata)
 
 
-def validate_export(root, verify_images=True, destination=None):
+def validate_export(root, verify_images=True, destination=None, check_lock=True):
     root = Path(root).resolve()
     export = json.loads((root / "export.json").read_text(encoding="utf8"))
     if export.get("policy") != POLICY:
@@ -86,6 +116,9 @@ def validate_export(root, verify_images=True, destination=None):
     records = read_manifest(root)
     validate_splits(records)
     provenance = json.loads((root / "provenance.json").read_text(encoding="utf8"))
+    if check_lock and Path(destination or root).resolve() == OFFICIAL_ROOT.resolve():
+        lock = json.loads(OFFICIAL_LOCK.read_text(encoding="utf8"))
+        validate_frozen_contract(export, provenance, records, lock)
     expected = {r["image_id"]: r for r in records if r["status"] == "accepted"}
     if set(provenance) != set(expected):
         raise ValueError("Canonical provenance population changed")

@@ -15,6 +15,11 @@ from aidl_ml.detection.train import digest
 
 
 def predict(content, checkpoint, device="cpu"):
+    from aidl_ml.detection.checkpoint_provenance import verify_checkpoint
+    try:
+        verify_checkpoint(checkpoint)
+    except (OSError, ValueError) as exc:
+        raise RuntimeError("A verified official dental checkpoint is required") from exc
     from ultralytics import YOLO
 
     if len(content) > 10 * 1024 * 1024:

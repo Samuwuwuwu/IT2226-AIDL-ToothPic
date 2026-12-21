@@ -1,9 +1,9 @@
 # ML and teacher annotations
 
 The [canonical dental dataset](../docs/data/DENTAL_CANONICAL.md) covers the current
-source-only build. The [multi-condition detection guide](../docs/DETECTION_TRAINING.md) covers the
-filtered v3 view, YOLO11 training, partial-label comparison, evaluation and
-optional Scan inference. The six-class CNN remains a separate baseline.
+build. The [detection guide](../docs/DETECTION_TRAINING.md) covers
+YOLO11 training, evaluation and optional Scan inference. The six-class CNN
+remains a separate baseline.
 
 The [full school teacher pipeline](../docs/ml/SCHOOL_TEACHER_PIPELINE.md) runs
 independent media screening, detection and automated pseudo-label selection.
@@ -21,21 +21,7 @@ propose several findings and locations in one image. Hypodontia and missing
 tooth share one canonical detection class. Normal and zero predictions do not
 establish a negative example.
 
-The [dataset register](../docs/DATASETS.md) prioritizes source annotations from
-HI BOGI and Lesi_Intraoral for pathology, followed by IOP-Compass for tooth
-instances. The [local registry](../docs/data/DENTAL_REGISTRY.md) retains provenance
-and candidate image families. Patient-safe splits remain to be established.
-The [registry guide](../docs/data/DENTAL_REGISTRY.md) describes its limits.
-The [family-safe splits](../docs/data/DENTAL_FAMILY_SPLITS.md) provide source-only
-training and evaluation manifests and compare sampling strategies. V2 is a
-historical source-holdout experiment. The [filtered v3 view](../docs/data/DENTAL_FAMILY_SPLITS.md)
-retains assignments from the pooled 80/10/10 photo groups and excludes families
-with flagged source disagreements. The registry retains all original source labels.
-The school teacher pipeline produces supplementary
-pseudo-label candidates using automated quality checks. Acceptance does not
-establish ground truth. Evaluate any detection student on independent source
-annotations and account for missing pseudo-labels. The
-[architecture](../docs/ARCHITECTURE.md) describes the planned inference handoff.
+The [dataset register](../docs/DATASETS.md) records source rights and label limits. The [canonical dataset](../docs/data/DENTAL_CANONICAL.md) defines the frozen detection split. Earlier detector runs are historical. Existing school teacher labels enter training only.
 
 ## Local setup
 

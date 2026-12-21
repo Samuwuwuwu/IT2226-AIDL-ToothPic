@@ -61,6 +61,15 @@ ALIASES = {
     "plaque": "plaque", "plaques": "plaque",
 }
 
+# Explicit choices for labels present in the Dental Dataset export. The
+# combined calculus/stain label is an imperfect proxy for calculus. Keep its
+# original spelling in provenance so the choice can be revisited.
+POLICY_ALIASES = {
+    "cariestooth decay": ("caries", "canonical_alias"),
+    "cavity": ("caries", "canonical_alias"),
+    "calculustooth stain": ("calculus", "combined_label_as_calculus"),
+}
+
 
 def sha(raw):
     return hashlib.sha256(raw).hexdigest()
@@ -68,6 +77,8 @@ def sha(raw):
 
 def canonical_class(name):
     text = " ".join(str(name).lower().replace("_", " ").replace("-", " ").split())
+    if text in POLICY_ALIASES:
+        return POLICY_ALIASES[text]
     target = ALIASES.get(text, "extra:" + text.replace(" ", "_"))
     basis = "canonical_alias" if text in {"missing tooth", "missing teeth"} else "source_mapping"
     return target, basis

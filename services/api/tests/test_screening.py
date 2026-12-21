@@ -15,6 +15,7 @@ def test_unavailable_screening(monkeypatch, tmp_path):
 def test_screening_contract_and_limits(monkeypatch, tmp_path):
     checkpoint, python = tmp_path / "model.pt", tmp_path / "python"
     checkpoint.touch()
+    checkpoint.with_suffix(".provenance.json").touch()
     python.touch()
     monkeypatch.setattr(screening, "paths", lambda: (checkpoint, python))
 

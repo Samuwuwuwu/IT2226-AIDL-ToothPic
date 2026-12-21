@@ -21,7 +21,10 @@ def lines(path, rows):
 def test_labels_and_geometry_are_conservative():
     assert target("missing-tooth") == "hypodontia"
     assert target("0") is None
-    assert target("Cavity") is None
+    assert target("Cavity") == "caries"
+    assert target("CariesTooth Decay") == "caries"
+    assert target("CalculusTooth Stain") == "calculus"
+    assert target("Tooth") is None
     assert box_annotation("caries", [-1, .2, .4, .8])["box"] == [0, .2, .4, .8]
     assert box_annotation("caries", [.8, .2, .4, .8]) is None
     a = {"target": "caries", "box": [0, 0, .5, .5]}

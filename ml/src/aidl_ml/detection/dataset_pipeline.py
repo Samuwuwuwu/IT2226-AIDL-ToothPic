@@ -1,15 +1,31 @@
-"""Build the one source-only dental manifest from existing match evidence."""
+"""Build the dental manifest from source and training-only teacher evidence."""
 
 from collections import Counter, defaultdict
+from copy import deepcopy
 
 from aidl_ml.detection import CLASSES
 from aidl_ml.detection.dataset_families import group_id, photo_graph
 from aidl_ml.detection.dataset_quality import originality, quality_decision, representative_rank
-from aidl_ml.detection.family_merge import merge_family_refined
+from aidl_ml.detection.family_merge import merge_family_refined, same_region
 from aidl_ml.detection.quality import inspect_boxes
 from aidl_ml.detection.quality_view import deduplicate
 
 HOLDOUT_ORIGINS = {"source_native", "source_unaugmented"}
+
+
+def attach_school_pseudo(source_boxes, pseudo_boxes):
+    """Link unambiguous teacher matches and keep distinct training targets."""
+    result = deepcopy(source_boxes)
+    teachers, _ = deduplicate([{**a, "merged_from": [a], "related_evidence": []} for a in pseudo_boxes])
+    links = [[i for i, a in enumerate(result) if a["target"] == teacher["target"]
+              and same_region(a["box"], teacher["box"])] for teacher in teachers]
+    incoming = Counter(i for matches in links for i in matches)
+    for teacher, matches in zip(teachers, links):
+        if len(matches) == 1 and incoming[matches[0]] == 1:
+            result[matches[0]].setdefault("related_evidence", []).append(teacher)
+        else:
+            result.append({**teacher, "kind": "pseudo"})
+    return result
 
 
 def build_records(inputs, allocate, seed=42, progress=print):
@@ -29,8 +45,8 @@ def build_records(inputs, allocate, seed=42, progress=print):
                 "source_memberships": [{"node": n["id"], "source": e["source"], "name": e["name"],
                     "split": e.get("split"), "sha256": e.get("sha256")}
                     for n in nodes for e in n["evidence"]]}
-        if not any(a["target"] in CLASSES and a.get("kind") != "pseudo"
-                   for n in nodes for e in n["evidence"] if e["source"] != "school"
+        if not any(a["target"] in CLASSES and ((e["source"] == "school") == (a.get("kind") == "pseudo"))
+                   for n in nodes for e in n["evidence"]
                    for a in (e.get("projected") or [])):
             records.append({**base, "status": "excluded", "reason": "no_projectable_source_boxes"})
             continue
@@ -60,24 +76,24 @@ def build_records(inputs, allocate, seed=42, progress=print):
                             "decisions": decisions})
             continue
 
-        evidence, unresolved = inputs.projected_evidence(members, selected["id"])
+        evidence, unresolved, pseudo = inputs.projected_evidence(members, selected["id"])
         anchors = [{**a, "source": e["source"], "source_image": e["name"]}
                    for e in evidence for a in e["projected"]
                    if e["name"] == selected["name"] and e["source"] == selected["source"]]
         boxes, merge_stats, variants = merge_family_refined(evidence, anchors)
         boxes, duplicates = deduplicate(boxes)
         unresolved.extend({"reason": "unmatched_variant", "annotation": a} for a in variants)
-        flags = inspect_boxes(boxes, (selected["metrics"]["width"], selected["metrics"]["height"]))
+        flags = inspect_boxes(boxes or pseudo, (selected["metrics"]["width"], selected["metrics"]["height"]))
         critical = [f for f in flags if f["severity"] == "critical"]
         classes = sorted({a["target"] for a in boxes})
         row = {**base, "image_id": "img_" + selected["sha256"], "sha256": selected["sha256"],
                "image_ref": selected["ref"], "primary_source": selected["source"],
                "originality": selected["originality"], "metrics": selected["metrics"],
-               "decisions": decisions, "annotations": boxes, "unresolved": unresolved,
+               "decisions": decisions, "annotations": boxes, "pseudo_annotations": pseudo, "unresolved": unresolved,
                "merge_stats": dict(merge_stats), "deduplicated": dict(duplicates),
                "annotation_flags": flags, "coverage_assumed": classes,
                "unknown_classes": sorted(set(CLASSES) - set(classes))}
-        if not boxes or critical:
+        if not (boxes or pseudo) or critical:
             row.update(status="excluded", reason="critical_annotation_conflict" if critical else "no_merged_boxes")
         else:
             row["status"] = "accepted"
@@ -92,12 +108,19 @@ def assign_splits(records, allocate, seed):
     for r in records:
         if r["status"] == "accepted":
             groups[r["split_group_id"]].append(r)
+    def source_boxes(row):
+        boxes = deepcopy([a for a in row["annotations"] if a.get("kind") != "pseudo"])
+        for a in boxes:
+            if "related_evidence" in a:
+                a["related_evidence"] = [e for e in a["related_evidence"] if e.get("source") != "school_pseudo"]
+        return boxes
+
     units = [{"image_id": ident, "primary_source": min(r["primary_source"] for r in rows),
-              "annotations": [a for r in rows for a in r["annotations"]]}
+              "annotations": [a for r in rows for a in (source_boxes(r) or r.get("pseudo_annotations", []))]}
              for ident, rows in sorted(groups.items())]
     allocate(units, seed)
     eligible = {ident for ident, rows in groups.items()
-                if any(r["originality"] in HOLDOUT_ORIGINS for r in rows)}
+                if all(r["originality"] in HOLDOUT_ORIGINS and source_boxes(r) for r in rows)}
     # Swap eligible training groups into holdouts where possible. Keep the
     # allocator's group counts and prefer the same class stratum.
     from aidl_ml.detection.dataset_families import group_id
@@ -119,10 +142,17 @@ def assign_splits(records, allocate, seed):
         split = by_id[ident]["split"]
         for row in rows:
             row["group_split"] = split
+            source = source_boxes(row)
             if split != "train" and row["originality"] not in HOLDOUT_ORIGINS:
                 row.update(status="excluded", reason="unverified_original_in_holdout", split=None)
             else:
                 row["split"] = split
+                pseudo = row.get("pseudo_annotations", []) if split == "train" else []
+                row["annotations"] = attach_school_pseudo(source, pseudo) if pseudo else source
+                classes = sorted({a["target"] for a in row["annotations"]})
+                row["coverage_assumed"] = classes
+                row["unknown_classes"] = sorted(set(CLASSES) - set(classes))
+                row["supervision"] = ("source_and_pseudo" if source else "school_pseudo_only") if pseudo else "source_positive_only"
     validate_splits(records)
 
 
@@ -138,6 +168,8 @@ def validate_splits(records):
             raise ValueError("Invalid split")
         if split != "train" and row["originality"] not in HOLDOUT_ORIGINS:
             raise ValueError("Unverified original in holdout")
+        if split != "train" and any(a.get("kind") == "pseudo" for a in row["annotations"]):
+            raise ValueError("Teacher labels cannot enter holdouts")
         images.add(ident)
     return True
 

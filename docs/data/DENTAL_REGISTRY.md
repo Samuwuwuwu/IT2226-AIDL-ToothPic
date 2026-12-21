@@ -28,8 +28,9 @@ fallbacks. The 284 normal school families have image-level labels only.
 | Lichen planus | 274 |
 
 The last three findings remain in the registry and are excluded from v3
-training. Original names and geometry remain available. Combined caries/decay
-and calculus/stain labels stay separate. The canonical hypodontia class
+training. Original names and geometry remain available. The historical registry
+keeps combined caries/decay and calculus/stain labels separate. The current
+[canonical export](DENTAL_CANONICAL.md) maps them to caries and calculus. The canonical hypodontia class
 includes missing tooth, which describes the visible gap without establishing
 its cause.
 
@@ -48,7 +49,7 @@ correlation. Projected boxes must retain 95% of their area. Matches can miss
 transformed copies or link similar photos.
 
 Across source memberships, 1,072 families crossed source train and test.
-The [v3 split](DENTAL_FAMILY_SPLITS.md) groups known copies before assignment.
+The [canonical pipeline](DENTAL_CANONICAL.md) groups known copies before assignment.
 Patient separation remains unverified. The
 [aggregate analysis](../../ml/results/dental_registry_v1/analysis.json) records
 source overlap and box counts.

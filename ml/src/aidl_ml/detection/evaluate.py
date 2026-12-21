@@ -8,7 +8,6 @@ from pathlib import Path
 import yaml
 
 from aidl_ml.detection import CLASSES
-from aidl_ml.detection.data import SOURCE_SCOPES
 from aidl_ml.detection.train import digest
 
 
@@ -33,15 +32,18 @@ def evaluate(checkpoint, dataset, split, output, device, imgsz, batch, by_source
     root = Path(config["path"]).resolve()
     provenance = json.loads((root / "provenance.json").read_text(encoding="utf8"))
     export_path = root / "export.json"
-    from aidl_ml.detection.dataset_export import POLICY, validate_export
+    from aidl_ml.detection.dataset_export import OFFICIAL_ROOT, POLICY, validate_export
     export = json.loads(export_path.read_text(encoding="utf8")) if export_path.exists() else {}
-    if export.get("policy") == POLICY:
-        if dataset.resolve() != root / "dataset.yaml":
-            raise ValueError("Use the frozen canonical dataset.yaml")
-        validate_export(root)
-    if export_path.exists() and json.loads(export_path.read_text(encoding="utf8")).get("policy") == "aligned-family-agreement-v1":
-        from aidl_ml.detection.agreement_split import validate_view
-        validate_view(dataset)
+    if (export.get("policy") != POLICY or root != OFFICIAL_ROOT.resolve()
+            or dataset.resolve() != root / "dataset.yaml"):
+        raise ValueError("Use the frozen canonical dataset.yaml")
+    validate_export(root)
+    if by_source and by_source is not True:
+        known = {source for row in provenance.values() for source in row["sources"]}
+        if set(by_source) - known:
+            raise ValueError(f"Unknown sources requested: {sorted(set(by_source) - known)}")
+    from aidl_ml.detection.checkpoint_provenance import verify_checkpoint
+    verify_checkpoint(checkpoint)
     if list(config["names"]) != list(CLASSES):
         raise ValueError("Unexpected class order")
     output.mkdir(parents=True, exist_ok=False)
@@ -68,10 +70,15 @@ def evaluate(checkpoint, dataset, split, output, device, imgsz, batch, by_source
     if confusion is not None:
         report["confusion_matrix"] = confusion.tolist()
     if by_source:
+        from aidl_ml.detection.image_metrics import observed_source_scopes
         location = root / config[split]
         images = sorted(location.iterdir()) if location.is_dir() else [
             Path(line) for line in location.read_text(encoding="utf8").splitlines() if line]
-        sources = SOURCE_SCOPES if by_source is True else {s: SOURCE_SCOPES[s] for s in by_source}
+        scopes = observed_source_scopes(provenance, "valid" if split == "val" else split)
+        sources = scopes if by_source is True else {s: scopes[s] for s in by_source if s in scopes}
+        report["source_scope_basis"] = "Classes in exported boxes for each source and split"
+        if by_source is not True:
+            report["sources_without_boxes_in_split"] = sorted(set(by_source) - set(scopes))
         for source, scope in sources.items():
             selected = [p for p in images if source in provenance[p.stem]["sources"]]
             if not selected:
@@ -84,7 +91,7 @@ def evaluate(checkpoint, dataset, split, output, device, imgsz, batch, by_source
             scoped_yaml.write_text(yaml.safe_dump(scoped, sort_keys=False), encoding="utf8")
             indexes = [CLASSES.index(c) for c in scope]
             result = validate(scoped_yaml, source, classes=indexes)
-            report["sources"][source] = {"images": len(selected), "assumed_scope": scope,
+            report["sources"][source] = {"images": len(selected), "observed_scope": scope,
                                          "metrics": summarize(result)}
     if image_level:
         from aidl_ml.detection.image_metrics import evaluate_images
@@ -104,7 +111,7 @@ def main():
     p.add_argument("--split", choices=("val", "test"), default="val")
     p.add_argument("--confirm-final-test", action="store_true")
     p.add_argument("--by-source", action="store_true")
-    p.add_argument("--source", action="append", choices=sorted(SOURCE_SCOPES),
+    p.add_argument("--source", action="append",
                    help="Evaluate only these source subsets")
     p.add_argument("--device", default="0")
     p.add_argument("--imgsz", type=int, default=640)
