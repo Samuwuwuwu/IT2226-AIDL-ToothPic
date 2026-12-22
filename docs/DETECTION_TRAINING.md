@@ -100,6 +100,20 @@ are uncalibrated and the results do not establish clinical performance.
 
 ## Investigation
 
+The [validation metric snapshot](../ml/results/dental_metric_snapshot/image_recall.png)
+shows image-level recall at confidence 0.25. The
+[box confusion matrix](../ml/results/dental_metric_snapshot/box_confusion.png)
+and [box metrics](../ml/results/dental_metric_snapshot/box_metrics.png) describe
+localization and class agreement. Image-level precision and F1 are unavailable
+because unlabelled classes are unknown. The snapshot uses saved validation
+metrics without running inference. Regenerate it with
+`ml\.venv\Scripts\python.exe -B scripts\plot_dental_metric_snapshot.py`
+
+The [validation prediction review](ml/CANONICAL_VISUAL_REVIEW.md) includes
+contact sheets, source-level counts and examples of box disagreement. It uses
+the selected checkpoint on validation only.
+after setting `PYTHONPATH` to `$PWD\ml\src;$PWD\scripts`.
+
 The [box consistency audit](data/DENTAL_BOX_CONSISTENCY.md) compares aligned
 source geometry and records a training-only repair preview. The frozen
 population and the reported scores are unchanged.
