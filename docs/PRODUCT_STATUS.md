@@ -1,10 +1,10 @@
 # ToothPic capabilities and limitations
 
-Last checked on 2026-12-20 against the local implementation. The [product goal and main UX principle](../PRODUCT.md) describe the intended experience. This record describes the current prototype and should be updated when its capabilities change.
+Last checked on 2026-12-21 against the local implementation. The [product goal and main UX principle](../PRODUCT.md) describe the intended experience. This record describes the current prototype and should be updated when its capabilities change.
 
 | Area | Current capability and limitation |
 | --- | --- |
-| Detection | Scan accepts a local photo and displays experimental boxes and model scores when a compatible checkpoint is configured. Without one it shows an unavailable state. The app has no clinical validation or automatic photo quality assessment. |
+| Detection | Scan accepts a local photo and displays experimental boxes and uncalibrated model scores when a compatible checkpoint is configured. The selected local checkpoint reached test mAP50 0.289 and image recall 0.596. Without a checkpoint Scan shows an unavailable state. Clinical validation and automatic photo quality assessment remain unavailable. See the [detection results](DETECTION_TRAINING.md). |
 | Understanding | Care can answer questions using the team's educational sources and explain extracted findings from an attached PDF. The parser supports a limited set of text-based report layouts and recognized findings, visit timing, and risk text. Scanned PDFs and arbitrary layouts are unsupported. The report view shows findings and page references. Choosing a finding drafts a question for the user to send. |
 | Affordability | Cost information is indexed, but the education tool excludes affordability entries. There is no fee calculator, verified subsidy eligibility calculation, or itemised estimate. |
 | Access to care | Educational material can cover treatment categories. Clinic search, verified clinic details, directions, and appointment actions are unavailable. |
