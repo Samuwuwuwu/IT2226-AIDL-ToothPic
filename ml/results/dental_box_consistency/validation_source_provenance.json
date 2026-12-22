@@ -1,0 +1,6 @@
+{
+  "manifest_sha256": "b897a7b5e246d9c770d73f909e5314493a9a6df2abde52fac5f256878c096cb4",
+  "checkpoint_sha256": "00eac1b5e445f2e15e1447c8b0d4569a6b89bf3411c5bcf93768e1d190ff1446",
+  "metrics_file_sha256": "9af430543ebe70dd106c6bf4198ab56554eeabe13ebe7dc4829744089cfb2f03",
+  "scope": "Saved validation source subsets with merged labels. Subsets can overlap."
+}

@@ -1,0 +1,144 @@
+{
+  "manifest_sha256": "b897a7b5e246d9c770d73f909e5314493a9a6df2abde52fac5f256878c096cb4",
+  "classes": [
+    "caries",
+    "calculus",
+    "hypodontia",
+    "mouth_ulcer",
+    "tooth_discoloration",
+    "gingivitis",
+    "plaque"
+  ],
+  "totals": {
+    "train_images": 8889,
+    "train_boxes": 32081,
+    "test_images": 1049,
+    "test_boxes": 3517,
+    "valid_images": 1059,
+    "valid_boxes": 3607
+  },
+  "refined_merge_replay": {
+    "all": {
+      "images": 10997,
+      "changed_images": 0,
+      "removed_boxes": {
+        "caries": 0,
+        "calculus": 0,
+        "hypodontia": 0,
+        "mouth_ulcer": 0,
+        "tooth_discoloration": 0,
+        "gingivitis": 0,
+        "plaque": 0
+      },
+      "added_boxes": {
+        "caries": 0,
+        "calculus": 0,
+        "hypodontia": 0,
+        "mouth_ulcer": 0,
+        "tooth_discoloration": 0,
+        "gingivitis": 0,
+        "plaque": 0
+      }
+    },
+    "test": {
+      "images": 1049,
+      "changed_images": 0,
+      "removed_boxes": {
+        "caries": 0,
+        "calculus": 0,
+        "hypodontia": 0,
+        "mouth_ulcer": 0,
+        "tooth_discoloration": 0,
+        "gingivitis": 0,
+        "plaque": 0
+      },
+      "added_boxes": {
+        "caries": 0,
+        "calculus": 0,
+        "hypodontia": 0,
+        "mouth_ulcer": 0,
+        "tooth_discoloration": 0,
+        "gingivitis": 0,
+        "plaque": 0
+      }
+    },
+    "train": {
+      "images": 8889,
+      "changed_images": 0,
+      "removed_boxes": {
+        "caries": 0,
+        "calculus": 0,
+        "hypodontia": 0,
+        "mouth_ulcer": 0,
+        "tooth_discoloration": 0,
+        "gingivitis": 0,
+        "plaque": 0
+      },
+      "added_boxes": {
+        "caries": 0,
+        "calculus": 0,
+        "hypodontia": 0,
+        "mouth_ulcer": 0,
+        "tooth_discoloration": 0,
+        "gingivitis": 0,
+        "plaque": 0
+      }
+    },
+    "valid": {
+      "images": 1059,
+      "changed_images": 0,
+      "removed_boxes": {
+        "caries": 0,
+        "calculus": 0,
+        "hypodontia": 0,
+        "mouth_ulcer": 0,
+        "tooth_discoloration": 0,
+        "gingivitis": 0,
+        "plaque": 0
+      },
+      "added_boxes": {
+        "caries": 0,
+        "calculus": 0,
+        "hypodontia": 0,
+        "mouth_ulcer": 0,
+        "tooth_discoloration": 0,
+        "gingivitis": 0,
+        "plaque": 0
+      }
+    }
+  },
+  "training_repair_preview": {
+    "images_changed": 7,
+    "removed_coarse_boxes": {
+      "caries": 3,
+      "calculus": 2,
+      "hypodontia": 1,
+      "mouth_ulcer": 0,
+      "tooth_discoloration": 2,
+      "gingivitis": 0,
+      "plaque": 0
+    }
+  },
+  "views": {
+    "export": "Actual target boxes attributed to the source stored on each target, including pseudo labels.",
+    "photo_primary": "Actual target boxes grouped by the selected photo's primary source.",
+    "source_representative": "Recovered projected source evidence, one image per source and class per photo. Excludes school pseudo labels."
+  },
+  "measures": {
+    "area": "Fraction of the selected image covered by the box.",
+    "sqrt_area": "Square root of the normalized area.",
+    "aspect": "Longer divided by shorter side in original image pixels.",
+    "short_px": "Shorter box side after scaling the image's longest side to 640 pixels.",
+    "boxes_per_image": "Count among photos with at least one box in the row's view, class and source.",
+    "agreement": "Same-region greedy matches and existing refined-merge broad-box rule on aligned evidence.",
+    "geometry_actions": "Source boxes with multiple, one, or no smaller contained boxes from another source. Exact export counts compare serialized geometry, not clinical correctness.",
+    "preprocessing": "Selected photo originality status from the locked manifest. Class columns count positive photos."
+  },
+  "notes": [
+    "All rows describe known positive labels. Missing labels are unknown.",
+    "Sources can overlap on a photo. The ALL row counts the union of images.",
+    "Replay uses recoverable manifest evidence and the existing refined merge. Differences need investigation before any label change.",
+    "The coarse repair is a training-only in-memory preview. It retains removed boxes as linked evidence.",
+    "Validation and test statistics are descriptive only. No labels, splits, models or locks were changed."
+  ]
+}

@@ -62,6 +62,9 @@ shows positive-image counts by split and selected photo sources. Regenerate it
 with `ml\.venv\Scripts\python.exe -B scripts\plot_dental_canonical.py` from
 the repository root after setting `PYTHONPATH` as above.
 
+The [box consistency audit](DENTAL_BOX_CONSISTENCY.md) measures source geometry
+and previews a narrow merge repair without changing the frozen export.
+
 The regenerable 361 MiB `dental_photo_families_v1/features.npz` cache was
 removed to save disk space. Saved match results and configuration remain.
 The historical cache can be rebuilt into an empty temporary directory with

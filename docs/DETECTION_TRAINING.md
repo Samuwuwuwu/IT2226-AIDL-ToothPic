@@ -100,6 +100,10 @@ are uncalibrated and the results do not establish clinical performance.
 
 ## Investigation
 
+The [box consistency audit](data/DENTAL_BOX_CONSISTENCY.md) compares aligned
+source geometry and records a training-only repair preview. The frozen
+population and the reported scores are unchanged.
+
 - 8,076 of 8,889 training photos have one labeled class. Partial loss masks
   negative feedback for absent classes. Standard loss improved box AP50 for
   every class and reduced image recall at confidence 0.25.

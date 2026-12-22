@@ -1,0 +1,257 @@
+split,class,source,original_label,kind,mapping,images,boxes
+all,calculus,dental_dataset,calculustooth stain,source_yolo,combined_label_as_calculus,1338,7407
+all,calculus,focused_calculus,calculus,source_yolo,source_mapping,61,650
+all,calculus,lesi,Calculus,source_yolo,source_mapping,426,2469
+all,calculus,lna_v6,calculus,coco_bbox,source_mapping,35,288
+all,calculus,ods,Calculus,source_mask,source_mapping,338,508
+all,calculus,oral_detector,calculus,yolo_box,source_mapping,4,66
+all,calculus,oral_diseases_2,calculus,source_yolo,source_mapping,175,2241
+all,calculus,teeth_calculus,calculus,yolo_box,source_mapping,182,3697
+all,calculus,teeth_calculus,calculus,yolo_polygon_bounds,source_mapping,5,130
+all,caries,dental_dataset,cariestooth decay,source_yolo,canonical_alias,1879,5966
+all,caries,dentalmodel_v2,caries,yolo_box,source_mapping,110,243
+all,caries,hibogi,Caries,source_coco,source_mapping,2277,8483
+all,caries,kaggle,Caries,source_yolo,source_mapping,207,1221
+all,caries,lesi,Caries,source_yolo,source_mapping,323,2123
+all,caries,lna_v6,cavity,coco_bbox,canonical_alias,47,180
+all,caries,ods,Caries,source_mask,source_mapping,398,749
+all,caries,oral_detector,caries,yolo_box,source_mapping,281,2023
+all,caries,oral_diseases,Caries,yolo_box,source_mapping,121,771
+all,caries,oral_diseases_2,caries,source_yolo,source_mapping,247,1873
+all,caries,seer,Caries,yolo_box,source_mapping,4,8
+all,caries,yolo_dental,Caries,yolo_polygon_bounds,source_mapping,1090,4079
+all,caries,yolo_dental,Cavity,yolo_polygon_bounds,canonical_alias,922,1719
+all,caries,yolo_dental,caries,yolo_box,source_mapping,221,913
+all,gingivitis,dentalmodel_v2,gingivitis,yolo_box,source_mapping,52,155
+all,gingivitis,gingivitisseg,Gingivitis,source_mask,source_mapping,947,2259
+all,gingivitis,kaggle,Gingivitis,source_yolo,source_mapping,69,629
+all,gingivitis,lesi,Gingivitis,source_yolo,source_mapping,320,1475
+all,gingivitis,oral_detector,gingivitis,yolo_box,source_mapping,62,799
+all,gingivitis,oral_diseases,Gingivitis,yolo_box,source_mapping,224,1263
+all,gingivitis,oral_diseases,Gingivitis,yolo_polygon_bounds,source_mapping,99,497
+all,gingivitis,oral_diseases_2,gingivitis,source_yolo,source_mapping,160,2453
+all,gingivitis,seer,Gingivitis,yolo_box,source_mapping,45,107
+all,gingivitis,yolo_dental,gingivitis,yolo_box,source_mapping,58,335
+all,hypodontia,dental_dataset,missing tooth,source_yolo,canonical_alias,390,1040
+all,hypodontia,dentalmodel_v2,hypodontia,yolo_box,source_mapping,101,282
+all,hypodontia,dentalmodel_v2,hypodontia,yolo_polygon_bounds,source_mapping,2,2
+all,hypodontia,hypodontia,hypodotia,source_yolo,source_mapping,35,61
+all,hypodontia,lna_v6,hypodontia,coco_bbox,source_mapping,65,218
+all,hypodontia,missing_tooth,missing-tooth,yolo_box,canonical_alias,244,1414
+all,hypodontia,oral_diseases_2,hypodontia,source_yolo,source_mapping,136,1390
+all,mouth_ulcer,autooral,Herpes-like Aphthous Ulcers,source_mask,source_mapping,129,982
+all,mouth_ulcer,autooral,Mild aphthous ulcers,source_mask,source_mapping,180,554
+all,mouth_ulcer,autooral,Severe aphthous ulcers,source_mask,source_mapping,29,46
+all,mouth_ulcer,dentalmodel_v2,ulcer,yolo_box,source_mapping,107,197
+all,mouth_ulcer,dentalmodel_v2,ulcer,yolo_polygon_bounds,source_mapping,5,5
+all,mouth_ulcer,kaggle,Ulcer,source_yolo,source_mapping,158,287
+all,mouth_ulcer,lesi,Ulcer,source_yolo,source_mapping,236,689
+all,mouth_ulcer,oral_detector,ulcer,yolo_box,source_mapping,144,459
+all,mouth_ulcer,oral_diseases,Ulcer,yolo_box,source_mapping,85,159
+all,mouth_ulcer,oral_diseases,Ulcer,yolo_polygon_bounds,source_mapping,74,172
+all,mouth_ulcer,oral_diseases_2,ulcer,source_yolo,source_mapping,215,1995
+all,mouth_ulcer,oraltrid,OBU,source_polygon,source_mapping,198,386
+all,mouth_ulcer,yolo_dental,ulcer,yolo_box,source_mapping,131,203
+all,plaque,ods,Plaques,source_mask,source_mapping,651,1338
+all,plaque,oral_detector,plaque,yolo_box,source_mapping,9,81
+all,tooth_discoloration,dental_dataset,Tooth Discoloration,source_yolo,source_mapping,224,2438
+all,tooth_discoloration,dentalmodel_v2,tooth-discoloration,yolo_box,source_mapping,34,82
+all,tooth_discoloration,discoloration,tooth discoloration,source_yolo,source_mapping,108,988
+all,tooth_discoloration,focused_discoloration,tooth-discoloration,source_yolo,source_mapping,98,649
+all,tooth_discoloration,kaggle,Tooth Discoloration,source_yolo,source_mapping,101,234
+all,tooth_discoloration,lna_v6,discoloration,coco_bbox,source_alias,36,229
+all,tooth_discoloration,oral_detector,tooth discoloration,yolo_box,source_mapping,102,384
+all,tooth_discoloration,oral_diseases,Tooth Discoloration,yolo_box,source_mapping,138,672
+all,tooth_discoloration,oral_diseases_2,tooth_discolation,source_yolo,source_mapping,269,4243
+all,tooth_discoloration,seer,Tooth Discoloration,yolo_box,source_mapping,89,633
+all,tooth_discoloration,sultan,Tooth discoloration,coco_bbox,source_mapping,183,695
+all,tooth_discoloration,yolo_dental,tooth discoloration,yolo_box,source_mapping,94,173
+test,calculus,dental_dataset,calculustooth stain,source_yolo,combined_label_as_calculus,43,522
+test,calculus,focused_calculus,calculus,source_yolo,source_mapping,3,24
+test,calculus,lesi,Calculus,source_yolo,source_mapping,11,64
+test,calculus,lna_v6,calculus,coco_bbox,source_mapping,1,6
+test,calculus,ods,Calculus,source_mask,source_mapping,149,211
+test,calculus,oral_diseases_2,calculus,source_yolo,source_mapping,18,133
+test,calculus,teeth_calculus,calculus,yolo_box,source_mapping,15,224
+test,caries,dental_dataset,cariestooth decay,source_yolo,canonical_alias,53,466
+test,caries,dentalmodel_v2,caries,yolo_box,source_mapping,15,22
+test,caries,hibogi,Caries,source_coco,source_mapping,419,1468
+test,caries,kaggle,Caries,source_yolo,source_mapping,35,204
+test,caries,lesi,Caries,source_yolo,source_mapping,27,174
+test,caries,lna_v6,cavity,coco_bbox,canonical_alias,4,13
+test,caries,ods,Caries,source_mask,source_mapping,78,147
+test,caries,oral_detector,caries,yolo_box,source_mapping,20,198
+test,caries,oral_diseases,Caries,yolo_box,source_mapping,29,257
+test,caries,oral_diseases_2,caries,source_yolo,source_mapping,31,229
+test,caries,yolo_dental,Caries,yolo_polygon_bounds,source_mapping,57,230
+test,caries,yolo_dental,Cavity,yolo_polygon_bounds,canonical_alias,53,101
+test,caries,yolo_dental,caries,yolo_box,source_mapping,20,105
+test,gingivitis,dentalmodel_v2,gingivitis,yolo_box,source_mapping,2,11
+test,gingivitis,gingivitisseg,Gingivitis,source_mask,source_mapping,124,293
+test,gingivitis,kaggle,Gingivitis,source_yolo,source_mapping,6,131
+test,gingivitis,lesi,Gingivitis,source_yolo,source_mapping,19,150
+test,gingivitis,oral_detector,gingivitis,yolo_box,source_mapping,4,110
+test,gingivitis,oral_diseases,Gingivitis,yolo_box,source_mapping,27,182
+test,gingivitis,oral_diseases,Gingivitis,yolo_polygon_bounds,source_mapping,10,72
+test,gingivitis,oral_diseases_2,gingivitis,source_yolo,source_mapping,16,421
+test,gingivitis,seer,Gingivitis,yolo_box,source_mapping,6,20
+test,gingivitis,yolo_dental,gingivitis,yolo_box,source_mapping,4,43
+test,hypodontia,dental_dataset,missing tooth,source_yolo,canonical_alias,24,94
+test,hypodontia,dentalmodel_v2,hypodontia,yolo_box,source_mapping,3,5
+test,hypodontia,hypodontia,hypodotia,source_yolo,source_mapping,4,5
+test,hypodontia,missing_tooth,missing-tooth,yolo_box,canonical_alias,4,22
+test,hypodontia,oral_diseases_2,hypodontia,source_yolo,source_mapping,20,218
+test,mouth_ulcer,autooral,Herpes-like Aphthous Ulcers,source_mask,source_mapping,17,170
+test,mouth_ulcer,autooral,Mild aphthous ulcers,source_mask,source_mapping,23,66
+test,mouth_ulcer,autooral,Severe aphthous ulcers,source_mask,source_mapping,5,7
+test,mouth_ulcer,dentalmodel_v2,ulcer,yolo_box,source_mapping,9,14
+test,mouth_ulcer,kaggle,Ulcer,source_yolo,source_mapping,18,31
+test,mouth_ulcer,lesi,Ulcer,source_yolo,source_mapping,16,37
+test,mouth_ulcer,oral_detector,ulcer,yolo_box,source_mapping,12,31
+test,mouth_ulcer,oral_diseases,Ulcer,yolo_box,source_mapping,9,13
+test,mouth_ulcer,oral_diseases,Ulcer,yolo_polygon_bounds,source_mapping,9,15
+test,mouth_ulcer,oral_diseases_2,ulcer,source_yolo,source_mapping,23,165
+test,mouth_ulcer,oraltrid,OBU,source_polygon,source_mapping,28,46
+test,mouth_ulcer,yolo_dental,ulcer,yolo_box,source_mapping,12,17
+test,plaque,ods,Plaques,source_mask,source_mapping,79,162
+test,tooth_discoloration,dental_dataset,Tooth Discoloration,source_yolo,source_mapping,16,244
+test,tooth_discoloration,dentalmodel_v2,tooth-discoloration,yolo_box,source_mapping,4,5
+test,tooth_discoloration,discoloration,tooth discoloration,source_yolo,source_mapping,19,138
+test,tooth_discoloration,focused_discoloration,tooth-discoloration,source_yolo,source_mapping,13,75
+test,tooth_discoloration,kaggle,Tooth Discoloration,source_yolo,source_mapping,19,44
+test,tooth_discoloration,lna_v6,discoloration,coco_bbox,source_alias,3,5
+test,tooth_discoloration,oral_detector,tooth discoloration,yolo_box,source_mapping,11,60
+test,tooth_discoloration,oral_diseases,Tooth Discoloration,yolo_box,source_mapping,24,100
+test,tooth_discoloration,oral_diseases_2,tooth_discolation,source_yolo,source_mapping,30,387
+test,tooth_discoloration,seer,Tooth Discoloration,yolo_box,source_mapping,16,98
+test,tooth_discoloration,sultan,Tooth discoloration,coco_bbox,source_mapping,2,10
+test,tooth_discoloration,yolo_dental,tooth discoloration,yolo_box,source_mapping,10,22
+train,calculus,dental_dataset,calculustooth stain,source_yolo,combined_label_as_calculus,1252,6163
+train,calculus,focused_calculus,calculus,source_yolo,source_mapping,54,594
+train,calculus,lesi,Calculus,source_yolo,source_mapping,405,2330
+train,calculus,lna_v6,calculus,coco_bbox,source_mapping,30,258
+train,calculus,ods,Calculus,source_mask,source_mapping,44,104
+train,calculus,oral_detector,calculus,yolo_box,source_mapping,4,66
+train,calculus,oral_diseases_2,calculus,source_yolo,source_mapping,135,1758
+train,calculus,teeth_calculus,calculus,yolo_box,source_mapping,146,3109
+train,calculus,teeth_calculus,calculus,yolo_polygon_bounds,source_mapping,5,130
+train,caries,dental_dataset,cariestooth decay,source_yolo,canonical_alias,1782,5149
+train,caries,dentalmodel_v2,caries,yolo_box,source_mapping,85,202
+train,caries,hibogi,Caries,source_coco,source_mapping,1446,5538
+train,caries,kaggle,Caries,source_yolo,source_mapping,140,816
+train,caries,lesi,Caries,source_yolo,source_mapping,270,1797
+train,caries,lna_v6,cavity,coco_bbox,canonical_alias,38,143
+train,caries,ods,Caries,source_mask,source_mapping,238,461
+train,caries,oral_detector,caries,yolo_box,source_mapping,241,1597
+train,caries,oral_diseases,Caries,yolo_box,source_mapping,66,344
+train,caries,oral_diseases_2,caries,source_yolo,source_mapping,190,1519
+train,caries,seer,Caries,yolo_box,source_mapping,4,8
+train,caries,yolo_dental,Caries,yolo_polygon_bounds,source_mapping,978,3570
+train,caries,yolo_dental,Cavity,yolo_polygon_bounds,canonical_alias,819,1525
+train,caries,yolo_dental,caries,yolo_box,source_mapping,181,694
+train,gingivitis,dentalmodel_v2,gingivitis,yolo_box,source_mapping,44,132
+train,gingivitis,gingivitisseg,Gingivitis,source_mask,source_mapping,700,1682
+train,gingivitis,kaggle,Gingivitis,source_yolo,source_mapping,52,427
+train,gingivitis,lesi,Gingivitis,source_yolo,source_mapping,278,1177
+train,gingivitis,oral_detector,gingivitis,yolo_box,source_mapping,48,576
+train,gingivitis,oral_diseases,Gingivitis,yolo_box,source_mapping,171,922
+train,gingivitis,oral_diseases,Gingivitis,yolo_polygon_bounds,source_mapping,76,361
+train,gingivitis,oral_diseases_2,gingivitis,source_yolo,source_mapping,130,1815
+train,gingivitis,seer,Gingivitis,yolo_box,source_mapping,34,75
+train,gingivitis,yolo_dental,gingivitis,yolo_box,source_mapping,45,250
+train,hypodontia,dental_dataset,missing tooth,source_yolo,canonical_alias,350,901
+train,hypodontia,dentalmodel_v2,hypodontia,yolo_box,source_mapping,94,273
+train,hypodontia,dentalmodel_v2,hypodontia,yolo_polygon_bounds,source_mapping,2,2
+train,hypodontia,hypodontia,hypodotia,source_yolo,source_mapping,30,53
+train,hypodontia,lna_v6,hypodontia,coco_bbox,source_mapping,64,217
+train,hypodontia,missing_tooth,missing-tooth,yolo_box,canonical_alias,237,1383
+train,hypodontia,oral_diseases_2,hypodontia,source_yolo,source_mapping,102,1016
+train,mouth_ulcer,autooral,Herpes-like Aphthous Ulcers,source_mask,source_mapping,97,699
+train,mouth_ulcer,autooral,Mild aphthous ulcers,source_mask,source_mapping,131,426
+train,mouth_ulcer,autooral,Severe aphthous ulcers,source_mask,source_mapping,21,36
+train,mouth_ulcer,dentalmodel_v2,ulcer,yolo_box,source_mapping,88,166
+train,mouth_ulcer,dentalmodel_v2,ulcer,yolo_polygon_bounds,source_mapping,4,4
+train,mouth_ulcer,kaggle,Ulcer,source_yolo,source_mapping,112,212
+train,mouth_ulcer,lesi,Ulcer,source_yolo,source_mapping,191,576
+train,mouth_ulcer,oral_detector,ulcer,yolo_box,source_mapping,117,386
+train,mouth_ulcer,oral_diseases,Ulcer,yolo_box,source_mapping,65,124
+train,mouth_ulcer,oral_diseases,Ulcer,yolo_polygon_bounds,source_mapping,48,133
+train,mouth_ulcer,oral_diseases_2,ulcer,source_yolo,source_mapping,155,1649
+train,mouth_ulcer,oraltrid,OBU,source_polygon,source_mapping,145,302
+train,mouth_ulcer,yolo_dental,ulcer,yolo_box,source_mapping,106,166
+train,plaque,ods,Plaques,source_mask,source_mapping,488,994
+train,plaque,oral_detector,plaque,yolo_box,source_mapping,9,81
+train,tooth_discoloration,dental_dataset,Tooth Discoloration,source_yolo,source_mapping,193,1904
+train,tooth_discoloration,dentalmodel_v2,tooth-discoloration,yolo_box,source_mapping,26,70
+train,tooth_discoloration,discoloration,tooth discoloration,source_yolo,source_mapping,70,576
+train,tooth_discoloration,focused_discoloration,tooth-discoloration,source_yolo,source_mapping,69,438
+train,tooth_discoloration,kaggle,Tooth Discoloration,source_yolo,source_mapping,64,146
+train,tooth_discoloration,lna_v6,discoloration,coco_bbox,source_alias,31,213
+train,tooth_discoloration,oral_detector,tooth discoloration,yolo_box,source_mapping,83,285
+train,tooth_discoloration,oral_diseases,Tooth Discoloration,yolo_box,source_mapping,93,473
+train,tooth_discoloration,oral_diseases_2,tooth_discolation,source_yolo,source_mapping,203,3361
+train,tooth_discoloration,seer,Tooth Discoloration,yolo_box,source_mapping,60,419
+train,tooth_discoloration,sultan,Tooth discoloration,coco_bbox,source_mapping,175,655
+train,tooth_discoloration,yolo_dental,tooth discoloration,yolo_box,source_mapping,76,133
+valid,calculus,dental_dataset,calculustooth stain,source_yolo,combined_label_as_calculus,43,722
+valid,calculus,focused_calculus,calculus,source_yolo,source_mapping,4,32
+valid,calculus,lesi,Calculus,source_yolo,source_mapping,10,75
+valid,calculus,lna_v6,calculus,coco_bbox,source_mapping,4,24
+valid,calculus,ods,Calculus,source_mask,source_mapping,145,193
+valid,calculus,oral_diseases_2,calculus,source_yolo,source_mapping,22,350
+valid,calculus,teeth_calculus,calculus,yolo_box,source_mapping,21,364
+valid,caries,dental_dataset,cariestooth decay,source_yolo,canonical_alias,44,351
+valid,caries,dentalmodel_v2,caries,yolo_box,source_mapping,10,19
+valid,caries,hibogi,Caries,source_coco,source_mapping,412,1477
+valid,caries,kaggle,Caries,source_yolo,source_mapping,32,201
+valid,caries,lesi,Caries,source_yolo,source_mapping,26,152
+valid,caries,lna_v6,cavity,coco_bbox,canonical_alias,5,24
+valid,caries,ods,Caries,source_mask,source_mapping,82,141
+valid,caries,oral_detector,caries,yolo_box,source_mapping,20,228
+valid,caries,oral_diseases,Caries,yolo_box,source_mapping,26,170
+valid,caries,oral_diseases_2,caries,source_yolo,source_mapping,26,125
+valid,caries,yolo_dental,Caries,yolo_polygon_bounds,source_mapping,55,279
+valid,caries,yolo_dental,Cavity,yolo_polygon_bounds,canonical_alias,50,93
+valid,caries,yolo_dental,caries,yolo_box,source_mapping,20,114
+valid,gingivitis,dentalmodel_v2,gingivitis,yolo_box,source_mapping,6,12
+valid,gingivitis,gingivitisseg,Gingivitis,source_mask,source_mapping,123,284
+valid,gingivitis,kaggle,Gingivitis,source_yolo,source_mapping,11,71
+valid,gingivitis,lesi,Gingivitis,source_yolo,source_mapping,23,148
+valid,gingivitis,oral_detector,gingivitis,yolo_box,source_mapping,10,113
+valid,gingivitis,oral_diseases,Gingivitis,yolo_box,source_mapping,26,159
+valid,gingivitis,oral_diseases,Gingivitis,yolo_polygon_bounds,source_mapping,13,64
+valid,gingivitis,oral_diseases_2,gingivitis,source_yolo,source_mapping,14,217
+valid,gingivitis,seer,Gingivitis,yolo_box,source_mapping,5,12
+valid,gingivitis,yolo_dental,gingivitis,yolo_box,source_mapping,9,42
+valid,hypodontia,dental_dataset,missing tooth,source_yolo,canonical_alias,16,45
+valid,hypodontia,dentalmodel_v2,hypodontia,yolo_box,source_mapping,4,4
+valid,hypodontia,hypodontia,hypodotia,source_yolo,source_mapping,1,3
+valid,hypodontia,lna_v6,hypodontia,coco_bbox,source_mapping,1,1
+valid,hypodontia,missing_tooth,missing-tooth,yolo_box,canonical_alias,3,9
+valid,hypodontia,oral_diseases_2,hypodontia,source_yolo,source_mapping,14,156
+valid,mouth_ulcer,autooral,Herpes-like Aphthous Ulcers,source_mask,source_mapping,15,113
+valid,mouth_ulcer,autooral,Mild aphthous ulcers,source_mask,source_mapping,26,62
+valid,mouth_ulcer,autooral,Severe aphthous ulcers,source_mask,source_mapping,3,3
+valid,mouth_ulcer,dentalmodel_v2,ulcer,yolo_box,source_mapping,10,17
+valid,mouth_ulcer,dentalmodel_v2,ulcer,yolo_polygon_bounds,source_mapping,1,1
+valid,mouth_ulcer,kaggle,Ulcer,source_yolo,source_mapping,28,44
+valid,mouth_ulcer,lesi,Ulcer,source_yolo,source_mapping,29,76
+valid,mouth_ulcer,oral_detector,ulcer,yolo_box,source_mapping,15,42
+valid,mouth_ulcer,oral_diseases,Ulcer,yolo_box,source_mapping,11,22
+valid,mouth_ulcer,oral_diseases,Ulcer,yolo_polygon_bounds,source_mapping,17,24
+valid,mouth_ulcer,oral_diseases_2,ulcer,source_yolo,source_mapping,37,181
+valid,mouth_ulcer,oraltrid,OBU,source_polygon,source_mapping,25,38
+valid,mouth_ulcer,yolo_dental,ulcer,yolo_box,source_mapping,13,20
+valid,plaque,ods,Plaques,source_mask,source_mapping,84,182
+valid,tooth_discoloration,dental_dataset,Tooth Discoloration,source_yolo,source_mapping,15,290
+valid,tooth_discoloration,dentalmodel_v2,tooth-discoloration,yolo_box,source_mapping,4,7
+valid,tooth_discoloration,discoloration,tooth discoloration,source_yolo,source_mapping,19,274
+valid,tooth_discoloration,focused_discoloration,tooth-discoloration,source_yolo,source_mapping,16,136
+valid,tooth_discoloration,kaggle,Tooth Discoloration,source_yolo,source_mapping,18,44
+valid,tooth_discoloration,lna_v6,discoloration,coco_bbox,source_alias,2,11
+valid,tooth_discoloration,oral_detector,tooth discoloration,yolo_box,source_mapping,8,39
+valid,tooth_discoloration,oral_diseases,Tooth Discoloration,yolo_box,source_mapping,21,99
+valid,tooth_discoloration,oral_diseases_2,tooth_discolation,source_yolo,source_mapping,36,495
+valid,tooth_discoloration,seer,Tooth Discoloration,yolo_box,source_mapping,13,116
+valid,tooth_discoloration,sultan,Tooth discoloration,coco_bbox,source_mapping,6,30
+valid,tooth_discoloration,yolo_dental,tooth discoloration,yolo_box,source_mapping,8,18
