@@ -162,7 +162,7 @@ in their documented locations.
 ```powershell
 .\ml\.venv\Scripts\python.exe scripts\audit_annotated_dental_sources.py
 .\ml\.venv\Scripts\python.exe scripts\audit_dental_class_balance.py
-.\ml\.venv\Scripts\python.exe scripts\audit_dental_visual_matches.py
+.\ml\.venv\Scripts\python.exe scripts\archive\dental\audit_dental_visual_matches.py
 ```
 
 The script requires Pillow and writes generated files under `data/`. It reads

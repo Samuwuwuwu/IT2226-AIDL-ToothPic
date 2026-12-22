@@ -1,0 +1,50 @@
+{
+  "inputs": {
+    "checkpoint_sha256": "00eac1b5e445f2e15e1447c8b0d4569a6b89bf3411c5bcf93768e1d190ff1446",
+    "manifest_sha256": "b897a7b5e246d9c770d73f909e5314493a9a6df2abde52fac5f256878c096cb4",
+    "predictions_sha256": "f588fe07b3e1908d7e7d9a4dcb05e66f896a78ae0350d4839bbfb02cd5bdb9e9",
+    "confidence": 0.25,
+    "nms_iou": 0.5,
+    "match_iou": 0.5,
+    "imgsz": 640
+  },
+  "area_quartiles": {
+    "caries": [
+      0.001054688328877229,
+      0.0029467775207012714,
+      0.009612427789252198
+    ],
+    "calculus": [
+      0.012349811143517186,
+      0.03082213339136075,
+      0.09016835939675616
+    ],
+    "hypodontia": [
+      0.016790106127029247,
+      0.03127050948854215,
+      0.06549261745001189
+    ],
+    "tooth_discoloration": [
+      0.010273283464862004,
+      0.01961434338120327,
+      0.03535145530555894
+    ],
+    "gingivitis": [
+      0.008327721143148281,
+      0.023229475414170864,
+      0.0516737781351182
+    ],
+    "mouth_ulcer": [
+      0.00201416015625,
+      0.00469970703125,
+      0.013837206478601871
+    ],
+    "plaque": [
+      0.016631126403808594,
+      0.05721351294258359,
+      0.1416316699626834
+    ]
+  },
+  "minimum_boxes_per_group_per_band": 5,
+  "comparison_weights": "minimum source and other reference count in each shared band"
+}

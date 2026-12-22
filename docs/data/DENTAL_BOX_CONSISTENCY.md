@@ -99,9 +99,9 @@ Run from the repository root with the ML environment installed.
 
 ~~~powershell
 $env:PYTHONPATH = "$PWD\ml\src;$PWD\scripts"
-ml\.venv\Scripts\python.exe -B scripts\audit_dental_box_consistency.py --replace-report
-ml\.venv\Scripts\python.exe -B scripts\plot_dental_box_consistency.py
-ml\.venv\Scripts\python.exe -B scripts\plot_dental_validation_sources.py
+ml\.venv\Scripts\python.exe -B scripts\dental\audit_dental_box_consistency.py --replace-report
+ml\.venv\Scripts\python.exe -B scripts\dental\plot_dental_box_consistency.py
+ml\.venv\Scripts\python.exe -B scripts\dental\plot_dental_validation_sources.py
 ~~~
 
 The first command checks the manifest hash and class order against the lock.

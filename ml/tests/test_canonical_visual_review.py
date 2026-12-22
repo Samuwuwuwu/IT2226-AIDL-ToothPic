@@ -6,7 +6,7 @@ import pytest
 
 @pytest.fixture
 def review(monkeypatch):
-    monkeypatch.syspath_prepend(str(Path(__file__).resolve().parents[2] / "scripts"))
+    monkeypatch.syspath_prepend(str(Path(__file__).resolve().parents[2] / "scripts" / "dental"))
     return (importlib.import_module("review_canonical_predictions"),
             importlib.import_module("summarize_canonical_visual_review"))
 

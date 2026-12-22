@@ -89,8 +89,8 @@ for inference. The saved predictions can be summarized without a GPU.
 
 ~~~powershell
 $env:PYTHONPATH = "$PWD\ml\src"
-ml\.venv\Scripts\python.exe -B scripts\review_canonical_predictions.py --output ml\runs\detection\canonical_visual_review_v2 --device 0 --batch 8
-ml\.venv\Scripts\python.exe -B scripts\summarize_canonical_visual_review.py ml\runs\detection\canonical_visual_review_v2
+ml\.venv\Scripts\python.exe -B scripts\dental\review_canonical_predictions.py --output ml\runs\detection\canonical_visual_review_v2 --device 0 --batch 8
+ml\.venv\Scripts\python.exe -B scripts\dental\summarize_canonical_visual_review.py ml\runs\detection\canonical_visual_review_v2
 ~~~
 
 The local review folder holds `summary.json`, `sample.json`, `predictions.jsonl`

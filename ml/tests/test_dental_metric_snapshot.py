@@ -6,7 +6,7 @@ import pytest
 
 @pytest.fixture
 def snapshot(monkeypatch):
-    monkeypatch.syspath_prepend(str(Path(__file__).resolve().parents[2] / "scripts"))
+    monkeypatch.syspath_prepend(str(Path(__file__).resolve().parents[2] / "scripts" / "dental"))
     return importlib.import_module("plot_dental_metric_snapshot")
 
 

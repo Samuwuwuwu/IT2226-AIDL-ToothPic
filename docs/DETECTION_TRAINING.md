@@ -15,11 +15,12 @@ below are examples. No training has been performed as part of freezing the data.
 ```powershell
 $env:PYTHONPATH = "$PWD\ml\src"
 ml\.venv\Scripts\python.exe -B scripts\build_dental_dataset.py --verify
-ml\.venv\Scripts\python.exe -m aidl_ml.detection.train --model ml\checkpoints\yolo11\yolo11s.pt --name canonical_yolo11s --device 0
+ml\.venv\Scripts\python.exe -m aidl_ml.detection.train --mode standard --model ml\checkpoints\yolo11\yolo11s.pt --name canonical_yolo11s_new --device 0
 ```
 
-The default uses the partial-label loss, seed 42 and training-only geometric
-augmentation. School teacher boxes are included in training only. Use `--device cpu` for CPU execution. Choose a fresh run name for
+The command uses standard loss, seed 42 and training-only geometric
+augmentation. The CLI defaults to partial loss when `--mode` is omitted.
+School teacher boxes are included in training only. Use `--device cpu` for CPU execution. Choose a fresh run name for
 each experiment. Training records the manifest hash and writes a provenance
 sidecar beside each final `best.pt` and `last.pt` checkpoint.
 
@@ -93,7 +94,7 @@ contains the full metrics and checkpoint hashes.
 | Plaque | 0.389 | 0.308 | 0.759 |
 
 The [epoch chart](../ml/results/canonical_yolo11s_comparison.png) can be regenerated
-with `ml\.venv\Scripts\python.exe -B scripts\plot_dental_training.py`.
+with `ml\.venv\Scripts\python.exe -B scripts\dental\plot_dental_training.py`.
 Scan uses the selected checkpoint and its provenance sidecar in
 `ml/checkpoints/toothpic_detector/`. The model remains experimental. Its scores
 are uncalibrated and the results do not establish clinical performance.
@@ -107,12 +108,15 @@ and [box metrics](../ml/results/dental_metric_snapshot/box_metrics.png) describe
 localization and class agreement. Image-level precision and F1 are unavailable
 because unlabelled classes are unknown. The snapshot uses saved validation
 metrics without running inference. Regenerate it with
-`ml\.venv\Scripts\python.exe -B scripts\plot_dental_metric_snapshot.py`
+`ml\.venv\Scripts\python.exe -B scripts\dental\plot_dental_metric_snapshot.py`
 
 The [validation prediction review](ml/CANONICAL_VISUAL_REVIEW.md) includes
 contact sheets, source-level counts and examples of box disagreement. It uses
 the selected checkpoint on validation only.
-after setting `PYTHONPATH` to `$PWD\ml\src;$PWD\scripts`.
+
+The [quality improvement plan](ml/DENTAL_SOURCE_QUALITY.md) compares all seven
+classes by source and box size using saved validation predictions and proposes
+one training-only change.
 
 The [box consistency audit](data/DENTAL_BOX_CONSISTENCY.md) compares aligned
 source geometry and records a training-only repair preview. The frozen

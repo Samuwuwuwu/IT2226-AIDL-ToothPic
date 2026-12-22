@@ -59,7 +59,7 @@ with hypodontia. The new source labels also contribute to existing families.
 
 The [distribution chart](../../ml/results/dental_canonical_distribution.png)
 shows positive-image counts by split and selected photo sources. Regenerate it
-with `ml\.venv\Scripts\python.exe -B scripts\plot_dental_canonical.py` from
+with `ml\.venv\Scripts\python.exe -B scripts\dental\plot_dental_canonical.py` from
 the repository root after setting `PYTHONPATH` as above.
 
 The [box consistency audit](DENTAL_BOX_CONSISTENCY.md) measures source geometry
