@@ -59,15 +59,17 @@ def load_lines(path):
         return list(map(json.loads, stream))
 
 
-def target(label):
+def target(label, source=None):
     # Numeric and generic tooth labels still stay unmapped. Explicit policy
     # aliases retain their original spelling in each recovered annotation.
+    if source == "lna_v6" and label == "discoloration":
+        return "tooth_discoloration"
     value, _ = canonical_class(label)
     return value if value in CLASSES else None
 
 
-def box_annotation(label, box):
-    category = target(label)
+def box_annotation(label, box, source=None):
+    category = target(label, source)
     if not category or len(box) != 4 or not all(math.isfinite(float(v)) for v in box):
         return None
     x1, y1, x2, y2 = map(float, box)
@@ -109,7 +111,7 @@ def read_export(source, archive):
                             raise ValueError("Invalid YOLO annotation length")
                         labels[label] += 1
                         formats[kind] += 1
-                        ann = box_annotation(label, bounds)
+                        ann = box_annotation(label, bounds, source)
                         if ann:
                             boxes.append({**ann, "kind": kind})
                     except (ValueError, IndexError):
@@ -136,7 +138,7 @@ def read_export(source, archive):
                         formats["coco_bbox"] += 1
                         x, y, w, h = a["bbox"]
                         iw, ih = im["width"], im["height"]
-                        ann = box_annotation(label, (x/iw, y/ih, (x+w)/iw, (y+h)/ih))
+                        ann = box_annotation(label, (x/iw, y/ih, (x+w)/iw, (y+h)/ih), source)
                         if ann:
                             boxes.append({**ann, "kind": "coco_bbox"})
                     except (KeyError, ValueError, ZeroDivisionError):

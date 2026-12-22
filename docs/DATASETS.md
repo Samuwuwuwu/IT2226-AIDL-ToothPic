@@ -22,6 +22,8 @@ An absent box is unknown. The six-class school CNN remains a separate baseline.
 | [Kaggle Oral Diseases](https://www.kaggle.com/datasets/salmansajid05/oral-diseases) | Paired YOLO boxes for caries, ulcer, discoloration and gingivitis. Preferred on overlap. | Only paired nonempty labels were retained. License is unknown. |
 | [Oral Diseases 2](https://universe.roboflow.com/14thlab/oral-diseases-2-2atky/dataset/1) | YOLO boxes for six active classes including hypodontia. | Substantial overlap across original splits and sources. |
 | [Dental Dataset](https://universe.roboflow.com/dental-dataset-6wcff/dental-dataset-wq8vm/dataset/1) | Boxes and polygons. Missing tooth maps to hypodontia, caries/decay to caries, and calculus/stain to calculus. | The combined calculus/stain label can include stain alone. Original labels remain in provenance. |
+| [DentalModel v2](https://universe.roboflow.com/rflowworkspace/dentalmodel-whoje/dataset/2) | YOLO boxes, including hypodontia and tooth discoloration. CC BY 4.0. | The export stretches photos to 512x512. Only source-native siblings can enter validation or test. |
+| [Dental Data LnA v6](https://universe.roboflow.com/meetridentalodmv1/dental-data-lna/dataset/6) | COCO polygons, including hypodontia and tooth discoloration. MIT. `discoloration` maps to tooth discoloration and `cavity` to caries. | The export stretches photos to 640x640 and includes augmented copies. Only source-native siblings can enter validation or test. |
 | [Hypodontia](https://universe.roboflow.com/hypodontia/hypodontia-wb6lf/dataset/1) and [Tooth Discoloritation](https://universe.roboflow.com/skripsi-yolo11-sdj44/tooth-discoloritation-i8nq2/dataset/1) | Polygon or box bounds for hypodontia and discoloration. | Many images overlap school photos. Hypodontia export terms say Private. |
 | [Focused calculus](https://universe.roboflow.com/image-segmentation-ltmbq/calculus-dataset/dataset/1) and [discoloration](https://universe.roboflow.com/image-segmentation-ltmbq/tooth-discoloration-dataset-6lviy/dataset/1) | Polygon bounds. | Augmented exports contain repeated images. |
 | [ODS](https://github.com/LintaoPeng/Oralformer) | Masks for caries, calculus and plaque. | Explicit dataset permission was not established. |
@@ -46,8 +48,10 @@ integration.
 
 ## Candidate research
 
-These sources are outside the frozen export. A new source needs photo-family
-matching and a new explicit lock before it can change evaluation populations.
+DentalModel v2 and Dental Data LnA v6 are included in the canonical source
+graph. Their stretched images can enter training when selected. The other
+research below stays outside the frozen export. A new source needs photo-family
+matching and an explicit lock before it can change evaluation populations.
 
 - [DentalModel v2](https://universe.roboflow.com/rflowworkspace/dentalmodel-whoje/dataset/2)
   declares CC BY 4.0. The local `DentalModel.v2i.yolov8.zip` in
@@ -74,8 +78,8 @@ matching and a new explicit lock before it can change evaluation populations.
   groups, and the search can miss copies. Existing mechanical quality checks
   flagged none of the entries, but they do not verify the labels or detect
   every bad image. Neither stretched export qualifies as an original for
-  validation or test under the current policy. Both remain outside the frozen
-  dataset.
+  validation or test under the current policy. The canonical build also checks
+  new photos against the older candidate sources before splitting.
 - [Missing Tooth v6](https://universe.roboflow.com/tooth-problem/missing-tooth-hod1j/dataset/6)
   and [Seer v20](https://universe.roboflow.com/seer-jtb9k/tooth-discoloration/dataset/20)
   are already in the frozen pipeline. The older candidate audit found 399/1,153

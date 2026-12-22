@@ -11,7 +11,7 @@ does not call Qwen or run a teacher.
 Run from the repository root with the ML environment installed.
 
 ```powershell
-$env:PYTHONPATH = "$PWD\ml\src"
+$env:PYTHONPATH = "$PWD\ml\src;$PWD\scripts"
 ml\.venv\Scripts\python.exe -B scripts\build_dental_dataset.py --refresh-official
 ml\.venv\Scripts\python.exe -B scripts\build_dental_dataset.py --verify
 ```
@@ -41,12 +41,40 @@ counts, class order, leakage links and portable image and annotation provenance.
 Verification, training and evaluation check the lock. Changing the official
 population requires an explicit lock change.
 
-The current export contains 8,860 training, 1,051 validation and 1,048 test
+The current export contains 8,889 training, 1,059 validation and 1,049 test
 photos. The allocator targets 80/10/10 by group, so photo counts vary. The
-independent check grouped 34 additional cross-split links. The export reuses
-6,540 existing rasters and stores 4,419 locally. `export.json` records class
+independent check grouped 35 additional cross-split links. The export reuses
+6,534 existing rasters and stores 4,463 locally. `export.json` records class
 counts, source hashes and build details. The previous frozen snapshot is
 retained in local history with its original lock.
+
+The refresh changed evaluation membership. Comparing selected raster SHA-256
+identities with the previous snapshot, validation retained 825 photos, gained
+234 and lost 226. Test retained 818, gained 231 and lost 230. These changes
+include photos moving between splits. Scores from the previous snapshot are
+not directly comparable. The class-positive image counts changed from 663 to
+661 for hypodontia and from 574 to 589 for tooth discoloration. All 50 former
+hypodontia rasters that disappeared have another selected family representative
+with hypodontia. The new source labels also contribute to existing families.
+
+The [distribution chart](../../ml/results/dental_canonical_distribution.png)
+shows positive-image counts by split and selected photo sources. Regenerate it
+with `ml\.venv\Scripts\python.exe -B scripts\plot_dental_canonical.py` from
+the repository root after setting `PYTHONPATH` as above.
+
+The regenerable 361 MiB `dental_photo_families_v1/features.npz` cache was
+removed to save disk space. Saved match results and configuration remain.
+The historical cache can be rebuilt into an empty temporary directory with
+`scripts\match_dental_photo_families.py --output <temporary-directory> --stop-after 1`.
+Check that its `features.json` matches the saved configuration before copying
+`features.npz` back. The canonical build does not need this cache.
+
+The saved candidate audits are pinned inputs. To investigate or regenerate a
+source audit, restore the feature cache first and run
+`scripts\audit_new_dental_source.py --source dentalmodel_v2 --output <new-directory>`
+or use `--source lna_v6`. Compare the resulting matches before replacing any
+pinned input. Audit configuration records the current script hash, so a fresh
+audit can require a deliberate lock refresh.
 
 ## How records are selected
 
@@ -54,6 +82,14 @@ retained in local history with its original lock.
   Candidate annotations are read again from the pinned archives, including
   candidates outside the old shortlist. Boxes, polygon bounds and mask bounds
   are supported. A generic `Tooth` box cannot tell us where a disease is.
+- DentalModel v2 and Dental Data LnA v6 are included in the graph. Their
+  separate audits and `data/audits/dental_new_source_links_v1/links.jsonl`
+  connect them to the older candidates and registry. The cross-source audit
+  records its input and code hashes in `config.json`. The two stretched exports
+  supplied 76 and 31 selected training photos, respectively. Verified boxes
+  can also be projected onto eligible original siblings in any split. Neither
+  new export supplies validation or test rasters. See the [source register](../DATASETS.md)
+  for archive hashes, label mappings and license limits.
 - `CariesTooth Decay` and `Cavity` map to caries. `CalculusTooth Stain` maps to
   calculus as a noisy proxy. It can include stain without calculus. The original
   label and mapping are retained in the manifest. Numeric and generic tooth
@@ -83,7 +119,7 @@ retained in local history with its original lock.
   Unresolved projections remain recorded. Critical conflicts exclude the image.
 - Existing school teacher boxes can add distinct training targets. Matching
   source boxes take precedence and keep the teacher box as evidence. Teacher-only
-  images stay in training. The current training export contains 1,692 teacher
+  images stay in training. The current training export contains 1,814 teacher
   targets. Validation and test use source boxes only. Teacher boxes that cannot
   be aligned to the selected photo remain in the manifest as unresolved evidence.
 - The pooled allocator targets 80/10/10 by split group with seed 42. Groups

@@ -49,6 +49,7 @@ def code_hashes():
     paths = [*(Path("scripts") / name for name in (
         "build_dental_dataset.py", "dental_dataset_inputs.py", "dental_dataset_leakage.py", "build_dental_pooled_splits.py",
         "build_dental_splits.py", "build_dental_registry.py", "audit_roboflow_candidates.py",
+        "audit_dental_candidate_links.py",
         "audit_dental_split_leakage.py", "audit_dental_pixel_quality.py", "audit_dental_dataset_health.py",
         "filter_dental_augmentations.py", "merge_dental_candidates.py")),
         *(Path("ml/src/aidl_ml/detection") / name for name in (

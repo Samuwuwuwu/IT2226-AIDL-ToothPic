@@ -33,6 +33,39 @@ HEALTH = Path("data/audits/dental_dataset_health_v1/metrics.jsonl")
 COLORS = Path("data/audits/dental_augmentation_screen_v3/metrics.jsonl")
 TRIAGE = Path("ml/results/detection_media_audit_v1/visual_triage.json")
 SAMPLE = Path("ml/runs/detection/media_audit_v1/sample.json")
+NEW_SOURCES = {
+    "dentalmodel_v2": {
+        "archive": Path("data/external/roboflow/DentalModel.v2i.yolov8.zip"),
+        "audit": Path("data/audits/dentalmodel_v2_candidate_audit"),
+    },
+    "lna_v6": {
+        "archive": Path("data/external/roboflow/Dental_Data_LnA.v6i.coco-segmentation.zip"),
+        "audit": Path("data/audits/lna_v6_candidate_audit"),
+    },
+}
+CROSS_AUDIT = Path("data/audits/dental_new_source_links_v1")
+
+
+def candidate_archive(source):
+    return NEW_SOURCES[source]["archive"] if source in NEW_SOURCES else ROOT / "archives" / ARCHIVES[source]
+
+
+def candidate_matches():
+    """Combine independently indexed audits without changing their saved indices."""
+    rows = []
+    paths = [MATCHES, *(s["audit"] / "matches.jsonl" for s in NEW_SOURCES.values())]
+    for path in paths:
+        offset = len(rows)
+        for i, row in enumerate(jsonl(path)):
+            if row["candidate_index"] != i:
+                raise ValueError(f"Candidate indices are incomplete or reordered: {path}")
+            row["candidate_index"] += offset
+            for link in row["candidate_links"]:
+                link["index"] += offset
+            rows.append(row)
+    if len({(r["source"], r["member"]) for r in rows}) != len(rows):
+        raise ValueError("Duplicate candidate identity")
+    return rows
 
 
 def jsonl(path):
@@ -50,9 +83,7 @@ class Inputs:
         self.stores = {}
         self.transforms = {}
         self.registry = sorted(jsonl(REGISTRY), key=lambda row: row["image_id"])
-        self.candidates = list(jsonl(MATCHES))
-        if any(r["candidate_index"] != i for i, r in enumerate(self.candidates)):
-            raise ValueError("Candidate indices are incomplete or reordered")
+        self.candidates = candidate_matches()
         self.nodes = {}
         for r in self.registry:
             for evidence in r["evidence"]:
@@ -72,8 +103,9 @@ class Inputs:
         # archives to recover labels covered by the current class policy.
         import zipfile
         recovered = {}
-        for source, filename in ARCHIVES.items():
-            with zipfile.ZipFile(ROOT / "archives" / filename) as archive:
+        sources = sorted({r["source"] for r in self.candidates})
+        for source in sources:
+            with zipfile.ZipFile(candidate_archive(source)) as archive:
                 records, _ = read_export(source, archive)
             recovered.update({(source, row["member"]): row["boxes"] for row in records})
         self.candidate_ids = []
@@ -89,11 +121,12 @@ class Inputs:
             self.candidate_ids.append(ident)
             boxes = [{"target": a["target"], "original_label": a["label"], "box": a["box"],
                       "kind": a["kind"], "annotation_ref": r["member"],
-                      "mapping": canonical_class(a["label"])[1]}
+                      "mapping": ("source_alias" if r["source"] == "lna_v6" and a["label"] == "discoloration"
+                                  else canonical_class(a["label"])[1])}
                      for a in r["boxes"] if a["target"] in CLASSES]
             self.nodes[ident] = {
                 "id": ident, "sha256": r["sha256"], "source": r["source"], "name": r["member"],
-                "ref": {"type": "zip", "path": (ROOT / "archives" / ARCHIVES[r["source"]]).as_posix(),
+                "ref": {"type": "zip", "path": candidate_archive(r["source"]).as_posix(),
                         "member": r["member"]},
                 "selectable": True,
                 "evidence": [{"source": r["source"], "name": r["member"], "projected": boxes,
@@ -105,9 +138,9 @@ class Inputs:
         self.colors = {r["image_id"].removeprefix("img_"): r["metrics"] for r in jsonl(COLORS)}
         self.declarations = {s: d.get("published_preprocessing", [])
                              for s, d in read_json(DECLARATIONS)["sources"].items()}
-        for source, filename in ARCHIVES.items():
+        for source in sources:
             import zipfile
-            with zipfile.ZipFile(ROOT / "archives" / filename) as archive:
+            with zipfile.ZipFile(candidate_archive(source)) as archive:
                 for name in archive.namelist():
                     if name.endswith("README.roboflow.txt"):
                         lines = archive.read(name).decode("utf8", "replace").splitlines()
@@ -180,6 +213,14 @@ class Inputs:
                     self.transforms[ident, reference] = transform
                     self.transforms[reference, ident] = np.linalg.inv(transform)
             candidates.extend((ident, self.candidate_ids[link["index"]]) for link in r["candidate_links"])
+        by_key = {(r["source"], r["member"]): self.candidate_ids[i] for i, r in enumerate(self.candidates)}
+        for link in jsonl(CROSS_AUDIT / "links.jsonl"):
+            a = by_key[link["source"], link["member"]]
+            b = by_key[link["reference_source"], link["reference_member"]]
+            candidates.append((a, b))
+            transform = np.asarray(link["transform"])
+            self.transforms[a, b] = transform
+            self.transforms[b, a] = np.linalg.inv(transform)
         return exact, candidates
 
     def pairs(self):
@@ -263,7 +304,10 @@ class Inputs:
     def fingerprints(self):
         paths = [REGISTRY, FAMILIES, QUERIES, MATCHES, PIXELS, HEALTH, COLORS, DECLARATIONS,
                  REVIEW, COLOR_REVIEW, REPRO, *(p for p in (TRIAGE, SAMPLE) if p.exists())]
-        paths.extend(ROOT / "archives" / name for name in ARCHIVES.values())
+        paths.extend(candidate_archive(source) for source in ARCHIVES)
+        paths.extend(p for source in NEW_SOURCES.values() for p in
+                     (source["archive"], source["audit"] / "matches.jsonl", source["audit"] / "run_config.json"))
+        paths.extend((CROSS_AUDIT / "links.jsonl", CROSS_AUDIT / "config.json"))
         hashes = {path.as_posix(): file_hash(path) for path in paths}
         config = read_json(REPRO)["parts"][0]["config"]
         if config["feature_metadata"]["registry_sha256"] != hashes[REGISTRY.as_posix()]:
@@ -275,4 +319,18 @@ class Inputs:
         family_run = read_json(FAMILIES.with_name("run.json"))
         if family_run["registry_sha256"] != hashes[REGISTRY.as_posix()]:
             raise ValueError("Photo matches belong to a different registry")
+        cross = read_json(CROSS_AUDIT / "config.json")
+        if cross["links_sha256"] != hashes[(CROSS_AUDIT / "links.jsonl").as_posix()]:
+            raise ValueError("New source links changed")
+        for path, expected in cross["input_sha256"].items():
+            if hashes.get(path) != expected:
+                raise ValueError(f"New source link input changed: {path}")
+        for path, expected in cross["code_sha256"].items():
+            if file_hash(Path(path)) != expected:
+                raise ValueError(f"New source link code changed: {path}")
+        for source, spec in NEW_SOURCES.items():
+            config = read_json(spec["audit"] / "run_config.json")
+            if (config["feature_metadata"]["registry_sha256"] != hashes[REGISTRY.as_posix()]
+                    or config["archive_sha256"].get(source) != hashes[spec["archive"].as_posix()]):
+                raise ValueError(f"Candidate audit does not match its source or registry: {source}")
         return hashes
