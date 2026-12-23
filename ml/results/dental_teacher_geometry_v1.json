@@ -1,0 +1,253 @@
+{
+  "manifest_sha256": "b897a7b5e246d9c770d73f909e5314493a9a6df2abde52fac5f256878c096cb4",
+  "teacher_sha256": "00eac1b5e445f2e15e1447c8b0d4569a6b89bf3411c5bcf93768e1d190ff1446",
+  "script_sha256": "08a8d35ecb6a4a4a20f7efc5a30f4acb81a94c051d1dbf64e3923e0c3124c8a8",
+  "initial_sha256": "85a76fe86dd8afe384648546b56a7a78580c7cb7b404fc595f97969322d502d5",
+  "seed": 42,
+  "epochs": 5,
+  "batch": 8,
+  "training_limit": 1200,
+  "train_images": 1200,
+  "train_sources": {
+    "hibogi": 103,
+    "lesi": 111,
+    "yolo_dental": 107,
+    "lna_v6": 13,
+    "oral_diseases": 95,
+    "focused_discoloration": 2,
+    "oral_diseases_2": 103,
+    "dentalmodel_v2": 47,
+    "kaggle": 58,
+    "autooral": 104,
+    "oraltrid": 101,
+    "oral_detector": 103,
+    "missing_tooth": 26,
+    "sultan": 16,
+    "gingivitisseg": 121,
+    "teeth_calculus": 20,
+    "dental_dataset": 38,
+    "school": 21,
+    "focused_calculus": 9,
+    "seer": 2
+  },
+  "validation_images": 756,
+  "ods_challenge_images": 303,
+  "teacher_replacements": 1363,
+  "replacements_by_class": {
+    "caries": 496,
+    "calculus": 249,
+    "mouth_ulcer": 618
+  },
+  "runs": {
+    "original": {
+      "checkpoint_sha256": "a7f86707e661665d0aab3200604f5e129134ec9b4b1d3a06e269e4a720ead109",
+      "scores": {
+        "non_ods_validation": {
+          "map50": 0.14222302890864935,
+          "map50_95": 0.04933924980846964,
+          "precision": 0.20133655251600835,
+          "recall": 0.21796516147433107,
+          "classes": {
+            "caries": {
+              "ap50": 0.08061303952230621,
+              "ap50_95": 0.02722508794524949,
+              "precision": 0.21812021992969724,
+              "recall": 0.09337349397590361
+            },
+            "calculus": {
+              "ap50": 0.01855434026566944,
+              "ap50_95": 0.005593004361471848,
+              "precision": 0.096035479357636,
+              "recall": 0.032640949554896145
+            },
+            "mouth_ulcer": {
+              "ap50": 0.3275017069379724,
+              "ap50_95": 0.11519965711868758,
+              "precision": 0.2898539582606918,
+              "recall": 0.5278810408921933
+            }
+          }
+        },
+        "ods_challenge": {
+          "map50": 0.032331449379961325,
+          "map50_95": 0.01756928617566541,
+          "precision": 0.05611226987181959,
+          "recall": 0.05,
+          "classes": {
+            "caries": {
+              "ap50": 0.06338276363558273,
+              "ap50_95": 0.034761474825676944,
+              "precision": 0.11222453974363918,
+              "recall": 0.1
+            },
+            "calculus": {
+              "ap50": 0.0012801351243399098,
+              "ap50_95": 0.0003770975256538845,
+              "precision": 0.0,
+              "recall": 0.0
+            }
+          }
+        }
+      },
+      "epoch_history": [
+        {
+          "epoch": 1,
+          "train/box_loss": 2.49073,
+          "train/cls_loss": 3.65391,
+          "train/dfl_loss": 2.12619,
+          "metrics/precision(B)": 0.145,
+          "metrics/recall(B)": 0.12884,
+          "metrics/mAP50(B)": 0.07322,
+          "metrics/mAP50-95(B)": 0.02203
+        },
+        {
+          "epoch": 2,
+          "train/box_loss": 2.42014,
+          "train/cls_loss": 3.11447,
+          "train/dfl_loss": 2.02745,
+          "metrics/precision(B)": 0.19702,
+          "metrics/recall(B)": 0.15149,
+          "metrics/mAP50(B)": 0.08798,
+          "metrics/mAP50-95(B)": 0.03319
+        },
+        {
+          "epoch": 3,
+          "train/box_loss": 2.33603,
+          "train/cls_loss": 2.85426,
+          "train/dfl_loss": 1.9854,
+          "metrics/precision(B)": 0.24414,
+          "metrics/recall(B)": 0.15613,
+          "metrics/mAP50(B)": 0.10444,
+          "metrics/mAP50-95(B)": 0.03752
+        },
+        {
+          "epoch": 4,
+          "train/box_loss": 2.29467,
+          "train/cls_loss": 2.72021,
+          "train/dfl_loss": 1.92026,
+          "metrics/precision(B)": 0.23908,
+          "metrics/recall(B)": 0.16448,
+          "metrics/mAP50(B)": 0.11272,
+          "metrics/mAP50-95(B)": 0.03802
+        },
+        {
+          "epoch": 5,
+          "train/box_loss": 2.17413,
+          "train/cls_loss": 2.58192,
+          "train/dfl_loss": 1.86735,
+          "metrics/precision(B)": 0.20315,
+          "metrics/recall(B)": 0.21792,
+          "metrics/mAP50(B)": 0.14065,
+          "metrics/mAP50-95(B)": 0.04962
+        }
+      ],
+      "results_csv_sha256": "46104c4cf67e9a7d67ea07bbca8b23e09f3fcf6e12ae54c77473b11f8cce29d6"
+    },
+    "teacher": {
+      "checkpoint_sha256": "2f8df4e1b560377547e94e470a1c47b25d7422262e122d41cf4ebf3e6f2cfd61",
+      "scores": {
+        "non_ods_validation": {
+          "map50": 0.1711184881619715,
+          "map50_95": 0.06258639710869626,
+          "precision": 0.27039433364231225,
+          "recall": 0.21517916392163472,
+          "classes": {
+            "caries": {
+              "ap50": 0.060777196342806,
+              "ap50_95": 0.018701997194338748,
+              "precision": 0.1479635419856136,
+              "recall": 0.10060240963855421
+            },
+            "calculus": {
+              "ap50": 0.05167386958785339,
+              "ap50_95": 0.023651679187023843,
+              "precision": 0.28586110657567426,
+              "recall": 0.020771513353115726
+            },
+            "mouth_ulcer": {
+              "ap50": 0.40090439855525517,
+              "ap50_95": 0.1454055149447262,
+              "precision": 0.3773583523656489,
+              "recall": 0.5241635687732342
+            }
+          }
+        },
+        "ods_challenge": {
+          "map50": 0.036840680682913136,
+          "map50_95": 0.0138185840440813,
+          "precision": 0.05427683376274102,
+          "recall": 0.1103950103950104,
+          "classes": {
+            "caries": {
+              "ap50": 0.07094279728491243,
+              "ap50_95": 0.026626171411165283,
+              "precision": 0.0816364195261101,
+              "recall": 0.2153846153846154
+            },
+            "calculus": {
+              "ap50": 0.0027385640809138396,
+              "ap50_95": 0.001010996676997316,
+              "precision": 0.026917247999371938,
+              "recall": 0.005405405405405406
+            }
+          }
+        }
+      },
+      "epoch_history": [
+        {
+          "epoch": 1,
+          "train/box_loss": 2.34172,
+          "train/cls_loss": 3.51946,
+          "train/dfl_loss": 1.98165,
+          "metrics/precision(B)": 0.10218,
+          "metrics/recall(B)": 0.10862,
+          "metrics/mAP50(B)": 0.05626,
+          "metrics/mAP50-95(B)": 0.02037
+        },
+        {
+          "epoch": 2,
+          "train/box_loss": 2.20474,
+          "train/cls_loss": 2.90503,
+          "train/dfl_loss": 1.88945,
+          "metrics/precision(B)": 0.17357,
+          "metrics/recall(B)": 0.16507,
+          "metrics/mAP50(B)": 0.09915,
+          "metrics/mAP50-95(B)": 0.0381
+        },
+        {
+          "epoch": 3,
+          "train/box_loss": 2.12431,
+          "train/cls_loss": 2.73882,
+          "train/dfl_loss": 1.80995,
+          "metrics/precision(B)": 0.2105,
+          "metrics/recall(B)": 0.18335,
+          "metrics/mAP50(B)": 0.1399,
+          "metrics/mAP50-95(B)": 0.04467
+        },
+        {
+          "epoch": 4,
+          "train/box_loss": 2.01692,
+          "train/cls_loss": 2.49342,
+          "train/dfl_loss": 1.7461,
+          "metrics/precision(B)": 0.6011,
+          "metrics/recall(B)": 0.15194,
+          "metrics/mAP50(B)": 0.15122,
+          "metrics/mAP50-95(B)": 0.05391
+        },
+        {
+          "epoch": 5,
+          "train/box_loss": 1.95382,
+          "train/cls_loss": 2.36843,
+          "train/dfl_loss": 1.69136,
+          "metrics/precision(B)": 0.27064,
+          "metrics/recall(B)": 0.21458,
+          "metrics/mAP50(B)": 0.17028,
+          "metrics/mAP50-95(B)": 0.06246
+        }
+      ],
+      "results_csv_sha256": "2b38eac9ce3c8390d81784215e82b36e822e95db549998f409724b05065305d6"
+    }
+  },
+  "notes": "Student excludes ODS families. The teacher was trained on the canonical training sources, including ODS. ODS challenge references retain source geometry. Teacher boxes are proposals and have no independent clinical verification. Background-only training images may contain unlabelled findings.",
+  "raw_report_sha256": "270d5a026f8bdd0a8f027561dd85ac43935985dde7370d1a82b81990b5468d6a"
+}

@@ -125,7 +125,7 @@ class ImageDataset(torch.utils.data.Dataset):
     def __getitem__(self, index):
         row = self.rows[index]
         target = torch.tensor([float(c in row["positive"]) for c in CLASSES])
-        weight = torch.tensor([0.0 if c in row["ambiguous"] else 1.0 if c in row["positive"]
+        weight = torch.tensor([0.0 if c in row["ambiguous"] else 1.0 if c in row["positive"] or c in row.get("negative", ())
                                else UNLABELLED_WEIGHT for c in CLASSES])
         return image_tensor(row["path"], self.size, self.augment), target, weight
 
@@ -146,7 +146,8 @@ def predict(model, loader, device):
     return scores
 
 
-def run(weights, output, epochs=12, batch=64, workers=4, device_name="cuda", detector=None):
+def run(weights, output, epochs=12, batch=64, workers=4, device_name="cuda", detector=None,
+        records_override=None, training_view=None):
     if sha(weights) != WEIGHTS_SHA:
         raise ValueError("Expected the pinned torchvision ResNet18 weights")
     validate_export(OFFICIAL_ROOT, verify_images=False)
@@ -159,8 +160,12 @@ def run(weights, output, epochs=12, batch=64, workers=4, device_name="cuda", det
     torch.use_deterministic_algorithms(True)
     torch.backends.cudnn.benchmark = False
     device = torch.device(device_name)
-    records = load_records(OFFICIAL_ROOT)
+    if records_override is not None and not training_view:
+        raise ValueError("A research training view needs provenance")
+    records = records_override if records_override is not None else load_records(OFFICIAL_ROOT)
     train, valid = records["train"], records["valid"]
+    if {r["group"] for r in train} & {r["group"] for r in valid}:
+        raise ValueError("Photo family crosses training and validation")
     generator = torch.Generator().manual_seed(42)
     common = {"batch_size": batch, "num_workers": workers, "pin_memory": device.type == "cuda",
               "worker_init_fn": seed_worker, "persistent_workers": workers > 0}
@@ -216,6 +221,9 @@ def run(weights, output, epochs=12, batch=64, workers=4, device_name="cuda", det
               "history": history, "harmonized": score_predictions(valid, scores),
               "raw_proxy": score_predictions(valid, scores, harmonized=False),
               "seconds": round(time.monotonic() - started, 2)}
+    if training_view:
+        report["training_view"] = {**training_view, "train_ids_sha256": hashlib.sha256(
+            "\n".join(r["id"] for r in train).encode()).hexdigest()}
     if detector:
         from ultralytics import YOLO
 

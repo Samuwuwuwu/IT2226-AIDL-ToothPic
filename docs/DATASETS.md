@@ -113,6 +113,13 @@ Hypodontia and generic missing-tooth labels share a detector class today.
 The source labels can also describe acquired tooth loss. Photos alone may
 not distinguish those causes. The original label names remain in provenance.
 
+## Research-only negative candidates
+
+[MIO](https://zenodo.org/records/22047269), by Izquierdo Vega and colleagues,
+is CC BY 4.0. Its healthy gingiva and gingivitis archives are used in the
+[shortcut study](ml/DENTAL_SHORTCUT_STUDY.md). These labels cover gingivitis
+only. The frozen dataset does not include this candidate source.
+
 ## Historical detection experiments
 
 Earlier detection views and their results are superseded. Historical reports remain in ml/results/ and source manifests in data/splits/. Use the [canonical pipeline](data/DENTAL_CANONICAL.md) for all current work.

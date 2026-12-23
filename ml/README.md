@@ -7,6 +7,8 @@ remains a separate baseline.
 
 The [dental image and local-box pilots](../docs/ml/DENTAL_IMAGE_MODELS.md)
 compare a seven-label classifier with the selected detector and test source rules.
+The [shortcut study](../docs/ml/DENTAL_SHORTCUT_STUDY.md) tests source transfer,
+candidate negatives and teacher-proposed boxes without changing the frozen split.
 
 The [full school teacher pipeline](../docs/ml/SCHOOL_TEACHER_PIPELINE.md) runs
 independent media screening, detection and automated pseudo-label selection.

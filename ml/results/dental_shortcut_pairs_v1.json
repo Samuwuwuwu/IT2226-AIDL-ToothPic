@@ -1,0 +1,157 @@
+{
+  "manifest_sha256": "b897a7b5e246d9c770d73f909e5314493a9a6df2abde52fac5f256878c096cb4",
+  "checkpoint_sha256": "aae1ec52fb9ca06459d6a1889dd2a04eaf7f31d9994356ef9670e22aa72621c3",
+  "features_sha256": "3ee5d67a6c7cab8c2ea732f29c25ea3dc837e48a1bfe6e4b784dede8e4497138",
+  "study_sha256": "a9710b16565d4c5855e718d296fb891b37a6c359e81d6760a96365766852d890",
+  "classes": {
+    "caries": {
+      "pooled": {
+        "pairs": 118,
+        "ranking_accuracy": 0.8983050847457628,
+        "mean_score_gap": 0.523665184422683,
+        "mean_cosine": 0.7753682848760637
+      },
+      "sources": {
+        "kaggle": {
+          "pairs": 7,
+          "ranking_accuracy": 0.7142857142857143,
+          "mean_score_gap": 0.4096455995958032,
+          "mean_cosine": 0.7414127843720573
+        },
+        "ods": {
+          "pairs": 81,
+          "ranking_accuracy": 0.9382716049382716,
+          "mean_score_gap": 0.5629783796435665,
+          "mean_cosine": 0.7836433266416009
+        },
+        "oral_diseases": {
+          "pairs": 21,
+          "ranking_accuracy": 0.8571428571428571,
+          "mean_score_gap": 0.5520159151443901,
+          "mean_cosine": 0.7426675416174389
+        },
+        "oral_diseases_2": {
+          "pairs": 9,
+          "ranking_accuracy": 0.7777777777777778,
+          "mean_score_gap": 0.1923766217272108,
+          "mean_cosine": 0.8036044769816928
+        }
+      }
+    },
+    "calculus": {
+      "pooled": {
+        "pairs": 138,
+        "ranking_accuracy": 0.7101449275362319,
+        "mean_score_gap": 0.11462814883760444,
+        "mean_cosine": 0.7648346868978031
+      },
+      "sources": {
+        "ods": {
+          "pairs": 138,
+          "ranking_accuracy": 0.7101449275362319,
+          "mean_score_gap": 0.11462814883760444,
+          "mean_cosine": 0.7648346868978031
+        }
+      }
+    },
+    "hypodontia": {
+      "pooled": {
+        "pairs": 13,
+        "ranking_accuracy": 1.0,
+        "mean_score_gap": 0.6932792932896589,
+        "mean_cosine": 0.7439757814774146
+      },
+      "sources": {
+        "oral_diseases_2": {
+          "pairs": 13,
+          "ranking_accuracy": 1.0,
+          "mean_score_gap": 0.6932792932896589,
+          "mean_cosine": 0.7439757814774146
+        }
+      }
+    },
+    "mouth_ulcer": {
+      "pooled": {
+        "pairs": 30,
+        "ranking_accuracy": 1.0,
+        "mean_score_gap": 0.8733704921949539,
+        "mean_cosine": 0.7332688848177592
+      },
+      "sources": {
+        "oral_diseases": {
+          "pairs": 10,
+          "ranking_accuracy": 1.0,
+          "mean_score_gap": 0.8243876281470875,
+          "mean_cosine": 0.763149744272232
+        },
+        "oral_diseases_2": {
+          "pairs": 20,
+          "ranking_accuracy": 1.0,
+          "mean_score_gap": 0.897861924218887,
+          "mean_cosine": 0.7183284550905228
+        }
+      }
+    },
+    "tooth_discoloration": {
+      "pooled": {
+        "pairs": 29,
+        "ranking_accuracy": 0.8620689655172413,
+        "mean_score_gap": 0.5878720902461471,
+        "mean_cosine": 0.7595869117769701
+      },
+      "sources": {
+        "oral_diseases": {
+          "pairs": 19,
+          "ranking_accuracy": 0.8421052631578947,
+          "mean_score_gap": 0.6114677428061106,
+          "mean_cosine": 0.752042387661181
+        },
+        "oral_diseases_2": {
+          "pairs": 10,
+          "ranking_accuracy": 0.9,
+          "mean_score_gap": 0.5430403503822163,
+          "mean_cosine": 0.7739215075969696
+        }
+      }
+    },
+    "gingivitis": {
+      "pooled": {
+        "pairs": 25,
+        "ranking_accuracy": 0.88,
+        "mean_score_gap": 0.4550613289530156,
+        "mean_cosine": 0.7893050837516785
+      },
+      "sources": {
+        "kaggle": {
+          "pairs": 9,
+          "ranking_accuracy": 1.0,
+          "mean_score_gap": 0.7527248267756982,
+          "mean_cosine": 0.7999083664682176
+        },
+        "oral_diseases": {
+          "pairs": 16,
+          "ranking_accuracy": 0.8125,
+          "mean_score_gap": 0.28762561142775667,
+          "mean_cosine": 0.7833407372236252
+        }
+      }
+    },
+    "plaque": {
+      "pooled": {
+        "pairs": 82,
+        "ranking_accuracy": 0.8292682926829268,
+        "mean_score_gap": 0.3014482034238271,
+        "mean_cosine": 0.7902700813805185
+      },
+      "sources": {
+        "ods": {
+          "pairs": 82,
+          "ranking_accuracy": 0.8292682926829268,
+          "mean_score_gap": 0.3014482034238271,
+          "mean_cosine": 0.7902700813805185
+        }
+      }
+    }
+  },
+  "notes": "Same primary source and distinct photo families. Unlabelled examples are weak negatives. Nearest frozen embeddings are selected without using disease scores."
+}
