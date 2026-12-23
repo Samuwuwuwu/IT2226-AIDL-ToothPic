@@ -1,0 +1,13 @@
+{
+  "manifest_sha256": "b897a7b5e246d9c770d73f909e5314493a9a6df2abde52fac5f256878c096cb4",
+  "checkpoints": {
+    "mixed": "6a27176fd0a18a3058b4edc171ad1b67d76d81520737b6a04b7ce3223a0b632e",
+    "gold": "c3bcdfad0d6d8013269109eeff39c150ef8409d971e6d2999401b14eec1187d3"
+  },
+  "images": 1059,
+  "confidence": 0.25,
+  "nms_iou": 0.5,
+  "match_iou": 0.5,
+  "imgsz": 640,
+  "notes": "Merged reference targets attributed to their recorded source. Unknown findings remain unverified. Center matches may include oversized boxes."
+}

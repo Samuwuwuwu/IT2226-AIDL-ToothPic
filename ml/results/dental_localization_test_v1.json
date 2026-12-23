@@ -1,0 +1,67 @@
+{
+  "split": "test",
+  "images": 1049,
+  "manifest_sha256": "b897a7b5e246d9c770d73f909e5314493a9a6df2abde52fac5f256878c096cb4",
+  "test_ids_sha256": "efb86730be4bca2784e7e81cac62b973a1ebd63e88ed920cf19a898be69e8e60",
+  "runs": {
+    "mixed": {
+      "checkpoint_sha256": "6a27176fd0a18a3058b4edc171ad1b67d76d81520737b6a04b7ce3223a0b632e",
+      "metrics": {
+        "map50": 0.24271076654544377,
+        "map50_95": 0.08840749142546994,
+        "precision": 0.3671019893136341,
+        "recall": 0.2899276680526979,
+        "classes": {
+          "caries": {
+            "ap50": 0.21430701759822748,
+            "ap50_95": 0.07596267335083068,
+            "precision": 0.3567916980405831,
+            "recall": 0.24194641287068092
+          },
+          "calculus": {
+            "ap50": 0.10226325778610158,
+            "ap50_95": 0.03855715264897522,
+            "precision": 0.2904009807221901,
+            "recall": 0.1352549889135255
+          },
+          "mouth_ulcer": {
+            "ap50": 0.4115620242520022,
+            "ap50_95": 0.15070264827660387,
+            "precision": 0.45411328917812904,
+            "recall": 0.49258160237388726
+          }
+        }
+      }
+    },
+    "gold": {
+      "checkpoint_sha256": "c3bcdfad0d6d8013269109eeff39c150ef8409d971e6d2999401b14eec1187d3",
+      "metrics": {
+        "map50": 0.24714892509006559,
+        "map50_95": 0.09997760287826733,
+        "precision": 0.34861063762971095,
+        "recall": 0.27539680624527335,
+        "classes": {
+          "caries": {
+            "ap50": 0.26644573949634076,
+            "ap50_95": 0.10594501860167078,
+            "precision": 0.39192755790569767,
+            "recall": 0.2989921612541993
+          },
+          "calculus": {
+            "ap50": 0.01641756108339377,
+            "ap50_95": 0.004689246361602637,
+            "precision": 0.09914958659953463,
+            "recall": 0.04656319290465632
+          },
+          "mouth_ulcer": {
+            "ap50": 0.4585834746904623,
+            "ap50_95": 0.18929854367152862,
+            "precision": 0.5547547683839007,
+            "recall": 0.4806350645769643
+          }
+        }
+      }
+    }
+  },
+  "notes": "Preselected checkpoints. Original local-class reference boxes, all frozen test photos. No test-time augmentation or model selection."
+}

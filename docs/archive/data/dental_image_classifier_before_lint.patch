@@ -1,0 +1,34 @@
+--- a/ml/src/aidl_ml/detection/image_classifier.py
++++ b/ml/src/aidl_ml/detection/image_classifier.py
+@@ -65,10 +65,10 @@
+                  if not harmonized or cls not in row["ambiguous"]]
+         metrics = {"positive_images": sum(y for _, y in pairs), "scored_images": len(pairs),
+                    "ap": average_precision(pairs), "thresholds": {}}
+-        for threshold, total in totals.items():
++        for threshold in totals:
+             counts = Counter((int(s >= threshold), y) for s, y in pairs)
+             tp, fp, fn = counts[1, 1], counts[1, 0], counts[0, 1]
+-            total.update(tp=tp, fp=fp, fn=fn)
++            totals[threshold].update(tp=tp, fp=fp, fn=fn)
+             metrics["thresholds"][str(threshold)] = rates(tp, fp, fn)
+         classes[cls] = metrics
+     aps = [c["ap"] for c in classes.values() if c["ap"] is not None]
+@@ -97,8 +97,8 @@
+             rows[split].append({"id": ident, "path": provenance[ident]["image_path"],
+                 "group": row["split_group_id"], "positive": positive, "ambiguous": ambiguous,
+                 "raw": {a["target"] for a in annotations}, "sources": provenance[ident]["sources"]})
+-    for items in rows.values():
+-        items.sort(key=lambda row: row["id"])
++    for split in rows:
++        rows[split].sort(key=lambda row: row["id"])
+     groups = [{r["group"] for r in rows[split]} for split in splits]
+     if any(a & b for i, a in enumerate(groups) for b in groups[i + 1:]):
+         raise ValueError("Photo family crosses requested splits")
+@@ -218,7 +218,6 @@
+               "seconds": round(time.monotonic() - started, 2)}
+     if detector:
+         from ultralytics import YOLO
+-
+         from aidl_ml.detection.checkpoint_provenance import verify_checkpoint
+         from aidl_ml.detection.image_metrics import image_records
+ 

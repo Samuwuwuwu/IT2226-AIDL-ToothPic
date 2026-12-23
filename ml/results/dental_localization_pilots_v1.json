@@ -1,0 +1,341 @@
+{
+  "description": "Matched step budget, fixed validation, one seed. Source-selected gold is not clinician-verified.",
+  "runs": {
+    "mixed": {
+      "mode": "mixed",
+      "classes": [
+        "caries",
+        "calculus",
+        "mouth_ulcer"
+      ],
+      "seed": 42,
+      "epochs": 10,
+      "batch": 16,
+      "manifest_sha256": "b897a7b5e246d9c770d73f909e5314493a9a6df2abde52fac5f256878c096cb4",
+      "initial_checkpoint_sha256": "85a76fe86dd8afe384648546b56a7a78580c7cb7b404fc595f97969322d502d5",
+      "checkpoint_sha256": "6a27176fd0a18a3058b4edc171ad1b67d76d81520737b6a04b7ce3223a0b632e",
+      "script_sha256": "df7ea2666b525a9bddf599c8194e9e22129560ea4602dbeffc9cf6ba4d4fdd04",
+      "policy_sha256": "22e9583644465c8944dad75758dd82fe27722ad89d004eee8827e9bd942f15c7",
+      "population": {
+        "unique_train_images": 8889,
+        "train_families": 8253,
+        "presentations_per_epoch": 8889,
+        "train_boxes": {
+          "caries": 13808,
+          "calculus": 7753,
+          "mouth_ulcer": 2105
+        },
+        "presentation_sha256": "35bd58381805234a6b07a6e821d471b4f89a35c63ad12e55943809c8ab9e8747",
+        "validation_images": 1059
+      },
+      "validation": {
+        "map50": 0.27075009702370095,
+        "map50_95": 0.10832711047823528,
+        "precision": 0.3713916341466525,
+        "recall": 0.29688070383444914,
+        "classes": {
+          "caries": {
+            "ap50": 0.25341982159145626,
+            "ap50_95": 0.09394279799066822,
+            "precision": 0.4000714026567096,
+            "recall": 0.25111607142857145
+          },
+          "calculus": {
+            "ap50": 0.09870267284951871,
+            "ap50_95": 0.04442158638264108,
+            "precision": 0.2613581945999779,
+            "recall": 0.13766730401529637
+          },
+          "mouth_ulcer": {
+            "ap50": 0.460127796630128,
+            "ap50_95": 0.1866169470613966,
+            "precision": 0.4527453051832699,
+            "recall": 0.5018587360594795
+          }
+        }
+      },
+      "seconds": 2695.75,
+      "notes": "All 1,059 frozen validation photos and their original local-class boxes. Gold is a source-selected candidate subset without clinical verification. Mixed includes photos without local labels as background. No test evaluation.",
+      "history": [
+        {
+          "epoch": 1,
+          "seconds": 264.233,
+          "map50": 0.05788,
+          "map50_95": 0.01958,
+          "precision": 0.12953,
+          "recall": 0.13846,
+          "train_box_loss": 2.29918,
+          "train_class_loss": 3.03277,
+          "train_dfl_loss": 2.10928
+        },
+        {
+          "epoch": 2,
+          "seconds": 517.362,
+          "map50": 0.12489,
+          "map50_95": 0.0425,
+          "precision": 0.21859,
+          "recall": 0.19427,
+          "train_box_loss": 2.23804,
+          "train_class_loss": 2.73792,
+          "train_dfl_loss": 2.05958
+        },
+        {
+          "epoch": 3,
+          "seconds": 765.556,
+          "map50": 0.15102,
+          "map50_95": 0.05391,
+          "precision": 0.25906,
+          "recall": 0.22805,
+          "train_box_loss": 2.18408,
+          "train_class_loss": 2.58469,
+          "train_dfl_loss": 1.97549
+        },
+        {
+          "epoch": 4,
+          "seconds": 1013.93,
+          "map50": 0.17312,
+          "map50_95": 0.06406,
+          "precision": 0.2427,
+          "recall": 0.25659,
+          "train_box_loss": 2.13071,
+          "train_class_loss": 2.47183,
+          "train_dfl_loss": 1.92923
+        },
+        {
+          "epoch": 5,
+          "seconds": 1262.89,
+          "map50": 0.19777,
+          "map50_95": 0.07309,
+          "precision": 0.31484,
+          "recall": 0.25192,
+          "train_box_loss": 2.09677,
+          "train_class_loss": 2.37302,
+          "train_dfl_loss": 1.90444
+        },
+        {
+          "epoch": 6,
+          "seconds": 1513.87,
+          "map50": 0.21585,
+          "map50_95": 0.08036,
+          "precision": 0.31855,
+          "recall": 0.27228,
+          "train_box_loss": 2.04723,
+          "train_class_loss": 2.3278,
+          "train_dfl_loss": 1.85045
+        },
+        {
+          "epoch": 7,
+          "seconds": 1770.87,
+          "map50": 0.21841,
+          "map50_95": 0.08686,
+          "precision": 0.2995,
+          "recall": 0.2953,
+          "train_box_loss": 2.03723,
+          "train_class_loss": 2.24084,
+          "train_dfl_loss": 1.83024
+        },
+        {
+          "epoch": 8,
+          "seconds": 2017.53,
+          "map50": 0.25341,
+          "map50_95": 0.09753,
+          "precision": 0.3341,
+          "recall": 0.29606,
+          "train_box_loss": 2.0014,
+          "train_class_loss": 2.17098,
+          "train_dfl_loss": 1.78904
+        },
+        {
+          "epoch": 9,
+          "seconds": 2281.22,
+          "map50": 0.27168,
+          "map50_95": 0.10889,
+          "precision": 0.37121,
+          "recall": 0.29927,
+          "train_box_loss": 1.97223,
+          "train_class_loss": 2.11567,
+          "train_dfl_loss": 1.75918
+        },
+        {
+          "epoch": 10,
+          "seconds": 2601.63,
+          "map50": 0.26938,
+          "map50_95": 0.1078,
+          "precision": 0.37248,
+          "recall": 0.3139,
+          "train_box_loss": 1.94667,
+          "train_class_loss": 2.05722,
+          "train_dfl_loss": 1.73841
+        }
+      ]
+    },
+    "gold": {
+      "mode": "gold",
+      "classes": [
+        "caries",
+        "calculus",
+        "mouth_ulcer"
+      ],
+      "seed": 42,
+      "epochs": 10,
+      "batch": 16,
+      "manifest_sha256": "b897a7b5e246d9c770d73f909e5314493a9a6df2abde52fac5f256878c096cb4",
+      "initial_checkpoint_sha256": "85a76fe86dd8afe384648546b56a7a78580c7cb7b404fc595f97969322d502d5",
+      "checkpoint_sha256": "c3bcdfad0d6d8013269109eeff39c150ef8409d971e6d2999401b14eec1187d3",
+      "script_sha256": "df7ea2666b525a9bddf599c8194e9e22129560ea4602dbeffc9cf6ba4d4fdd04",
+      "policy_sha256": "22e9583644465c8944dad75758dd82fe27722ad89d004eee8827e9bd942f15c7",
+      "population": {
+        "unique_train_images": 4061,
+        "train_families": 3938,
+        "presentations_per_epoch": 8889,
+        "train_boxes": {
+          "caries": 9855,
+          "calculus": 2006,
+          "mouth_ulcer": 2003
+        },
+        "presentation_sha256": "fb702c4c923a617f8808ac580aec932335783c7c7b050ef4087e97bd8b604426",
+        "validation_images": 1059
+      },
+      "validation": {
+        "map50": 0.2778445117859784,
+        "map50_95": 0.11148969505041605,
+        "precision": 0.37005546808479445,
+        "recall": 0.30146808293166644,
+        "classes": {
+          "caries": {
+            "ap50": 0.2886899094930018,
+            "ap50_95": 0.11064968447115268,
+            "precision": 0.4245541562505373,
+            "recall": 0.3286830357142857
+          },
+          "calculus": {
+            "ap50": 0.043858782610541706,
+            "ap50_95": 0.014390050852750361,
+            "precision": 0.16108649015772328,
+            "recall": 0.06309751434034416
+          },
+          "mouth_ulcer": {
+            "ap50": 0.5009848432543916,
+            "ap50_95": 0.2094293498273451,
+            "precision": 0.5245257578461227,
+            "recall": 0.5126236987403695
+          }
+        }
+      },
+      "seconds": 2089.22,
+      "notes": "All 1,059 frozen validation photos and their original local-class boxes. Gold is a source-selected candidate subset without clinical verification. Mixed includes photos without local labels as background. No test evaluation.",
+      "history": [
+        {
+          "epoch": 1,
+          "seconds": 211.505,
+          "map50": 0.11875,
+          "map50_95": 0.04214,
+          "precision": 0.25289,
+          "recall": 0.15815,
+          "train_box_loss": 2.29526,
+          "train_class_loss": 2.64791,
+          "train_dfl_loss": 1.77122
+        },
+        {
+          "epoch": 2,
+          "seconds": 411.645,
+          "map50": 0.12519,
+          "map50_95": 0.04588,
+          "precision": 0.30285,
+          "recall": 0.15641,
+          "train_box_loss": 2.20915,
+          "train_class_loss": 2.3085,
+          "train_dfl_loss": 1.6914
+        },
+        {
+          "epoch": 3,
+          "seconds": 608.376,
+          "map50": 0.19457,
+          "map50_95": 0.07376,
+          "precision": 0.28495,
+          "recall": 0.22221,
+          "train_box_loss": 2.12496,
+          "train_class_loss": 2.14281,
+          "train_dfl_loss": 1.61765
+        },
+        {
+          "epoch": 4,
+          "seconds": 806.001,
+          "map50": 0.19405,
+          "map50_95": 0.07135,
+          "precision": 0.28739,
+          "recall": 0.24342,
+          "train_box_loss": 2.06282,
+          "train_class_loss": 2.03874,
+          "train_dfl_loss": 1.57463
+        },
+        {
+          "epoch": 5,
+          "seconds": 1005.15,
+          "map50": 0.23545,
+          "map50_95": 0.09474,
+          "precision": 0.31801,
+          "recall": 0.25413,
+          "train_box_loss": 2.01811,
+          "train_class_loss": 1.94288,
+          "train_dfl_loss": 1.52582
+        },
+        {
+          "epoch": 6,
+          "seconds": 1204.91,
+          "map50": 0.20695,
+          "map50_95": 0.08225,
+          "precision": 0.26224,
+          "recall": 0.2629,
+          "train_box_loss": 1.96776,
+          "train_class_loss": 1.85461,
+          "train_dfl_loss": 1.49578
+        },
+        {
+          "epoch": 7,
+          "seconds": 1404.47,
+          "map50": 0.23901,
+          "map50_95": 0.09645,
+          "precision": 0.30332,
+          "recall": 0.26798,
+          "train_box_loss": 1.92877,
+          "train_class_loss": 1.78015,
+          "train_dfl_loss": 1.46206
+        },
+        {
+          "epoch": 8,
+          "seconds": 1603.59,
+          "map50": 0.25413,
+          "map50_95": 0.10263,
+          "precision": 0.35677,
+          "recall": 0.26439,
+          "train_box_loss": 1.88825,
+          "train_class_loss": 1.68982,
+          "train_dfl_loss": 1.43319
+        },
+        {
+          "epoch": 9,
+          "seconds": 1803.05,
+          "map50": 0.26835,
+          "map50_95": 0.11021,
+          "precision": 0.35173,
+          "recall": 0.30348,
+          "train_box_loss": 1.84433,
+          "train_class_loss": 1.62724,
+          "train_dfl_loss": 1.40857
+        },
+        {
+          "epoch": 10,
+          "seconds": 2001.43,
+          "map50": 0.27984,
+          "map50_95": 0.11164,
+          "precision": 0.37096,
+          "recall": 0.3062,
+          "train_box_loss": 1.80196,
+          "train_class_loss": 1.55002,
+          "train_dfl_loss": 1.37727
+        }
+      ]
+    }
+  }
+}

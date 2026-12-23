@@ -288,3 +288,47 @@ and final merging. The pilot uses 20% overlapping crops with center ownership
 and class-aware NMS. The full-image score differs slightly from the official
 evaluation because the pilot uses a higher confidence floor and square input
 padding. The frozen validation population and labels were unchanged.
+
+## Crop, sampling and model capacity pilots
+
+The [saved comparison](../../ml/results/dental_view_pilots_v1.json) contains
+per-class scores and all eight epoch mAP values. Each run used seed 42, the
+same 4,167 training photos and the same 1,059 validation photos. The crop and
+sampling pilots started from the selected YOLO11s checkpoint and use the warm
+standard run as their baseline. The capacity pair started from the respective
+pretrained YOLO11 weights and used batch 8 in both runs. These two comparisons
+have different starting points.
+
+| Pilot | mAP50-95 | Box macro F1 | Image recall |
+| --- | ---: | ---: | ---: |
+| Warm standard | 0.1481 | 0.3812 | 0.6520 |
+| Training crops | 0.1461 | 0.3724 | 0.6020 |
+| Source sampling | 0.1446 | 0.3847 | 0.6224 |
+| Pretrained YOLO11s | 0.0720 | 0.2472 | 0.3421 |
+| Pretrained YOLO11m | 0.0642 | 0.2013 | 0.3912 |
+
+The crop pilot sampled a 60%-width and 60%-height view around a training
+annotation on 65% of eligible photos. It kept boxes with at least half their
+area visible. Plaque AP50-95 rose from 0.181 to 0.215, while hypodontia fell
+from 0.076 to 0.036. Image recall also fell. The source sampler used capped,
+square-root inverse source frequency within each class and sampled photos with
+replacement. It raised box F1 slightly while lowering mAP and image recall.
+It was expected to draw about 2,488 unique photos per epoch out of 4,167.
+
+The medium model took 1,793 seconds including evaluation, versus 1,291 for the
+small model. Its image recall rose while box mAP and F1 fell. Eight epochs from
+pretrained weights give an early comparison, and cannot establish the result
+after a full training run. None of these pilots replaced the selected model.
+The [pilot code](../archive/data/experiment_dental_views.py) and
+[tiling code](../archive/data/evaluate_dental_tiling.py) are archived. To recover
+the exact earlier pilot revisions, apply the
+[population patch](../archive/data/dental_views_before_population_fallback.patch)
+and then the [capacity patch](../archive/data/dental_views_before_capacity.patch).
+The script fingerprints in the report refer to LF-normalized files.
+
+The [source breakdown](../../ml/results/dental_pilot_sources_v1/) scores all
+five checkpoints on the same 1,059 photos. At confidence 0.25 and IoU 0.5,
+the warm standard matched 5 of 185 ODS calculus targets and 75 of 207
+`dental_dataset` targets. Crops matched 3 and 62, and source sampling matched
+3 and 70. The medium model did not close this gap. Source attribution can
+overlap, and the matches measure agreement with the recorded labels.

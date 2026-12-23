@@ -1,0 +1,5 @@
+{
+  "manifest_sha256": "b897a7b5e246d9c770d73f909e5314493a9a6df2abde52fac5f256878c096cb4",
+  "policy_sha256": "22e9583644465c8944dad75758dd82fe27722ad89d004eee8827e9bd942f15c7",
+  "notes": "Aligned same-target evidence is counted once per photo and box. Roles are proposed training uses, not clinical verification. Sources can overlap. Test was not examined."
+}

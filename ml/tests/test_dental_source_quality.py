@@ -1,4 +1,5 @@
 import importlib
+import json
 from pathlib import Path
 
 import pytest
@@ -56,3 +57,18 @@ def test_paired_geometry_keeps_same_targets_and_excludes_pseudo_evidence(audit):
     assert results["a", "calculus"]["targets"] == 1
     assert results["a", "calculus"]["source_only_strict"] == 1
     assert results["a", "calculus"]["merged_strict"] == 0
+
+
+def test_pilot_checkpoint_checks_weights_and_manifest(audit, tmp_path):
+    weights = tmp_path / "weights"
+    weights.mkdir()
+    checkpoint = weights / "best.pt"
+    checkpoint.write_bytes(b"pilot")
+    report = {"manifest_sha256": "manifest", "checkpoint_sha256": audit.sha(checkpoint)}
+    (tmp_path / "focus_metrics.json").write_text(json.dumps(report), encoding="utf8")
+    assert audit.pilot_checkpoint(tmp_path, "manifest")[0] == checkpoint
+    with pytest.raises(ValueError):
+        audit.pilot_checkpoint(tmp_path, "other")
+    checkpoint.write_bytes(b"changed")
+    with pytest.raises(ValueError):
+        audit.pilot_checkpoint(tmp_path, "manifest")

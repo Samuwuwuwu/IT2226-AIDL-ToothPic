@@ -4,10 +4,8 @@ import argparse
 import hashlib
 import html
 import json
-from collections import Counter, defaultdict
+from collections import defaultdict
 from pathlib import Path
-
-from PIL import Image, ImageDraw, ImageOps
 
 from aidl_ml.detection import CLASSES
 from aidl_ml.detection.checkpoint_provenance import verify_checkpoint
@@ -15,6 +13,7 @@ from aidl_ml.detection.data import sha
 from aidl_ml.detection.dataset_export import OFFICIAL_ROOT, validate_export
 from aidl_ml.detection.diagnostics import font, match_boxes
 from aidl_ml.detection.review import iou
+from PIL import Image, ImageDraw, ImageOps
 
 COHORTS = ("matched", "missed_class", "localization", "cross_class", "unlabelled_prediction")
 CONFIDENCE = 0.25
@@ -27,7 +26,6 @@ def rank(seed, *parts):
 def candidates(ident, annotations, predictions, sources):
     """Describe reference matches without treating missing labels as negatives."""
     matches, _, unmatched = match_boxes(annotations, predictions, .5)
-    matched = {ai: pi for ai, pi, _ in matches}
     result = []
 
     def add(cohort, target, ai=None, pi=None, overlap=None):
@@ -212,6 +210,142 @@ def run(checkpoint, output, device, batch, per_group, random_count, seed):
     return summary
 
 
+def review_local_pair(run_dirs, output, device, seed=42):
+    """Render the same stratified validation photos for both local-box pilots."""
+    from aidl_ml.detection.label_harmonization import LOCAL_CLASSES
+    from ultralytics import YOLO
+
+    if output.exists():
+        raise FileExistsError(output)
+    validate_export(OFFICIAL_ROOT, verify_images=False)
+    manifest_sha = sha(OFFICIAL_ROOT / "manifest.jsonl")
+    provenance = json.loads((OFFICIAL_ROOT / "provenance.json").read_text(encoding="utf8"))
+    records, paths = {}, {}
+    with (OFFICIAL_ROOT / "manifest.jsonl").open(encoding="utf8") as stream:
+        for row in map(json.loads, stream):
+            if row.get("status") != "accepted" or row.get("split") != "valid":
+                continue
+            ident = row["image_id"]
+            records[ident] = {"annotations": [a for a in row["annotations"] if a["target"] in LOCAL_CLASSES],
+                              "group": row["split_group_id"], "source": row["primary_source"]}
+            paths[ident] = Path(provenance[ident]["image_path"])
+    selected, families = [], set()
+    for cls in (*LOCAL_CLASSES, "no_local_label"):
+        candidates = [ident for ident, row in records.items()
+                      if (any(a["target"] == cls for a in row["annotations"]) if cls != "no_local_label"
+                          else not row["annotations"])]
+        for ident in sorted(candidates, key=lambda i: rank(seed, cls, i)):
+            if records[ident]["group"] in families:
+                continue
+            selected.append({"id": ident, "cohort": "random", "class": cls,
+                             "source": records[ident]["source"]})
+            families.add(records[ident]["group"])
+            if sum(item["class"] == cls for item in selected) == 6:
+                break
+    output.mkdir(parents=True)
+    (output / "selection.json").write_text(json.dumps({"seed": seed, "manifest_sha256": manifest_sha,
+        "items": selected}, indent=2) + "\n", encoding="utf8")
+    for run_dir in run_dirs:
+        report = json.loads((run_dir / "localization_metrics.json").read_text(encoding="utf8"))
+        checkpoint = run_dir / "weights" / "best.pt"
+        if (report["manifest_sha256"] != manifest_sha or sha(checkpoint) != report["checkpoint_sha256"]
+                or report["classes"] != list(LOCAL_CLASSES)):
+            raise ValueError("Local pilot checkpoint or validation manifest differs")
+        model = YOLO(str(checkpoint))
+        if list(model.names.values()) != list(LOCAL_CLASSES):
+            raise ValueError("Unexpected local pilot classes")
+        dest = output / report["mode"]
+        dest.mkdir()
+        predictions = {}
+        for start in range(0, len(selected), 8):
+            batch = selected[start:start + 8]
+            results = model.predict([str(paths[item["id"]]) for item in batch], device=device, imgsz=640,
+                                    conf=CONFIDENCE, iou=.5, augment=False, verbose=False, save=False)
+            for item, result in zip(batch, results, strict=True):
+                predictions[item["id"]] = {"annotations": records[item["id"]]["annotations"],
+                    "predictions": [{"target": LOCAL_CLASSES[int(c)], "box": b, "score": float(s)}
+                                    for c, b, s in zip(result.boxes.cls.tolist(), result.boxes.xyxyn.tolist(),
+                                                       result.boxes.conf.tolist(), strict=True)]}
+        for start in range(0, len(selected), 6):
+            sheet(selected[start:start + 6], predictions, paths, dest / f"sheet_{start // 6 + 1:02d}.jpg",
+                  f"{report['mode']} | local-box pilot")
+        (dest / "predictions.jsonl").write_text("".join(json.dumps({"id": i, "boxes": r["predictions"]}) + "\n"
+                                                       for i, r in predictions.items()), encoding="utf8")
+    return len(selected)
+
+
+def evaluate_local_test(run_dirs, output, device):
+    """Evaluate the preselected local pilots on the unchanged frozen test boxes."""
+    import tempfile
+    from unittest.mock import patch
+
+    import yaml
+    from aidl_ml.detection.label_harmonization import LOCAL_CLASSES
+    from experiment_dental_localization import local_line, local_metrics
+    from ultralytics import YOLO
+    from ultralytics.data import dataset as dataset_module
+
+    if output.exists():
+        raise FileExistsError(output)
+    validate_export(OFFICIAL_ROOT, verify_images=False)
+    manifest_sha = sha(OFFICIAL_ROOT / "manifest.jsonl")
+    provenance = json.loads((OFFICIAL_ROOT / "provenance.json").read_text(encoding="utf8"))
+    records = []
+    with (OFFICIAL_ROOT / "manifest.jsonl").open(encoding="utf8") as stream:
+        for row in map(json.loads, stream):
+            if row.get("status") == "accepted" and row.get("split") == "test":
+                records.append(row)
+    records.sort(key=lambda r: r["image_id"])
+    if not records:
+        raise ValueError("Empty test population")
+    test_ids = "\n".join(r["image_id"] for r in records)
+    reports = {}
+    with tempfile.TemporaryDirectory(prefix="dental_local_test_") as tmp:
+        tmp = Path(tmp)
+        labels, paths = {}, []
+        for row in records:
+            ident = row["image_id"]
+            path = Path(provenance[ident]["image_path"]).resolve()
+            label = tmp / (ident + ".txt")
+            boxes = [a for a in row["annotations"] if a["target"] in LOCAL_CLASSES]
+            label.write_text("\n".join(map(local_line, boxes)) + ("\n" if boxes else ""), encoding="utf8")
+            labels[path] = str(label)
+            paths.append(path.as_posix())
+        (tmp / "test.txt").write_text("\n".join(paths) + "\n", encoding="utf8")
+        config = {"path": tmp.as_posix(), "train": (OFFICIAL_ROOT / "train.txt").as_posix(),
+                  "val": "test.txt", "test": "test.txt", "names": list(LOCAL_CLASSES)}
+        dataset = tmp / "dataset.yaml"
+        dataset.write_text(yaml.safe_dump(config, sort_keys=False), encoding="utf8")
+
+        def label_paths(images):
+            return [labels[Path(p).resolve()] for p in images]
+
+        for run_dir in run_dirs:
+            report = json.loads((run_dir / "localization_metrics.json").read_text(encoding="utf8"))
+            checkpoint = run_dir / "weights" / "best.pt"
+            if (report["manifest_sha256"] != manifest_sha or sha(checkpoint) != report["checkpoint_sha256"]
+                    or report["classes"] != list(LOCAL_CLASSES) or report["mode"] in reports):
+                raise ValueError("Local pilot checkpoint or test contract differs")
+            model = YOLO(str(checkpoint))
+            if list(model.names.values()) != list(LOCAL_CLASSES):
+                raise ValueError("Unexpected local pilot classes")
+            with patch.object(dataset_module, "img2label_paths", side_effect=label_paths):
+                metrics = model.val(data=str(dataset), split="test", device=device, imgsz=640, batch=16,
+                                    workers=0, augment=False, plots=False, project=str(tmp),
+                                    name=report["mode"], exist_ok=True, verbose=False)
+            reports[report["mode"]] = {"checkpoint_sha256": report["checkpoint_sha256"],
+                                       "metrics": local_metrics(metrics)}
+    result = {"split": "test", "images": len(records), "manifest_sha256": manifest_sha,
+              "test_ids_sha256": hashlib.sha256(test_ids.encode()).hexdigest(), "runs": reports,
+              "notes": "Preselected checkpoints. Original local-class reference boxes, all frozen test photos. "
+                       "No test-time augmentation or model selection."}
+    output.parent.mkdir(parents=True, exist_ok=True)
+    with output.open("x", encoding="utf8") as stream:
+        json.dump(result, stream, indent=2)
+        stream.write("\n")
+    return result
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--checkpoint", type=Path, default=Path("ml/checkpoints/toothpic_detector/best.pt"))
@@ -221,7 +355,16 @@ def main():
     parser.add_argument("--per-group", type=int, default=6)
     parser.add_argument("--random", type=int, default=24)
     parser.add_argument("--seed", type=int, default=42)
+    parser.add_argument("--local-pair", type=Path, nargs=2, metavar=("MIXED_RUN", "GOLD_RUN"))
+    parser.add_argument("--local-test", type=Path, nargs=2, metavar=("MIXED_RUN", "GOLD_RUN"))
     args = parser.parse_args()
+    if args.local_test:
+        result = evaluate_local_test(args.local_test, args.output, args.device)
+        print(json.dumps({k: v["metrics"]["map50_95"] for k, v in result["runs"].items()}))
+        return
+    if args.local_pair:
+        print(f"Reviewed {review_local_pair(args.local_pair, args.output, args.device, args.seed)} validation photos")
+        return
     result = run(args.checkpoint, args.output, args.device, args.batch, args.per_group, args.random, args.seed)
     print(json.dumps({k: result[k] for k in ("validation_photos", "sample_cards", "unique_sample_photos")}, indent=2))
 

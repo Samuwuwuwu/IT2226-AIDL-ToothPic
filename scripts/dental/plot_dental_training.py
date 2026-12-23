@@ -40,8 +40,11 @@ def plot(partial, standard, test, output):
         draw.rounded_rectangle((x0, y0, x0 + 680, y0 + 375), 14, fill="white")
         draw.text((x0 + 22, y0 + 13), title, font=font(22, True), fill="#17313e")
         left, right, top, bottom = x0 + 69, x0 + 649, y0 + 55, y0 + 322
-        x = lambda epoch: left + (right - left) * epoch / 50
-        y = lambda value: bottom - (bottom - top) * value
+        def x(epoch, left=left, right=right):
+            return left + (right - left) * epoch / 50
+
+        def y(value, bottom=bottom, top=top):
+            return bottom - (bottom - top) * value
         for tick in range(6):
             value = tick / 5
             draw.line((left, y(value), right, y(value)), fill="#dfe7eb", width=2)
@@ -66,19 +69,34 @@ def plot(partial, standard, test, output):
 
 def plot_runs(paths, output):
     """Compare saved validation curves from matched runs."""
-    metadata = [json.loads((p / "experiment.json").read_text(encoding="utf8")) for p in paths]
-    populations = {(m["manifest_sha256"], m["training_view"]["population_sha256"], m["arguments"]["seed"])
+    local = all((p / "localization_metrics.json").is_file() for p in paths)
+    if local:
+        metadata = [json.loads((p / "localization_metrics.json").read_text(encoding="utf8")) for p in paths]
+        matches = {(m["manifest_sha256"], m["seed"], m["epochs"], m["batch"], m["initial_checkpoint_sha256"],
+                    m["script_sha256"], m["policy_sha256"], tuple(m["classes"]),
+                    m["population"]["validation_images"], m["population"]["presentations_per_epoch"])
                    for m in metadata}
-    if len(populations) != 1:
-        raise ValueError("Runs must share the manifest, training population and seed")
-    sizes = ", ".join(str(s) for s in sorted({m["arguments"]["imgsz"] for m in metadata}))
-    seed = metadata[0]["arguments"]["seed"]
+        if len(matches) != 1:
+            raise ValueError("Local pilots must share validation, classes, initialization and step budget")
+        sizes, seed = "640", metadata[0]["seed"]
+        run_names = ["Source-selected" if m["mode"] == "gold" else m["mode"].title() for m in metadata]
+        subtitle = f"Fixed validation and step budget | seed {seed} | {sizes} px | metric scales vary"
+    else:
+        metadata = [json.loads((p / "experiment.json").read_text(encoding="utf8")) for p in paths]
+        populations = {(m["manifest_sha256"], m["training_view"]["population_sha256"], m["arguments"]["seed"])
+                       for m in metadata}
+        if len(populations) != 1:
+            raise ValueError("Runs must share the manifest, training population and seed")
+        sizes = ", ".join(str(s) for s in sorted({m["arguments"]["imgsz"] for m in metadata}))
+        seed = metadata[0]["arguments"]["seed"]
+        run_names = [p.name for p in paths]
+        subtitle = f"Fixed validation split | seed {seed} | input sizes {sizes} px | metric scales vary"
     colors = ("#247c86", "#b46b30", "#7952b3", "#3567b2", "#b24868", "#50813d", "#d04b30", "#5b6578")
     labels = {"standard": "Standard", "masked": "Calculus mask", "geometry": "Source box medoid",
               "balanced": "Balanced sampling", "scoped": "Source-scoped loss", "scale02": "Scale 0.2",
               "768": "768 px", "weight05": "Class weight 0.5"}
-    runs = [(labels.get(p.name.removeprefix("quality_pilot_").removesuffix("_s42"), p.name),
-             read_epochs(p), colors[i % len(colors)]) for i, p in enumerate(paths)]
+    runs = [(labels.get(name.removeprefix("quality_pilot_").removesuffix("_s42"), name),
+             read_epochs(p), colors[i % len(colors)]) for i, (p, name) in enumerate(zip(paths, run_names))]
     if not runs or any(not rows for _, rows, _ in runs):
         raise ValueError("Each run must contain epoch results")
     last = max(int(row["epoch"]) for _, rows, _ in runs for row in rows)
@@ -88,8 +106,7 @@ def plot_runs(paths, output):
     image = Image.new("RGB", (1450, panel_top + 850), "#f3f6f8")
     draw = ImageDraw.Draw(image)
     draw.text((38, 20), "ToothPic | Matched training pilots", font=font(34, True), fill="#17313e")
-    draw.text((38, 66), f"Fixed validation split | seed {seed} | input sizes {sizes} px | metric scales vary",
-              font=font(19), fill="#506575")
+    draw.text((38, 66), subtitle, font=font(19), fill="#506575")
     for i, (name, _, color) in enumerate(runs):
         x, y = 40 + (i % 4) * 330, 112 + (i // 4) * 28
         draw.line((x, y, x + 24, y), fill=color, width=5)
@@ -101,8 +118,11 @@ def plot_runs(paths, output):
         left, right, top, bottom = x0 + 67, x0 + 647, y0 + 55, y0 + 350
         highest = max(float(row[key]) for _, rows, _ in runs for row in rows)
         ceiling = min(1.0, max(0.2, int(highest * 24 + 1) / 20))
-        x = lambda epoch: left + (right - left) * epoch / last
-        y = lambda value: bottom - (bottom - top) * value / ceiling
+        def x(epoch, left=left, right=right):
+            return left + (right - left) * epoch / last
+
+        def y(value, bottom=bottom, top=top, ceiling=ceiling):
+            return bottom - (bottom - top) * value / ceiling
         for tick in range(6):
             value = ceiling * tick / 5
             draw.line((left, y(value), right, y(value)), fill="#dfe7eb", width=2)

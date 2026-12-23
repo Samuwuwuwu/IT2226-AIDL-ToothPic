@@ -1,0 +1,60 @@
+diff --git a/docs/archive/data/experiment_dental_views.py b/docs/archive/data/experiment_dental_views.py
+--- a/docs/archive/data/experiment_dental_views.py
++++ b/docs/archive/data/experiment_dental_views.py
+@@ -32,8 +32,6 @@
+ PROBABILITY = 0.65
+ MIN_VISIBLE = 0.5
+ POPULATION_SHA = "14f25b3aec1c0756f5b30ac710d0685dbc46ce0a63235735d510687ef79f2e1e"
+-PRETRAINED_SHA = {"85a76fe86dd8afe384648546b56a7a78580c7cb7b404fc595f97969322d502d5",
+-                  "d5ffc1a674953a08e11a8d21e022781b1b23a19b730afc309290bd9fb5305b95"}
+ 
+ 
+ def focus_crop(label, rng=random, probability=PROBABILITY):
+@@ -159,18 +157,13 @@
+     import ultralytics.data.dataset as dataset_module
+ 
+     validate_export(OFFICIAL_ROOT)
+-    if mode == "capacity":
+-        if sha(checkpoint) not in PRETRAINED_SHA:
+-            raise ValueError("Capacity pilot requires the pinned YOLO11s or YOLO11m pretrained weights")
+-    else:
+-        verify_checkpoint(checkpoint)
++    verify_checkpoint(checkpoint)
+     if output.exists():
+         raise FileExistsError(output)
+     output.parent.mkdir(parents=True, exist_ok=True)
+     started = time.monotonic()
+     weights = (source_weights(json.loads(population.read_text(encoding="utf8"))) if mode == "source" else None)
+-    trainer = partial(SourceTrainer, weights=weights) if weights else FocusTrainer if mode == "focus" else None
+-    batch = 8 if mode == "capacity" else 16
++    trainer = partial(SourceTrainer, weights=weights) if weights else FocusTrainer
+     with tempfile.TemporaryDirectory(prefix="dental_focus_") as temporary:
+         dataset, labels = prepare_view(Path(temporary), population)
+ 
+@@ -179,7 +172,7 @@
+ 
+         model = YOLO(str(checkpoint))
+         with patch.object(dataset_module, "img2label_paths", side_effect=label_paths):
+-            model.train(trainer=trainer, data=str(dataset), epochs=8, batch=batch, imgsz=640,
++            model.train(trainer=trainer, data=str(dataset), epochs=8, batch=16, imgsz=640,
+                         device=device, seed=42, patience=8, save_period=-1, project=str(output.parent.resolve()),
+                         name=output.name, workers=0, optimizer="AdamW", lr0=.0005, lrf=.2, warmup_epochs=1,
+                         deterministic=True, mosaic=0, mixup=0, copy_paste=0, close_mosaic=0, plots=False,
+@@ -198,7 +191,7 @@
+               "script_sha256": sha(Path(__file__)), "mode": mode,
+               "crop_fraction_per_axis": FRACTION if mode == "focus" else None,
+               "crop_probability": PROBABILITY if mode == "focus" else 0,
+-              "min_visible": MIN_VISIBLE if mode == "focus" else None, "seed": 42, "epochs": 8, "batch": batch,
++              "min_visible": MIN_VISIBLE if mode == "focus" else None, "seed": 42, "epochs": 8,
+               "sampling_weights_sha256": (hashlib.sha256(json.dumps(weights, sort_keys=True).encode()).hexdigest()
+                                            if weights else None),
+               "box": summarize(metrics), "image_level": image["overall"],
+@@ -215,7 +208,7 @@
+                         default=Path("ml/runs/detection/quality_pilot_standard_s42/pilot_population.json"))
+     parser.add_argument("--output", type=Path, required=True)
+     parser.add_argument("--device", default="0")
+-    parser.add_argument("--mode", choices=("focus", "source", "capacity"), default="focus")
++    parser.add_argument("--mode", choices=("focus", "source"), default="focus")
+     args = parser.parse_args()
+     run(args.checkpoint, args.population, args.output, args.device, args.mode)
+ 

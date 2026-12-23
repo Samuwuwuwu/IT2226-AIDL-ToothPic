@@ -1,0 +1,162 @@
+{
+  "description": "Eight-epoch pilots, seed 42. Warm-start and pretrained capacity comparisons are separate.",
+  "manifest_sha256": "b897a7b5e246d9c770d73f909e5314493a9a6df2abde52fac5f256878c096cb4",
+  "population_sha256": "14f25b3aec1c0756f5b30ac710d0685dbc46ce0a63235735d510687ef79f2e1e",
+  "train_photos": 4167,
+  "validation_photos": 1059,
+  "image_confidence": 0.25,
+  "runs": {
+    "warm_standard": {
+      "run": "quality_pilot_standard_s42",
+      "checkpoint_sha256": "e4482a91d066b1036ccaff65c3af60101c0e2add11feb45c8a7575d5d02d4f4e",
+      "map50": 0.33613608956135055,
+      "map50_95": 0.14813408546831494,
+      "box_macro_f1": 0.3812215428096272,
+      "image_recall": 0.6519898391193903,
+      "class_ap50_95": {
+        "caries": 0.12903962928178048,
+        "calculus": 0.06548802197830642,
+        "hypodontia": 0.07569400123224457,
+        "mouth_ulcer": 0.24132273713232416,
+        "tooth_discoloration": 0.20032529118342043,
+        "gingivitis": 0.14361623601700196,
+        "plaque": 0.18145268145312626
+      },
+      "epoch_map50_95": [
+        0.14012,
+        0.13159,
+        0.13278,
+        0.13911,
+        0.13824,
+        0.14426,
+        0.14776,
+        0.14716
+      ],
+      "training_seconds": 911.79
+    },
+    "focus_crop": {
+      "run": "quality_focus_pilot_s42",
+      "checkpoint_sha256": "1f29edcd6a3fc3158a06e900d335a48b376330ae02259ec9b9f794e319a4d019",
+      "map50": 0.3305000387620601,
+      "map50_95": 0.14613364879013574,
+      "box_macro_f1": 0.37243410069457245,
+      "image_recall": 0.6020321761219306,
+      "class_ap50_95": {
+        "caries": 0.12417642369061718,
+        "calculus": 0.06323708883913173,
+        "hypodontia": 0.036438294611027724,
+        "mouth_ulcer": 0.24130553724804665,
+        "tooth_discoloration": 0.19733391201249106,
+        "gingivitis": 0.14565190546490653,
+        "plaque": 0.2147923796647297
+      },
+      "epoch_map50_95": [
+        0.13725,
+        0.12974,
+        0.13341,
+        0.14029,
+        0.1364,
+        0.1353,
+        0.14335,
+        0.1463
+      ],
+      "training_seconds": 967.255,
+      "initial_checkpoint_sha256": "00eac1b5e445f2e15e1447c8b0d4569a6b89bf3411c5bcf93768e1d190ff1446",
+      "script_sha256": "f29592d5ab1028138564f539685064cab85592120e3cac7827e5b975cc1e5bda",
+      "seconds": 1058.56
+    },
+    "source_sampling": {
+      "run": "quality_source_pilot_s42",
+      "checkpoint_sha256": "590ee00ceaaf8a115547a1cab56eb1e1b77aff8482ed8a0bb91f1bf845d1008f",
+      "map50": 0.3242950891679297,
+      "map50_95": 0.14459995947535673,
+      "box_macro_f1": 0.3846544191564122,
+      "image_recall": 0.6223539373412362,
+      "class_ap50_95": {
+        "caries": 0.12508911636535475,
+        "calculus": 0.06616283769609894,
+        "hypodontia": 0.05040858718299721,
+        "mouth_ulcer": 0.24296465110725407,
+        "tooth_discoloration": 0.20093864076037224,
+        "gingivitis": 0.14856565537770428,
+        "plaque": 0.17807022783771548
+      },
+      "epoch_map50_95": [
+        0.12301,
+        0.12852,
+        0.12995,
+        0.13393,
+        0.13008,
+        0.1356,
+        0.14045,
+        0.14472
+      ],
+      "training_seconds": 908.628,
+      "initial_checkpoint_sha256": "00eac1b5e445f2e15e1447c8b0d4569a6b89bf3411c5bcf93768e1d190ff1446",
+      "script_sha256": "e50aefe6966817082399b0a998adbe9a8820d99d964b50549ad2b752caebd2bf",
+      "seconds": 1013.61
+    },
+    "pretrained_yolo11s": {
+      "run": "quality_capacity_s_s42",
+      "checkpoint_sha256": "110c28fd699254bbbfbda1d1246f150b6f9ee1145fdde24053c18c3262530e7a",
+      "map50": 0.18378584521541824,
+      "map50_95": 0.071962655385165,
+      "box_macro_f1": 0.2472280772097549,
+      "image_recall": 0.3420829805249788,
+      "class_ap50_95": {
+        "caries": 0.07524435251831112,
+        "calculus": 0.04178178489775891,
+        "hypodontia": 0.015490177154324195,
+        "mouth_ulcer": 0.10944630049846768,
+        "tooth_discoloration": 0.13076872009408408,
+        "gingivitis": 0.07710553077768856,
+        "plaque": 0.053901721755520424
+      },
+      "epoch_map50_95": [
+        0.01854,
+        0.03603,
+        0.04264,
+        0.04038,
+        0.05427,
+        0.06556,
+        0.07131,
+        0.072
+      ],
+      "training_seconds": 1195.75,
+      "initial_checkpoint_sha256": "85a76fe86dd8afe384648546b56a7a78580c7cb7b404fc595f97969322d502d5",
+      "script_sha256": "6098d5c82c5ecd5630ccb4bfe51c3ab24691a2e718a2f6ff484b8888376edb4c",
+      "seconds": 1291.48
+    },
+    "pretrained_yolo11m": {
+      "run": "quality_capacity_m_s42",
+      "checkpoint_sha256": "5e1bd3d0d1daebe9a72126bd39b573c1e13f7387e248a2f87088fab72262b6e1",
+      "map50": 0.1712275774010701,
+      "map50_95": 0.06422863773796444,
+      "box_macro_f1": 0.2013196404893411,
+      "image_recall": 0.3911939034716342,
+      "class_ap50_95": {
+        "caries": 0.06830241217027033,
+        "calculus": 0.03632060768351399,
+        "hypodontia": 0.009835562870284777,
+        "mouth_ulcer": 0.11764975427203647,
+        "tooth_discoloration": 0.11369440212655095,
+        "gingivitis": 0.07192025868013746,
+        "plaque": 0.031877466362957116
+      },
+      "epoch_map50_95": [
+        0.01219,
+        0.01424,
+        0.02674,
+        0.03339,
+        0.03583,
+        0.04876,
+        0.05939,
+        0.06441
+      ],
+      "training_seconds": 1668.87,
+      "initial_checkpoint_sha256": "d5ffc1a674953a08e11a8d21e022781b1b23a19b730afc309290bd9fb5305b95",
+      "script_sha256": "6098d5c82c5ecd5630ccb4bfe51c3ab24691a2e718a2f6ff484b8888376edb4c",
+      "seconds": 1793.27
+    }
+  }
+}

@@ -18,6 +18,12 @@ new locations. Archived charts are in [figures](figures/).
 - [Dataset Candidate Review 2026](data/DATASET_CANDIDATE_REVIEW_2026.md)
 - [Dental quality pilot code](data/dental_quality_pilots.patch) - historical
   experiments for the [current results](../ml/DENTAL_SOURCE_QUALITY.md)
+- [Crop, source and capacity pilots](data/experiment_dental_views.py) and
+  [tiling pilot](data/evaluate_dental_tiling.py) - results and revision patches
+  are linked in the [current source quality guide](../ml/DENTAL_SOURCE_QUALITY.md)
+- [Classifier training revision](data/dental_image_classifier_before_lint.patch) -
+  restores the recorded training script from the
+  [image models guide](../ml/DENTAL_IMAGE_MODELS.md)
 
 ## Teacher experiments
 

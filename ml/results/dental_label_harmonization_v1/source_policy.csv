@@ -1,0 +1,126 @@
+split,source,class,original_label,mapping,role,boxes,images,median_image_area
+train,autooral,mouth_ulcer,Herpes-like Aphthous Ulcers,source_mapping,local,672,97,0.0032958984375
+train,autooral,mouth_ulcer,Mild aphthous ulcers,source_mapping,local,387,131,0.0045623779296875
+train,autooral,mouth_ulcer,Severe aphthous ulcers,source_mapping,local,36,21,0.05500030517578125
+train,dental_dataset,calculus,calculustooth stain,combined_label_as_calculus,ambiguous,4028,1252,0.02505859456556081
+train,dental_dataset,caries,cariestooth decay,canonical_alias,coarse,3219,1762,0.04615308537125673
+train,dental_dataset,hypodontia,missing tooth,canonical_alias,image,555,348,0.01939941259101019
+train,dental_dataset,tooth_discoloration,Tooth Discoloration,source_mapping,coarse,923,179,0.03420263772707344
+train,dentalmodel_v2,caries,caries,source_mapping,local,140,76,0.02285916445044922
+train,dentalmodel_v2,gingivitis,gingivitis,source_mapping,coarse,114,43,0.022547389222215664
+train,dentalmodel_v2,hypodontia,hypodontia,source_mapping,image,168,95,0.024590682764183747
+train,dentalmodel_v2,mouth_ulcer,ulcer,source_mapping,local,138,87,0.01801776885986328
+train,dentalmodel_v2,tooth_discoloration,tooth-discoloration,source_mapping,coarse,58,26,0.055609471566217206
+train,discoloration,tooth_discoloration,tooth discoloration,source_mapping,coarse,396,59,0.017849927982030334
+train,focused_calculus,calculus,calculus,source_mapping,local,496,53,0.007297782461375135
+train,focused_discoloration,tooth_discoloration,tooth-discoloration,source_mapping,coarse,324,66,0.02792855609048539
+train,gingivitisseg,gingivitis,Gingivitis,source_mapping,coarse,1669,697,0.0322271347278571
+train,hibogi,caries,Caries,source_mapping,local,4423,1426,0.0026367204263806343
+train,hypodontia,hypodontia,hypodotia,source_mapping,image,42,26,0.03770871373565132
+train,kaggle,caries,Caries,source_mapping,local,487,126,0.017543710131501022
+train,kaggle,gingivitis,Gingivitis,source_mapping,coarse,273,51,0.019160960273701733
+train,kaggle,mouth_ulcer,Ulcer,source_mapping,local,138,97,0.022096326587839776
+train,kaggle,tooth_discoloration,Tooth Discoloration,source_mapping,coarse,65,31,0.023449686920917756
+train,lesi,calculus,Calculus,source_mapping,local,1948,403,0.00643105490405671
+train,lesi,caries,Caries,source_mapping,local,927,261,0.007381439208984375
+train,lesi,gingivitis,Gingivitis,source_mapping,coarse,814,252,0.030821972755166627
+train,lesi,mouth_ulcer,Ulcer,source_mapping,local,349,187,0.012439279514609325
+train,lna_v6,calculus,calculus,source_mapping,local,107,28,0.05838872943729667
+train,lna_v6,caries,cavity,canonical_alias,local,71,32,0.03792881677367377
+train,lna_v6,hypodontia,hypodontia,source_mapping,image,117,62,0.04686603807565959
+train,lna_v6,tooth_discoloration,discoloration,source_alias,coarse,99,28,0.051423545450322905
+train,missing_tooth,hypodontia,missing-tooth,canonical_alias,image,518,236,0.031495969342067553
+train,ods,calculus,Calculus,source_mapping,coarse,65,43,0.1337081243158309
+train,ods,caries,Caries,source_mapping,local,413,238,0.04238128662109375
+train,ods,plaque,Plaques,source_mapping,coarse,937,488,0.059844970703125
+train,oral_detector,calculus,calculus,source_mapping,coarse,10,4,0.04035657886173549
+train,oral_detector,caries,caries,source_mapping,coarse,662,229,0.022091285513879955
+train,oral_detector,gingivitis,gingivitis,source_mapping,coarse,143,45,0.019947259864704137
+train,oral_detector,mouth_ulcer,ulcer,source_mapping,local,185,108,0.020938454844685594
+train,oral_detector,plaque,plaque,source_mapping,coarse,27,9,0.03547852038871513
+train,oral_detector,tooth_discoloration,tooth discoloration,source_mapping,coarse,80,46,0.041319696338737444
+train,oral_diseases,caries,Caries,source_mapping,local,193,64,0.013365009842272624
+train,oral_diseases,gingivitis,Gingivitis,source_mapping,coarse,417,171,0.01988328804984507
+train,oral_diseases,mouth_ulcer,Ulcer,source_mapping,local,242,97,0.008275086450411084
+train,oral_diseases,tooth_discoloration,Tooth Discoloration,source_mapping,coarse,587,93,0.017316631768480306
+train,oral_diseases_2,calculus,calculus,source_mapping,local,728,133,0.010262950473957089
+train,oral_diseases_2,caries,caries,source_mapping,local,542,188,0.009165731259600962
+train,oral_diseases_2,gingivitis,gingivitis,source_mapping,coarse,497,128,0.012576057807066832
+train,oral_diseases_2,hypodontia,hypodontia,source_mapping,image,122,92,0.09518566677555018
+train,oral_diseases_2,mouth_ulcer,ulcer,source_mapping,local,471,153,0.010813991239054133
+train,oral_diseases_2,tooth_discoloration,tooth_discolation,source_mapping,coarse,1350,202,0.018047380950023895
+train,oraltrid,mouth_ulcer,OBU,source_mapping,local,278,145,0.0024724683493890787
+train,school_pseudo,calculus,calculus,source_mapping,image,1378,113,0.03237599774787192
+train,school_pseudo,caries,caries,source_mapping,image,176,72,0.023878974794005803
+train,school_pseudo,mouth_ulcer,mouth_ulcer,source_mapping,image,40,15,0.009449665058717471
+train,school_pseudo,tooth_discoloration,tooth_discoloration,source_mapping,image,220,24,0.0402043887764707
+train,seer,caries,Caries,source_mapping,coarse,7,4,0.006464425336874413
+train,seer,gingivitis,Gingivitis,source_mapping,coarse,68,33,0.031299629709311994
+train,seer,tooth_discoloration,Tooth Discoloration,source_mapping,coarse,402,60,0.014562324782845693
+train,sultan,tooth_discoloration,Tooth discoloration,source_mapping,coarse,514,157,0.1549506458623937
+train,teeth_calculus,calculus,calculus,source_mapping,local,729,146,0.012359033614075088
+train,yolo_dental,caries,Caries,source_mapping,local,3304,957,0.0005590162627759909
+train,yolo_dental,caries,Cavity,canonical_alias,local,1352,788,0.010394377220477757
+train,yolo_dental,caries,caries,source_mapping,local,442,163,0.018674967545109666
+train,yolo_dental,gingivitis,gingivitis,source_mapping,coarse,135,44,0.015898612284939162
+train,yolo_dental,mouth_ulcer,ulcer,source_mapping,coarse,135,97,0.018383171391187503
+train,yolo_dental,tooth_discoloration,tooth discoloration,source_mapping,coarse,69,40,0.03163873237612691
+valid,autooral,mouth_ulcer,Herpes-like Aphthous Ulcers,source_mapping,local,109,15,0.0025634765625
+valid,autooral,mouth_ulcer,Mild aphthous ulcers,source_mapping,local,59,26,0.0032958984375
+valid,autooral,mouth_ulcer,Severe aphthous ulcers,source_mapping,local,3,3,0.1964569091796875
+valid,dental_dataset,calculus,calculustooth stain,combined_label_as_calculus,ambiguous,233,42,0.0293900917619645
+valid,dental_dataset,caries,cariestooth decay,canonical_alias,coarse,120,41,0.025940649501806412
+valid,dental_dataset,hypodontia,missing tooth,canonical_alias,image,20,15,0.014390913234052505
+valid,dental_dataset,tooth_discoloration,Tooth Discoloration,source_mapping,coarse,102,15,0.03284336805266008
+valid,dentalmodel_v2,caries,caries,source_mapping,local,8,6,0.015363095132023386
+valid,dentalmodel_v2,gingivitis,gingivitis,source_mapping,coarse,15,6,0.027468699199888924
+valid,dentalmodel_v2,hypodontia,hypodontia,source_mapping,image,4,4,0.009791978907380816
+valid,dentalmodel_v2,mouth_ulcer,ulcer,source_mapping,local,13,10,0.016421565908702362
+valid,dentalmodel_v2,tooth_discoloration,tooth-discoloration,source_mapping,coarse,6,3,0.028996392412160787
+valid,discoloration,tooth_discoloration,tooth discoloration,source_mapping,coarse,151,18,0.012220391537583808
+valid,focused_calculus,calculus,calculus,source_mapping,local,27,4,0.018462934305807366
+valid,focused_discoloration,tooth_discoloration,tooth-discoloration,source_mapping,coarse,81,14,0.021155655152345076
+valid,gingivitisseg,gingivitis,Gingivitis,source_mapping,coarse,283,120,0.03224914980501481
+valid,hibogi,caries,Caries,source_mapping,local,1215,405,0.0025634765625
+valid,hypodontia,hypodontia,hypodotia,source_mapping,image,3,1,0.016790106127029247
+valid,kaggle,caries,Caries,source_mapping,local,105,32,0.018496811355003473
+valid,kaggle,gingivitis,Gingivitis,source_mapping,coarse,42,10,0.022557810332196837
+valid,kaggle,mouth_ulcer,Ulcer,source_mapping,local,38,26,0.01872702621740352
+valid,kaggle,tooth_discoloration,Tooth Discoloration,source_mapping,coarse,21,7,0.030653136978634254
+valid,lesi,calculus,Calculus,source_mapping,local,42,10,0.004607065403869903
+valid,lesi,caries,Caries,source_mapping,local,81,24,0.006950427639687007
+valid,lesi,gingivitis,Gingivitis,source_mapping,coarse,87,21,0.01658420892529122
+valid,lesi,mouth_ulcer,Ulcer,source_mapping,local,40,28,0.013435398460285075
+valid,lna_v6,calculus,calculus,source_mapping,local,15,4,0.027147482089118075
+valid,lna_v6,caries,cavity,canonical_alias,local,10,5,0.05245614772640739
+valid,lna_v6,hypodontia,hypodontia,source_mapping,image,1,1,0.03428060660879595
+valid,lna_v6,tooth_discoloration,discoloration,source_alias,coarse,4,2,0.02321516282074665
+valid,missing_tooth,hypodontia,missing-tooth,canonical_alias,image,4,3,0.015917926114108694
+valid,ods,calculus,Calculus,source_mapping,coarse,185,145,0.178253173828125
+valid,ods,caries,Caries,source_mapping,local,134,82,0.050571441650390625
+valid,ods,plaque,Plaques,source_mapping,coarse,172,84,0.05721351294258359
+valid,oral_detector,caries,caries,source_mapping,coarse,41,18,0.01544769572043947
+valid,oral_detector,gingivitis,gingivitis,source_mapping,coarse,22,9,0.02625497157511336
+valid,oral_detector,mouth_ulcer,ulcer,source_mapping,local,19,14,0.018456838633760242
+valid,oral_detector,tooth_discoloration,tooth discoloration,source_mapping,coarse,7,3,0.0366053494327927
+valid,oral_diseases,caries,Caries,source_mapping,local,76,25,0.010009765625
+valid,oral_diseases,gingivitis,Gingivitis,source_mapping,coarse,80,27,0.022460978034510193
+valid,oral_diseases,mouth_ulcer,Ulcer,source_mapping,local,48,26,0.013985557553848338
+valid,oral_diseases,tooth_discoloration,Tooth Discoloration,source_mapping,coarse,161,21,0.015926204191093696
+valid,oral_diseases_2,calculus,calculus,source_mapping,local,174,22,0.00902398148517669
+valid,oral_diseases_2,caries,caries,source_mapping,local,56,25,0.007891520144721609
+valid,oral_diseases_2,gingivitis,gingivitis,source_mapping,coarse,50,13,0.013710788912744132
+valid,oral_diseases_2,hypodontia,hypodontia,source_mapping,image,19,14,0.0479834396849288
+valid,oral_diseases_2,mouth_ulcer,ulcer,source_mapping,local,68,36,0.01372065508337017
+valid,oral_diseases_2,tooth_discoloration,tooth_discolation,source_mapping,coarse,312,36,0.023946287490240303
+valid,oraltrid,mouth_ulcer,OBU,source_mapping,local,31,25,0.004252670935258607
+valid,seer,gingivitis,Gingivitis,source_mapping,coarse,12,5,0.01580234256060853
+valid,seer,tooth_discoloration,Tooth Discoloration,source_mapping,coarse,99,13,0.010670723985111152
+valid,sultan,tooth_discoloration,Tooth discoloration,source_mapping,coarse,3,2,0.09273248882206708
+valid,teeth_calculus,calculus,calculus,source_mapping,local,99,21,0.00782597795997475
+valid,yolo_dental,caries,Caries,source_mapping,local,232,47,0.0002600331503845865
+valid,yolo_dental,caries,Cavity,canonical_alias,local,63,38,0.01754214588516234
+valid,yolo_dental,caries,caries,source_mapping,local,33,15,0.01664424453489488
+valid,yolo_dental,gingivitis,gingivitis,source_mapping,coarse,21,8,0.020528550402463708
+valid,yolo_dental,mouth_ulcer,ulcer,source_mapping,coarse,17,12,0.014929197792028503
+valid,yolo_dental,tooth_discoloration,tooth discoloration,source_mapping,coarse,9,3,0.03199401155752568

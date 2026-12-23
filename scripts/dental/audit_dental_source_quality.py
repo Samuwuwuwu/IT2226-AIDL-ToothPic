@@ -245,9 +245,9 @@ def pilot_checkpoint(run, manifest_sha):
 
 def compare_pilot_sources(pilots, root, output, device="0", batch=16):
     """Score each pilot on the same validation targets and source attribution."""
-    from ultralytics import YOLO
-
     from aidl_ml.detection.dataset_export import validate_export
+    from aidl_ml.detection.label_harmonization import LOCAL_CLASSES
+    from ultralytics import YOLO
 
     validate_export(root)
     manifest_sha = sha(root / "manifest.jsonl")
@@ -261,7 +261,8 @@ def compare_pilot_sources(pilots, root, output, device="0", batch=16):
     for name, run in pilots.items():
         checkpoint, fingerprint = pilot_checkpoint(run, manifest_sha)
         model = YOLO(str(checkpoint))
-        if list(model.names.values()) != list(CLASSES):
+        classes = list(model.names.values())
+        if classes not in (list(CLASSES), list(LOCAL_CLASSES)):
             raise ValueError(f"Unexpected pilot classes: {name}")
         counts, seen = defaultdict(Counter), set()
         predictions = model.predict(str(root / "valid.txt"), stream=True, device=device, batch=batch,
@@ -272,9 +273,9 @@ def compare_pilot_sources(pilots, root, output, device="0", batch=16):
             if ident not in references or ident in seen:
                 raise ValueError("Unexpected validation prediction")
             seen.add(ident)
-            boxes = [{"target": CLASSES[int(c)], "box": b} for c, b in
+            boxes = [{"target": classes[int(c)], "box": b} for c, b in
                      zip(result.boxes.cls.tolist(), result.boxes.xyxyn.tolist())]
-            annotations = references[ident]
+            annotations = [a for a in references[ident] if a["target"] in classes]
             outcomes = reference_outcomes(annotations, boxes)
             predicted = {p["target"] for p in boxes}
             photo_keys = set()
@@ -404,14 +405,29 @@ def report(train, valid):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("review", type=Path)
+    parser.add_argument("review", type=Path, nargs="?")
     parser.add_argument("--checkpoint", type=Path, default=Path("ml/checkpoints/toothpic_detector/best.pt"))
     parser.add_argument("--output", type=Path, required=True)
     parser.add_argument("--paired-geometry", action="store_true",
                         help="Compare source and merged geometry on identical validation targets")
+    parser.add_argument("--pilot", action="append", default=[], metavar="NAME=RUN",
+                        help="Compare local pilot checkpoints by source on frozen validation")
+    parser.add_argument("--device", default="0")
     args = parser.parse_args()
     if args.output.exists():
         raise FileExistsError(args.output)
+    if args.pilot:
+        pilots = {}
+        for item in args.pilot:
+            name, separator, path = item.partition("=")
+            if not separator or not name or not path or name in pilots:
+                parser.error("Each --pilot must be a unique NAME=RUN")
+            pilots[name] = Path(path)
+        rows = compare_pilot_sources(pilots, OFFICIAL_ROOT, args.output, args.device)
+        print(f"Wrote {len(rows)} pilot/source/class comparisons")
+        return
+    if args.review is None:
+        parser.error("A review path is required unless --pilot is used")
     if args.paired_geometry:
         rows = run_paired_geometry(args.review, OFFICIAL_ROOT, args.checkpoint, args.output)
         print(f"Wrote {len(rows)} source/class comparisons")

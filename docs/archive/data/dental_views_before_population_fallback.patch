@@ -1,0 +1,54 @@
+diff --git a/docs/archive/data/experiment_dental_views.py b/docs/archive/data/experiment_dental_views.py
+--- a/docs/archive/data/experiment_dental_views.py
++++ b/docs/archive/data/experiment_dental_views.py
+@@ -128,38 +128,8 @@
+                                   collate_fn=dataset.collate_fn)
+ 
+ 
+-def load_population(path):
+-    """Rebuild the matched pilot population when the saved local list is absent."""
+-    if path.is_file():
+-        return json.loads(path.read_text(encoding="utf8"))
+-    groups = defaultdict(list)
+-    with (OFFICIAL_ROOT / "manifest.jsonl").open(encoding="utf8") as stream:
+-        for row in map(json.loads, stream):
+-            if row.get("status") != "accepted" or row.get("split") != "train":
+-                continue
+-            annotations = row["annotations"]
+-            masked = [i for i, a in enumerate(annotations)
+-                      if a.get("target") == "calculus" and a.get("mapping") == "combined_label_as_calculus"
+-                      and not any(e.get("target") == "calculus" and e.get("mapping") == "source_mapping"
+-                                  and e.get("source") not in (None, "school", "school_pseudo")
+-                                  and e.get("kind") != "pseudo"
+-                                  for e in [*a.get("merged_from", []), *a.get("related_evidence", [])])]
+-            if len(masked) != len(annotations):
+-                groups[row["split_group_id"]].append((row["image_id"], row["primary_source"],
+-                    {a["target"] for a in annotations}, masked))
+-    strata = defaultdict(list)
+-    for group, rows in groups.items():
+-        key = (tuple(sorted({r[1] for r in rows})), tuple(sorted({c for r in rows for c in r[2]})))
+-        strata[key].append(group)
+-    selected = {}
+-    for members in strata.values():
+-        ordered = sorted(members, key=lambda g: hashlib.sha256(f"42:{g}".encode()).digest())
+-        for group in ordered[:max(1, round(len(ordered) * .5))]:
+-            selected.update({ident: masked for ident, _, _, masked in groups[group]})
+-    return selected
+-
+-
+-def prepare_view(directory, population):
++def prepare_view(directory, population_path):
++    population = json.loads(population_path.read_text(encoding="utf8"))
+     fingerprint = hashlib.sha256(json.dumps(population, sort_keys=True).encode()).hexdigest()
+     if fingerprint != POPULATION_SHA:
+         raise ValueError("Pilot population differs from the matched baseline")
+@@ -198,8 +168,7 @@
+         raise FileExistsError(output)
+     output.parent.mkdir(parents=True, exist_ok=True)
+     started = time.monotonic()
+-    population = load_population(population)
+-    weights = source_weights(population) if mode == "source" else None
++    weights = (source_weights(json.loads(population.read_text(encoding="utf8"))) if mode == "source" else None)
+     trainer = partial(SourceTrainer, weights=weights) if weights else FocusTrainer if mode == "focus" else None
+     batch = 8 if mode == "capacity" else 16
+     with tempfile.TemporaryDirectory(prefix="dental_focus_") as temporary:

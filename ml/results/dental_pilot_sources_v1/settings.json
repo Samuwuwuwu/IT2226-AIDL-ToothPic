@@ -1,0 +1,16 @@
+{
+  "manifest_sha256": "b897a7b5e246d9c770d73f909e5314493a9a6df2abde52fac5f256878c096cb4",
+  "checkpoints": {
+    "standard": "e4482a91d066b1036ccaff65c3af60101c0e2add11feb45c8a7575d5d02d4f4e",
+    "focus": "1f29edcd6a3fc3158a06e900d335a48b376330ae02259ec9b9f794e319a4d019",
+    "source": "590ee00ceaaf8a115547a1cab56eb1e1b77aff8482ed8a0bb91f1bf845d1008f",
+    "yolo11s": "110c28fd699254bbbfbda1d1246f150b6f9ee1145fdde24053c18c3262530e7a",
+    "yolo11m": "5e1bd3d0d1daebe9a72126bd39b573c1e13f7387e248a2f87088fab72262b6e1"
+  },
+  "images": 1059,
+  "confidence": 0.25,
+  "nms_iou": 0.5,
+  "match_iou": 0.5,
+  "imgsz": 640,
+  "notes": "Merged reference targets attributed to their recorded source. Unknown findings remain unverified. Center matches may include oversized boxes."
+}

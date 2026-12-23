@@ -25,6 +25,7 @@ preserves earlier experiments and audits for reference.
 
 - [Detection training](DETECTION_TRAINING.md) - YOLO export, training and Scan
 - [Dental quality improvement plan](ml/DENTAL_SOURCE_QUALITY.md) - source findings and next steps
+- [Dental image and local-box pilots](ml/DENTAL_IMAGE_MODELS.md) - source rules and classifier results
 - [School teacher pipeline](ml/SCHOOL_TEACHER_PIPELINE.md) - local processing
 - [School teacher experiments](ml/SCHOOL_TEACHER_EXPERIMENTS.md) - results and limits
 - [HI BOGI evaluation](ml/HIBOGI_TEACHER_EVALUATION.md) - caries benchmark
