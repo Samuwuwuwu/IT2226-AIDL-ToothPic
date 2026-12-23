@@ -1,0 +1,86 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="590" viewBox="0 0 760 590">
+<rect width="760" height="590" fill="white"/>
+<g font-family="Arial,sans-serif" font-size="12" fill="#1e293b">
+<text x="20" y="28" font-size="20" font-weight="bold">Held-source image recognition</text>
+<text x="20" y="48">Mean source AP, error bars show standard deviation across 3 seeds</text>
+<rect x="20" y="64" width="12" height="12" fill="#64748b"/>
+<text x="38" y="75">Baseline</text>
+<rect x="210" y="64" width="12" height="12" fill="#2563eb"/>
+<text x="228" y="75">Combined</text>
+<rect x="400" y="64" width="12" height="12" fill="#0f766e"/>
+<text x="418" y="75">Combined + healthy</text>
+<path d="M180.0 90 V562" stroke="#e2e8f0"/>
+<text x="180.0" y="580" text-anchor="middle">0.0</text>
+<path d="M264.0 90 V562" stroke="#e2e8f0"/>
+<text x="264.0" y="580" text-anchor="middle">0.2</text>
+<path d="M348.0 90 V562" stroke="#e2e8f0"/>
+<text x="348.0" y="580" text-anchor="middle">0.4</text>
+<path d="M432.0 90 V562" stroke="#e2e8f0"/>
+<text x="432.0" y="580" text-anchor="middle">0.6</text>
+<path d="M516.0 90 V562" stroke="#e2e8f0"/>
+<text x="516.0" y="580" text-anchor="middle">0.8</text>
+<path d="M600.0 90 V562" stroke="#e2e8f0"/>
+<text x="600.0" y="580" text-anchor="middle">1.0</text>
+<text x="170" y="124" text-anchor="end">caries</text>
+<rect x="180" y="100" width="296.3" height="12" fill="#64748b"/>
+<path d="M472.6 106 H480.0 M472.6 103 V109 M480.0 103 V109" stroke="#0f172a" fill="none"/>
+<text x="486.0" y="110">0.706</text>
+<rect x="180" y="116" width="304.3" height="12" fill="#2563eb"/>
+<path d="M484.1 122 H484.6 M484.1 119 V125 M484.6 119 V125" stroke="#0f172a" fill="none"/>
+<text x="490.6" y="126">0.725</text>
+<rect x="180" y="132" width="304.3" height="12" fill="#0f766e"/>
+<path d="M482.5 138 H486.1 M482.5 135 V141 M486.1 135 V141" stroke="#0f172a" fill="none"/>
+<text x="492.1" y="142">0.725</text>
+<text x="170" y="190" text-anchor="end">calculus</text>
+<rect x="180" y="166" width="226.3" height="12" fill="#64748b"/>
+<path d="M401.2 172 H411.5 M401.2 169 V175 M411.5 169 V175" stroke="#0f172a" fill="none"/>
+<text x="417.5" y="176">0.539</text>
+<rect x="180" y="182" width="226.0" height="12" fill="#2563eb"/>
+<path d="M401.3 188 H410.6 M401.3 185 V191 M410.6 185 V191" stroke="#0f172a" fill="none"/>
+<text x="416.6" y="192">0.538</text>
+<rect x="180" y="198" width="225.8" height="12" fill="#0f766e"/>
+<path d="M405.2 204 H406.3 M405.2 201 V207 M406.3 201 V207" stroke="#0f172a" fill="none"/>
+<text x="412.3" y="208">0.538</text>
+<text x="170" y="256" text-anchor="end">hypodontia</text>
+<rect x="180" y="232" width="268.9" height="12" fill="#64748b"/>
+<path d="M445.2 238 H452.6 M445.2 235 V241 M452.6 235 V241" stroke="#0f172a" fill="none"/>
+<text x="458.6" y="242">0.640</text>
+<rect x="180" y="248" width="268.2" height="12" fill="#2563eb"/>
+<path d="M446.9 254 H449.5 M446.9 251 V257 M449.5 251 V257" stroke="#0f172a" fill="none"/>
+<text x="455.5" y="258">0.639</text>
+<rect x="180" y="264" width="266.8" height="12" fill="#0f766e"/>
+<path d="M440.6 270 H453.0 M440.6 267 V273 M453.0 267 V273" stroke="#0f172a" fill="none"/>
+<text x="459.0" y="274">0.635</text>
+<text x="170" y="322" text-anchor="end">mouth ulcer</text>
+<rect x="180" y="298" width="351.3" height="12" fill="#64748b"/>
+<path d="M528.6 304 H534.0 M528.6 301 V307 M534.0 301 V307" stroke="#0f172a" fill="none"/>
+<text x="540.0" y="308">0.836</text>
+<rect x="180" y="314" width="359.3" height="12" fill="#2563eb"/>
+<path d="M535.2 320 H543.4 M535.2 317 V323 M543.4 317 V323" stroke="#0f172a" fill="none"/>
+<text x="549.4" y="324">0.856</text>
+<rect x="180" y="330" width="359.0" height="12" fill="#0f766e"/>
+<path d="M538.0 336 H539.9 M538.0 333 V339 M539.9 333 V339" stroke="#0f172a" fill="none"/>
+<text x="545.9" y="340">0.855</text>
+<text x="170" y="388" text-anchor="end">tooth discoloration</text>
+<rect x="180" y="364" width="184.8" height="12" fill="#64748b"/>
+<path d="M359.8 370 H369.8 M359.8 367 V373 M369.8 367 V373" stroke="#0f172a" fill="none"/>
+<text x="375.8" y="374">0.440</text>
+<rect x="180" y="380" width="189.2" height="12" fill="#2563eb"/>
+<path d="M366.0 386 H372.4 M366.0 383 V389 M372.4 383 V389" stroke="#0f172a" fill="none"/>
+<text x="378.4" y="390">0.451</text>
+<rect x="180" y="396" width="187.2" height="12" fill="#0f766e"/>
+<path d="M362.1 402 H372.3 M362.1 399 V405 M372.3 399 V405" stroke="#0f172a" fill="none"/>
+<text x="378.3" y="406">0.446</text>
+<text x="170" y="454" text-anchor="end">gingivitis</text>
+<rect x="180" y="430" width="336.6" height="12" fill="#64748b"/>
+<path d="M515.2 436 H518.1 M515.2 433 V439 M518.1 433 V439" stroke="#0f172a" fill="none"/>
+<text x="524.1" y="440">0.802</text>
+<rect x="180" y="446" width="335.3" height="12" fill="#2563eb"/>
+<path d="M510.7 452 H519.8 M510.7 449 V455 M519.8 449 V455" stroke="#0f172a" fill="none"/>
+<text x="525.8" y="456">0.798</text>
+<rect x="180" y="462" width="339.2" height="12" fill="#0f766e"/>
+<path d="M518.7 468 H519.7 M518.7 465 V471 M519.7 465 V471" stroke="#0f172a" fill="none"/>
+<text x="525.7" y="472">0.808</text>
+<text x="170" y="520" text-anchor="end">plaque</text>
+<text x="188" y="520" fill="#64748b">No independent AP</text>
+</g></svg>

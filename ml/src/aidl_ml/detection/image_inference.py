@@ -30,7 +30,7 @@ def load_classifier(run, device):
     if tuple(report["harmonized"]["classes"]) != CLASSES:
         raise ValueError("Classifier class order differs from the recorded run")
     model = models.resnet18(weights=None)
-    model.fc = torch.nn.Linear(model.fc.in_features, len(CLASSES))
+    model.fc = torch.nn.Linear(model.fc.in_features, len(CLASSES) + int(report.get("healthy_class", False)))
     model.load_state_dict(torch.load(checkpoint, map_location="cpu", weights_only=True))
     return model.to(device).eval()
 
@@ -39,7 +39,8 @@ def classify(image, run, device="cpu"):
     model = load_classifier(run, device)
     with torch.inference_mode():
         scores = model(image_tensor(image, 224, False).unsqueeze(0).to(device)).sigmoid()[0].cpu().tolist()
-    return {cls: score for cls, score in zip(CLASSES, scores, strict=True)}
+    classes = (*CLASSES, "healthy") if len(scores) == len(CLASSES) + 1 else CLASSES
+    return {cls: score for cls, score in zip(classes, scores, strict=True)}
 
 
 def evaluate_test(run, detector, output, device_name="cuda"):

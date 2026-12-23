@@ -16,7 +16,7 @@ from pathlib import Path
 os.environ.setdefault("CUBLAS_WORKSPACE_CONFIG", ":4096:8")
 
 import torch
-from PIL import Image, ImageOps
+from PIL import Image, ImageEnhance, ImageOps
 from torchvision import models
 from torchvision.transforms import functional as TF
 
@@ -109,6 +109,13 @@ def image_tensor(path, size, augment):
     with Image.open(path) as image:
         image.draft("RGB", (size, size))
         image = image.convert("RGB")
+    if augment == "combined" and random.random() < .5:
+        if random.random() < .5:
+            image = image.rotate(random.choice((-10, 10)), resample=Image.Resampling.BILINEAR)
+        else:
+            image = ImageEnhance.Brightness(image).enhance(random.choice((.85, 1.15)))
+            image = ImageEnhance.Contrast(image).enhance(random.choice((.9, 1.1)))
+            image = ImageEnhance.Color(image).enhance(random.choice((.9, 1.1)))
     image = ImageOps.pad(image, (size, size), method=Image.Resampling.BILINEAR, color=(124, 116, 104))
     if augment and random.random() < 0.5:
         image = ImageOps.mirror(image)
@@ -116,8 +123,8 @@ def image_tensor(path, size, augment):
 
 
 class ImageDataset(torch.utils.data.Dataset):
-    def __init__(self, rows, size, augment=False):
-        self.rows, self.size, self.augment = rows, size, augment
+    def __init__(self, rows, size, augment=False, healthy_class=False):
+        self.rows, self.size, self.augment, self.healthy_class = rows, size, augment, healthy_class
 
     def __len__(self):
         return len(self.rows)
@@ -127,6 +134,10 @@ class ImageDataset(torch.utils.data.Dataset):
         target = torch.tensor([float(c in row["positive"]) for c in CLASSES])
         weight = torch.tensor([0.0 if c in row["ambiguous"] else 1.0 if c in row["positive"] or c in row.get("negative", ())
                                else UNLABELLED_WEIGHT for c in CLASSES])
+        if self.healthy_class:
+            value = row.get("healthy_target")
+            target = torch.cat((target, torch.tensor([float(value or 0)])))
+            weight = torch.cat((weight, torch.tensor([float(value is not None)])))
         return image_tensor(row["path"], self.size, self.augment), target, weight
 
 
@@ -147,15 +158,15 @@ def predict(model, loader, device):
 
 
 def run(weights, output, epochs=12, batch=64, workers=4, device_name="cuda", detector=None,
-        records_override=None, training_view=None):
+        records_override=None, training_view=None, seed=42, augmentation=True, healthy_class=False):
     if sha(weights) != WEIGHTS_SHA:
         raise ValueError("Expected the pinned torchvision ResNet18 weights")
     validate_export(OFFICIAL_ROOT, verify_images=False)
     if output.exists():
         raise FileExistsError(output)
     output.mkdir(parents=True)
-    random.seed(42)
-    torch.manual_seed(42)
+    random.seed(seed)
+    torch.manual_seed(seed)
     torch.set_num_threads(2)
     torch.use_deterministic_algorithms(True)
     torch.backends.cudnn.benchmark = False
@@ -166,19 +177,25 @@ def run(weights, output, epochs=12, batch=64, workers=4, device_name="cuda", det
     train, valid = records["train"], records["valid"]
     if {r["group"] for r in train} & {r["group"] for r in valid}:
         raise ValueError("Photo family crosses training and validation")
-    generator = torch.Generator().manual_seed(42)
+    generator = torch.Generator().manual_seed(seed)
     common = {"batch_size": batch, "num_workers": workers, "pin_memory": device.type == "cuda",
               "worker_init_fn": seed_worker, "persistent_workers": workers > 0}
-    train_loader = torch.utils.data.DataLoader(ImageDataset(train, 224, True), shuffle=True,
+    train_loader = torch.utils.data.DataLoader(ImageDataset(train, 224, augmentation, healthy_class), shuffle=True,
                                                 generator=generator, **common)
     valid_loader = torch.utils.data.DataLoader(ImageDataset(valid, 224), shuffle=False, **common)
     positives = torch.tensor([sum(c in r["positive"] for r in train) for c in CLASSES], dtype=torch.float32)
     if (positives == 0).any():
         raise ValueError("Every class needs training positives")
     pos_weight = ((len(train) - positives) / positives).sqrt().to(device)
+    if healthy_class:
+        known = [r["healthy_target"] for r in train if r.get("healthy_target") is not None]
+        positive = sum(known)
+        if not 0 < positive < len(known):
+            raise ValueError("Healthy class needs known positive and negative examples")
+        pos_weight = torch.cat((pos_weight, torch.tensor([((len(known)-positive)/positive)**.5], device=device)))
     model = models.resnet18(weights=None)
     model.load_state_dict(torch.load(weights, map_location="cpu", weights_only=True))
-    model.fc = torch.nn.Linear(model.fc.in_features, len(CLASSES))
+    model.fc = torch.nn.Linear(model.fc.in_features, len(CLASSES) + int(healthy_class))
     model.to(device)
     optimizer = torch.optim.AdamW(model.parameters(), lr=0.0003, weight_decay=0.01)
     scheduler = torch.optim.lr_scheduler.CosineAnnealingLR(optimizer, T_max=epochs)
@@ -215,7 +232,7 @@ def run(weights, output, epochs=12, batch=64, workers=4, device_name="cuda", det
     report = {"manifest_sha256": sha(OFFICIAL_ROOT / "manifest.jsonl"), "weights_sha256": WEIGHTS_SHA,
               "checkpoint_sha256": sha(output / "best.pt"), "script_sha256": sha(Path(__file__)),
               "validation_ids_sha256": hashlib.sha256("\n".join(r["id"] for r in valid).encode()).hexdigest(),
-              "seed": 42, "epochs": epochs, "best_epoch": best_epoch, "batch": batch, "workers": workers,
+              "seed": seed, "healthy_class": healthy_class, "epochs": epochs, "best_epoch": best_epoch, "batch": batch, "workers": workers,
               "device": device_name, "train_images": len(train), "validation_images": len(valid),
               "unlabelled_weight": UNLABELLED_WEIGHT, "positive_weights": pos_weight.cpu().tolist(),
               "history": history, "harmonized": score_predictions(valid, scores),
