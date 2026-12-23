@@ -39,8 +39,46 @@ split. The broader related-photo graph flags 14 groups across v1 splits.
 
 The plots and full counts are in `data/detection/v2_working/`. The class balance
 plot shows raw source positives. The potential additions plot counts each strong
-unlinked group once per mapped class. BMC is unmapped and OralScan's combined
-calculus/plaque labels cannot be split into separate classes.
+unlinked group once per mapped class. OralScan's combined
+calculus/plaque labels cannot be split into separate classes. BMC labels use the
+provisional mapping described below.
+
+## Family balance without v1 overlap
+
+`family_balance.png` compares the frozen v1 photo families with v2 candidates
+that have no known v1 link. The audit found 1,748 groups without a strong v1
+link. Of those, 111 have a broader related-photo link to v1, leaving 1,637 for
+this comparison. Matching can miss related photos. No v2 split is created.
+
+`family_source_balance.png` breaks down those 1,637 families by source.
+Sources overlap, so their counts do not sum to the total. The separate
+calculus and plaque counts require explicit labels. The combined row counts
+either label or a combined source label once per family. Missing labels are unknown.
+The 42 BMC families without a known v1 link contribute 18 caries, 14 calculus
+and 28 gingivitis positives under the provisional mapping. Classes can overlap.
+
+## BMC mask interpretation
+
+The masks contain background 0 and four nonzero pixel values. The paper names
+three conditions but does not publish a numeric legend. Matching source photos
+to the annotated examples in Figure 1 supports 1 = gingivitis, 2 = calculus and
+4 = caries. Code 3 is provisionally mapped to caries because its masks overlap
+v1 caries boxes and occur in caries-named files. Its distinction from 4 is
+unconfirmed. Both original codes are kept on each derived box.
+
+`mask_code_evidence.json` records the figure check and the spatial overlap
+measurements. V1 boxes may be broad or incomplete, and the averages condition
+on the v1 class having a box. The mapping is an inference, especially for 3.
+The inventory and charts use it for candidate counts. It has not been verified
+as a training label. No v2 split or training export has been made.
+
+Regenerate the comparison and `family_balance.json` without rerunning photo
+matching from the repository root.
+
+```powershell
+$env:PYTHONPATH = "$PWD\ml\src;$PWD\scripts"
+ml\.venv\Scripts\python.exe -B scripts\dental\plot_dental_canonical.py --family-candidates data\detection\v2_working
+```
 
 ## Sources
 
@@ -58,8 +96,8 @@ calculus/plaque labels cannot be split into separate classes.
 - [BMC Oral Health](https://doi.org/10.1186/s12903-024-05072-1) supplies images
   and masks from the [shared folder](https://drive.google.com/drive/folders/1QT4sDUjQybDT4Sbqy4PAH9wO2DRRx7hx)
   in `data/external/research_candidates/oral_mamba_2024/`. Ten repeated
-  filenames with identical bytes are counted once. The mask code legend was
-  not confirmed, so codes remain unmapped. Verify reuse rights before use.
+  filenames with identical bytes are counted once. The numeric legend remains
+  unconfirmed. See the provisional mapping above. Verify reuse rights before use.
 
 ## Reproduce
 
