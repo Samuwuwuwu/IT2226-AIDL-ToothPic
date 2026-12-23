@@ -1,0 +1,63 @@
+{
+  "manifest_sha256": "b897a7b5e246d9c770d73f909e5314493a9a6df2abde52fac5f256878c096cb4",
+  "split": "train",
+  "classes": {
+    "caries": {
+      "targets": 405,
+      "source_holdouts": 1638,
+      "current_mean_iou": 0.5775094244281093,
+      "medoid_mean_iou": 0.6152455016923314,
+      "export_medoid_iou_below_0_9": 298,
+      "median_export_to_medoid_area": 1.303584
+    },
+    "calculus": {
+      "targets": 291,
+      "source_holdouts": 1033,
+      "current_mean_iou": 0.5014584933894555,
+      "medoid_mean_iou": 0.5297652741525484,
+      "export_medoid_iou_below_0_9": 245,
+      "median_export_to_medoid_area": 1.718306
+    },
+    "hypodontia": {
+      "targets": 83,
+      "source_holdouts": 272,
+      "current_mean_iou": 0.5240317686689648,
+      "medoid_mean_iou": 0.5284222418622221,
+      "export_medoid_iou_below_0_9": 71,
+      "median_export_to_medoid_area": 1.31433
+    },
+    "mouth_ulcer": {
+      "targets": 164,
+      "source_holdouts": 738,
+      "current_mean_iou": 0.6193177927986302,
+      "medoid_mean_iou": 0.6784854133552621,
+      "export_medoid_iou_below_0_9": 128,
+      "median_export_to_medoid_area": 1.302088
+    },
+    "tooth_discoloration": {
+      "targets": 351,
+      "source_holdouts": 1515,
+      "current_mean_iou": 0.5777157164397899,
+      "medoid_mean_iou": 0.597541279285297,
+      "export_medoid_iou_below_0_9": 283,
+      "median_export_to_medoid_area": 1.26519
+    },
+    "gingivitis": {
+      "targets": 151,
+      "source_holdouts": 568,
+      "current_mean_iou": 0.6660098183236469,
+      "medoid_mean_iou": 0.751159715102396,
+      "export_medoid_iou_below_0_9": 91,
+      "median_export_to_medoid_area": 1.18724
+    },
+    "plaque": {
+      "targets": 0,
+      "source_holdouts": 0,
+      "current_mean_iou": null,
+      "medoid_mean_iou": null,
+      "export_medoid_iou_below_0_9": 0,
+      "median_export_to_medoid_area": null
+    }
+  },
+  "method": "Leave one recorded source out; compare sequential union at IoU 0.5 with source medoid."
+}

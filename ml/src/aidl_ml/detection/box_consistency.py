@@ -4,11 +4,130 @@ from collections import Counter, defaultdict
 from itertools import combinations
 from math import ceil, floor, sqrt
 
+from aidl_ml.detection import CLASSES
 from aidl_ml.detection.coarse_repair import repair_restored_coarse
-from aidl_ml.detection.data import yolo_line
-from aidl_ml.detection.family_merge import box_area, fraction_inside, merge_family_refined, same_region
+from aidl_ml.detection.data import SOURCE_SCOPES, yolo_line
+from aidl_ml.detection.family_merge import box_area, fraction_inside, merge_family_refined, same_region, union_box
 from aidl_ml.detection.quality_view import deduplicate
 from aidl_ml.detection.review import iou
+
+
+def source_box_evidence(annotation):
+    """One projected box per recorded source for the same merged target."""
+    sources = {}
+    for item in annotation.get("merged_from", []):
+        source = item.get("source")
+        if (source not in (None, "school", "school_pseudo") and item.get("kind") != "pseudo"
+                and item.get("target") == annotation["target"]):
+            sources.setdefault(source, item["box"])
+    return list(sources.items())
+
+
+def box_medoid(boxes):
+    """Choose the recorded box with the greatest total IoU to the others."""
+    return max(boxes, key=lambda b: sum(iou(b, other) for other in boxes))
+
+
+def source_box_medoid(annotation):
+    evidence = source_box_evidence(annotation)
+    if len(evidence) < 3:
+        return None
+    selected = box_medoid([box for _, box in evidence])
+    return next((source, box) for source, box in evidence if box is selected)
+
+
+def geometry_holdout(rows):
+    """Compare box aggregation with each recorded source held out in turn."""
+    scores, changes = defaultdict(list), defaultdict(list)
+    for row in rows:
+        if row.get("status") != "accepted" or row.get("split") != "train":
+            continue
+        for a in row["annotations"]:
+            evidence = source_box_evidence(a)
+            if len(evidence) < 3:
+                continue
+            boxes = [box for _, box in evidence]
+            medoid = box_medoid(boxes)
+            changes[a["target"]].append((iou(a["box"], medoid), box_area(a["box"]) / box_area(medoid)))
+            for i, held in enumerate(boxes):
+                others = boxes[:i] + boxes[i + 1:]
+                current = others[0]
+                for box in others[1:]:
+                    if iou(current, box) >= .5:
+                        current = union_box(current, box)
+                scores[a["target"]].append((iou(current, held), iou(box_medoid(others), held)))
+    return {c: {"targets": len(changes[c]), "source_holdouts": len(scores[c]),
+                "current_mean_iou": sum(x for x, _ in scores[c]) / len(scores[c]) if scores[c] else None,
+                "medoid_mean_iou": sum(y for _, y in scores[c]) / len(scores[c]) if scores[c] else None,
+                "export_medoid_iou_below_0_9": sum(x < .9 for x, _ in changes[c]),
+                "median_export_to_medoid_area": quantiles([y for _, y in changes[c]]).get("p50")}
+            for c in CLASSES}
+
+
+def source_scope_gaps(rows):
+    """Count classes another source records on the same training photo."""
+    totals, missing, by_source = Counter(), Counter(), Counter()
+    for row in rows:
+        if row.get("status") != "accepted" or row.get("split") != "train":
+            continue
+        observed = defaultdict(set)
+        for a in row["annotations"]:
+            for e in [*a.get("merged_from", []), *a.get("related_evidence", [])]:
+                source = e.get("source")
+                if source in SOURCE_SCOPES and e.get("kind") != "pseudo":
+                    observed[source].add(e["target"])
+        if len(observed) < 2:
+            continue
+        all_classes = set().union(*observed.values())
+        for source, classes in observed.items():
+            for target in all_classes & set(SOURCE_SCOPES[source]):
+                totals[target] += 1
+                if target not in classes:
+                    missing[target] += 1
+                    by_source[source, target] += 1
+    return {"classes": {c: {"in_scope_comparisons": totals[c], "missing_in_source": missing[c]} for c in CLASSES},
+            "source_gaps": [{"source": s, "class": c, "count": n} for (s, c), n in by_source.most_common()]}
+
+
+def augmentation_retention(rows, size=640, trials=32, seed=42):
+    """Estimate box retention under the training affine transform and YOLO filter."""
+    import numpy as np
+    from ultralytics.data.augment import RandomPerspective
+
+    boxes, classes = [], []
+    for row in rows:
+        if row.get("status") != "accepted" or row.get("split") != "train":
+            continue
+        w, h = row["metrics"]["width"], row["metrics"]["height"]
+        ratio = size / max(w, h)
+        offset = np.array([(size - w * ratio) / 2, (size - h * ratio) / 2] * 2)
+        for a in row["annotations"]:
+            boxes.append(np.array(a["box"]) * np.array([w, h, w, h]) * ratio + offset)
+            classes.append(a["target"])
+    if not boxes:
+        return {}
+    boxes, classes = np.asarray(boxes), np.asarray(classes)
+    short = np.minimum(boxes[:, 2] - boxes[:, 0], boxes[:, 3] - boxes[:, 1])
+    results = {}
+    for amount in (.5, .2):
+        rng = np.random.default_rng(seed)  # Use the same draws for both scale ranges.
+        kept, tiny = np.zeros(len(boxes)), np.zeros(len(boxes))
+        for _ in range(trials):
+            u = rng.uniform(-1, 1, (3, len(boxes)))
+            scale = (1 + amount * u[0])[:, None]
+            shift = np.stack([size * .1 * u[1], size * .1 * u[2]] * 2, axis=1)
+            out = np.clip((boxes - size / 2) * scale + size / 2 + shift, 0, size)
+            ok = RandomPerspective.box_candidates((boxes * scale).T, out.T)
+            kept += ok
+            tiny += ok & (np.minimum(out[:, 2] - out[:, 0], out[:, 3] - out[:, 1]) < 8)
+        results[str(amount)] = {c: {
+            "boxes": int((classes == c).sum()), "small_under_16": int(((classes == c) & (short < 16)).sum()),
+            "drop_rate": float(1 - kept[classes == c].mean() / trials),
+            "small_drop_rate": float(1 - kept[(classes == c) & (short < 16)].mean() / trials)
+                if ((classes == c) & (short < 16)).any() else None,
+            "retained_under_8_rate": float(tiny[classes == c].mean() / trials),
+        } for c in CLASSES if (classes == c).any()}
+    return results
 
 SPLITS = ("train", "valid", "test")
 MEASURES = ("width", "height", "area", "sqrt_area", "aspect", "short_px", "boxes_per_image")

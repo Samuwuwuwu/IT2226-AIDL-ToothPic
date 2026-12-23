@@ -19,7 +19,7 @@ ml\.venv\Scripts\python.exe -m aidl_ml.detection.train --mode standard --model m
 ```
 
 The command uses standard loss, seed 42 and training-only geometric
-augmentation. The CLI defaults to partial loss when `--mode` is omitted.
+augmentation. The CLI defaults to standard loss when `--mode` is omitted.
 School teacher boxes are included in training only. Use `--device cpu` for CPU execution. Choose a fresh run name for
 each experiment. Training records the manifest hash and writes a provenance
 sidecar beside each final `best.pt` and `last.pt` checkpoint.
@@ -33,7 +33,10 @@ ml\.venv\Scripts\python.exe -m aidl_ml.detection.evaluate --checkpoint ml\runs\d
 The evaluator checks checkpoint provenance and the frozen dataset. Box metrics
 measure agreement with the available boxes. Image-level recall and unknown
 counts are reported separately. Missing annotations are unknown, so image-level
-precision and F1 remain unset. Use validation for model selection. After
+precision and F1 remain unset in the positive-only report. The separate
+`image_level_closed_world_proxy` treats every unlabelled class as absent and
+reports F1 for comparison. It can count real unlabelled findings as errors.
+Box F1 uses the Ultralytics validation operating point. Use validation for model selection. After
 selection, add `--split test --confirm-final-test` and use a new output path for
 the final test.
 
@@ -114,9 +117,8 @@ The [validation prediction review](ml/CANONICAL_VISUAL_REVIEW.md) includes
 contact sheets, source-level counts and examples of box disagreement. It uses
 the selected checkpoint on validation only.
 
-The [quality improvement plan](ml/DENTAL_SOURCE_QUALITY.md) compares all seven
-classes by source and box size using saved validation predictions and proposes
-one training-only change.
+The [quality experiments](ml/DENTAL_SOURCE_QUALITY.md) compare source geometry,
+label coverage, class sampling and input resolution on the fixed validation split.
 
 The [box consistency audit](data/DENTAL_BOX_CONSISTENCY.md) compares aligned
 source geometry and records a training-only repair preview. The frozen

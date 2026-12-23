@@ -79,3 +79,38 @@ def test_audit_rejects_changed_registry(tmp_path):
     (tmp_path / "run.json").write_text(json.dumps({"registry_sha256": "0" * 64}), encoding="utf8")
     with pytest.raises(ValueError, match="registry"):
         audit(tmp_path, tmp_path, registry)
+
+def test_comparison_rejects_different_populations(tmp_path):
+    from aidl_ml.detection.compare import compare
+
+    paths = []
+    for name, manifest in (("a", "one"), ("b", "two")):
+        directory = tmp_path / name
+        directory.mkdir()
+        path = directory / "metrics.json"
+        path.write_text(json.dumps({"split": "val", "manifest_sha256": manifest, "dataset_sha256": "yaml",
+                                    "checkpoint_sha256": name, "overall": {}}))
+        paths.append(path)
+    with pytest.raises(ValueError, match="same frozen dataset"):
+        compare(paths)
+
+
+def test_box_summary_includes_class_and_macro_f1():
+    from aidl_ml.detection.evaluate import summarize
+
+    box = SimpleNamespace(ap_class_index=[0, 1], p=[.5, 1.], r=[1., .5], ap50=[.3, .4], ap=[.2, .3],
+                          mp=.75, mr=.75, map50=.35, map=.25)
+    result = summarize(SimpleNamespace(box=box, nt_per_class=[2, 3]))
+    assert result["classes"]["caries"]["f1"] == pytest.approx(2 / 3)
+    assert result["macro_f1"] == pytest.approx(2 / 3)
+
+
+def test_compact_comparison_keeps_class_counts_and_marks_missing_image_metrics():
+    from aidl_ml.detection.compare import compact
+
+    box = {"map50": .3, "map50_95": .15, "macro_f1": .4, "classes": {
+        "caries": {"ap50": .3, "ap50_95": .15, "f1": .4, "reference_boxes": 3}}}
+    result = compact({"run": {"checkpoint_sha256": "a", "manifest_sha256": "b", "imgsz": 640,
+                              "overall": box, "image_level": None, "image_level_closed_world_proxy": None}})
+    assert result["run"]["classes"]["caries"]["reference_boxes"] == 3
+    assert result["run"]["image_recall"] is None

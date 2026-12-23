@@ -104,6 +104,11 @@ def test_positive_only_metrics_do_not_invent_negatives():
     assert result["classes"]["plaque"]["unknown_predictions"] == 1
     assert result["micro"]["precision"] is None
     assert result["macro"]["f1"] is None
+    proxy = summarize_images(records, .25, assume_unlabelled_negative=True)
+    assert proxy["classes"]["plaque"]["fp"] == 1
+    assert proxy["micro"]["f1"] == pytest.approx(2 / 3)
+    with pytest.raises(ValueError, match="Choose"):
+        summarize_images(records, .25, positive_only=True, assume_unlabelled_negative=True)
 
 
 def test_source_evaluation_scopes_follow_the_exported_split():
@@ -136,6 +141,7 @@ def test_image_report_includes_new_sources(tmp_path, monkeypatch):
     report = image_metrics.evaluate_images(model, checkpoint, dataset, "val", tmp_path / "report", .25, "cpu", 640, 1, True)
     assert report["sources"]["new_source"]["classes"]["caries"]["recall"] == 1
     assert report["overall"]["micro"]["precision"] is None
+    assert report["closed_world_proxy"]["classes"]["caries"]["tp"] == 1
 
 
 def test_export_round_trip_and_tamper_detection(tmp_path):

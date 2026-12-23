@@ -16,6 +16,8 @@ new locations. Archived charts are in [figures](figures/).
 - [Roboflow Candidates](data/ROBOFLOW_CANDIDATES.md)
 - [Roboflow Detection Audit](data/ROBOFLOW_DETECTION_AUDIT.md)
 - [Dataset Candidate Review 2026](data/DATASET_CANDIDATE_REVIEW_2026.md)
+- [Dental quality pilot code](data/dental_quality_pilots.patch) - historical
+  experiments for the [current results](../ml/DENTAL_SOURCE_QUALITY.md)
 
 ## Teacher experiments
 

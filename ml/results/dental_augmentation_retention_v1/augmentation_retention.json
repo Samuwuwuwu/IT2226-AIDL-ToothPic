@@ -1,0 +1,109 @@
+{
+  "manifest_sha256": "b897a7b5e246d9c770d73f909e5314493a9a6df2abde52fac5f256878c096cb4",
+  "split": "train",
+  "results": {
+    "0.5": {
+      "caries": {
+        "boxes": 13808,
+        "small_under_16": 3233,
+        "drop_rate": 0.045725304171494785,
+        "small_drop_rate": 0.11545971234147845,
+        "retained_under_8_rate": 0.09589096900347624
+      },
+      "calculus": {
+        "boxes": 7753,
+        "small_under_16": 484,
+        "drop_rate": 0.01975041919257059,
+        "small_drop_rate": 0.03628615702479343,
+        "retained_under_8_rate": 0.022241390429511156
+      },
+      "hypodontia": {
+        "boxes": 1097,
+        "small_under_16": 3,
+        "drop_rate": 0.010169781221513241,
+        "small_drop_rate": 0.0,
+        "retained_under_8_rate": 0.0004842752962625342
+      },
+      "mouth_ulcer": {
+        "boxes": 2105,
+        "small_under_16": 294,
+        "drop_rate": 0.0478622327790974,
+        "small_drop_rate": 0.09810799319727892,
+        "retained_under_8_rate": 0.033862826603325416
+      },
+      "tooth_discoloration": {
+        "boxes": 3011,
+        "small_under_16": 12,
+        "drop_rate": 0.025666306874792433,
+        "small_drop_rate": 0.125,
+        "retained_under_8_rate": 0.0011624045167718366
+      },
+      "gingivitis": {
+        "boxes": 3343,
+        "small_under_16": 47,
+        "drop_rate": 0.007282007179180372,
+        "small_drop_rate": 0.025265957446808485,
+        "retained_under_8_rate": 0.002514582710140592
+      },
+      "plaque": {
+        "boxes": 964,
+        "small_under_16": 57,
+        "drop_rate": 0.13245591286307057,
+        "small_drop_rate": 0.5564692982456141,
+        "retained_under_8_rate": 0.019741960580912862
+      }
+    },
+    "0.2": {
+      "caries": {
+        "boxes": 13808,
+        "small_under_16": 3233,
+        "drop_rate": 0.026436214513325562,
+        "small_drop_rate": 0.0873414785029385,
+        "retained_under_8_rate": 0.08801057358053302
+      },
+      "calculus": {
+        "boxes": 7753,
+        "small_under_16": 484,
+        "drop_rate": 0.006473300657809933,
+        "small_drop_rate": 0.023889462809917328,
+        "retained_under_8_rate": 0.017686701921836707
+      },
+      "hypodontia": {
+        "boxes": 1097,
+        "small_under_16": 3,
+        "drop_rate": 0.00301959890610759,
+        "small_drop_rate": 0.0,
+        "retained_under_8_rate": 0.0004273017319963537
+      },
+      "mouth_ulcer": {
+        "boxes": 2105,
+        "small_under_16": 294,
+        "drop_rate": 0.027790973871734015,
+        "small_drop_rate": 0.07440476190476186,
+        "retained_under_8_rate": 0.02247624703087886
+      },
+      "tooth_discoloration": {
+        "boxes": 3011,
+        "small_under_16": 12,
+        "drop_rate": 0.007783958817668579,
+        "small_drop_rate": 0.08854166666666663,
+        "retained_under_8_rate": 0.0009755895051477914
+      },
+      "gingivitis": {
+        "boxes": 3343,
+        "small_under_16": 47,
+        "drop_rate": 0.002019144481005042,
+        "small_drop_rate": 0.0066489361702127825,
+        "retained_under_8_rate": 0.0007291355070296142
+      },
+      "plaque": {
+        "boxes": 964,
+        "small_under_16": 57,
+        "drop_rate": 0.08551607883817425,
+        "small_drop_rate": 0.5235745614035088,
+        "retained_under_8_rate": 0.019320539419087138
+      }
+    }
+  },
+  "method": "32 affine draws per box at scale 0.5 and 0.2, translate 0.1, 640px; YOLO box candidate filter."
+}

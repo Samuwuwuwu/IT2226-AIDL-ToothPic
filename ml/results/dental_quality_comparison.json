@@ -1,0 +1,730 @@
+{
+  "quality_eval_standard640_s42": {
+    "checkpoint_sha256": "e4482a91d066b1036ccaff65c3af60101c0e2add11feb45c8a7575d5d02d4f4e",
+    "manifest_sha256": "b897a7b5e246d9c770d73f909e5314493a9a6df2abde52fac5f256878c096cb4",
+    "imgsz": 640,
+    "box": {
+      "map50": 0.33613608956135055,
+      "map50_95": 0.14813408546831494,
+      "macro_f1": 0.3812215428096272
+    },
+    "image_recall": 0.6519898391193903,
+    "image_proxy_f1": 0.736842105263158,
+    "classes": {
+      "caries": {
+        "ap50": 0.32718328708492883,
+        "ap50_95": 0.12903962928178048,
+        "reference_boxes": 1792,
+        "f1": 0.3896104092644218,
+        "image_recall": 0.7229129662522202,
+        "positive_images": 563,
+        "image_proxy_f1": 0.8172690763052208
+      },
+      "calculus": {
+        "ap50": 0.1661204031922784,
+        "ap50_95": 0.06548802197830642,
+        "reference_boxes": 523,
+        "f1": 0.23085977870214716,
+        "image_recall": 0.18226600985221675,
+        "positive_images": 203,
+        "image_proxy_f1": 0.2901960784313725
+      },
+      "hypodontia": {
+        "ap50": 0.21859786577161808,
+        "ap50_95": 0.07569400123224457,
+        "reference_boxes": 33,
+        "f1": 0.24585580596404957,
+        "image_recall": 0.36363636363636365,
+        "positive_images": 22,
+        "image_proxy_f1": 0.4444444444444444
+      },
+      "mouth_ulcer": {
+        "ap50": 0.5517829648534321,
+        "ap50_95": 0.24132273713232416,
+        "reference_boxes": 269,
+        "f1": 0.5682898738399638,
+        "image_recall": 0.8899082568807339,
+        "positive_images": 109,
+        "image_proxy_f1": 0.9238095238095239
+      },
+      "tooth_discoloration": {
+        "ap50": 0.44751671146774324,
+        "ap50_95": 0.20032529118342043,
+        "reference_boxes": 353,
+        "f1": 0.49333368931220145,
+        "image_recall": 0.6666666666666666,
+        "positive_images": 42,
+        "image_proxy_f1": 0.7
+      },
+      "gingivitis": {
+        "ap50": 0.3078824356310255,
+        "ap50_95": 0.14361623601700196,
+        "reference_boxes": 465,
+        "f1": 0.3719296991867958,
+        "image_recall": 0.8291139240506329,
+        "positive_images": 158,
+        "image_proxy_f1": 0.891156462585034
+      },
+      "plaque": {
+        "ap50": 0.3338689589284275,
+        "ap50_95": 0.18145268145312626,
+        "reference_boxes": 172,
+        "f1": 0.3686715433978113,
+        "image_recall": 0.7380952380952381,
+        "positive_images": 84,
+        "image_proxy_f1": 0.5662100456621004
+      }
+    }
+  },
+  "quality_eval_masked640_s42": {
+    "checkpoint_sha256": "77530801e9620fd608c2310de6fe7f7f61a688d7260465963b0d7954501edd99",
+    "manifest_sha256": "b897a7b5e246d9c770d73f909e5314493a9a6df2abde52fac5f256878c096cb4",
+    "imgsz": 640,
+    "box": {
+      "map50": 0.32579978865468623,
+      "map50_95": 0.14660903321900495,
+      "macro_f1": 0.3622441705153459
+    },
+    "image_recall": 0.54614733276884,
+    "image_proxy_f1": 0.6694343539180072,
+    "classes": {
+      "caries": {
+        "ap50": 0.3263275917201909,
+        "ap50_95": 0.12410081381661972,
+        "reference_boxes": 1792,
+        "f1": 0.35302383669884324,
+        "image_recall": 0.5541740674955595,
+        "positive_images": 563,
+        "image_proxy_f1": 0.7003367003367004
+      },
+      "calculus": {
+        "ap50": 0.12325542171466838,
+        "ap50_95": 0.05022310358734067,
+        "reference_boxes": 523,
+        "f1": 0.19215841990767657,
+        "image_recall": 0.10344827586206896,
+        "positive_images": 203,
+        "image_proxy_f1": 0.17355371900826447
+      },
+      "hypodontia": {
+        "ap50": 0.19025287468004765,
+        "ap50_95": 0.0943093936125123,
+        "reference_boxes": 33,
+        "f1": 0.24906306732464414,
+        "image_recall": 0.36363636363636365,
+        "positive_images": 22,
+        "image_proxy_f1": 0.43243243243243246
+      },
+      "mouth_ulcer": {
+        "ap50": 0.5374849455395706,
+        "ap50_95": 0.23753849357633783,
+        "reference_boxes": 269,
+        "f1": 0.5232478240752851,
+        "image_recall": 0.944954128440367,
+        "positive_images": 109,
+        "image_proxy_f1": 0.9321266968325792
+      },
+      "tooth_discoloration": {
+        "ap50": 0.4288904507569318,
+        "ap50_95": 0.20466544566157302,
+        "reference_boxes": 353,
+        "f1": 0.43756429744952063,
+        "image_recall": 0.5952380952380952,
+        "positive_images": 42,
+        "image_proxy_f1": 0.6578947368421053
+      },
+      "gingivitis": {
+        "ap50": 0.30506506356067054,
+        "ap50_95": 0.1298761962751106,
+        "reference_boxes": 465,
+        "f1": 0.3757192762637623,
+        "image_recall": 0.7848101265822784,
+        "positive_images": 158,
+        "image_proxy_f1": 0.8732394366197183
+      },
+      "plaque": {
+        "ap50": 0.36932217261072403,
+        "ap50_95": 0.18554978600354075,
+        "reference_boxes": 172,
+        "f1": 0.40493247188768944,
+        "image_recall": 0.6190476190476191,
+        "positive_images": 84,
+        "image_proxy_f1": 0.5909090909090909
+      }
+    }
+  },
+  "quality_eval_geometry640_s42": {
+    "checkpoint_sha256": "c78ca9bc8cf4ec0bae79c5f44ab0dc0db172bbf198b29bbc2ea6a2ee95e6c1d1",
+    "manifest_sha256": "b897a7b5e246d9c770d73f909e5314493a9a6df2abde52fac5f256878c096cb4",
+    "imgsz": 640,
+    "box": {
+      "map50": 0.31880855194245244,
+      "map50_95": 0.14051665984524297,
+      "macro_f1": 0.3544199475052315
+    },
+    "image_recall": 0.5453005927180355,
+    "image_proxy_f1": 0.6694386694386695,
+    "classes": {
+      "caries": {
+        "ap50": 0.3315876220974493,
+        "ap50_95": 0.12827186334463941,
+        "reference_boxes": 1792,
+        "f1": 0.37919021323723384,
+        "image_recall": 0.5648312611012434,
+        "positive_images": 563,
+        "image_proxy_f1": 0.7122060470324749
+      },
+      "calculus": {
+        "ap50": 0.1732584431030029,
+        "ap50_95": 0.05971977969867852,
+        "reference_boxes": 523,
+        "f1": 0.24374827814876163,
+        "image_recall": 0.14285714285714285,
+        "positive_images": 203,
+        "image_proxy_f1": 0.2377049180327869
+      },
+      "hypodontia": {
+        "ap50": 0.0684596233752873,
+        "ap50_95": 0.03385177517106576,
+        "reference_boxes": 33,
+        "f1": 0.18155630026159184,
+        "image_recall": 0.3181818181818182,
+        "positive_images": 22,
+        "image_proxy_f1": 0.4117647058823529
+      },
+      "mouth_ulcer": {
+        "ap50": 0.5285445263265967,
+        "ap50_95": 0.23409459047662304,
+        "reference_boxes": 269,
+        "f1": 0.49592255839424076,
+        "image_recall": 0.9357798165137615,
+        "positive_images": 109,
+        "image_proxy_f1": 0.9107142857142857
+      },
+      "tooth_discoloration": {
+        "ap50": 0.46350996746361156,
+        "ap50_95": 0.21851606838169896,
+        "reference_boxes": 353,
+        "f1": 0.4533116087112009,
+        "image_recall": 0.5952380952380952,
+        "positive_images": 42,
+        "image_proxy_f1": 0.6329113924050633
+      },
+      "gingivitis": {
+        "ap50": 0.2980414965209049,
+        "ap50_95": 0.13093594847981974,
+        "reference_boxes": 465,
+        "f1": 0.36184041921694876,
+        "image_recall": 0.6962025316455697,
+        "positive_images": 158,
+        "image_proxy_f1": 0.8118081180811809
+      },
+      "plaque": {
+        "ap50": 0.3682581847103145,
+        "ap50_95": 0.17822659336417518,
+        "reference_boxes": 172,
+        "f1": 0.3653702545666424,
+        "image_recall": 0.6309523809523809,
+        "positive_images": 84,
+        "image_proxy_f1": 0.5921787709497206
+      }
+    }
+  },
+  "quality_eval_balanced640_s42": {
+    "checkpoint_sha256": "4f49c3f818f6eb0db31b3b704dae4c92145f3d3a4a7f206f2004575797da0a2e",
+    "manifest_sha256": "b897a7b5e246d9c770d73f909e5314493a9a6df2abde52fac5f256878c096cb4",
+    "imgsz": 640,
+    "box": {
+      "map50": 0.33032564781703905,
+      "map50_95": 0.1437632421113854,
+      "macro_f1": 0.38508684165132573
+    },
+    "image_recall": 0.6604572396274344,
+    "image_proxy_f1": 0.7389862624348649,
+    "classes": {
+      "caries": {
+        "ap50": 0.32259408965619013,
+        "ap50_95": 0.12484089182151645,
+        "reference_boxes": 1792,
+        "f1": 0.38489536079850023,
+        "image_recall": 0.6998223801065719,
+        "positive_images": 563,
+        "image_proxy_f1": 0.8098663926002055
+      },
+      "calculus": {
+        "ap50": 0.16911035090653176,
+        "ap50_95": 0.0649108049996234,
+        "reference_boxes": 523,
+        "f1": 0.2355467427225114,
+        "image_recall": 0.1625615763546798,
+        "positive_images": 203,
+        "image_proxy_f1": 0.264
+      },
+      "hypodontia": {
+        "ap50": 0.1206632614060681,
+        "ap50_95": 0.04001438114264047,
+        "reference_boxes": 33,
+        "f1": 0.2663412791661492,
+        "image_recall": 0.5,
+        "positive_images": 22,
+        "image_proxy_f1": 0.5
+      },
+      "mouth_ulcer": {
+        "ap50": 0.5951750540389349,
+        "ap50_95": 0.2526801999753013,
+        "reference_boxes": 269,
+        "f1": 0.5812692384249432,
+        "image_recall": 0.926605504587156,
+        "positive_images": 109,
+        "image_proxy_f1": 0.9223744292237444
+      },
+      "tooth_discoloration": {
+        "ap50": 0.426817445192754,
+        "ap50_95": 0.19155466703159255,
+        "reference_boxes": 353,
+        "f1": 0.46282615549782313,
+        "image_recall": 0.7142857142857143,
+        "positive_images": 42,
+        "image_proxy_f1": 0.7058823529411765
+      },
+      "gingivitis": {
+        "ap50": 0.2924726975563883,
+        "ap50_95": 0.13027826327000627,
+        "reference_boxes": 465,
+        "f1": 0.37932494467777766,
+        "image_recall": 0.8860759493670886,
+        "positive_images": 158,
+        "image_proxy_f1": 0.9210526315789473
+      },
+      "plaque": {
+        "ap50": 0.3854466359624064,
+        "ap50_95": 0.20206348653901754,
+        "reference_boxes": 172,
+        "f1": 0.3854041702715754,
+        "image_recall": 0.8452380952380952,
+        "positive_images": 84,
+        "image_proxy_f1": 0.6016949152542374
+      }
+    }
+  },
+  "quality_eval_scoped640_s42": {
+    "checkpoint_sha256": "46fd9ac33e9ef0842ad5c841b13dd29595789101bf53cf79afa79063a4d2c859",
+    "manifest_sha256": "b897a7b5e246d9c770d73f909e5314493a9a6df2abde52fac5f256878c096cb4",
+    "imgsz": 640,
+    "box": {
+      "map50": 0.32938202931087807,
+      "map50_95": 0.14350701445037845,
+      "macro_f1": 0.37933346355030423
+    },
+    "image_recall": 0.6486028789161727,
+    "image_proxy_f1": 0.7219604147031102,
+    "classes": {
+      "caries": {
+        "ap50": 0.3249445189815742,
+        "ap50_95": 0.12358681810928356,
+        "reference_boxes": 1792,
+        "f1": 0.3847169875812219,
+        "image_recall": 0.7122557726465364,
+        "positive_images": 563,
+        "image_proxy_f1": 0.8133874239350912
+      },
+      "calculus": {
+        "ap50": 0.155486443454603,
+        "ap50_95": 0.05264183210402275,
+        "reference_boxes": 523,
+        "f1": 0.23339752356577134,
+        "image_recall": 0.23645320197044334,
+        "positive_images": 203,
+        "image_proxy_f1": 0.32653061224489793
+      },
+      "hypodontia": {
+        "ap50": 0.19065697123092526,
+        "ap50_95": 0.06611492689096873,
+        "reference_boxes": 33,
+        "f1": 0.2929793265212349,
+        "image_recall": 0.36363636363636365,
+        "positive_images": 22,
+        "image_proxy_f1": 0.380952380952381
+      },
+      "mouth_ulcer": {
+        "ap50": 0.5560103280180316,
+        "ap50_95": 0.2366950144845518,
+        "reference_boxes": 269,
+        "f1": 0.5618497516090546,
+        "image_recall": 0.908256880733945,
+        "positive_images": 109,
+        "image_proxy_f1": 0.9209302325581395
+      },
+      "tooth_discoloration": {
+        "ap50": 0.43897803070754704,
+        "ap50_95": 0.20129816288879027,
+        "reference_boxes": 353,
+        "f1": 0.45747465281205646,
+        "image_recall": 0.7142857142857143,
+        "positive_images": 42,
+        "image_proxy_f1": 0.6818181818181819
+      },
+      "gingivitis": {
+        "ap50": 0.31144505103139075,
+        "ap50_95": 0.14653569148452597,
+        "reference_boxes": 465,
+        "f1": 0.3734587262350834,
+        "image_recall": 0.7784810126582279,
+        "positive_images": 158,
+        "image_proxy_f1": 0.8395904436860069
+      },
+      "plaque": {
+        "ap50": 0.3281528617520742,
+        "ap50_95": 0.17767665519050616,
+        "reference_boxes": 172,
+        "f1": 0.35145727652770703,
+        "image_recall": 0.6785714285714286,
+        "positive_images": 84,
+        "image_proxy_f1": 0.5588235294117648
+      }
+    }
+  },
+  "quality_eval_scale02640_s42": {
+    "checkpoint_sha256": "157a15419dbf24a82fe9c2f3d0a4829fabff3e625f85300adb53f0387676f5b2",
+    "manifest_sha256": "b897a7b5e246d9c770d73f909e5314493a9a6df2abde52fac5f256878c096cb4",
+    "imgsz": 640,
+    "box": {
+      "map50": 0.32784899712573773,
+      "map50_95": 0.14368235051209885,
+      "macro_f1": 0.37291013714523963
+    },
+    "image_recall": 0.5046570702794242,
+    "image_proxy_f1": 0.6364121729845169,
+    "classes": {
+      "caries": {
+        "ap50": 0.31185945678102955,
+        "ap50_95": 0.12007120806379737,
+        "reference_boxes": 1792,
+        "f1": 0.3756951634894686,
+        "image_recall": 0.5062166962699822,
+        "positive_images": 563,
+        "image_proxy_f1": 0.657439446366782
+      },
+      "calculus": {
+        "ap50": 0.15724395656704956,
+        "ap50_95": 0.05875030105500424,
+        "reference_boxes": 523,
+        "f1": 0.18424226267813476,
+        "image_recall": 0.08866995073891626,
+        "positive_images": 203,
+        "image_proxy_f1": 0.15517241379310345
+      },
+      "hypodontia": {
+        "ap50": 0.1764962933064234,
+        "ap50_95": 0.07218441933000519,
+        "reference_boxes": 33,
+        "f1": 0.2776755770253347,
+        "image_recall": 0.2727272727272727,
+        "positive_images": 22,
+        "image_proxy_f1": 0.39999999999999997
+      },
+      "mouth_ulcer": {
+        "ap50": 0.5378475615362796,
+        "ap50_95": 0.2244844366586718,
+        "reference_boxes": 269,
+        "f1": 0.5475881716733267,
+        "image_recall": 0.8807339449541285,
+        "positive_images": 109,
+        "image_proxy_f1": 0.9320388349514565
+      },
+      "tooth_discoloration": {
+        "ap50": 0.44631114389069454,
+        "ap50_95": 0.2077558287440794,
+        "reference_boxes": 353,
+        "f1": 0.4724323868758813,
+        "image_recall": 0.6904761904761905,
+        "positive_images": 42,
+        "image_proxy_f1": 0.6590909090909092
+      },
+      "gingivitis": {
+        "ap50": 0.3019357165605922,
+        "ap50_95": 0.13414856539842213,
+        "reference_boxes": 465,
+        "f1": 0.35861487869714065,
+        "image_recall": 0.6962025316455697,
+        "positive_images": 158,
+        "image_proxy_f1": 0.8148148148148149
+      },
+      "plaque": {
+        "ap50": 0.36324885123809497,
+        "ap50_95": 0.1883816943347116,
+        "reference_boxes": 172,
+        "f1": 0.39412251957739075,
+        "image_recall": 0.6190476190476191,
+        "positive_images": 84,
+        "image_proxy_f1": 0.5777777777777778
+      }
+    }
+  },
+  "quality_eval_standard768_s42": {
+    "checkpoint_sha256": "e4482a91d066b1036ccaff65c3af60101c0e2add11feb45c8a7575d5d02d4f4e",
+    "manifest_sha256": "b897a7b5e246d9c770d73f909e5314493a9a6df2abde52fac5f256878c096cb4",
+    "imgsz": 768,
+    "box": {
+      "map50": 0.3076743741045075,
+      "map50_95": 0.1323094170162715,
+      "macro_f1": 0.3598942711526328
+    },
+    "image_recall": null,
+    "image_proxy_f1": null,
+    "classes": {
+      "caries": {
+        "ap50": 0.3269777096995749,
+        "ap50_95": 0.12300906083479242,
+        "reference_boxes": 1792,
+        "f1": 0.38441730488346265
+      },
+      "calculus": {
+        "ap50": 0.15970509936454796,
+        "ap50_95": 0.0650453191238236,
+        "reference_boxes": 523,
+        "f1": 0.20541185252370006
+      },
+      "hypodontia": {
+        "ap50": 0.14225911040539688,
+        "ap50_95": 0.052494325642760006,
+        "reference_boxes": 33,
+        "f1": 0.19811125435004515
+      },
+      "mouth_ulcer": {
+        "ap50": 0.5439037637650176,
+        "ap50_95": 0.23669685727925865,
+        "reference_boxes": 269,
+        "f1": 0.5545778392161672
+      },
+      "tooth_discoloration": {
+        "ap50": 0.38722518988878035,
+        "ap50_95": 0.17706653655871968,
+        "reference_boxes": 353,
+        "f1": 0.43240653498925125
+      },
+      "gingivitis": {
+        "ap50": 0.2965446575563156,
+        "ap50_95": 0.12755226117892535,
+        "reference_boxes": 465,
+        "f1": 0.3787597218431826
+      },
+      "plaque": {
+        "ap50": 0.2971050880519191,
+        "ap50_95": 0.14430155849562068,
+        "reference_boxes": 172,
+        "f1": 0.36557539026262037
+      }
+    }
+  },
+  "quality_eval_res768at640_s42": {
+    "checkpoint_sha256": "361f68000341c77ca29bee1f354900b4d67708e2545996df79919e7217ccd0b3",
+    "manifest_sha256": "b897a7b5e246d9c770d73f909e5314493a9a6df2abde52fac5f256878c096cb4",
+    "imgsz": 640,
+    "box": {
+      "map50": 0.3336994180694193,
+      "map50_95": 0.14401404523048233,
+      "macro_f1": 0.39474003284174025
+    },
+    "image_recall": null,
+    "image_proxy_f1": null,
+    "classes": {
+      "caries": {
+        "ap50": 0.3355792314640737,
+        "ap50_95": 0.1285864598545681,
+        "reference_boxes": 1792,
+        "f1": 0.39648501877500464
+      },
+      "calculus": {
+        "ap50": 0.17165559048863788,
+        "ap50_95": 0.06564625446733086,
+        "reference_boxes": 523,
+        "f1": 0.2655229055961822
+      },
+      "hypodontia": {
+        "ap50": 0.17833476534633405,
+        "ap50_95": 0.061495711500542526,
+        "reference_boxes": 33,
+        "f1": 0.3199636339911581
+      },
+      "mouth_ulcer": {
+        "ap50": 0.5681250790061458,
+        "ap50_95": 0.2454367002760774,
+        "reference_boxes": 269,
+        "f1": 0.5614094616527375
+      },
+      "tooth_discoloration": {
+        "ap50": 0.44902425696204273,
+        "ap50_95": 0.1927238593948768,
+        "reference_boxes": 353,
+        "f1": 0.49963661421141337
+      },
+      "gingivitis": {
+        "ap50": 0.30238288485872694,
+        "ap50_95": 0.1393155289918009,
+        "reference_boxes": 465,
+        "f1": 0.3719489623753719
+      },
+      "plaque": {
+        "ap50": 0.33079411835997363,
+        "ap50_95": 0.17489380212817987,
+        "reference_boxes": 172,
+        "f1": 0.3482136332903144
+      }
+    }
+  },
+  "quality_eval_res768at768_s42": {
+    "checkpoint_sha256": "361f68000341c77ca29bee1f354900b4d67708e2545996df79919e7217ccd0b3",
+    "manifest_sha256": "b897a7b5e246d9c770d73f909e5314493a9a6df2abde52fac5f256878c096cb4",
+    "imgsz": 768,
+    "box": {
+      "map50": 0.3245888516725997,
+      "map50_95": 0.1402665115557473,
+      "macro_f1": 0.37693116495362694
+    },
+    "image_recall": 0.619813717188823,
+    "image_proxy_f1": 0.7176470588235294,
+    "classes": {
+      "caries": {
+        "ap50": 0.34203933391320884,
+        "ap50_95": 0.12986732039100385,
+        "reference_boxes": 1792,
+        "f1": 0.3942630209882078,
+        "image_recall": 0.6714031971580817,
+        "positive_images": 563,
+        "image_proxy_f1": 0.7777777777777778
+      },
+      "calculus": {
+        "ap50": 0.17315880806745174,
+        "ap50_95": 0.06792275733896637,
+        "reference_boxes": 523,
+        "f1": 0.24811543985896353,
+        "image_recall": 0.1625615763546798,
+        "positive_images": 203,
+        "image_proxy_f1": 0.2650602409638554
+      },
+      "hypodontia": {
+        "ap50": 0.12707158161654686,
+        "ap50_95": 0.048892821187425134,
+        "reference_boxes": 33,
+        "f1": 0.2118182269079721,
+        "image_recall": 0.5,
+        "positive_images": 22,
+        "image_proxy_f1": 0.5789473684210527
+      },
+      "mouth_ulcer": {
+        "ap50": 0.5753057027520667,
+        "ap50_95": 0.2444915322101318,
+        "reference_boxes": 269,
+        "f1": 0.5588607626073099,
+        "image_recall": 0.8990825688073395,
+        "positive_images": 109,
+        "image_proxy_f1": 0.9289099526066351
+      },
+      "tooth_discoloration": {
+        "ap50": 0.425332502485916,
+        "ap50_95": 0.1834678546810637,
+        "reference_boxes": 353,
+        "f1": 0.49410318714567,
+        "image_recall": 0.6666666666666666,
+        "positive_images": 42,
+        "image_proxy_f1": 0.7
+      },
+      "gingivitis": {
+        "ap50": 0.2950925941838779,
+        "ap50_95": 0.13892129429031735,
+        "reference_boxes": 465,
+        "f1": 0.3532177277511593,
+        "image_recall": 0.8037974683544303,
+        "positive_images": 158,
+        "image_proxy_f1": 0.8788927335640139
+      },
+      "plaque": {
+        "ap50": 0.3341214386891294,
+        "ap50_95": 0.1683020007913229,
+        "reference_boxes": 172,
+        "f1": 0.3781397894161057,
+        "image_recall": 0.6785714285714286,
+        "positive_images": 84,
+        "image_proxy_f1": 0.5671641791044776
+      }
+    }
+  },
+  "quality_eval_weight05640_s42": {
+    "checkpoint_sha256": "20dbf6732c4233da0b6c3f39e9ee9b447ca9aeb1e306ff331868aa141c8b4ad6",
+    "manifest_sha256": "b897a7b5e246d9c770d73f909e5314493a9a6df2abde52fac5f256878c096cb4",
+    "imgsz": 640,
+    "box": {
+      "map50": 0.3212708670394696,
+      "map50_95": 0.14925672165617454,
+      "macro_f1": 0.3641743574850315
+    },
+    "image_recall": 0.5554614733276884,
+    "image_proxy_f1": 0.6780361757105943,
+    "classes": {
+      "caries": {
+        "ap50": 0.3036403294765037,
+        "ap50_95": 0.11696868044837627,
+        "reference_boxes": 1792,
+        "f1": 0.34749605735686423,
+        "image_recall": 0.5861456483126111,
+        "positive_images": 563,
+        "image_proxy_f1": 0.7244785949506038
+      },
+      "calculus": {
+        "ap50": 0.14909064783882867,
+        "ap50_95": 0.05872284389116038,
+        "reference_boxes": 523,
+        "f1": 0.21320668582493502,
+        "image_recall": 0.14285714285714285,
+        "positive_images": 203,
+        "image_proxy_f1": 0.23481781376518215
+      },
+      "hypodontia": {
+        "ap50": 0.1680039616288905,
+        "ap50_95": 0.07526019105606337,
+        "reference_boxes": 33,
+        "f1": 0.24992596607173095,
+        "image_recall": 0.36363636363636365,
+        "positive_images": 22,
+        "image_proxy_f1": 0.4210526315789474
+      },
+      "mouth_ulcer": {
+        "ap50": 0.5296010631831704,
+        "ap50_95": 0.23937218539387256,
+        "reference_boxes": 269,
+        "f1": 0.5283139047442238,
+        "image_recall": 0.9357798165137615,
+        "positive_images": 109,
+        "image_proxy_f1": 0.9272727272727272
+      },
+      "tooth_discoloration": {
+        "ap50": 0.4666491921878025,
+        "ap50_95": 0.23627963882033684,
+        "reference_boxes": 353,
+        "f1": 0.46008969465259336,
+        "image_recall": 0.5238095238095238,
+        "positive_images": 42,
+        "image_proxy_f1": 0.6027397260273972
+      },
+      "gingivitis": {
+        "ap50": 0.2941319213468101,
+        "ap50_95": 0.13467164307909402,
+        "reference_boxes": 465,
+        "f1": 0.3542844868221736,
+        "image_recall": 0.7215189873417721,
+        "positive_images": 158,
+        "image_proxy_f1": 0.8260869565217391
+      },
+      "plaque": {
+        "ap50": 0.3377789536142813,
+        "ap50_95": 0.18352186890431788,
+        "reference_boxes": 172,
+        "f1": 0.3959037069226998,
+        "image_recall": 0.6071428571428571,
+        "positive_images": 84,
+        "image_proxy_f1": 0.6
+      }
+    }
+  }
+}

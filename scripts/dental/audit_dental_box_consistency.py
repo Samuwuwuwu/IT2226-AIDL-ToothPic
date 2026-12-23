@@ -6,7 +6,9 @@ import json
 from pathlib import Path
 
 from aidl_ml.detection import CLASSES
-from aidl_ml.detection.box_consistency import BoxCollector, SPLITS
+from aidl_ml.detection.box_consistency import (
+    BoxCollector, SPLITS, augmentation_retention, geometry_holdout, source_scope_gaps,
+)
 from aidl_ml.detection.data import sha
 
 
@@ -95,7 +97,36 @@ def main():
     parser.add_argument("--lock", type=Path, default=Path("docs/data/dental_canonical_v1.lock.json"))
     parser.add_argument("--output", type=Path, default=Path("ml/results/dental_box_consistency"))
     parser.add_argument("--replace-report", action="store_true", help="Regenerate an existing report for the same lock")
+    study = parser.add_mutually_exclusive_group()
+    study.add_argument("--geometry-holdout", action="store_true", help="Measure training source geometry only")
+    study.add_argument("--scope-gaps", action="store_true", help="Measure missing in-scope source labels")
+    study.add_argument("--augmentation-retention", action="store_true", help="Simulate training box retention")
     args = parser.parse_args()
+    if args.geometry_holdout or args.scope_gaps or args.augmentation_retention:
+        if args.output.exists():
+            raise FileExistsError(args.output)
+        lock = json.loads(args.lock.read_text(encoding="utf8"))
+        digest = sha(args.manifest)
+        if digest != lock["manifest_sha256"] or list(CLASSES) != lock["classes"]:
+            raise ValueError("Manifest or class order differs from the official lock")
+        with args.manifest.open(encoding="utf8") as stream:
+            method = (geometry_holdout if args.geometry_holdout else
+                      source_scope_gaps if args.scope_gaps else augmentation_retention)
+            results = method(map(json.loads, stream))
+        args.output.mkdir(parents=True)
+        name = ("source_geometry_holdout" if args.geometry_holdout else
+                "source_scope_gaps" if args.scope_gaps else "augmentation_retention")
+        method = ("Leave one recorded source out; compare sequential union at IoU 0.5 with source medoid."
+                  if args.geometry_holdout else
+                  "Count in-scope classes found by another recorded source on the same training photo."
+                  if args.scope_gaps else
+                  "32 affine draws per box at scale 0.5 and 0.2, translate 0.1, 640px; YOLO box candidate filter.")
+        (args.output / (name + ".json")).write_text(json.dumps({
+            "manifest_sha256": digest, "split": "train",
+            **({"classes": results} if args.geometry_holdout else {"results": results}), "method": method,
+        }, indent=2) + "\n", encoding="utf8")
+        print(json.dumps(results, indent=2))
+        return
     run(args.manifest, args.lock, args.output, args.replace_report)
 
 

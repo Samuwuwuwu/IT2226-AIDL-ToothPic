@@ -15,12 +15,16 @@ def summarize(metrics):
     box = metrics.box
     rows = {}
     for pos, index in enumerate(box.ap_class_index):
+        precision, recall = float(box.p[pos]), float(box.r[pos])
         rows[CLASSES[int(index)]] = {
-            "precision": float(box.p[pos]), "recall": float(box.r[pos]),
+            "precision": precision, "recall": recall,
+            "f1": 2 * precision * recall / (precision + recall) if precision + recall else 0.0,
             "ap50": float(box.ap50[pos]), "ap50_95": float(box.ap[pos])}
         if metrics.nt_per_class is not None:
             rows[CLASSES[int(index)]]["reference_boxes"] = int(metrics.nt_per_class[int(index)])
     return {"precision": float(box.mp), "recall": float(box.mr),
+            "macro_f1": sum(r["f1"] for r in rows.values()) / len(rows) if rows else 0.0,
+            "f1_operating_point": "Ultralytics validation operating point",
             "map50": float(box.map50), "map50_95": float(box.map), "classes": rows}
 
 
@@ -60,7 +64,9 @@ def evaluate(checkpoint, dataset, split, output, device, imgsz, batch, by_source
                              project=str(output.resolve()), name=name, exist_ok=True, verbose=False)
 
     metrics = validate(dataset, "overall", plots=True)
-    report = {"split": split, "checkpoint_sha256": digest(checkpoint), "dataset_sha256": digest(dataset),
+    report = {"split": split, "imgsz": imgsz, "batch": batch, "device": device,
+              "image_confidence": image_confidence if image_level else None,
+              "checkpoint_sha256": digest(checkpoint), "dataset_sha256": digest(dataset),
               "overall": summarize(metrics), "sources": {},
               "limitations": "Metrics use available boxes. Missing annotations can appear as false positives. Source subsets may share images."}
     if export.get("policy") == POLICY:
@@ -98,6 +104,8 @@ def evaluate(checkpoint, dataset, split, output, device, imgsz, batch, by_source
         image_report = evaluate_images(model, checkpoint, dataset, split, output / "image_level",
                                        image_confidence, device, imgsz, batch, by_source)
         report["image_level"] = image_report["overall"]
+        if "closed_world_proxy" in image_report:
+            report["image_level_closed_world_proxy"] = image_report["closed_world_proxy"]
     report["elapsed_seconds"] = round(time.monotonic() - started, 2)
     (output / "metrics.json").write_text(json.dumps(report, indent=2), encoding="utf8")
     return report

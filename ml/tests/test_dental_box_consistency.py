@@ -5,10 +5,15 @@ import pytest
 from aidl_ml.detection.box_consistency import (
     BoxCollector,
     broad_covers_separate,
+    augmentation_retention,
     compare_sources,
     original_evidence,
     quantiles,
     replay_refined,
+    box_medoid,
+    geometry_holdout,
+    source_box_medoid,
+    source_scope_gaps,
     source_representatives,
 )
 from aidl_ml.detection.family_merge import merge_family_refined
@@ -115,3 +120,52 @@ def test_coarse_repair_keeps_a_target_without_two_surviving_children():
     repaired, counts = repair_restored_coarse([row["annotations"][0], parent])
     assert counts == {}
     assert len(repaired) == 2
+
+
+def test_source_medoid_uses_distinct_real_sources_for_the_same_target():
+    left = [.1, .1, .4, .4]
+    middle = [.12, .1, .42, .4]
+    right = [.2, .1, .5, .4]
+    evidence = [{"source": source, "target": "calculus", "box": box, "kind": "source_box"}
+                for source, box in (("a", left), ("b", middle), ("c", right))]
+    target = {"target": "calculus", "box": [0, 0, 1, 1], "merged_from": evidence}
+    assert box_medoid([left, middle, right]) == middle
+    assert source_box_medoid(target) == ("b", middle)
+    target["merged_from"] = [*evidence[:2], evidence[0],
+                             {**evidence[2], "source": "school_pseudo"},
+                             {**evidence[2], "source": "d", "target": "caries"}]
+    assert source_box_medoid(target) is None
+
+
+def test_geometry_holdout_only_uses_training_targets_with_three_sources():
+    boxes = [[.1, .1, .4, .4], [.12, .1, .42, .4], [.2, .1, .5, .4]]
+    target = {"target": "calculus", "box": [.1, .1, .5, .4], "merged_from": [
+        {"source": str(i), "target": "calculus", "box": box} for i, box in enumerate(boxes)]}
+    rows = [{"status": "accepted", "split": split, "annotations": [target]}
+            for split in ("train", "valid", "test")]
+    result = geometry_holdout(rows)["calculus"]
+    assert result["targets"] == 1
+    assert result["source_holdouts"] == 3
+    assert 0 <= result["current_mean_iou"] <= 1
+    assert 0 <= result["medoid_mean_iou"] <= 1
+
+
+def test_source_scope_gaps_count_each_source_class_per_photo_once():
+    row = {"status": "accepted", "split": "train", "annotations": [
+        {"merged_from": [{"source": "lesi", "target": "caries"}]},
+        {"merged_from": [{"source": "ods", "target": "calculus"}]},
+        {"merged_from": [{"source": "ods", "target": "calculus"}]}]}
+    result = source_scope_gaps([row, {**row, "split": "valid"}])
+    assert result["classes"]["calculus"] == {"in_scope_comparisons": 2, "missing_in_source": 1}
+    assert {(r["source"], r["class"], r["count"]) for r in result["source_gaps"]} == {
+        ("lesi", "calculus", 1), ("ods", "caries", 1)}
+
+
+def test_augmentation_retention_uses_training_boxes_only():
+    pytest.importorskip("ultralytics")
+    row = {"status": "accepted", "split": "train", "metrics": {"width": 800, "height": 600},
+           "annotations": [{"target": "caries", "box": [.3, .3, .5, .5]}]}
+    result = augmentation_retention([row, {**row, "split": "valid"}], trials=4)
+    assert result["0.5"]["caries"]["boxes"] == 1
+    assert result["0.2"]["caries"]["small_under_16"] == 0
+    assert 0 <= result["0.5"]["caries"]["drop_rate"] <= 1

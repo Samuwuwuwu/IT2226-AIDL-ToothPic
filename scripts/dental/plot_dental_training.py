@@ -64,12 +64,70 @@ def plot(partial, standard, test, output):
     image.save(output, optimize=True)
 
 
+def plot_runs(paths, output):
+    """Compare saved validation curves from matched runs."""
+    metadata = [json.loads((p / "experiment.json").read_text(encoding="utf8")) for p in paths]
+    populations = {(m["manifest_sha256"], m["training_view"]["population_sha256"], m["arguments"]["seed"])
+                   for m in metadata}
+    if len(populations) != 1:
+        raise ValueError("Runs must share the manifest, training population and seed")
+    sizes = ", ".join(str(s) for s in sorted({m["arguments"]["imgsz"] for m in metadata}))
+    seed = metadata[0]["arguments"]["seed"]
+    colors = ("#247c86", "#b46b30", "#7952b3", "#3567b2", "#b24868", "#50813d", "#d04b30", "#5b6578")
+    labels = {"standard": "Standard", "masked": "Calculus mask", "geometry": "Source box medoid",
+              "balanced": "Balanced sampling", "scoped": "Source-scoped loss", "scale02": "Scale 0.2",
+              "768": "768 px", "weight05": "Class weight 0.5"}
+    runs = [(labels.get(p.name.removeprefix("quality_pilot_").removesuffix("_s42"), p.name),
+             read_epochs(p), colors[i % len(colors)]) for i, p in enumerate(paths)]
+    if not runs or any(not rows for _, rows, _ in runs):
+        raise ValueError("Each run must contain epoch results")
+    last = max(int(row["epoch"]) for _, rows, _ in runs for row in rows)
+    metrics = (("Box mAP50-95", "metrics/mAP50-95(B)"), ("Box mAP50", "metrics/mAP50(B)"),
+               ("Box precision", "metrics/precision(B)"), ("Box recall", "metrics/recall(B)"))
+    panel_top = 112 + 28 * ((len(runs) + 3) // 4) + 20
+    image = Image.new("RGB", (1450, panel_top + 850), "#f3f6f8")
+    draw = ImageDraw.Draw(image)
+    draw.text((38, 20), "ToothPic | Matched training pilots", font=font(34, True), fill="#17313e")
+    draw.text((38, 66), f"Fixed validation split | seed {seed} | input sizes {sizes} px | metric scales vary",
+              font=font(19), fill="#506575")
+    for i, (name, _, color) in enumerate(runs):
+        x, y = 40 + (i % 4) * 330, 112 + (i // 4) * 28
+        draw.line((x, y, x + 24, y), fill=color, width=5)
+        draw.text((x + 31, y - 12), name, font=font(17), fill="#17313e")
+    for panel, (title, key) in enumerate(metrics):
+        x0, y0 = 38 + (panel % 2) * 700, panel_top + (panel // 2) * 425
+        draw.rounded_rectangle((x0, y0, x0 + 680, y0 + 402), 14, fill="white")
+        draw.text((x0 + 22, y0 + 13), title, font=font(22, True), fill="#17313e")
+        left, right, top, bottom = x0 + 67, x0 + 647, y0 + 55, y0 + 350
+        highest = max(float(row[key]) for _, rows, _ in runs for row in rows)
+        ceiling = min(1.0, max(0.2, int(highest * 24 + 1) / 20))
+        x = lambda epoch: left + (right - left) * epoch / last
+        y = lambda value: bottom - (bottom - top) * value / ceiling
+        for tick in range(6):
+            value = ceiling * tick / 5
+            draw.line((left, y(value), right, y(value)), fill="#dfe7eb", width=2)
+            draw.text((left - 8, y(value)), f"{value:.2f}", font=font(14), fill="#506575", anchor="rm")
+        for epoch in range(last + 1) if last <= 12 else range(0, last + 1, max(1, last // 5)):
+            draw.line((x(epoch), top, x(epoch), bottom), fill="#e6edf0", width=2)
+            draw.text((x(epoch), bottom + 8), str(epoch), font=font(14), fill="#506575", anchor="mt")
+        for _, rows, color in runs:
+            points = [(x(int(row["epoch"])), y(float(row[key]))) for row in rows]
+            if len(points) > 1:
+                draw.line(points, fill=color, width=4, joint="curve")
+    output.parent.mkdir(parents=True, exist_ok=True)
+    image.save(output, optimize=True)
+
+
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     root = Path("ml/runs/detection")
     parser.add_argument("--partial", type=Path, default=root / "canonical_yolo11s_baseline")
     parser.add_argument("--standard", type=Path, default=root / "canonical_yolo11s_standard")
     parser.add_argument("--test", type=Path, default=root / "canonical_yolo11s_standard_test/metrics.json")
+    parser.add_argument("--runs", type=Path, nargs="+", help="Compare the given saved runs")
     parser.add_argument("--output", type=Path, default=Path("ml/results/canonical_yolo11s_comparison.png"))
     args = parser.parse_args()
-    plot(args.partial, args.standard, args.test, args.output)
+    if args.runs:
+        plot_runs(args.runs, args.output)
+    else:
+        plot(args.partial, args.standard, args.test, args.output)

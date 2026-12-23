@@ -1,0 +1,159 @@
+{
+  "manifest_sha256": "b897a7b5e246d9c770d73f909e5314493a9a6df2abde52fac5f256878c096cb4",
+  "split": "train",
+  "results": {
+    "classes": {
+      "caries": {
+        "in_scope_comparisons": 833,
+        "missing_in_source": 213
+      },
+      "calculus": {
+        "in_scope_comparisons": 508,
+        "missing_in_source": 122
+      },
+      "hypodontia": {
+        "in_scope_comparisons": 283,
+        "missing_in_source": 30
+      },
+      "mouth_ulcer": {
+        "in_scope_comparisons": 534,
+        "missing_in_source": 28
+      },
+      "tooth_discoloration": {
+        "in_scope_comparisons": 895,
+        "missing_in_source": 253
+      },
+      "gingivitis": {
+        "in_scope_comparisons": 634,
+        "missing_in_source": 150
+      },
+      "plaque": {
+        "in_scope_comparisons": 7,
+        "missing_in_source": 1
+      }
+    },
+    "source_gaps": [
+      {
+        "source": "dental_dataset",
+        "class": "tooth_discoloration",
+        "count": 113
+      },
+      {
+        "source": "lesi",
+        "class": "calculus",
+        "count": 89
+      },
+      {
+        "source": "oral_diseases",
+        "class": "caries",
+        "count": 86
+      },
+      {
+        "source": "kaggle",
+        "class": "tooth_discoloration",
+        "count": 73
+      },
+      {
+        "source": "kaggle",
+        "class": "caries",
+        "count": 63
+      },
+      {
+        "source": "oral_diseases_2",
+        "class": "gingivitis",
+        "count": 58
+      },
+      {
+        "source": "oral_diseases",
+        "class": "tooth_discoloration",
+        "count": 55
+      },
+      {
+        "source": "lesi",
+        "class": "caries",
+        "count": 49
+      },
+      {
+        "source": "kaggle",
+        "class": "gingivitis",
+        "count": 46
+      },
+      {
+        "source": "oral_diseases_2",
+        "class": "calculus",
+        "count": 32
+      },
+      {
+        "source": "oral_diseases_2",
+        "class": "hypodontia",
+        "count": 28
+      },
+      {
+        "source": "oral_diseases",
+        "class": "gingivitis",
+        "count": 23
+      },
+      {
+        "source": "lesi",
+        "class": "gingivitis",
+        "count": 20
+      },
+      {
+        "source": "oral_diseases_2",
+        "class": "caries",
+        "count": 15
+      },
+      {
+        "source": "oral_diseases_2",
+        "class": "tooth_discoloration",
+        "count": 12
+      },
+      {
+        "source": "lesi",
+        "class": "mouth_ulcer",
+        "count": 10
+      },
+      {
+        "source": "oral_diseases",
+        "class": "mouth_ulcer",
+        "count": 7
+      },
+      {
+        "source": "kaggle",
+        "class": "mouth_ulcer",
+        "count": 5
+      },
+      {
+        "source": "oral_detector",
+        "class": "mouth_ulcer",
+        "count": 5
+      },
+      {
+        "source": "seer",
+        "class": "gingivitis",
+        "count": 3
+      },
+      {
+        "source": "dental_dataset",
+        "class": "hypodontia",
+        "count": 2
+      },
+      {
+        "source": "oral_detector",
+        "class": "plaque",
+        "count": 1
+      },
+      {
+        "source": "ods",
+        "class": "calculus",
+        "count": 1
+      },
+      {
+        "source": "oral_diseases_2",
+        "class": "mouth_ulcer",
+        "count": 1
+      }
+    ]
+  },
+  "method": "Count in-scope classes found by another recorded source on the same training photo."
+}

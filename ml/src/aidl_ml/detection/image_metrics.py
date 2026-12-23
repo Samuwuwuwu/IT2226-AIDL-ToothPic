@@ -28,10 +28,12 @@ def rates(tp, fp, fn):
     return {"precision": precision, "recall": recall, "f1": f1}
 
 
-def summarize_images(records, confidence, source_scope=None, positive_only=False):
+def summarize_images(records, confidence, source_scope=None, positive_only=False, assume_unlabelled_negative=False):
     """Score image-class pairs, keeping out-of-scope pairs unknown."""
     if not 0 < confidence <= 1:
         raise ValueError("Confidence must be greater than zero and at most one")
+    if positive_only and assume_unlabelled_negative:
+        raise ValueError("Choose positive-only scoring or the closed-world proxy")
     classes = list(CLASSES) if source_scope is None else list(source_scope)
     counts = {c: Counter() for c in classes}
     seen = set()
@@ -48,7 +50,7 @@ def summarize_images(records, confidence, source_scope=None, positive_only=False
             c = counts[cls]
             if cls in positives:
                 c["tp" if predicted else "fn"] += 1
-            elif cls in scope and not positive_only:
+            elif (cls in scope or assume_unlabelled_negative) and not positive_only:
                 # A source scope is an assumption, so these are proxy negatives.
                 c["fp" if predicted else "tn"] += 1
             else:
@@ -69,14 +71,17 @@ def summarize_images(records, confidence, source_scope=None, positive_only=False
         for row in [*per_class.values(), micro, macro]:
             row["precision"] = None
             row["f1"] = None
+    interpretation = ("All unlabelled classes are treated as absent. This is a reference-agreement proxy; "
+                      "unrecorded findings can count as false positives." if assume_unlabelled_negative else
+                      "Positive-only references support recall. Unlabelled classes are unknown; "
+                      "precision and F1 require negative evidence." if positive_only else
+                      "Image-level reference agreement. Missing labels inside a source scope "
+                      "are assumed negatives for these proxy metrics. Out-of-scope pairs are unknown "
+                      "and excluded. A correct class anywhere in the image counts as a match.")
     return {"images": len(seen), "confidence": confidence, "classes": per_class,
             "micro": micro, "macro": macro,
             "macro_classes": len(supported),
-            "interpretation": ("Positive-only references support recall. Unlabelled classes are unknown; "
-                "precision and F1 require negative evidence." if positive_only else
-                "Image-level reference agreement. Missing labels inside a source scope "
-                "are assumed negatives for these proxy metrics. Out-of-scope pairs are unknown "
-                "and excluded. A correct class anywhere in the image counts as a match.")}
+            "interpretation": interpretation}
 
 
 def image_records(model, dataset, split, confidence, device, imgsz, batch):
@@ -136,6 +141,7 @@ def evaluate_images(model, checkpoint, dataset, split, output, confidence, devic
               "sources": {}}
     if positive_only:
         report["manifest_sha256"] = export["files_sha256"]["manifest.jsonl"]
+        report["closed_world_proxy"] = summarize_images(records, confidence, assume_unlabelled_negative=True)
     if by_source:
         assigned = "valid" if split == "val" else split
         scopes = observed_source_scopes(provenance, assigned) if positive_only else SOURCE_SCOPES

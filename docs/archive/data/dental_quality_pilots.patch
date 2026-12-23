@@ -1,0 +1,981 @@
+diff --git a/ml/src/aidl_ml/detection/box_consistency.py b/ml/src/aidl_ml/detection/box_consistency.py
+index c874532..c7cbd13 100644
+--- a/ml/src/aidl_ml/detection/box_consistency.py
++++ b/ml/src/aidl_ml/detection/box_consistency.py
+@@ -4,12 +4,131 @@ from collections import Counter, defaultdict
+ from itertools import combinations
+ from math import ceil, floor, sqrt
+ 
++from aidl_ml.detection import CLASSES
+ from aidl_ml.detection.coarse_repair import repair_restored_coarse
+-from aidl_ml.detection.data import yolo_line
+-from aidl_ml.detection.family_merge import box_area, fraction_inside, merge_family_refined, same_region
++from aidl_ml.detection.data import SOURCE_SCOPES, yolo_line
++from aidl_ml.detection.family_merge import box_area, fraction_inside, merge_family_refined, same_region, union_box
+ from aidl_ml.detection.quality_view import deduplicate
+ from aidl_ml.detection.review import iou
+ 
++
++def source_box_evidence(annotation):
++    """One projected box per recorded source for the same merged target."""
++    sources = {}
++    for item in annotation.get("merged_from", []):
++        source = item.get("source")
++        if (source not in (None, "school", "school_pseudo") and item.get("kind") != "pseudo"
++                and item.get("target") == annotation["target"]):
++            sources.setdefault(source, item["box"])
++    return list(sources.items())
++
++
++def box_medoid(boxes):
++    """Choose the recorded box with the greatest total IoU to the others."""
++    return max(boxes, key=lambda b: sum(iou(b, other) for other in boxes))
++
++
++def source_box_medoid(annotation):
++    evidence = source_box_evidence(annotation)
++    if len(evidence) < 3:
++        return None
++    selected = box_medoid([box for _, box in evidence])
++    return next((source, box) for source, box in evidence if box is selected)
++
++
++def geometry_holdout(rows):
++    """Compare box aggregation with each recorded source held out in turn."""
++    scores, changes = defaultdict(list), defaultdict(list)
++    for row in rows:
++        if row.get("status") != "accepted" or row.get("split") != "train":
++            continue
++        for a in row["annotations"]:
++            evidence = source_box_evidence(a)
++            if len(evidence) < 3:
++                continue
++            boxes = [box for _, box in evidence]
++            medoid = box_medoid(boxes)
++            changes[a["target"]].append((iou(a["box"], medoid), box_area(a["box"]) / box_area(medoid)))
++            for i, held in enumerate(boxes):
++                others = boxes[:i] + boxes[i + 1:]
++                current = others[0]
++                for box in others[1:]:
++                    if iou(current, box) >= .5:
++                        current = union_box(current, box)
++                scores[a["target"]].append((iou(current, held), iou(box_medoid(others), held)))
++    return {c: {"targets": len(changes[c]), "source_holdouts": len(scores[c]),
++                "current_mean_iou": sum(x for x, _ in scores[c]) / len(scores[c]) if scores[c] else None,
++                "medoid_mean_iou": sum(y for _, y in scores[c]) / len(scores[c]) if scores[c] else None,
++                "export_medoid_iou_below_0_9": sum(x < .9 for x, _ in changes[c]),
++                "median_export_to_medoid_area": quantiles([y for _, y in changes[c]]).get("p50")}
++            for c in CLASSES}
++
++
++def source_scope_gaps(rows):
++    """Count classes another source records on the same training photo."""
++    totals, missing, by_source = Counter(), Counter(), Counter()
++    for row in rows:
++        if row.get("status") != "accepted" or row.get("split") != "train":
++            continue
++        observed = defaultdict(set)
++        for a in row["annotations"]:
++            for e in [*a.get("merged_from", []), *a.get("related_evidence", [])]:
++                source = e.get("source")
++                if source in SOURCE_SCOPES and e.get("kind") != "pseudo":
++                    observed[source].add(e["target"])
++        if len(observed) < 2:
++            continue
++        all_classes = set().union(*observed.values())
++        for source, classes in observed.items():
++            for target in all_classes & set(SOURCE_SCOPES[source]):
++                totals[target] += 1
++                if target not in classes:
++                    missing[target] += 1
++                    by_source[source, target] += 1
++    return {"classes": {c: {"in_scope_comparisons": totals[c], "missing_in_source": missing[c]} for c in CLASSES},
++            "source_gaps": [{"source": s, "class": c, "count": n} for (s, c), n in by_source.most_common()]}
++
++
++def augmentation_retention(rows, size=640, trials=32, seed=42):
++    """Estimate box retention under the training affine transform and YOLO filter."""
++    import numpy as np
++    from ultralytics.data.augment import RandomPerspective
++
++    boxes, classes = [], []
++    for row in rows:
++        if row.get("status") != "accepted" or row.get("split") != "train":
++            continue
++        w, h = row["metrics"]["width"], row["metrics"]["height"]
++        ratio = size / max(w, h)
++        offset = np.array([(size - w * ratio) / 2, (size - h * ratio) / 2] * 2)
++        for a in row["annotations"]:
++            boxes.append(np.array(a["box"]) * np.array([w, h, w, h]) * ratio + offset)
++            classes.append(a["target"])
++    if not boxes:
++        return {}
++    boxes, classes = np.asarray(boxes), np.asarray(classes)
++    short = np.minimum(boxes[:, 2] - boxes[:, 0], boxes[:, 3] - boxes[:, 1])
++    results = {}
++    for amount in (.5, .2):
++        rng = np.random.default_rng(seed)  # Use the same draws for both scale ranges.
++        kept, tiny = np.zeros(len(boxes)), np.zeros(len(boxes))
++        for _ in range(trials):
++            u = rng.uniform(-1, 1, (3, len(boxes)))
++            scale = (1 + amount * u[0])[:, None]
++            shift = np.stack([size * .1 * u[1], size * .1 * u[2]] * 2, axis=1)
++            out = np.clip((boxes - size / 2) * scale + size / 2 + shift, 0, size)
++            ok = RandomPerspective.box_candidates((boxes * scale).T, out.T)
++            kept += ok
++            tiny += ok & (np.minimum(out[:, 2] - out[:, 0], out[:, 3] - out[:, 1]) < 8)
++        results[str(amount)] = {c: {
++            "boxes": int((classes == c).sum()), "small_under_16": int(((classes == c) & (short < 16)).sum()),
++            "drop_rate": float(1 - kept[classes == c].mean() / trials),
++            "small_drop_rate": float(1 - kept[(classes == c) & (short < 16)].mean() / trials)
++                if ((classes == c) & (short < 16)).any() else None,
++            "retained_under_8_rate": float(tiny[classes == c].mean() / trials),
++        } for c in CLASSES if (classes == c).any()}
++    return results
++
+ SPLITS = ("train", "valid", "test")
+ MEASURES = ("width", "height", "area", "sqrt_area", "aspect", "short_px", "boxes_per_image")
+ 
+diff --git a/ml/src/aidl_ml/detection/checkpoint_provenance.py b/ml/src/aidl_ml/detection/checkpoint_provenance.py
+index 93c16ad..b5d47f4 100644
+--- a/ml/src/aidl_ml/detection/checkpoint_provenance.py
++++ b/ml/src/aidl_ml/detection/checkpoint_provenance.py
+@@ -15,12 +15,14 @@ def sidecar_path(checkpoint):
+     return Path(checkpoint).with_suffix(".provenance.json")
+ 
+ 
+-def record_checkpoint(checkpoint, manifest_sha256):
++def record_checkpoint(checkpoint, manifest_sha256, training_view=None):
+     checkpoint = Path(checkpoint)
+     if manifest_sha256 != official_lock()["manifest_sha256"]:
+         raise ValueError("Checkpoint was not trained on the official dental manifest")
+     record = {"policy": POLICY, "manifest_sha256": manifest_sha256,
+               "checkpoint_sha256": sha(checkpoint)}
++    if training_view is not None:
++        record["training_view"] = training_view
+     sidecar_path(checkpoint).write_text(json.dumps(record, indent=2) + "\n", encoding="utf8")
+     return record
+ 
+diff --git a/ml/src/aidl_ml/detection/compare.py b/ml/src/aidl_ml/detection/compare.py
+index 3619362..206bcf5 100644
+--- a/ml/src/aidl_ml/detection/compare.py
++++ b/ml/src/aidl_ml/detection/compare.py
+@@ -9,10 +9,17 @@ from aidl_ml.detection import CLASSES
+ 
+ def compare(paths):
+     reports = {}
++    population = None
+     for path in paths:
+         report = json.loads(path.read_text(encoding="utf8"))
+         if report["split"] != "val":
+             raise ValueError("Model selection requires validation results")
++        identity = (report.get("manifest_sha256"), report.get("dataset_sha256"))
++        if not all(identity) or (population is not None and identity != population):
++            raise ValueError("Validation reports must use the same frozen dataset")
++        population = identity
++        if path.parent.name in reports:
++            raise ValueError("Duplicate report name")
+         matrix = report.get("confusion_matrix", [])
+         confusions = []
+         if len(matrix) == len(CLASSES) + 1:
+@@ -22,7 +29,10 @@ def compare(paths):
+                         confusions.append({"reference": CLASSES[actual],
+                                            "prediction": CLASSES[predicted], "count": int(count)})
+         reports[path.parent.name] = {"checkpoint_sha256": report["checkpoint_sha256"],
+-            "overall": report["overall"], "sources": report.get("sources", {}),
++            "imgsz": report.get("imgsz"), "manifest_sha256": identity[0],
++            "overall": report["overall"], "image_level": report.get("image_level"),
++            "image_level_closed_world_proxy": report.get("image_level_closed_world_proxy"),
++            "sources": report.get("sources", {}),
+             "class_confusions": sorted(confusions, key=lambda x: -x["count"])}
+     return reports
+ 
+diff --git a/ml/src/aidl_ml/detection/evaluate.py b/ml/src/aidl_ml/detection/evaluate.py
+index fef8685..4ecb7d0 100644
+--- a/ml/src/aidl_ml/detection/evaluate.py
++++ b/ml/src/aidl_ml/detection/evaluate.py
+@@ -15,12 +15,16 @@ def summarize(metrics):
+     box = metrics.box
+     rows = {}
+     for pos, index in enumerate(box.ap_class_index):
++        precision, recall = float(box.p[pos]), float(box.r[pos])
+         rows[CLASSES[int(index)]] = {
+-            "precision": float(box.p[pos]), "recall": float(box.r[pos]),
++            "precision": precision, "recall": recall,
++            "f1": 2 * precision * recall / (precision + recall) if precision + recall else 0.0,
+             "ap50": float(box.ap50[pos]), "ap50_95": float(box.ap[pos])}
+         if metrics.nt_per_class is not None:
+             rows[CLASSES[int(index)]]["reference_boxes"] = int(metrics.nt_per_class[int(index)])
+     return {"precision": float(box.mp), "recall": float(box.mr),
++            "macro_f1": sum(r["f1"] for r in rows.values()) / len(rows) if rows else 0.0,
++            "f1_operating_point": "Ultralytics validation operating point",
+             "map50": float(box.map50), "map50_95": float(box.map), "classes": rows}
+ 
+ 
+@@ -60,7 +64,9 @@ def evaluate(checkpoint, dataset, split, output, device, imgsz, batch, by_source
+                              project=str(output.resolve()), name=name, exist_ok=True, verbose=False)
+ 
+     metrics = validate(dataset, "overall", plots=True)
+-    report = {"split": split, "checkpoint_sha256": digest(checkpoint), "dataset_sha256": digest(dataset),
++    report = {"split": split, "imgsz": imgsz, "batch": batch, "device": device,
++              "image_confidence": image_confidence if image_level else None,
++              "checkpoint_sha256": digest(checkpoint), "dataset_sha256": digest(dataset),
+               "overall": summarize(metrics), "sources": {},
+               "limitations": "Metrics use available boxes. Missing annotations can appear as false positives. Source subsets may share images."}
+     if export.get("policy") == POLICY:
+@@ -98,6 +104,8 @@ def evaluate(checkpoint, dataset, split, output, device, imgsz, batch, by_source
+         image_report = evaluate_images(model, checkpoint, dataset, split, output / "image_level",
+                                        image_confidence, device, imgsz, batch, by_source)
+         report["image_level"] = image_report["overall"]
++        if "closed_world_proxy" in image_report:
++            report["image_level_closed_world_proxy"] = image_report["closed_world_proxy"]
+     report["elapsed_seconds"] = round(time.monotonic() - started, 2)
+     (output / "metrics.json").write_text(json.dumps(report, indent=2), encoding="utf8")
+     return report
+diff --git a/ml/src/aidl_ml/detection/image_metrics.py b/ml/src/aidl_ml/detection/image_metrics.py
+index f1fa4b0..80ff9b0 100644
+--- a/ml/src/aidl_ml/detection/image_metrics.py
++++ b/ml/src/aidl_ml/detection/image_metrics.py
+@@ -28,10 +28,12 @@ def rates(tp, fp, fn):
+     return {"precision": precision, "recall": recall, "f1": f1}
+ 
+ 
+-def summarize_images(records, confidence, source_scope=None, positive_only=False):
++def summarize_images(records, confidence, source_scope=None, positive_only=False, assume_unlabelled_negative=False):
+     """Score image-class pairs, keeping out-of-scope pairs unknown."""
+     if not 0 < confidence <= 1:
+         raise ValueError("Confidence must be greater than zero and at most one")
++    if positive_only and assume_unlabelled_negative:
++        raise ValueError("Choose positive-only scoring or the closed-world proxy")
+     classes = list(CLASSES) if source_scope is None else list(source_scope)
+     counts = {c: Counter() for c in classes}
+     seen = set()
+@@ -48,7 +50,7 @@ def summarize_images(records, confidence, source_scope=None, positive_only=False
+             c = counts[cls]
+             if cls in positives:
+                 c["tp" if predicted else "fn"] += 1
+-            elif cls in scope and not positive_only:
++            elif (cls in scope or assume_unlabelled_negative) and not positive_only:
+                 # A source scope is an assumption, so these are proxy negatives.
+                 c["fp" if predicted else "tn"] += 1
+             else:
+@@ -69,14 +71,17 @@ def summarize_images(records, confidence, source_scope=None, positive_only=False
+         for row in [*per_class.values(), micro, macro]:
+             row["precision"] = None
+             row["f1"] = None
++    interpretation = ("All unlabelled classes are treated as absent. This is a reference-agreement proxy; "
++                      "unrecorded findings can count as false positives." if assume_unlabelled_negative else
++                      "Positive-only references support recall. Unlabelled classes are unknown; "
++                      "precision and F1 require negative evidence." if positive_only else
++                      "Image-level reference agreement. Missing labels inside a source scope "
++                      "are assumed negatives for these proxy metrics. Out-of-scope pairs are unknown "
++                      "and excluded. A correct class anywhere in the image counts as a match.")
+     return {"images": len(seen), "confidence": confidence, "classes": per_class,
+             "micro": micro, "macro": macro,
+             "macro_classes": len(supported),
+-            "interpretation": ("Positive-only references support recall. Unlabelled classes are unknown; "
+-                "precision and F1 require negative evidence." if positive_only else
+-                "Image-level reference agreement. Missing labels inside a source scope "
+-                "are assumed negatives for these proxy metrics. Out-of-scope pairs are unknown "
+-                "and excluded. A correct class anywhere in the image counts as a match.")}
++            "interpretation": interpretation}
+ 
+ 
+ def image_records(model, dataset, split, confidence, device, imgsz, batch):
+@@ -136,6 +141,7 @@ def evaluate_images(model, checkpoint, dataset, split, output, confidence, devic
+               "sources": {}}
+     if positive_only:
+         report["manifest_sha256"] = export["files_sha256"]["manifest.jsonl"]
++        report["closed_world_proxy"] = summarize_images(records, confidence, assume_unlabelled_negative=True)
+     if by_source:
+         assigned = "valid" if split == "val" else split
+         scopes = observed_source_scopes(provenance, assigned) if positive_only else SOURCE_SCOPES
+diff --git a/ml/src/aidl_ml/detection/train.py b/ml/src/aidl_ml/detection/train.py
+index 3c47922..7f9547d 100644
+--- a/ml/src/aidl_ml/detection/train.py
++++ b/ml/src/aidl_ml/detection/train.py
+@@ -1,4 +1,4 @@
+-"""Train a source-only YOLO baseline or a source-scope masked comparison."""
++"""Train the dental detector or run a controlled training-view comparison."""
+ 
+ import argparse
+ import hashlib
+@@ -90,6 +90,10 @@ def validate_resume(checkpoint, dataset, args):
+     for key in ("mode", "epochs", "batch", "imgsz", "seed", "patience", "save_period"):
+         if previous["arguments"].get(key, False) != getattr(args, key):
+             raise ValueError(f"Resume setting differs: {key}")
++    if previous["arguments"].get("scale", 0.5) != getattr(args, "scale", 0.5):
++        raise ValueError("Resume setting differs: scale")
++    if previous["arguments"].get("class_weight_power", 0.0) != getattr(args, "class_weight_power", 0.0):
++        raise ValueError("Resume setting differs: class_weight_power")
+     provenance_hash = previous.get("provenance_sha256")
+     if provenance_hash and provenance_hash != digest(Path(args.data).parent / "provenance.json"):
+         raise ValueError("Resume provenance differs from the original run")
+@@ -99,10 +103,16 @@ def main():
+     parser = argparse.ArgumentParser()
+     parser.add_argument("--data", type=Path, default=Path("data/detection/dental_canonical/dataset.yaml"))
+     parser.add_argument("--model", default="yolo11s.pt")
+-    parser.add_argument("--mode", choices=("standard", "partial"))
++    parser.add_argument("--mode", choices=("standard", "partial", "quality", "geometry", "scoped", "balanced"))
++    parser.add_argument("--pilot-fraction", type=float,
++                        help="Run a matched, family-stratified fine-tuning pilot on eligible training photos")
++    parser.add_argument("--full-finetune", action="store_true", help="Fine-tune using the full official training pool")
+     parser.add_argument("--epochs", type=int, default=50)
+     parser.add_argument("--batch", type=int, default=8)
+     parser.add_argument("--imgsz", type=int, default=640)
++    parser.add_argument("--scale", type=float, default=0.5, help="Training affine scale range")
++    parser.add_argument("--class-weight-power", type=float, default=0.0,
++                        help="Ultralytics inverse class-frequency weighting power")
+     parser.add_argument("--device", default="0")
+     parser.add_argument("--seed", type=int, default=42)
+     parser.add_argument("--patience", type=int, default=15)
+@@ -111,6 +121,10 @@ def main():
+     parser.add_argument("--name", required=True)
+     parser.add_argument("--resume", type=Path, help="Resume from a trusted last.pt")
+     args = parser.parse_args()
++    if not 0 <= args.scale < 1:
++        parser.error("Scale must be in [0, 1)")
++    if not 0 <= args.class_weight_power <= 1:
++        parser.error("Class weight power must be in [0, 1]")
+ 
+     config = yaml.safe_load(args.data.read_text(encoding="utf8"))
+     export = json.loads((Path(config["path"]).resolve() / "export.json").read_text(encoding="utf8"))
+@@ -118,7 +132,15 @@ def main():
+     canonical = export.get("policy") == POLICY
+     if not canonical or args.data.resolve() != (OFFICIAL_ROOT / "dataset.yaml").resolve():
+         parser.error("Training requires the official frozen dental dataset.")
+-    args.mode = args.mode or "partial"
++    args.mode = args.mode or "standard"
++    if args.full_finetune and (args.pilot_fraction is not None or args.mode not in {"standard", "geometry", "scoped", "balanced"}):
++        parser.error("Full fine-tuning requires a standard, geometry, scoped or balanced mode without a pilot fraction")
++    if args.mode in {"quality", "geometry", "scoped", "balanced"} and args.pilot_fraction is None and not args.full_finetune:
++        parser.error("Experimental modes require --pilot-fraction")
++    if args.pilot_fraction is not None and (args.mode == "partial" or not 0 < args.pilot_fraction <= 1):
++        parser.error("Pilots require a non-partial mode and a fraction in (0, 1]")
++    if (args.pilot_fraction is not None or args.full_finetune) and args.resume:
++        parser.error("Start a new fine-tune from the same checkpoint for each comparison")
+ 
+     import torch
+     import ultralytics
+@@ -126,6 +148,16 @@ def main():
+ 
+     dataset = args.data
+     validate_training_yaml(dataset)
++    pilot = None
++    if args.pilot_fraction is not None or args.full_finetune:
++        from aidl_ml.detection.checkpoint_provenance import verify_checkpoint
++        from aidl_ml.detection.training_view import pilot_spec
++        verify_checkpoint(Path(args.model))
++        pilot = pilot_spec(dataset.parent, 1.0 if args.full_finetune else args.pilot_fraction, args.seed,
++                           geometry=args.mode == "geometry", scoped=args.mode == "scoped",
++                           balanced=args.mode == "balanced", exclude_proxy_empty=not args.full_finetune)
++        if args.full_finetune and pilot["summary"]["selected_images"] != pilot["summary"]["canonical_train_images"]:
++            raise ValueError("Full fine-tuning must include every training image")
+     if not args.resume and (args.project / args.name).exists():
+         raise FileExistsError("Choose a new experiment name")
+     if args.resume:
+@@ -135,12 +167,20 @@ def main():
+                   imgsz=args.imgsz, device=args.device, seed=args.seed, patience=args.patience,
+                   project=str(args.project.resolve()), name=args.name, workers=0,
+                   save_period=args.save_period, mosaic=0.0, mixup=0.0, copy_paste=0.0,
+-                  close_mosaic=0, plots=False, deterministic=True)
++                  close_mosaic=0, plots=False, deterministic=True, cls_pw=args.class_weight_power)
+     # Preserve color cues while transforming the image and its boxes together.
+     kwargs.update(hsv_h=0.0, hsv_s=0.0, hsv_v=0.0, degrees=0.0,
+-                  translate=0.1, scale=0.5, shear=0.0, perspective=0.0,
++                  translate=0.1, scale=args.scale, shear=0.0, perspective=0.0,
+                   flipud=0.0, fliplr=0.5)
+-    if args.mode == "partial":
++    if pilot is not None:
++        from functools import partial
++        from aidl_ml.detection.training_view import PilotTrainer
++        kwargs["trainer"] = partial(PilotTrainer, pilot=pilot, quality=args.mode == "quality",
++                                    geometry=args.mode == "geometry", scoped=args.mode == "scoped",
++                                    balanced=args.mode == "balanced")
++        # Fine-tune both arms from the same checkpoint with the same schedule.
++        kwargs.update(optimizer="AdamW", lr0=0.0005, lrf=0.2, warmup_epochs=1.0)
++    elif args.mode == "partial":
+         from aidl_ml.detection.partial import ScopeTrainer
+         kwargs["trainer"] = ScopeTrainer
+     if args.resume:
+@@ -158,9 +198,26 @@ def main():
+                 "torch": torch.__version__, "ultralytics": ultralytics.__version__,
+                 "hardware": torch.cuda.get_device_name(0) if torch.cuda.is_available() else platform.processor(),
+                 "cuda": torch.version.cuda, "status": "running"}
++    if pilot is not None:
++        metadata["training_view"] = {**pilot["summary"], "mask_proxy_calculus": args.mode == "quality",
++                                     "scale": args.scale, "class_weight_power": args.class_weight_power}
++        metadata["pilot_optimizer"] = {k: kwargs[k] for k in ("optimizer", "lr0", "lrf", "warmup_epochs")}
+ 
+     def record_start(trainer):
+         run = Path(trainer.save_dir)
++        if pilot is not None:
++            prefix = "training" if args.full_finetune else "pilot"
++            (run / (prefix + "_population.json")).write_text(
++                json.dumps(pilot["population"], sort_keys=True, separators=(",", ":")) + "\n", encoding="utf8")
++            if args.mode == "geometry":
++                (run / (prefix + "_geometry.json")).write_text(
++                    json.dumps(pilot["geometry"], sort_keys=True, separators=(",", ":")) + "\n", encoding="utf8")
++            if args.mode == "scoped":
++                (run / (prefix + "_scopes.json")).write_text(
++                    json.dumps(pilot["scopes"], sort_keys=True, separators=(",", ":")) + "\n", encoding="utf8")
++            if args.mode == "balanced":
++                (run / (prefix + "_sampling.json")).write_text(
++                    json.dumps(pilot["weights"], sort_keys=True, separators=(",", ":")) + "\n", encoding="utf8")
+         stamp = datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%S%fZ")
+         (run / ("launch_" + stamp + ".json")).write_text(json.dumps(metadata, indent=2), encoding="utf8")
+         write_metadata(run, metadata)
+@@ -175,7 +232,8 @@ def main():
+         for checkpoint_path in (model.trainer.best, model.trainer.last):
+             if checkpoint_path and Path(checkpoint_path).is_file():
+                 path = Path(checkpoint_path)
+-                metadata["checkpoints"][path.name] = record_checkpoint(path, metadata["manifest_sha256"])
++                metadata["checkpoints"][path.name] = record_checkpoint(
++                    path, metadata["manifest_sha256"], training_view=metadata.get("training_view"))
+         metadata["status"] = "completed"
+     except BaseException:
+         metadata["status"] = "interrupted_or_failed"
+diff --git a/ml/tests/test_dataset_canonical.py b/ml/tests/test_dataset_canonical.py
+index 0fab23b..4842cd5 100644
+--- a/ml/tests/test_dataset_canonical.py
++++ b/ml/tests/test_dataset_canonical.py
+@@ -104,6 +104,11 @@ def test_positive_only_metrics_do_not_invent_negatives():
+     assert result["classes"]["plaque"]["unknown_predictions"] == 1
+     assert result["micro"]["precision"] is None
+     assert result["macro"]["f1"] is None
++    proxy = summarize_images(records, .25, assume_unlabelled_negative=True)
++    assert proxy["classes"]["plaque"]["fp"] == 1
++    assert proxy["micro"]["f1"] == pytest.approx(2 / 3)
++    with pytest.raises(ValueError, match="Choose"):
++        summarize_images(records, .25, positive_only=True, assume_unlabelled_negative=True)
+ 
+ 
+ def test_source_evaluation_scopes_follow_the_exported_split():
+@@ -136,6 +141,7 @@ def test_image_report_includes_new_sources(tmp_path, monkeypatch):
+     report = image_metrics.evaluate_images(model, checkpoint, dataset, "val", tmp_path / "report", .25, "cpu", 640, 1, True)
+     assert report["sources"]["new_source"]["classes"]["caries"]["recall"] == 1
+     assert report["overall"]["micro"]["precision"] is None
++    assert report["closed_world_proxy"]["classes"]["caries"]["tp"] == 1
+ 
+ 
+ def test_export_round_trip_and_tamper_detection(tmp_path):
+diff --git a/ml/tests/test_dental_box_consistency.py b/ml/tests/test_dental_box_consistency.py
+index c21d9da..35e6532 100644
+--- a/ml/tests/test_dental_box_consistency.py
++++ b/ml/tests/test_dental_box_consistency.py
+@@ -5,10 +5,15 @@ import pytest
+ from aidl_ml.detection.box_consistency import (
+     BoxCollector,
+     broad_covers_separate,
++    augmentation_retention,
+     compare_sources,
+     original_evidence,
+     quantiles,
+     replay_refined,
++    box_medoid,
++    geometry_holdout,
++    source_box_medoid,
++    source_scope_gaps,
+     source_representatives,
+ )
+ from aidl_ml.detection.family_merge import merge_family_refined
+@@ -115,3 +120,52 @@ def test_coarse_repair_keeps_a_target_without_two_surviving_children():
+     repaired, counts = repair_restored_coarse([row["annotations"][0], parent])
+     assert counts == {}
+     assert len(repaired) == 2
++
++
++def test_source_medoid_uses_distinct_real_sources_for_the_same_target():
++    left = [.1, .1, .4, .4]
++    middle = [.12, .1, .42, .4]
++    right = [.2, .1, .5, .4]
++    evidence = [{"source": source, "target": "calculus", "box": box, "kind": "source_box"}
++                for source, box in (("a", left), ("b", middle), ("c", right))]
++    target = {"target": "calculus", "box": [0, 0, 1, 1], "merged_from": evidence}
++    assert box_medoid([left, middle, right]) == middle
++    assert source_box_medoid(target) == ("b", middle)
++    target["merged_from"] = [*evidence[:2], evidence[0],
++                             {**evidence[2], "source": "school_pseudo"},
++                             {**evidence[2], "source": "d", "target": "caries"}]
++    assert source_box_medoid(target) is None
++
++
++def test_geometry_holdout_only_uses_training_targets_with_three_sources():
++    boxes = [[.1, .1, .4, .4], [.12, .1, .42, .4], [.2, .1, .5, .4]]
++    target = {"target": "calculus", "box": [.1, .1, .5, .4], "merged_from": [
++        {"source": str(i), "target": "calculus", "box": box} for i, box in enumerate(boxes)]}
++    rows = [{"status": "accepted", "split": split, "annotations": [target]}
++            for split in ("train", "valid", "test")]
++    result = geometry_holdout(rows)["calculus"]
++    assert result["targets"] == 1
++    assert result["source_holdouts"] == 3
++    assert 0 <= result["current_mean_iou"] <= 1
++    assert 0 <= result["medoid_mean_iou"] <= 1
++
++
++def test_source_scope_gaps_count_each_source_class_per_photo_once():
++    row = {"status": "accepted", "split": "train", "annotations": [
++        {"merged_from": [{"source": "lesi", "target": "caries"}]},
++        {"merged_from": [{"source": "ods", "target": "calculus"}]},
++        {"merged_from": [{"source": "ods", "target": "calculus"}]}]}
++    result = source_scope_gaps([row, {**row, "split": "valid"}])
++    assert result["classes"]["calculus"] == {"in_scope_comparisons": 2, "missing_in_source": 1}
++    assert {(r["source"], r["class"], r["count"]) for r in result["source_gaps"]} == {
++        ("lesi", "calculus", 1), ("ods", "caries", 1)}
++
++
++def test_augmentation_retention_uses_training_boxes_only():
++    pytest.importorskip("ultralytics")
++    row = {"status": "accepted", "split": "train", "metrics": {"width": 800, "height": 600},
++           "annotations": [{"target": "caries", "box": [.3, .3, .5, .5]}]}
++    result = augmentation_retention([row, {**row, "split": "valid"}], trials=4)
++    assert result["0.5"]["caries"]["boxes"] == 1
++    assert result["0.2"]["caries"]["small_under_16"] == 0
++    assert 0 <= result["0.5"]["caries"]["drop_rate"] <= 1
+diff --git a/ml/tests/test_detection_pipeline.py b/ml/tests/test_detection_pipeline.py
+index 50fcf00..cd1c432 100644
+--- a/ml/tests/test_detection_pipeline.py
++++ b/ml/tests/test_detection_pipeline.py
+@@ -57,6 +57,123 @@ def test_partial_loss_masks_unknown_negatives():
+     assert scores.grad[0, 0, 2] < 0
+ 
+ 
++def test_quality_pilot_uses_shared_families_and_masks_only_unbacked_targets(tmp_path):
++    pytest.importorskip("torch")
++    pytest.importorskip("ultralytics")
++    from aidl_ml.detection.training_view import pilot_spec, proxy_only
++
++    proxy = {"target": "calculus", "box": [.1, .1, .3, .3], "mapping": "combined_label_as_calculus"}
++    caries = {"target": "caries", "box": [.4, .4, .6, .6], "mapping": "source_mapping"}
++    supported = {**proxy, "related_evidence": [{"target": "calculus", "mapping": "source_mapping",
++                                                 "source": "lesi", "kind": "source_mask"}]}
++    assert proxy_only(proxy) and not proxy_only(supported) and not proxy_only(caries)
++    rows = [{"image_id": i, "split_group_id": group, "primary_source": "source",
++             "status": "accepted", "split": split, "annotations": boxes}
++            for i, group, split, boxes in (
++                ("a", "family1", "train", [proxy, caries]), ("b", "family1", "train", [supported]),
++                ("c", "family2", "train", [proxy]), ("d", "family3", "valid", [caries]))]
++    (tmp_path / "manifest.jsonl").write_text("\n".join(map(json.dumps, rows)), encoding="utf8")
++    (tmp_path / "provenance.json").write_text(json.dumps({r["image_id"]: {
++        "image_path": r["image_id"] + ".jpg", "split": r["split"]} for r in rows}), encoding="utf8")
++    spec = pilot_spec(tmp_path, 1, 42)
++    assert spec["population"] == {"a": [0], "b": []}
++    assert spec["summary"]["excluded_empty_images"] == 1
++    assert spec["valid_ids"] == {"d"}
++    assert pilot_spec(tmp_path, .5, 42)["population"] == pilot_spec(tmp_path, .5, 42)["population"]
++    full = pilot_spec(tmp_path, 1, 42, exclude_proxy_empty=False)
++    assert set(full["rows"]) == {"a", "b", "c"}
++    assert full["summary"]["excluded_empty_images"] == 0
++    with pytest.raises(ValueError):
++        pilot_spec(tmp_path, 0, 42)
++    with pytest.raises(ValueError):
++        pilot_spec(tmp_path, .5, 42, exclude_proxy_empty=False)
++
++
++def test_quality_pilot_checks_geometry_and_keeps_other_targets():
++    pytest.importorskip("torch")
++    pytest.importorskip("ultralytics")
++    import numpy as np
++    from aidl_ml.detection.training_view import filter_pilot_labels
++
++    lines = ["1 0.20000000 0.20000000 0.20000000 0.20000000",
++             "0 0.50000000 0.50000000 0.20000000 0.20000000"]
++    label = {"im_file": "a.jpg", "cls": np.array([[1.], [0.]], dtype=np.float32),
++             "bboxes": np.array([[.2, .2, .2, .2], [.5, .5, .2, .2]], dtype=np.float32),
++             "segments": [], "keypoints": None, "bbox_format": "xywh", "normalized": True}
++    dataset = SimpleNamespace(im_files=["a.jpg"], labels=[label])
++    spec = {"rows": {"a": {"expected": lines, "masked": [0]}}}
++    filter_pilot_labels(dataset, spec, True)
++    assert label["cls"].tolist() == [[0.]]
++    with pytest.raises(ValueError, match="differ"):
++        filter_pilot_labels(dataset, spec, False)
++
++
++def test_geometry_pilot_changes_only_the_recorded_box():
++    pytest.importorskip("torch")
++    pytest.importorskip("ultralytics")
++    import numpy as np
++    from aidl_ml.detection.training_view import filter_pilot_labels
++
++    lines = ["1 0.20000000 0.20000000 0.20000000 0.20000000",
++             "0 0.50000000 0.50000000 0.20000000 0.20000000"]
++    label = {"im_file": "a.jpg", "cls": np.array([[1.], [0.]], dtype=np.float32),
++             "bboxes": np.array([[.2, .2, .2, .2], [.5, .5, .2, .2]], dtype=np.float32),
++             "segments": [], "keypoints": None, "bbox_format": "xywh", "normalized": True}
++    dataset = SimpleNamespace(im_files=["a.jpg"], labels=[label])
++    spec = {"rows": {"a": {"expected": lines, "masked": [], "geometry": {
++        0: {"source": "source", "line": "1 0.25000000 0.25000000 0.10000000 0.10000000"}}}}}
++    filter_pilot_labels(dataset, spec, False, geometry=True)
++    assert label["cls"].tolist() == [[1.], [0.]]
++    assert label["bboxes"][0] == pytest.approx([.25, .25, .1, .1])
++    assert label["bboxes"][1] == pytest.approx([.5, .5, .2, .2])
++
++
++def test_recorded_scope_keeps_all_positives_and_uses_source_classes():
++    pytest.importorskip("torch")
++    pytest.importorskip("ultralytics")
++    from aidl_ml.detection.training_view import recorded_scope
++
++    assert set(recorded_scope(["ods", "school"], ["hypodontia"])) == {
++        "caries", "calculus", "plaque", "hypodontia"}
++
++
++def test_balanced_sampling_weights_use_rarest_positive_class():
++    pytest.importorskip("torch")
++    pytest.importorskip("ultralytics")
++    from aidl_ml.detection.training_view import balanced_weights
++
++    rows = {"a": {"classes": ["caries", "plaque"]}, "b": {"classes": ["caries"]},
++            "c": {"classes": ["caries"]}}
++    weights = balanced_weights(rows)
++    assert weights["a"] == pytest.approx(3 ** .5)
++    assert weights["b"] == weights["c"] == 1
++
++
++def test_comparison_rejects_different_populations(tmp_path):
++    from aidl_ml.detection.compare import compare
++
++    paths = []
++    for name, manifest in (("a", "one"), ("b", "two")):
++        directory = tmp_path / name
++        directory.mkdir()
++        path = directory / "metrics.json"
++        path.write_text(json.dumps({"split": "val", "manifest_sha256": manifest, "dataset_sha256": "yaml",
++                                    "checkpoint_sha256": name, "overall": {}}))
++        paths.append(path)
++    with pytest.raises(ValueError, match="same frozen dataset"):
++        compare(paths)
++
++
++def test_box_summary_includes_class_and_macro_f1():
++    from aidl_ml.detection.evaluate import summarize
++
++    box = SimpleNamespace(ap_class_index=[0, 1], p=[.5, 1.], r=[1., .5], ap50=[.3, .4], ap=[.2, .3],
++                          mp=.75, mr=.75, map50=.35, map=.25)
++    result = summarize(SimpleNamespace(box=box, nt_per_class=[2, 3]))
++    assert result["classes"]["caries"]["f1"] == pytest.approx(2 / 3)
++    assert result["macro_f1"] == pytest.approx(2 / 3)
++
++
+ def test_resume_rejects_changed_configuration(tmp_path):
+     dataset = tmp_path / "dataset.yaml"
+     dataset.write_text("data", encoding="utf8")
+diff --git a/scripts/dental/audit_dental_box_consistency.py b/scripts/dental/audit_dental_box_consistency.py
+index 4b660ef..f566be5 100644
+--- a/scripts/dental/audit_dental_box_consistency.py
++++ b/scripts/dental/audit_dental_box_consistency.py
+@@ -6,7 +6,9 @@ import json
+ from pathlib import Path
+ 
+ from aidl_ml.detection import CLASSES
+-from aidl_ml.detection.box_consistency import BoxCollector, SPLITS
++from aidl_ml.detection.box_consistency import (
++    BoxCollector, SPLITS, augmentation_retention, geometry_holdout, source_scope_gaps,
++)
+ from aidl_ml.detection.data import sha
+ 
+ 
+@@ -95,7 +97,36 @@ def main():
+     parser.add_argument("--lock", type=Path, default=Path("docs/data/dental_canonical_v1.lock.json"))
+     parser.add_argument("--output", type=Path, default=Path("ml/results/dental_box_consistency"))
+     parser.add_argument("--replace-report", action="store_true", help="Regenerate an existing report for the same lock")
++    study = parser.add_mutually_exclusive_group()
++    study.add_argument("--geometry-holdout", action="store_true", help="Measure training source geometry only")
++    study.add_argument("--scope-gaps", action="store_true", help="Measure missing in-scope source labels")
++    study.add_argument("--augmentation-retention", action="store_true", help="Simulate training box retention")
+     args = parser.parse_args()
++    if args.geometry_holdout or args.scope_gaps or args.augmentation_retention:
++        if args.output.exists():
++            raise FileExistsError(args.output)
++        lock = json.loads(args.lock.read_text(encoding="utf8"))
++        digest = sha(args.manifest)
++        if digest != lock["manifest_sha256"] or list(CLASSES) != lock["classes"]:
++            raise ValueError("Manifest or class order differs from the official lock")
++        with args.manifest.open(encoding="utf8") as stream:
++            method = (geometry_holdout if args.geometry_holdout else
++                      source_scope_gaps if args.scope_gaps else augmentation_retention)
++            results = method(map(json.loads, stream))
++        args.output.mkdir(parents=True)
++        name = ("source_geometry_holdout" if args.geometry_holdout else
++                "source_scope_gaps" if args.scope_gaps else "augmentation_retention")
++        method = ("Leave one recorded source out; compare sequential union at IoU 0.5 with source medoid."
++                  if args.geometry_holdout else
++                  "Count in-scope classes found by another recorded source on the same training photo."
++                  if args.scope_gaps else
++                  "32 affine draws per box at scale 0.5 and 0.2, translate 0.1, 640px; YOLO box candidate filter.")
++        (args.output / (name + ".json")).write_text(json.dumps({
++            "manifest_sha256": digest, "split": "train",
++            **({"classes": results} if args.geometry_holdout else {"results": results}), "method": method,
++        }, indent=2) + "\n", encoding="utf8")
++        print(json.dumps(results, indent=2))
++        return
+     run(args.manifest, args.lock, args.output, args.replace_report)
+ 
+ 
+diff --git a/scripts/dental/plot_dental_training.py b/scripts/dental/plot_dental_training.py
+index 14363f8..c917446 100644
+--- a/scripts/dental/plot_dental_training.py
++++ b/scripts/dental/plot_dental_training.py
+@@ -64,12 +64,63 @@ def plot(partial, standard, test, output):
+     image.save(output, optimize=True)
+ 
+ 
++def plot_runs(paths, output):
++    """Compare saved validation curves from matched runs."""
++    colors = ("#247c86", "#b46b30", "#7952b3", "#3567b2", "#b24868", "#50813d", "#d04b30", "#5b6578")
++    labels = {"standard": "Standard", "masked": "Calculus mask", "geometry": "Source box medoid",
++              "balanced": "Balanced sampling", "scoped": "Source-scoped loss", "scale02": "Scale 0.2",
++              "768": "768 px", "weight05": "Class weight 0.5"}
++    runs = [(labels.get(p.name.removeprefix("quality_pilot_").removesuffix("_s42"), p.name),
++             read_epochs(p), colors[i % len(colors)]) for i, p in enumerate(paths)]
++    if not runs or any(not rows for _, rows, _ in runs):
++        raise ValueError("Each run must contain epoch results")
++    last = max(int(row["epoch"]) for _, rows, _ in runs for row in rows)
++    metrics = (("Box mAP50-95", "metrics/mAP50-95(B)"), ("Box mAP50", "metrics/mAP50(B)"),
++               ("Box precision", "metrics/precision(B)"), ("Box recall", "metrics/recall(B)"))
++    panel_top = 112 + 28 * ((len(runs) + 3) // 4) + 20
++    image = Image.new("RGB", (1450, panel_top + 850), "#f3f6f8")
++    draw = ImageDraw.Draw(image)
++    draw.text((38, 20), "ToothPic | Matched training pilots", font=font(34, True), fill="#17313e")
++    draw.text((38, 66), "Fixed validation split | seed 42 | 768 uses 768px validation | metric scales vary",
++              font=font(19), fill="#506575")
++    for i, (name, _, color) in enumerate(runs):
++        x, y = 40 + (i % 4) * 330, 112 + (i // 4) * 28
++        draw.line((x, y, x + 24, y), fill=color, width=5)
++        draw.text((x + 31, y - 12), name, font=font(17), fill="#17313e")
++    for panel, (title, key) in enumerate(metrics):
++        x0, y0 = 38 + (panel % 2) * 700, panel_top + (panel // 2) * 425
++        draw.rounded_rectangle((x0, y0, x0 + 680, y0 + 402), 14, fill="white")
++        draw.text((x0 + 22, y0 + 13), title, font=font(22, True), fill="#17313e")
++        left, right, top, bottom = x0 + 67, x0 + 647, y0 + 55, y0 + 350
++        highest = max(float(row[key]) for _, rows, _ in runs for row in rows)
++        ceiling = min(1.0, max(0.2, int(highest * 24 + 1) / 20))
++        x = lambda epoch: left + (right - left) * epoch / last
++        y = lambda value: bottom - (bottom - top) * value / ceiling
++        for tick in range(6):
++            value = ceiling * tick / 5
++            draw.line((left, y(value), right, y(value)), fill="#dfe7eb", width=2)
++            draw.text((left - 8, y(value)), f"{value:.2f}", font=font(14), fill="#506575", anchor="rm")
++        for epoch in range(last + 1) if last <= 12 else range(0, last + 1, max(1, last // 5)):
++            draw.line((x(epoch), top, x(epoch), bottom), fill="#e6edf0", width=2)
++            draw.text((x(epoch), bottom + 8), str(epoch), font=font(14), fill="#506575", anchor="mt")
++        for _, rows, color in runs:
++            points = [(x(int(row["epoch"])), y(float(row[key]))) for row in rows]
++            if len(points) > 1:
++                draw.line(points, fill=color, width=4, joint="curve")
++    output.parent.mkdir(parents=True, exist_ok=True)
++    image.save(output, optimize=True)
++
++
+ if __name__ == "__main__":
+     parser = argparse.ArgumentParser(description=__doc__)
+     root = Path("ml/runs/detection")
+     parser.add_argument("--partial", type=Path, default=root / "canonical_yolo11s_baseline")
+     parser.add_argument("--standard", type=Path, default=root / "canonical_yolo11s_standard")
+     parser.add_argument("--test", type=Path, default=root / "canonical_yolo11s_standard_test/metrics.json")
++    parser.add_argument("--runs", type=Path, nargs="+", help="Compare the given saved runs")
+     parser.add_argument("--output", type=Path, default=Path("ml/results/canonical_yolo11s_comparison.png"))
+     args = parser.parse_args()
+-    plot(args.partial, args.standard, args.test, args.output)
++    if args.runs:
++        plot_runs(args.runs, args.output)
++    else:
++        plot(args.partial, args.standard, args.test, args.output)
+diff --git a/ml/src/aidl_ml/detection/training_view.py b/ml/src/aidl_ml/detection/training_view.py
+new file mode 100644
+--- /dev/null
++++ b/ml/src/aidl_ml/detection/training_view.py
+@@ -0,0 +1,193 @@
++"""Matched training-only views of the frozen dental annotations."""
++
++import hashlib
++import json
++import tempfile
++from collections import Counter, defaultdict
++from math import sqrt
++from pathlib import Path
++from unittest.mock import patch
++
++import numpy as np
++from ultralytics.models.yolo.detect import DetectionTrainer
++from ultralytics.utils import RANK
++
++from aidl_ml.detection import CLASSES
++from aidl_ml.detection.data import SOURCE_SCOPES, yolo_line
++from aidl_ml.detection.partial import ScopeModel
++
++
++def proxy_only(a):
++    """Identify combined-label calculus without another recorded source mapping."""
++    if a.get("target") != "calculus" or a.get("mapping") != "combined_label_as_calculus":
++        return False
++    return not any(e.get("target") == "calculus" and e.get("mapping") == "source_mapping"
++                   and e.get("source") not in (None, "school", "school_pseudo") and e.get("kind") != "pseudo"
++                   for e in [*a.get("merged_from", []), *a.get("related_evidence", [])])
++
++
++def recorded_scope(sources, positives):
++    """Keep positives active and use documented source classes for negatives."""
++    return sorted(set(positives).union(*(SOURCE_SCOPES.get(s, []) for s in sources)))
++
++
++def balanced_weights(rows):
++    """Repeat rare-positive photos using square-root inverse frequency."""
++    counts = Counter(c for row in rows.values() for c in set(row["classes"]))
++    largest = max(counts.values())
++    return {i: max(sqrt(largest / counts[c]) for c in row["classes"]) for i, row in rows.items()}
++
++
++def pilot_spec(root, fraction, seed, geometry=False, scoped=False, balanced=False, exclude_proxy_empty=True):
++    """Select the same eligible training families for both pilot arms."""
++    if not 0 < fraction <= 1:
++        raise ValueError("Pilot fraction must be in (0, 1]")
++    if not exclude_proxy_empty and fraction != 1:
++        raise ValueError("All-training views require the full training population")
++    root = Path(root)
++    provenance = json.loads((root / "provenance.json").read_text(encoding="utf8"))
++    groups, excluded, total = defaultdict(list), 0, 0
++    with (root / "manifest.jsonl").open(encoding="utf8") as stream:
++        for row in map(json.loads, stream):
++            if row.get("status") != "accepted" or row.get("split") != "train":
++                continue
++            total += 1
++            boxes = row["annotations"]
++            masked = [i for i, a in enumerate(boxes) if proxy_only(a)]
++            if exclude_proxy_empty and len(masked) == len(boxes):
++                excluded += 1
++                continue
++            ident = row["image_id"]
++            replacements = {}
++            if geometry:
++                from aidl_ml.detection.box_consistency import source_box_medoid
++                for i, a in enumerate(boxes):
++                    chosen = source_box_medoid(a)
++                    if chosen:
++                        source, box = chosen
++                        line = yolo_line(a["target"], box)
++                        if line != yolo_line(a["target"], a["box"]):
++                            replacements[i] = {"source": source, "line": line}
++            groups[row["split_group_id"]].append({
++                "id": ident, "path": provenance[ident]["image_path"], "source": row["primary_source"],
++                "classes": sorted({a["target"] for a in boxes}), "masked": masked,
++                "scope": recorded_scope(provenance[ident]["sources"], {a["target"] for a in boxes}) if scoped else [],
++                "geometry": replacements,
++                "expected": [yolo_line(a["target"], a["box"]) for a in boxes]})
++    strata = defaultdict(list)
++    for group, rows in groups.items():
++        key = (tuple(sorted({r["source"] for r in rows})),
++               tuple(sorted({c for r in rows for c in r["classes"]})))
++        strata[key].append(group)
++    selected = {}
++    for members in strata.values():
++        ordered = sorted(members, key=lambda g: hashlib.sha256(f"{seed}:{g}".encode()).digest())
++        for group in ordered[:max(1, round(len(ordered) * fraction))]:
++            for row in groups[group]:
++                selected[row["id"]] = row
++    ids = sorted(selected)
++    population = {ident: selected[ident]["masked"] for ident in ids}
++    summary = {"policy": "shared-eligible-family-stratified-v1" if exclude_proxy_empty else "all-training-families-v1",
++               "fraction": fraction, "seed": seed,
++               "canonical_train_images": total, "excluded_empty_images": excluded,
++               "selected_images": len(ids), "masked_targets": sum(map(len, population.values())),
++               "sources": dict(Counter(selected[i]["source"] for i in ids)),
++               "population_sha256": hashlib.sha256(json.dumps(population, sort_keys=True).encode()).hexdigest()}
++    if geometry:
++        replacements = {i: selected[i]["geometry"] for i in ids if selected[i]["geometry"]}
++        summary["geometry_targets"] = sum(map(len, replacements.values()))
++        summary["geometry_sha256"] = hashlib.sha256(json.dumps(replacements, sort_keys=True).encode()).hexdigest()
++    else:
++        replacements = {}
++    scopes = {i: selected[i]["scope"] for i in ids} if scoped else {}
++    if scoped:
++        summary["scope_sha256"] = hashlib.sha256(json.dumps(scopes, sort_keys=True).encode()).hexdigest()
++        summary["scoped_class_counts"] = dict(Counter(c for scope in scopes.values() for c in scope))
++    weights = balanced_weights(selected) if balanced else {}
++    if balanced:
++        summary["sampling_policy"] = "rarest-positive-square-root-v1"
++        summary["sampling_sha256"] = hashlib.sha256(json.dumps(weights, sort_keys=True).encode()).hexdigest()
++    return {"rows": selected, "population": population, "geometry": replacements, "scopes": scopes,
++            "weights": weights, "summary": summary,
++            "valid_ids": {i for i, r in provenance.items() if r["split"] == "valid"}}
++
++
++def filter_pilot_labels(dataset, spec, quality, geometry=False):
++    """Check cached labels against the manifest before changing the in-memory view."""
++    if {Path(p).stem for p in dataset.im_files} != set(spec["rows"]):
++        raise ValueError("Pilot loader changed the selected image population")
++    for label in dataset.labels:
++        ident = Path(label["im_file"]).stem
++        row = spec["rows"][ident]
++        expected = np.asarray([line.split() for line in row["expected"]], dtype=np.float32)
++        actual = np.concatenate((label["cls"], label["bboxes"]), axis=1)
++        if (label.get("bbox_format") != "xywh" or not label.get("normalized")
++                or expected.shape != actual.shape or not np.allclose(expected, actual, atol=2e-7, rtol=0)):
++            raise ValueError(f"Pilot labels differ from the manifest: {ident}")
++        if quality and row["masked"]:
++            if len(label.get("segments", [])) or label.get("keypoints") is not None:
++                raise ValueError("Pilot only supports detection boxes")
++            keep = np.ones(len(actual), dtype=bool)
++            keep[row["masked"]] = False
++            if not keep.any():
++                raise ValueError(f"Empty pilot image: {ident}")
++            label["cls"], label["bboxes"] = label["cls"][keep], label["bboxes"][keep]
++        if geometry:
++            if quality:
++                raise ValueError("Geometry and proxy masking must be tested separately")
++            for index, replacement in row["geometry"].items():
++                values = np.asarray(replacement["line"].split(), dtype=np.float32)
++                if values[0] != label["cls"][index, 0]:
++                    raise ValueError(f"Geometry changed class: {ident}")
++                label["bboxes"][index] = values[1:]
++
++
++class PilotTrainer(DetectionTrainer):
++    def __init__(self, *args, pilot, quality=False, geometry=False, scoped=False, balanced=False, **kwargs):
++        self.pilot, self.quality, self.geometry, self.scoped, self.balanced = pilot, quality, geometry, scoped, balanced
++        super().__init__(*args, **kwargs)
++
++    def get_dataloader(self, dataset_path, batch_size=16, rank=-1, mode="train"):
++        if not self.balanced or mode != "train":
++            return super().get_dataloader(dataset_path, batch_size, rank, mode)
++        from ultralytics.data.build import InfiniteDataLoader
++        import torch
++
++        if RANK != -1 or self.args.workers != 0:
++            raise ValueError("Balanced pilot requires single-process training with workers=0")
++        dataset = self.build_dataset(dataset_path, mode, batch_size)
++        weights = [self.pilot["weights"][Path(p).stem] for p in dataset.im_files]
++        generator = torch.Generator().manual_seed(self.args.seed)
++        sampler = torch.utils.data.WeightedRandomSampler(weights, len(weights), replacement=True, generator=generator)
++        return InfiniteDataLoader(dataset, batch_size=min(batch_size, len(dataset)), sampler=sampler,
++                                  num_workers=0, pin_memory=self.device.type == "cuda", collate_fn=dataset.collate_fn)
++
++    def get_model(self, cfg=None, weights=None, verbose=True):
++        if not self.quality and not self.scoped:
++            return super().get_model(cfg, weights, verbose)
++        model = self.set_model_names_for_load(
++            ScopeModel(cfg, nc=self.data["nc"], ch=self.data["channels"], verbose=verbose and RANK == -1))
++        model.source_scopes = (dict(self.pilot["scopes"]) if self.scoped else
++                               {i: [c for c in CLASSES if c != "calculus" or not row["masked"]]
++                                for i, row in self.pilot["rows"].items()})
++        model.source_scopes.update({i: list(CLASSES) for i in self.pilot["valid_ids"]})
++        if weights:
++            model.load(weights)
++        return model
++
++    def build_dataset(self, img_path, mode="train", batch=None):
++        if mode != "train":
++            return super().build_dataset(img_path, mode, batch)
++        from ultralytics.data.dataset import YOLODataset
++
++        paths = [r["path"] for r in self.pilot["rows"].values()]
++        load_cache = YOLODataset._load_or_scan_cache
++        # Keep the pilot cache separate from the frozen export's label cache.
++        with tempfile.TemporaryDirectory(prefix="toothpic-pilot-") as tmp:
++            def temporary_cache(dataset, path, cache_hash):
++                return load_cache(dataset, Path(tmp) / "train.cache", cache_hash)
++
++            with patch.object(YOLODataset, "_load_or_scan_cache", temporary_cache):
++                dataset = super().build_dataset(paths, mode, batch)
++        filter_pilot_labels(dataset, self.pilot, self.quality, self.geometry)
++        return dataset

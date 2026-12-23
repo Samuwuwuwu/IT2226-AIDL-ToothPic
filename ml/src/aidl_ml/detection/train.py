@@ -1,4 +1,4 @@
-"""Train a source-only YOLO baseline or a source-scope masked comparison."""
+"""Train the dental detector on the official frozen dataset."""
 
 import argparse
 import hashlib
@@ -118,7 +118,7 @@ def main():
     canonical = export.get("policy") == POLICY
     if not canonical or args.data.resolve() != (OFFICIAL_ROOT / "dataset.yaml").resolve():
         parser.error("Training requires the official frozen dental dataset.")
-    args.mode = args.mode or "partial"
+    args.mode = args.mode or "standard"
 
     import torch
     import ultralytics

@@ -45,3 +45,14 @@ def test_reference_outcomes_preserve_cross_class_overlap(audit):
     assert not result["strict"] and not result["center"]
     assert not result["class_in_photo"]
     assert result["other_class"] == "tooth_discoloration"
+
+
+def test_paired_geometry_keeps_same_targets_and_excludes_pseudo_evidence(audit):
+    source = {"source": "a", "target": "calculus", "box": [0, 0, .2, .2]}
+    annotation = {"target": "calculus", "box": [0, 0, 1, 1], "merged_from": [source,
+                  {**source, "source": "school", "kind": "pseudo"}]}
+    results = audit.paired_geometry([annotation], [{"target": "calculus", "box": source["box"]}])
+    assert set(results) == {("a", "calculus")}
+    assert results["a", "calculus"]["targets"] == 1
+    assert results["a", "calculus"]["source_only_strict"] == 1
+    assert results["a", "calculus"]["merged_strict"] == 0

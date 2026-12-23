@@ -1,135 +1,290 @@
-# Dental quality improvement plan
+# Dental quality experiments
 
-## Goal and current state
+## Scope
 
-Improve seven-class detection and Scan class identification using the frozen
-dataset. Keep the selected standard-loss checkpoint in Scan until a controlled
-validation comparison supports a replacement. The official manifest, labels,
-splits and historical runs stay unchanged.
+The goal is better seven-class detection and image-level identification. The
+official [dataset](../data/DENTAL_CANONICAL.md), split and Scan checkpoint remain
+unchanged during the experiments. Validation is fixed. The test set is not used
+for selection. Historical runs remain available.
 
-The [training guide](../DETECTION_TRAINING.md) records the baseline. Standard
-loss reached validation box mAP50-95 of 0.150 versus 0.077 for partial loss.
-Image recall at confidence 0.25 moved from 0.677 to 0.611. The broad partial
-loss is therefore a poor starting point for another run.
+The [source audit](../../ml/results/dental_source_quality_v1/) found that 3,826
+training calculus targets map from `calculustooth stain`. Of these, 3,444 have
+no other recorded source mapping to calculus in their merged or related
+evidence. The remaining 382 have other evidence, which can itself be ambiguous.
+The source and image content differ, so source agreement alone cannot establish
+which labels are correct.
 
-The [source audit](../../ml/results/dental_source_quality_v1/) uses saved
-validation predictions and frozen training labels. It found a specific issue
-worth testing. Of 3,826 training targets mapped from `calculustooth stain`,
-3,444 across 1,212 photos have no other recorded source mapping to calculus
-in their merged or related evidence. The other 382 have such evidence. The
-combined name cannot tell us which of the 3,444 boxes actually show calculus.
-On validation, 64/207 combined-label boxes matched at IoU 0.5 and confidence
-0.25, compared with 8/316 from other sources. Source and image content differ,
-so the numbers do not prove that the combined labels caused the gap.
+## Media screening check
 
-## First change to test
+**Suspected** Existing screening may have missed renders and distorted images.
+Validation contact sheets show examples of both. We checked coverage of the
+existing `dental_qwen_families_v1` predictions against the frozen photo IDs.
 
-Use one optional training mode with two existing pieces of evidence. First,
-apply [`repair_restored_coarse`](../../ml/src/aidl_ml/detection/coarse_repair.py)
-across all classes. It removes a restored broad box only when separate source
-instances survived, and links the broad evidence to those instances. The
-preview found 8 boxes on 7 training photos. Then treat **proxy-only calculus
-targets** as unknown. Keep the photo's other targets and all targets with
-additional calculus source evidence. Never relabel a proxy as discoloration.
-On photos where a proxy target is withheld, mask calculus negatives across
-that photo. Otherwise the detector would learn that the withheld finding is
-absent. Keep supported calculus positives active. All other classes retain
-standard loss supervision.
+**Changed** Nothing in the dataset. We counted training photos with a Qwen
+`unusable` status or `illustration`, `render` or `no_oral_region` issue, then
+viewed all flagged training photos in two local contact sheets.
 
-The preview leaves 868 of the 1,212 affected photos with no active targets.
-Exclude those 868 from this mode's training sampler so they do not become
-background-only examples. The candidate uses 8,021 training photos. Record the
-excluded IDs and counts by source and class. The frozen split stays intact.
-Removing 3,444 targets is about 44% of the training calculus boxes, so recall
-could fall. Target assignment and loss scaling can also change. Measure every
-class.
+**Happened and seen** Qwen covers 361 of 8,889 training photos and 50 of 1,059
+validation photos. It flagged 29 training photos and one validation photo.
+Several flagged photos visibly show real teeth, including examples 7, 13, 14,
+17 and 21. The local sheets and IDs are in
+`ml/runs/detection/quality_pilot_media_review/`.
 
-Implement this as a training-only view in memory. Use the frozen manifest's
-`mapping`, `merged_from` and `related_evidence` fields to identify targets.
-Apply the coarse repair first, then treat `source_mapping` calculus evidence
-from a non-school source as support. Related evidence can be ambiguous, so
-keep those targets active. The original count includes 315 targets with merged
-support and 67 with related support.
-Reuse `MaskedBCE` and `ScopeLoss` in
-[`partial.py`](../../ml/src/aidl_ml/detection/partial.py), with all class
-coverage enabled except calculus on affected training photos. Add the option
-to [`train.py`](../../ml/src/aidl_ml/detection/train.py). Filter the matching
-YOLO targets in the training dataset after loading and verify their serialized
-class and coordinates against the manifest. Exclude empty training records
-before building the loader. Do not write filtered labels or reuse a modified
-label cache. Validation and test always use the full frozen labels. Record the
-policy, manifest hash and target counts in the run metadata.
+**Conclusion** This output is too incomplete and inconsistent to use as an
+automatic rejection rule. Keep the existing mechanical policy and do not
+launch a full Qwen screen on this evidence.
 
-Before training, test the 8 coarse removals and their linked evidence, then
-check that all 3,444 proxy targets are accounted for and the other 382 are
-retained. Check the 868 excluded IDs and that other labels are unchanged after
-the coarse repair. Test that withheld calculus targets produce no calculus
-negative loss, supported calculus positives still contribute, and unaffected
-photos match standard loss. Check the loader after
-the existing flip and scale transforms. Keep mosaic and mixup disabled so
-photo-level coverage still refers to the correct image.
+## Matched calculus supervision pilot
 
-## Checks for all seven classes
+**Suspected** The combined calculus/stain label may teach the detector an
+inconsistent class boundary. The pilot tests whether withholding targets with
+no other recorded calculus mapping improves validation performance.
 
-The shared [`merge_family_refined`](../../ml/src/aidl_ml/detection/family_merge.py)
-already retains source evidence and separate supported instances. Keep it.
-The [box consistency audit](../data/DENTAL_BOX_CONSISTENCY.md) found three caries,
-two calculus, one hypodontia and two discoloration coarse targets to repair.
-It found none for ulcer, gingivitis or plaque. Do not invent replacements for
-those classes.
+**Changed** Both arms fine-tune the same selected standard checkpoint on the
+same 4,167 training photos, selected deterministically by family, source and
+class. Both exclude the 868 photos that would have no targets after withholding
+unsupported proxies. The standard arm retains all labels on the selected photos.
+The quality arm withholds 613 proxy-only calculus targets and masks calculus
+negative loss on affected photos. Other classes and supported calculus targets
+remain active. There is no relabeling to discoloration. Validation uses all
+1,059 original frozen photos and their unchanged labels.
 
-| Class | What to keep and check |
-| --- | --- |
-| Caries | Keep separate supported lesions and source geometry. Small boxes vary by source. Compare strict and center matches alongside image recall. |
-| Calculus | Separate combined-label and explicit-source results. Check whether masking the unsupported proxy improves recall and box agreement, and whether genuine calculus targets lose recall. |
-| Hypodontia | Keep missing-tooth mapping and recorded regions. The validation set has 22 positive photos and 33 boxes, so report counts alongside rates. |
-| Mouth ulcer | Preserve distinct lesions and original mask bounds. Compare Autooral and other sources on the same size bands. |
-| Tooth discoloration | Keep broad and individual-tooth source bounds. Report source-specific agreement and calculus overlaps without automatically changing either label. |
-| Gingivitis | Keep gum-region masks and supported separate findings. Compare GingivitisSeg with other sources at shared box sizes. |
-| Plaque | Keep ODS mask bounds. All 172 validation boxes come from ODS, so the current split cannot establish transfer to another plaque source. |
+Both arms use seed 42, 8 epochs, batch 16, 640px, AdamW with initial learning
+rate 0.0005, the same augmentation, and the same initial weights. Each run's
+`experiment.json` and `pilot_population.json` record the settings and sample.
+The [archived pilot code](../archive/data/dental_quality_pilots.patch) contains
+the training views. No official export or split was rewritten.
 
-Use the existing [evaluator](../../ml/src/aidl_ml/detection/evaluate.py) with
-`--by-source` for the candidate and compare with the saved standard validation
-report. Match confidence 0.25 and image size 640. Report image recall and box
-AP50 and AP50-95 by class. Source subsets can overlap and use merged labels;
-keep their counts visible. If a source result needs explaining, the existing
-[source comparison](../../scripts/dental/audit_dental_source_quality.py) can
-read saved validation predictions for strict and center agreement. Missing
-labels are unknown, which limits precision and F1. Cross-class overlap can be real.
+**Measurement** Compare validation mAP50-95 first, then class AP50-95, AP50 and
+image recall at 0.25. Inspect epoch curves and source-level results if the
+arms disagree. Compare both arms with the saved standard checkpoint. The
+shared eligible subset isolates the mask on retained photos. It does not test
+the effect of excluding the 868 photos against full-data training.
 
-## Small steps
+**What happened** The standard pilot reached 0.148 best validation mAP50-95
+at epoch 7. The masked pilot reached 0.146 at epoch 1. The original full-data
+checkpoint reached 0.150. Each pilot kept its epoch metrics and population in
+`ml/runs/detection/quality_pilot_standard_s42/` and
+`ml/runs/detection/quality_pilot_masked_s42/`.
 
-1. Commit the training-view preparation in the existing `partial.py` module.
-   Test coarse repair, evidence retention and exact target matching across all
-   classes. The default training path stays unchanged.
-2. Commit the optional mode in `train.py` and `partial.py`. Test the proxy
-   mask, standard-loss equivalence on unaffected photos, augmentation and run
-   metadata. Run `validate-local.bat` and verify target counts without training.
-3. When ready to train, run one comparison with the standard run's initial
-   weights, seed 42, 50 epochs, batch 8, 640px and the same augmentation settings.
-   Use the same frozen split and a new run name. Keep the epoch metrics and
-   record any hardware or package differences.
-4. Evaluate on the fixed validation population. The comparison measures the
-   combined change, so it cannot isolate the effects of the two steps. Prefer
-   the candidate if both overall and calculus box AP50-95 improve and no other
-   class loses both AP50-95 and image recall. Report the changes and counts for every class,
-   including calculus by source. If the result is close or mixed, keep the
-   standard checkpoint and repeat both modes with one more seed before selection.
-   If the candidate clearly loses, stop the comparison.
-5. Keep the test split out of model selection. After selecting a model, record
-   the decision and its provenance before any explicitly final test. Update
-   Scan only after selection. No dataset rebuild or new audit script is needed.
+**What we see** Masking lowered calculus AP50-95 from about 0.066 to 0.051
+while some other classes improved. Withholding these targets did not clean up
+the class enough to offset the lost supervision.
 
-## Reproduce the existing audit
+**Conclusion** Keep the original labels and standard loss. The archived code
+can reproduce the mask. This comparison covers the shared eligible
+subset and does not establish the effect of dropping the 868 photos.
 
-Run from the repository root with a fresh output directory.
+## Resolution pilot
+
+**Suspected** Downsampling to 640px loses information for small caries lesions.
+At the current letterbox scale, 3,233/13,808 training caries boxes and 410/1,792
+validation caries boxes have a short side below 16px. The source pixels and
+label quality still limit what a larger input can recover.
+
+**Changed** Fine-tune the same initial checkpoint on the same
+4,167 photos as the standard pilot, changing only the input size from 640 to
+768. Use the same seed, optimizer, batch and epoch count. Evaluate both
+checkpoints at the same 640px and 768px sizes on the full validation split to
+separate training effects from inference resolution. Track per-class metrics
+and inference cost. Run full-data confirmation only if the gain warrants it.
+
+**What happened** The 768px pilot peaked at 0.141 mAP50-95 at epoch 6,
+compared with 0.148 at 640px. Eight epochs took about 1,122 seconds versus
+912 seconds. Cross-resolution evaluation separates training and inference effects.
+
+## Source box geometry
+
+**Suspected** `merge_family_refined` can grow a target by taking the union of
+overlapping source boxes. A large box can cover the right region and still lose
+strict IoU matches. We checked whether a recorded source box would agree better
+with another source than the union does.
+
+**Changed** The [geometry audit](../../ml/results/dental_geometry_holdout_v1/)
+holds out one recorded source at a time for training targets with at least three
+sources. It compares sequential union at IoU 0.5 with the source box having the
+greatest total IoU to the remaining boxes. Each source counts once. School
+pseudo-labels are excluded from this comparison.
+
+**What happened** There were 1,445 eligible targets across six classes.
+Mean held-out IoU improved for each of those classes. Caries moved from 0.578
+to 0.615, calculus from 0.501 to 0.530 and gingivitis from 0.666 to 0.751.
+Hypodontia moved from 0.524 to 0.528. Plaque had no eligible targets.
+
+**What we see** In the local `quality_geometry_review` sheet, some union boxes
+cover several teeth or a large gum area while the selected source box is tighter.
+The sheet deliberately shows the largest expansions. Source agreement is a proxy
+for geometry and does not verify the finding or establish source independence.
+
+**Training check** A matched pilot changed only the in-memory coordinates
+of eligible targets. It keeps classes, instance counts, source evidence, splits
+and validation labels fixed. The shared pilot contains 878 changed targets.
+The run records the chosen source and coordinates in `pilot_geometry.json`.
+
+## Source coverage and class sampling
+
+**Suspected** Source-positive-only labels create false negatives for classes
+that a source did not annotate. On shared training photos, another recorded
+source marked caries in 213 of 833 in-scope source comparisons without a caries
+label. Discoloration had 253 of 895. The [scope audit](../../ml/results/dental_source_scope_gaps_v1/)
+counts each source and class once per photo. An omission can also reflect a
+projection or matching failure.
+
+**Changed** The scoped pilot masks negative loss for classes outside the union
+of the recorded source scopes, while retaining all positive targets. It still
+treats missing in-scope classes as negatives. The scope lists are assumptions,
+and the earlier partial-loss run masked far more negatives. The pilot tests
+whether the narrower rule helps on the fixed validation population.
+
+The balanced pilot uses the same photos and number of draws as the standard
+pilot. Each photo receives the square root of the largest class photo count
+divided by its rarest positive class count. Sampling uses replacement and
+seed 42. Expected plaque exposure rises from 253 to 462 draws per epoch,
+discoloration from 305 to 507 and caries falls from 2,504 to 1,730. The change
+can reduce common-class coverage and repeat rare photos.
+
+**Measurement** Compare both pilots with the standard pilot using the same
+box and image metrics. `pilot_scopes.json` and `pilot_sampling.json` record
+the exact masks and sampling weights in their respective run directories.
+
+## Reproduce the training-only audits
+
+Use fresh output directories from the repository root.
 
 ~~~powershell
 $env:PYTHONPATH = "$PWD\ml\src"
-ml\.venv\Scripts\python.exe -B scripts\dental\audit_dental_source_quality.py ml\runs\detection\canonical_visual_review_v1 --output ml\results\dental_source_quality_check
+ml\.venv\Scripts\python.exe -B scripts\dental\audit_dental_box_consistency.py --geometry-holdout --output ml\results\geometry_check
+ml\.venv\Scripts\python.exe -B scripts\dental\audit_dental_box_consistency.py --scope-gaps --output ml\results\scope_check
 ~~~
 
-The audit verifies checkpoint, manifest and prediction hashes. Its size-band
-comparison uses shared validation quartiles with at least five boxes on each
-side and weights bands by the smaller count. The CSVs show raw rates and
-coverage. This comparison cannot isolate source effects from image content.
+## Training augmentation retention
+
+**Suspected** The current scale range can shrink or crop small findings until
+YOLO drops their boxes. This can remove supervision from the same image.
+
+**Changed** The [retention audit](../../ml/results/dental_augmentation_retention_v1/)
+simulates 32 affine draws per training box at 640px. It uses YOLO's box filter,
+translation 0.1 and scale ranges 0.5 and 0.2. Both ranges use the same random
+draws. The estimate assumes square letterboxing and the current zero rotation,
+shear and perspective settings.
+
+**What happened** Expected box drops fell from 13.3% to 8.6% for plaque,
+4.6% to 2.6% for caries and 4.8% to 2.8% for mouth ulcers. Small plaque boxes
+still dropped about half the time. Narrower scaling also reduces augmentation
+diversity, so retention alone cannot establish a model gain.
+
+**Training check** The scale 0.2 pilot used the same 4,167 photos as scale 0.5.
+Other settings and validation labels stayed fixed.
+Reproduce the audit with `--augmentation-retention` and a fresh output path.
+
+## Class-weighted loss
+
+**Suspected** Repeating rare-class photos may sacrifice common-class coverage.
+Ultralytics already supports class-frequency weights in the classification loss.
+
+**Changed** The weight pilot uses the same photo order and settings as the
+standard pilot, with `cls_pw=0.5`. Ultralytics computes inverse square-root
+weights from training box counts and normalizes them to mean one. The weights
+scale each class's positive and negative classification terms. Box regression
+and the sampling population stay unchanged.
+
+**Measurement** Compare validation box AP, image recall and reference F1 with
+the standard and balanced-sampling pilots. The closed-world image F1 is a proxy
+because unlabelled findings can be real.
+
+## Reproduce the pilots
+
+The [archived patch](../archive/data/dental_quality_pilots.patch) restores the
+experimental modes on a separate clean checkout of `0461b750b2a899522d15692cc4757fbbd8c32c65`.
+Its SHA-256 is `1699e38db8ba3d59a5ecdbe4fe20558167ebca683d69823a5e542f3db65b323c`.
+Apply it there with `git apply` and the path to the patch in this checkout.
+The modes are absent from the current training CLI because the pilots did not
+justify promoting them. The patch contains the consolidated pilot code, and the
+local run directories retain launch settings, populations, weights and epoch CSVs.
+Use fresh run names with the selected standard checkpoint. The pilot options
+are `--pilot-fraction 0.5`, `--mode quality`, `geometry`, `balanced` or `scoped`,
+`--scale 0.2`, `--class-weight-power 0.5` and `--imgsz 768` as applicable.
+All runs used seed 42, 8 epochs, batch 16, patience 8 and `--save-period -1`.
+Evaluate with the current [evaluator](../../ml/src/aidl_ml/detection/evaluate.py)
+on validation. Only evaluate test after selecting a final checkpoint.
+
+The saved [comparison](../../ml/results/dental_quality_comparison.json) was
+generated with `python -m aidl_ml.detection.compare --compact` using the
+`quality_eval_*_s42/metrics.json` reports. The epoch chart can be regenerated
+with `scripts/dental/plot_dental_training.py --runs` followed by the eight
+`quality_pilot_*_s42` run directories and `--output` with a fresh image path.
+
+## Fixed-validation results
+
+Each row uses the best checkpoint selected by validation mAP50-95. All rows
+use the same 1,059 validation photos and their frozen labels. Image recall uses
+confidence 0.25. Image proxy F1 treats unlabelled classes as absent and can
+penalize correct predictions of unrecorded findings.
+
+| Pilot | mAP50-95 | mAP50 | Box macro F1 | Image recall | Image proxy F1 |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Standard | 0.1481 | 0.3361 | 0.3812 | 0.6520 | 0.7368 |
+| Calculus mask | 0.1466 | 0.3258 | 0.3622 | 0.5461 | 0.6694 |
+| Source box medoid | 0.1405 | 0.3188 | 0.3544 | 0.5453 | 0.6694 |
+| Balanced sampling | 0.1438 | 0.3303 | 0.3851 | 0.6605 | 0.7390 |
+| Source-scoped loss | 0.1435 | 0.3294 | 0.3793 | 0.6486 | 0.7220 |
+| Scale 0.2 | 0.1437 | 0.3278 | 0.3729 | 0.5047 | 0.6364 |
+| Class weight 0.5 | 0.1493 | 0.3213 | 0.3642 | 0.5555 | 0.6780 |
+
+Balanced sampling raised plaque image recall from 0.738 to 0.845 and lowered
+hypodontia box AP50-95 from 0.076 to 0.040. The validation set contains only
+22 hypodontia-positive photos. The narrower scale retained more boxes in the
+simulation and still reduced validation image recall. Neither change is
+promoted on this evidence.
+
+At 768px inference, the standard pilot reached 0.1323 mAP50-95 and the 768px
+pilot reached 0.1403. At 640px the 768px pilot reached 0.1440, versus 0.1481
+for standard training. Larger inputs did not help this comparison.
+
+Class weighting raised discoloration box AP50-95 from 0.200 to 0.236 while
+caries fell from 0.129 to 0.117. Its small aggregate mAP increase came with
+lower image recall and box F1. The original full-data checkpoint remains at
+0.1495 mAP50-95 and 0.611 image recall. Its earlier final test scored 0.127
+mAP50-95. No new test evaluation or Scan checkpoint change was made.
+
+The [class scores](../../ml/results/dental_quality_comparison.json) and
+[epoch chart](../../ml/results/dental_quality_pilots.png) contain the pilot
+comparisons. The 768px curve uses 768px validation. The chart and scores come
+from one seed, so small differences can be noise.
+
+## Visual check
+
+The standard and weighted reviews used the same eight random validation photos.
+In `quality_review_standard_s42/random_01.jpg` and its weighted counterpart,
+several ODS photos are dark or show a very broad reference region. The weighted
+model added a mouth-ulcer prediction on one such photo. In `random_02.jpg`, both
+models found the same caries and gum regions, with different box extents and
+scores. Dense discoloration labels still overlap many predictions. These sheets
+live under `ml/runs/detection/` and are local only. Unlabelled predictions cannot
+be classified as false without more evidence.
+
+## Same-photo source geometry and larger views
+
+The [source audit](../../ml/results/dental_source_quality_v1/) compares the
+selected model's validation references by source and class. Its size-band
+adjustment leaves a large calculus gap. `dental_dataset` has 1,248 training
+photos with calculus and 42 validation photos. ODS has 43 and 145 respectively.
+These are source-attributed counts and source sets can overlap.
+
+The [paired geometry check](../../ml/results/dental_paired_geometry_v1/)
+scores the same target on the same photo against its projected source box and
+its merged box. At confidence 0.25 and IoU 0.5, ODS calculus matched 3/185
+with either geometry. `dental_dataset` matched 64/207 with either geometry,
+with one match gained and one lost after merging. Changing the box coordinates
+alone cannot explain that gap. These results do not establish which labels
+are clinically correct or why the model missed them.
+
+The [four-crop inference pilot](../../ml/results/dental_tiling_comparison_v1.json)
+compares the same checkpoint on all 1,059 original validation photos. At a
+confidence floor of 0.01, full-image mAP50-95 was 0.149, four crops alone
+scored 0.055 and full images plus crops scored 0.108. Crop inference took about
+42 seconds beyond the 18 seconds for full images, excluding crop preparation
+and final merging. The pilot uses 20% overlapping crops with center ownership
+and class-aware NMS. The full-image score differs slightly from the official
+evaluation because the pilot uses a higher confidence floor and square input
+padding. The frozen validation population and labels were unchanged.

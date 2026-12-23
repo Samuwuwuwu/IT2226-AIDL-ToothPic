@@ -80,7 +80,7 @@ def source_comparison(rows, source, minimum=5, overlap_target=None):
               "other_in_shared_bands": sum(len(bands_b[k]) for k in shared)}
     metrics = ("strict", "center") if overlap_target is None else ("overlap",)
     for metric in metrics:
-        def value(row):
+        def value(row, metric=metric):
             return row[metric] if overlap_target is None else row["other_class"] == overlap_target
 
         result["raw_source_" + metric] = sum(value(r) for r in a) / len(a)
@@ -122,7 +122,7 @@ def summarize_group(train, valid):
             "other_class_overlaps": sum(bool(r["other_class"]) for r in valid)}
 
 
-def read_inputs(review, root, checkpoint):
+def read_predictions(review, root, checkpoint):
     summary = json.loads((review / "summary.json").read_text(encoding="utf8"))
     export = json.loads((root / "export.json").read_text(encoding="utf8"))
     lock = json.loads(OFFICIAL_LOCK.read_text(encoding="utf8"))
@@ -140,6 +140,11 @@ def read_inputs(review, root, checkpoint):
             if row["image_id"] in predictions:
                 raise ValueError("Duplicate validation prediction")
             predictions[row["image_id"]] = row["boxes"]
+    return predictions, summary
+
+
+def read_inputs(review, root, checkpoint):
+    predictions, summary = read_predictions(review, root, checkpoint)
     train, valid, seen = [], [], set()
     with (root / "manifest.jsonl").open(encoding="utf8") as stream:
         for row in map(json.loads, stream):
@@ -165,6 +170,140 @@ def read_inputs(review, root, checkpoint):
     return train, valid, settings
 
 
+def paired_geometry(annotations, predictions):
+    """Compare source and merged boxes for the same targets on one photo."""
+    by_source = defaultdict(list)
+    for annotation in annotations:
+        evidence = defaultdict(list)
+        for item in annotation.get("merged_from", []):
+            source = item.get("source")
+            if (source not in (None, "school", "school_pseudo") and item.get("kind") != "pseudo"
+                    and item.get("target") == annotation["target"]):
+                evidence[source].append(item)
+        for source, candidates in evidence.items():
+            original = max(candidates, key=lambda a: iou(a["box"], annotation["box"]))
+            by_source[source].append((annotation, original))
+    results = defaultdict(Counter)
+    for source, pairs in by_source.items():
+        merged = reference_outcomes([a for a, _ in pairs], predictions)
+        original = reference_outcomes([b for _, b in pairs], predictions)
+        for (a, _), m, o in zip(pairs, merged, original):
+            counts = results[source, a["target"]]
+            counts["targets"] += 1
+            for metric in ("strict", "center"):
+                counts["merged_" + metric] += int(m[metric])
+                counts["source_" + metric] += int(o[metric])
+                counts["source_only_" + metric] += int(o[metric] and not m[metric])
+                counts["merged_only_" + metric] += int(m[metric] and not o[metric])
+    return results
+
+
+def run_paired_geometry(review, root, checkpoint, output):
+    predictions, summary = read_predictions(review, root, checkpoint)
+    counts, seen = defaultdict(Counter), set()
+    with (root / "manifest.jsonl").open(encoding="utf8") as stream:
+        for row in map(json.loads, stream):
+            if row.get("status") != "accepted" or row.get("split") != "valid":
+                continue
+            ident = row["image_id"]
+            if ident not in predictions or ident in seen:
+                raise ValueError("Missing or duplicate validation photo")
+            seen.add(ident)
+            for key, values in paired_geometry(row["annotations"], predictions[ident]).items():
+                counts[key].update(values)
+    if seen != set(predictions) or len(seen) != summary["validation_photos"]:
+        raise ValueError("Validation population does not match saved predictions")
+    rows = [{"source": source, "class": cls, **values} for (source, cls), values in sorted(counts.items())]
+    output.mkdir(parents=True, exist_ok=False)
+    write_csv(output / "paired_geometry.csv", rows)
+    (output / "settings.json").write_text(json.dumps({
+        "checkpoint_sha256": summary["checkpoint_sha256"], "manifest_sha256": summary["manifest_sha256"],
+        "predictions_sha256": summary["predictions_sha256"], "confidence": 0.25, "match_iou": 0.5,
+        "notes": "Same photo and same merged target per source. One-to-one matching is repeated for each "
+                 "reference geometry. Sources may overlap. Related evidence and pseudo-labels are excluded. "
+                 "Center matches can reward oversized boxes."
+    }, indent=2) + "\n", encoding="utf8")
+    return rows
+
+
+def pilot_checkpoint(run, manifest_sha):
+    """Verify a local pilot's selected weights against its saved run metadata."""
+    checkpoint = run / "weights" / "best.pt"
+    reports = list(run.glob("*_metrics.json"))
+    if len(reports) == 1:
+        report = json.loads(reports[0].read_text(encoding="utf8"))
+        expected = report["checkpoint_sha256"]
+    elif not reports and (run / "experiment.json").is_file():
+        report = json.loads((run / "experiment.json").read_text(encoding="utf8"))
+        expected = report["checkpoints"]["best.pt"]["checkpoint_sha256"]
+    else:
+        raise ValueError(f"Missing or ambiguous pilot metadata: {run}")
+    if report["manifest_sha256"] != manifest_sha or sha(checkpoint) != expected:
+        raise ValueError(f"Pilot weights or dataset changed: {run}")
+    return checkpoint, expected
+
+
+def compare_pilot_sources(pilots, root, output, device="0", batch=16):
+    """Score each pilot on the same validation targets and source attribution."""
+    from ultralytics import YOLO
+
+    from aidl_ml.detection.dataset_export import validate_export
+
+    validate_export(root)
+    manifest_sha = sha(root / "manifest.jsonl")
+    references = {}
+    with (root / "manifest.jsonl").open(encoding="utf8") as stream:
+        for row in map(json.loads, stream):
+            if row.get("status") == "accepted" and row.get("split") == "valid":
+                references[row["image_id"]] = row["annotations"]
+    output.mkdir(parents=True, exist_ok=False)
+    rows, settings = [], {}
+    for name, run in pilots.items():
+        checkpoint, fingerprint = pilot_checkpoint(run, manifest_sha)
+        model = YOLO(str(checkpoint))
+        if list(model.names.values()) != list(CLASSES):
+            raise ValueError(f"Unexpected pilot classes: {name}")
+        counts, seen = defaultdict(Counter), set()
+        predictions = model.predict(str(root / "valid.txt"), stream=True, device=device, batch=batch,
+                                    imgsz=640, conf=.25, iou=.5, max_det=1000, augment=False,
+                                    verbose=False, save=False)
+        for result in predictions:
+            ident = Path(result.path).stem
+            if ident not in references or ident in seen:
+                raise ValueError("Unexpected validation prediction")
+            seen.add(ident)
+            boxes = [{"target": CLASSES[int(c)], "box": b} for c, b in
+                     zip(result.boxes.cls.tolist(), result.boxes.xyxyn.tolist())]
+            annotations = references[ident]
+            outcomes = reference_outcomes(annotations, boxes)
+            predicted = {p["target"] for p in boxes}
+            photo_keys = set()
+            for annotation, outcome in zip(annotations, outcomes):
+                cls, source = annotation["target"], annotation["source"]
+                for key in ((source, cls), ("ALL", cls)):
+                    c = counts[key]
+                    c["references"] += 1
+                    c["strict"] += int(outcome["strict"])
+                    c["center"] += int(outcome["center"])
+                    c["other_class"] += int(bool(outcome["other_class"]))
+                    photo_keys.add(key)
+            for key in photo_keys:
+                counts[key]["positive_photos"] += 1
+                counts[key]["class_predicted_photos"] += int(key[1] in predicted)
+        if seen != set(references):
+            raise ValueError("Incomplete validation predictions")
+        rows.extend({"pilot": name, "source": source, "class": cls, **values}
+                    for (source, cls), values in sorted(counts.items()))
+        settings[name] = fingerprint
+    write_csv(output / "source_metrics.csv", rows)
+    (output / "settings.json").write_text(json.dumps({"manifest_sha256": manifest_sha,
+        "checkpoints": settings, "images": len(references), "confidence": .25, "nms_iou": .5,
+        "match_iou": .5, "imgsz": 640, "notes": "Merged reference targets attributed to their recorded "
+        "source. Unknown findings remain unverified. Center matches may include oversized boxes."
+    }, indent=2) + "\n", encoding="utf8")
+    return rows
+
+
 def write_csv(path, rows):
     if not rows:
         return
@@ -176,7 +315,15 @@ def write_csv(path, rows):
 
 def plot_overview(results, output):
     """Plot the largest validation source per class against the remaining sources."""
-    from plot_dental_box_consistency import INK, MUTED, GRID, canvas, font, heading, label
+    from plot_dental_box_consistency import (
+        GRID,
+        INK,
+        MUTED,
+        canvas,
+        font,
+        heading,
+        label,
+    )
 
     image, draw = canvas(1220, 710)
     heading(draw, "Source agreement by class", "Validation | strict matches adjusted for shared box-size bands")
@@ -260,9 +407,15 @@ def main():
     parser.add_argument("review", type=Path)
     parser.add_argument("--checkpoint", type=Path, default=Path("ml/checkpoints/toothpic_detector/best.pt"))
     parser.add_argument("--output", type=Path, required=True)
+    parser.add_argument("--paired-geometry", action="store_true",
+                        help="Compare source and merged geometry on identical validation targets")
     args = parser.parse_args()
     if args.output.exists():
         raise FileExistsError(args.output)
+    if args.paired_geometry:
+        rows = run_paired_geometry(args.review, OFFICIAL_ROOT, args.checkpoint, args.output)
+        print(f"Wrote {len(rows)} source/class comparisons")
+        return
     train, valid, settings = read_inputs(args.review, OFFICIAL_ROOT, args.checkpoint)
     results = report(train, valid)
     args.output.mkdir(parents=True)
