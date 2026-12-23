@@ -203,6 +203,92 @@ at 0.5 fell from 0.896 to 0.850. Non-Kaggle validation macro AP fell from
 0.750 to 0.738. The MIO improvement did not transfer to this source. The
 scoped training view stays in research, and the selected model remains unchanged.
 
+## Hard-negative and source-cue follow-up
+
+[`classifier_transfer.py`](../../ml/src/aidl_ml/detection/classifier_transfer.py)
+supports two additional experimental views. `hard_negatives` gives school normals
+all-zero targets and gives the other classes full negative weight on single-positive
+photos. Explicitly ambiguous classes remain masked. `mio_all_zero` compares
+gingiva-only supervision with all-zero targets on the healthy MIO folder.
+Gingivitis-positive MIO images retain their scoped positive label. Both comparisons
+use identical photo draws within each pair of runs.
+
+I inspected 36 healthy and 36 gingivitis MIO photos from distinct filename groups
+within each folder. Most are frontal views. Some have strong color shifts,
+retractors or limited views of the back teeth. The healthy-gingiva folder does
+not independently establish the absence of every other condition. All-zero labels
+are an explicit training assumption in this pilot. The local sheets are in
+`ml/runs/shortcut_study_v1/mio_audit_healthy.jpg` and
+`ml/runs/shortcut_study_v1/mio_audit_gingivitis.jpg`.
+
+[`source_forensics.py`](../../ml/src/aidl_ml/detection/source_forensics.py)
+uses a fixed, source-stratified sample of train and validation photos. It probes
+dimensions and file properties, brightness, chromatic features, borders and
+frozen image embeddings. It measures source prediction within each recorded
+condition and within exact recorded label signatures. Exact signatures can be
+small. The sample enriches positive conditions, so its AP is specific to this
+sample. The held source and its known photo families are excluded from training.
+
+The view comparisons cover white balance, an outer-eighth crop, square framing,
+combined white balance and crop, fixed geometric and photometric augmentation,
+and a small gradient-reversal source head. Crop removes the outer image region
+and cannot identify semantic background. The augmentation tests use one fixed
+transformed view per training photo and score original held-source photos.
+Other normalization views are applied to both training and evaluation.
+
+The [source report](../../ml/results/dental_source_forensics_v1.json) uses 1,469
+photos. The balanced eight-source probe scored 0.765 on 200 validation photos.
+Recorded labels alone scored 0.505. Matching complete recorded signatures left
+121 validation photos and scored 0.587 for image embeddings and 0.281 for labels
+alone. The signature subset has a 0.355 majority baseline. The two populations
+differ, so their accuracy gap cannot be attributed entirely to disease labels.
+
+File properties scored 0.540, color 0.430, brightness 0.260 and border statistics
+0.430 on the balanced overall probe. Within caries, HI BOGI and Kaggle were
+separable at 1.000 on 60 validation photos, with metadata alone at 0.970.
+For mouth ulcers, Autooral and OralTriD scored 1.000 on 50 photos. Pairwise
+results include sample counts for every class and source pair. The inspected
+source sheet shows close ODS crops and glove or face views in HI BOGI. The
+school `Normal` sheet includes many tongue and partial-mouth views, which limits
+what an all-zero label can establish. Its local sheet is
+`ml/runs/shortcut_study_v1/school_normal_audit.jpg`.
+
+A separate visual check inspected 64 family-distinct HI BOGI caries photos with
+source boxes and enlarged box crops. Many frames include faces or gloves and
+small tooth boxes. Some crops show dark tooth areas, while others are too blurry
+to judge. One sample appears rendered. The four local sheets are under
+`ml/runs/shortcut_study_v1/hibogi_visual/`. HI BOGI was left unchanged.
+
+| View | Source accuracy | Held-source macro AP |
+| --- | ---: | ---: |
+| Original | 0.765 | 0.559 |
+| White balance | 0.745 | 0.545 |
+| Crop | 0.750 | 0.553 |
+| Square | 0.730 | 0.517 |
+| White balance and crop | 0.805 | 0.551 |
+| Geometry augmentation | 0.785 | 0.546 |
+| Photometric augmentation | 0.755 | 0.557 |
+
+The held source is `oral_diseases_2`. The small gradient-reversal head scored
+0.552 macro AP versus 0.559 without reversal. A fresh probe on its representation
+scored 0.829 versus 0.823 without reversal. These are frozen-encoder pilots.
+No normalization or adversarial head earned promotion.
+
+The [hard-negative CNN pilot](../../ml/results/dental_hard_negatives_oral2_v1.json)
+raised held-source caries AP from 0.643 to 0.662 and gingivitis from 0.729 to
+0.742. Calculus fell from 0.597 to 0.587 and hypodontia from 0.859 to 0.846.
+The experiment combines school and single-positive negatives, so it cannot
+separate their effects. The [MIO all-zero pilot](../../ml/results/dental_mio_zero_oral2_v1.json)
+raised held-source caries AP from 0.522 to 0.638 and gingivitis from 0.728 to
+0.760, while calculus fell from 0.613 to 0.587. Checkpoints were selected on
+non-held validation. Each comparison uses one seed.
+
+The [held-Kaggle MIO pilot](../../ml/results/dental_mio_zero_kaggle_v1.json)
+raised caries AP from 0.962 to 0.974. Gingivitis moved from 0.938 to 0.933,
+and non-Kaggle validation macro AP fell from 0.754 to 0.710. The all-zero MIO
+view remains experimental. Its gain on `oral_diseases_2` did not repeat across
+the full set of metrics on Kaggle. No frozen data or selected checkpoint changed.
+
 ## Reproduce
 
 From the repository root with the ML environment installed and pinned weights
@@ -221,4 +307,8 @@ ml\.venv\Scripts\python.exe scripts\dental\study_dental_teacher_geometry.py --ou
 ml\.venv\Scripts\python.exe -m aidl_ml.detection.classifier_transfer --cache ml\runs\shortcut_study_v1 --output ml\runs\classification\shortcut_transfer_pilot --epochs 6 --batch 64 --workers 2 --device cuda
 ml\.venv\Scripts\python.exe -m aidl_ml.detection.classifier_transfer --cache ml\runs\shortcut_study_v1 --output ml\runs\classification\shortcut_transfer_oral2 --held-source oral_diseases_2 --epochs 6 --batch 64 --workers 2 --device cuda
 ml\.venv\Scripts\python.exe -m aidl_ml.detection.classifier_transfer --cache ml\runs\shortcut_study_v1 --output ml\runs\classification\shortcut_transfer_scoped_kaggle --held-source kaggle --scope gingivitis --epochs 6 --batch 64 --workers 2 --device cuda
+ml\.venv\Scripts\python.exe -m aidl_ml.detection.classifier_transfer --cache ml\runs\shortcut_study_v1 --output ml\runs\classification\hard_negatives_oral2 --held-source oral_diseases_2 --scope hard_negatives --epochs 5 --batch 32 --workers 2 --device cuda
+ml\.venv\Scripts\python.exe -m aidl_ml.detection.classifier_transfer --cache ml\runs\shortcut_study_v1 --output ml\runs\classification\mio_zero_oral2 --held-source oral_diseases_2 --scope mio_all_zero --epochs 5 --batch 32 --workers 2 --device cuda
+ml\.venv\Scripts\python.exe -m aidl_ml.detection.source_forensics extract --cache ml\runs\shortcut_study_v1 --output ml\runs\source_forensics_v1 --device cpu
+ml\.venv\Scripts\python.exe -m aidl_ml.detection.source_forensics evaluate --cache ml\runs\shortcut_study_v1 --features ml\runs\source_forensics_v1 --output ml\runs\source_forensics_v1\report.json --held-source oral_diseases_2
 ~~~

@@ -1,0 +1,4573 @@
+{
+  "cohort_images": 1469,
+  "sources": [
+    "autooral",
+    "gingivitisseg",
+    "hibogi",
+    "kaggle",
+    "ods",
+    "oral_diseases",
+    "oral_diseases_2",
+    "oraltrid"
+  ],
+  "held_source": "oral_diseases_2",
+  "train_images": 826,
+  "validation_images": 271,
+  "challenge_images": 366,
+  "cache_sha256": "a9c54c64535e0c16a66fc75f1ba876ac649c17b62f16ec69a713622431754a14",
+  "features_sha256": "7a8a11dcfe18ef90671308c766d3f00348c4fa814e9e9e67034739f4e1419e7f",
+  "script_sha256": "7055cf257cc0e47b930cf0fa68724f9effba1c13b866bca276c1f291c7fbe915",
+  "seed": 42,
+  "source_probes": {
+    "labels_only": {
+      "overall": {
+        "train": 960,
+        "valid": 200,
+        "sources": 8,
+        "accuracy": 0.5049999952316284,
+        "chance": 0.125,
+        "majority": 0.125
+      },
+      "exact_label_signature": {
+        "train": 294,
+        "valid": 121,
+        "sources": 8,
+        "accuracy": 0.28099173307418823,
+        "chance": 0.125,
+        "majority": 0.35537190082644626
+      },
+      "within_condition": {
+        "caries": {
+          "train": 120,
+          "valid": 45,
+          "sources": 5,
+          "accuracy": 0.46666666865348816,
+          "chance": 0.2,
+          "majority": 0.2
+        },
+        "calculus": {
+          "train": 8,
+          "valid": 8,
+          "sources": 4,
+          "accuracy": 0.5,
+          "chance": 0.25,
+          "majority": 0.25
+        },
+        "hypodontia": {
+          "train": 3,
+          "valid": 6,
+          "sources": 3,
+          "accuracy": null
+        },
+        "mouth_ulcer": {
+          "train": 44,
+          "valid": 40,
+          "sources": 4,
+          "accuracy": 0.2750000059604645,
+          "chance": 0.25,
+          "majority": 0.25
+        },
+        "tooth_discoloration": {
+          "train": 3,
+          "valid": 30,
+          "sources": 3,
+          "accuracy": null
+        },
+        "gingivitis": {
+          "train": 12,
+          "valid": 12,
+          "sources": 4,
+          "accuracy": 0.5,
+          "chance": 0.25,
+          "majority": 0.25
+        },
+        "plaque": {
+          "train": 0,
+          "valid": 0,
+          "sources": 0,
+          "accuracy": null
+        }
+      }
+    },
+    "aspect_resolution": {
+      "overall": {
+        "train": 960,
+        "valid": 200,
+        "sources": 8,
+        "accuracy": 0.17499999701976776,
+        "chance": 0.125,
+        "majority": 0.125
+      },
+      "exact_label_signature": {
+        "train": 294,
+        "valid": 121,
+        "sources": 8,
+        "accuracy": 0.23966942727565765,
+        "chance": 0.125,
+        "majority": 0.35537190082644626
+      },
+      "within_condition": {
+        "caries": {
+          "train": 120,
+          "valid": 45,
+          "sources": 5,
+          "accuracy": 0.6666666865348816,
+          "chance": 0.2,
+          "majority": 0.2
+        },
+        "calculus": {
+          "train": 8,
+          "valid": 8,
+          "sources": 4,
+          "accuracy": 0.625,
+          "chance": 0.25,
+          "majority": 0.25
+        },
+        "hypodontia": {
+          "train": 3,
+          "valid": 6,
+          "sources": 3,
+          "accuracy": null
+        },
+        "mouth_ulcer": {
+          "train": 44,
+          "valid": 40,
+          "sources": 4,
+          "accuracy": 0.699999988079071,
+          "chance": 0.25,
+          "majority": 0.25
+        },
+        "tooth_discoloration": {
+          "train": 3,
+          "valid": 30,
+          "sources": 3,
+          "accuracy": null
+        },
+        "gingivitis": {
+          "train": 12,
+          "valid": 12,
+          "sources": 4,
+          "accuracy": 0.4166666567325592,
+          "chance": 0.25,
+          "majority": 0.25
+        },
+        "plaque": {
+          "train": 0,
+          "valid": 0,
+          "sources": 0,
+          "accuracy": null
+        }
+      }
+    },
+    "brightness": {
+      "overall": {
+        "train": 960,
+        "valid": 200,
+        "sources": 8,
+        "accuracy": 0.25999999046325684,
+        "chance": 0.125,
+        "majority": 0.125
+      },
+      "exact_label_signature": {
+        "train": 294,
+        "valid": 121,
+        "sources": 8,
+        "accuracy": 0.3305785059928894,
+        "chance": 0.125,
+        "majority": 0.35537190082644626
+      },
+      "within_condition": {
+        "caries": {
+          "train": 120,
+          "valid": 45,
+          "sources": 5,
+          "accuracy": 0.3777777850627899,
+          "chance": 0.2,
+          "majority": 0.2
+        },
+        "calculus": {
+          "train": 8,
+          "valid": 8,
+          "sources": 4,
+          "accuracy": 0.25,
+          "chance": 0.25,
+          "majority": 0.25
+        },
+        "hypodontia": {
+          "train": 3,
+          "valid": 6,
+          "sources": 3,
+          "accuracy": null
+        },
+        "mouth_ulcer": {
+          "train": 44,
+          "valid": 40,
+          "sources": 4,
+          "accuracy": 0.375,
+          "chance": 0.25,
+          "majority": 0.25
+        },
+        "tooth_discoloration": {
+          "train": 3,
+          "valid": 30,
+          "sources": 3,
+          "accuracy": null
+        },
+        "gingivitis": {
+          "train": 12,
+          "valid": 12,
+          "sources": 4,
+          "accuracy": 0.25,
+          "chance": 0.25,
+          "majority": 0.25
+        },
+        "plaque": {
+          "train": 0,
+          "valid": 0,
+          "sources": 0,
+          "accuracy": null
+        }
+      }
+    },
+    "chromatic": {
+      "overall": {
+        "train": 960,
+        "valid": 200,
+        "sources": 8,
+        "accuracy": 0.45500001311302185,
+        "chance": 0.125,
+        "majority": 0.125
+      },
+      "exact_label_signature": {
+        "train": 294,
+        "valid": 121,
+        "sources": 8,
+        "accuracy": 0.28099173307418823,
+        "chance": 0.125,
+        "majority": 0.35537190082644626
+      },
+      "within_condition": {
+        "caries": {
+          "train": 120,
+          "valid": 45,
+          "sources": 5,
+          "accuracy": 0.3333333432674408,
+          "chance": 0.2,
+          "majority": 0.2
+        },
+        "calculus": {
+          "train": 8,
+          "valid": 8,
+          "sources": 4,
+          "accuracy": 0.25,
+          "chance": 0.25,
+          "majority": 0.25
+        },
+        "hypodontia": {
+          "train": 3,
+          "valid": 6,
+          "sources": 3,
+          "accuracy": null
+        },
+        "mouth_ulcer": {
+          "train": 44,
+          "valid": 40,
+          "sources": 4,
+          "accuracy": 0.5249999761581421,
+          "chance": 0.25,
+          "majority": 0.25
+        },
+        "tooth_discoloration": {
+          "train": 3,
+          "valid": 30,
+          "sources": 3,
+          "accuracy": null
+        },
+        "gingivitis": {
+          "train": 12,
+          "valid": 12,
+          "sources": 4,
+          "accuracy": 0.4166666567325592,
+          "chance": 0.25,
+          "majority": 0.25
+        },
+        "plaque": {
+          "train": 0,
+          "valid": 0,
+          "sources": 0,
+          "accuracy": null
+        }
+      }
+    },
+    "metadata": {
+      "overall": {
+        "train": 960,
+        "valid": 200,
+        "sources": 8,
+        "accuracy": 0.5400000214576721,
+        "chance": 0.125,
+        "majority": 0.125
+      },
+      "exact_label_signature": {
+        "train": 294,
+        "valid": 121,
+        "sources": 8,
+        "accuracy": 0.5702479481697083,
+        "chance": 0.125,
+        "majority": 0.35537190082644626
+      },
+      "within_condition": {
+        "caries": {
+          "train": 120,
+          "valid": 45,
+          "sources": 5,
+          "accuracy": 0.6666666865348816,
+          "chance": 0.2,
+          "majority": 0.2
+        },
+        "calculus": {
+          "train": 8,
+          "valid": 8,
+          "sources": 4,
+          "accuracy": 0.625,
+          "chance": 0.25,
+          "majority": 0.25
+        },
+        "hypodontia": {
+          "train": 3,
+          "valid": 6,
+          "sources": 3,
+          "accuracy": null
+        },
+        "mouth_ulcer": {
+          "train": 44,
+          "valid": 40,
+          "sources": 4,
+          "accuracy": 0.800000011920929,
+          "chance": 0.25,
+          "majority": 0.25
+        },
+        "tooth_discoloration": {
+          "train": 3,
+          "valid": 30,
+          "sources": 3,
+          "accuracy": null
+        },
+        "gingivitis": {
+          "train": 12,
+          "valid": 12,
+          "sources": 4,
+          "accuracy": 0.4166666567325592,
+          "chance": 0.25,
+          "majority": 0.25
+        },
+        "plaque": {
+          "train": 0,
+          "valid": 0,
+          "sources": 0,
+          "accuracy": null
+        }
+      }
+    },
+    "color": {
+      "overall": {
+        "train": 960,
+        "valid": 200,
+        "sources": 8,
+        "accuracy": 0.4300000071525574,
+        "chance": 0.125,
+        "majority": 0.125
+      },
+      "exact_label_signature": {
+        "train": 294,
+        "valid": 121,
+        "sources": 8,
+        "accuracy": 0.3305785059928894,
+        "chance": 0.125,
+        "majority": 0.35537190082644626
+      },
+      "within_condition": {
+        "caries": {
+          "train": 120,
+          "valid": 45,
+          "sources": 5,
+          "accuracy": 0.3777777850627899,
+          "chance": 0.2,
+          "majority": 0.2
+        },
+        "calculus": {
+          "train": 8,
+          "valid": 8,
+          "sources": 4,
+          "accuracy": 0.375,
+          "chance": 0.25,
+          "majority": 0.25
+        },
+        "hypodontia": {
+          "train": 3,
+          "valid": 6,
+          "sources": 3,
+          "accuracy": null
+        },
+        "mouth_ulcer": {
+          "train": 44,
+          "valid": 40,
+          "sources": 4,
+          "accuracy": 0.6000000238418579,
+          "chance": 0.25,
+          "majority": 0.25
+        },
+        "tooth_discoloration": {
+          "train": 3,
+          "valid": 30,
+          "sources": 3,
+          "accuracy": null
+        },
+        "gingivitis": {
+          "train": 12,
+          "valid": 12,
+          "sources": 4,
+          "accuracy": 0.5,
+          "chance": 0.25,
+          "majority": 0.25
+        },
+        "plaque": {
+          "train": 0,
+          "valid": 0,
+          "sources": 0,
+          "accuracy": null
+        }
+      }
+    },
+    "border": {
+      "overall": {
+        "train": 960,
+        "valid": 200,
+        "sources": 8,
+        "accuracy": 0.4300000071525574,
+        "chance": 0.125,
+        "majority": 0.125
+      },
+      "exact_label_signature": {
+        "train": 294,
+        "valid": 121,
+        "sources": 8,
+        "accuracy": 0.3388429880142212,
+        "chance": 0.125,
+        "majority": 0.35537190082644626
+      },
+      "within_condition": {
+        "caries": {
+          "train": 120,
+          "valid": 45,
+          "sources": 5,
+          "accuracy": 0.42222222685813904,
+          "chance": 0.2,
+          "majority": 0.2
+        },
+        "calculus": {
+          "train": 8,
+          "valid": 8,
+          "sources": 4,
+          "accuracy": 0.5,
+          "chance": 0.25,
+          "majority": 0.25
+        },
+        "hypodontia": {
+          "train": 3,
+          "valid": 6,
+          "sources": 3,
+          "accuracy": null
+        },
+        "mouth_ulcer": {
+          "train": 44,
+          "valid": 40,
+          "sources": 4,
+          "accuracy": 0.4749999940395355,
+          "chance": 0.25,
+          "majority": 0.25
+        },
+        "tooth_discoloration": {
+          "train": 3,
+          "valid": 30,
+          "sources": 3,
+          "accuracy": null
+        },
+        "gingivitis": {
+          "train": 12,
+          "valid": 12,
+          "sources": 4,
+          "accuracy": 0.3333333432674408,
+          "chance": 0.25,
+          "majority": 0.25
+        },
+        "plaque": {
+          "train": 0,
+          "valid": 0,
+          "sources": 0,
+          "accuracy": null
+        }
+      }
+    },
+    "all_features": {
+      "overall": {
+        "train": 960,
+        "valid": 200,
+        "sources": 8,
+        "accuracy": 0.6600000262260437,
+        "chance": 0.125,
+        "majority": 0.125
+      },
+      "exact_label_signature": {
+        "train": 294,
+        "valid": 121,
+        "sources": 8,
+        "accuracy": 0.43801653385162354,
+        "chance": 0.125,
+        "majority": 0.35537190082644626
+      },
+      "within_condition": {
+        "caries": {
+          "train": 120,
+          "valid": 45,
+          "sources": 5,
+          "accuracy": 0.4888888895511627,
+          "chance": 0.2,
+          "majority": 0.2
+        },
+        "calculus": {
+          "train": 8,
+          "valid": 8,
+          "sources": 4,
+          "accuracy": 0.25,
+          "chance": 0.25,
+          "majority": 0.25
+        },
+        "hypodontia": {
+          "train": 3,
+          "valid": 6,
+          "sources": 3,
+          "accuracy": null
+        },
+        "mouth_ulcer": {
+          "train": 44,
+          "valid": 40,
+          "sources": 4,
+          "accuracy": 0.6499999761581421,
+          "chance": 0.25,
+          "majority": 0.25
+        },
+        "tooth_discoloration": {
+          "train": 3,
+          "valid": 30,
+          "sources": 3,
+          "accuracy": null
+        },
+        "gingivitis": {
+          "train": 12,
+          "valid": 12,
+          "sources": 4,
+          "accuracy": 0.5833333134651184,
+          "chance": 0.25,
+          "majority": 0.25
+        },
+        "plaque": {
+          "train": 0,
+          "valid": 0,
+          "sources": 0,
+          "accuracy": null
+        }
+      }
+    },
+    "original": {
+      "overall": {
+        "train": 960,
+        "valid": 200,
+        "sources": 8,
+        "accuracy": 0.7649999856948853,
+        "chance": 0.125,
+        "majority": 0.125
+      },
+      "exact_label_signature": {
+        "train": 294,
+        "valid": 121,
+        "sources": 8,
+        "accuracy": 0.586776852607727,
+        "chance": 0.125,
+        "majority": 0.35537190082644626
+      },
+      "within_condition": {
+        "caries": {
+          "train": 120,
+          "valid": 45,
+          "sources": 5,
+          "accuracy": 0.6222222447395325,
+          "chance": 0.2,
+          "majority": 0.2
+        },
+        "calculus": {
+          "train": 8,
+          "valid": 8,
+          "sources": 4,
+          "accuracy": 0.375,
+          "chance": 0.25,
+          "majority": 0.25
+        },
+        "hypodontia": {
+          "train": 3,
+          "valid": 6,
+          "sources": 3,
+          "accuracy": null
+        },
+        "mouth_ulcer": {
+          "train": 44,
+          "valid": 40,
+          "sources": 4,
+          "accuracy": 0.7250000238418579,
+          "chance": 0.25,
+          "majority": 0.25
+        },
+        "tooth_discoloration": {
+          "train": 3,
+          "valid": 30,
+          "sources": 3,
+          "accuracy": null
+        },
+        "gingivitis": {
+          "train": 12,
+          "valid": 12,
+          "sources": 4,
+          "accuracy": 0.3333333432674408,
+          "chance": 0.25,
+          "majority": 0.25
+        },
+        "plaque": {
+          "train": 0,
+          "valid": 0,
+          "sources": 0,
+          "accuracy": null
+        }
+      }
+    },
+    "white_balance": {
+      "overall": {
+        "train": 960,
+        "valid": 200,
+        "sources": 8,
+        "accuracy": 0.7450000047683716,
+        "chance": 0.125,
+        "majority": 0.125
+      },
+      "exact_label_signature": {
+        "train": 294,
+        "valid": 121,
+        "sources": 8,
+        "accuracy": 0.5454545617103577,
+        "chance": 0.125,
+        "majority": 0.35537190082644626
+      },
+      "within_condition": {
+        "caries": {
+          "train": 120,
+          "valid": 45,
+          "sources": 5,
+          "accuracy": 0.644444465637207,
+          "chance": 0.2,
+          "majority": 0.2
+        },
+        "calculus": {
+          "train": 8,
+          "valid": 8,
+          "sources": 4,
+          "accuracy": 0.375,
+          "chance": 0.25,
+          "majority": 0.25
+        },
+        "hypodontia": {
+          "train": 3,
+          "valid": 6,
+          "sources": 3,
+          "accuracy": null
+        },
+        "mouth_ulcer": {
+          "train": 44,
+          "valid": 40,
+          "sources": 4,
+          "accuracy": 0.699999988079071,
+          "chance": 0.25,
+          "majority": 0.25
+        },
+        "tooth_discoloration": {
+          "train": 3,
+          "valid": 30,
+          "sources": 3,
+          "accuracy": null
+        },
+        "gingivitis": {
+          "train": 12,
+          "valid": 12,
+          "sources": 4,
+          "accuracy": 0.4166666567325592,
+          "chance": 0.25,
+          "majority": 0.25
+        },
+        "plaque": {
+          "train": 0,
+          "valid": 0,
+          "sources": 0,
+          "accuracy": null
+        }
+      }
+    },
+    "crop": {
+      "overall": {
+        "train": 960,
+        "valid": 200,
+        "sources": 8,
+        "accuracy": 0.75,
+        "chance": 0.125,
+        "majority": 0.125
+      },
+      "exact_label_signature": {
+        "train": 294,
+        "valid": 121,
+        "sources": 8,
+        "accuracy": 0.5785123705863953,
+        "chance": 0.125,
+        "majority": 0.35537190082644626
+      },
+      "within_condition": {
+        "caries": {
+          "train": 120,
+          "valid": 45,
+          "sources": 5,
+          "accuracy": 0.7111111283302307,
+          "chance": 0.2,
+          "majority": 0.2
+        },
+        "calculus": {
+          "train": 8,
+          "valid": 8,
+          "sources": 4,
+          "accuracy": 0.375,
+          "chance": 0.25,
+          "majority": 0.25
+        },
+        "hypodontia": {
+          "train": 3,
+          "valid": 6,
+          "sources": 3,
+          "accuracy": null
+        },
+        "mouth_ulcer": {
+          "train": 44,
+          "valid": 40,
+          "sources": 4,
+          "accuracy": 0.7250000238418579,
+          "chance": 0.25,
+          "majority": 0.25
+        },
+        "tooth_discoloration": {
+          "train": 3,
+          "valid": 30,
+          "sources": 3,
+          "accuracy": null
+        },
+        "gingivitis": {
+          "train": 12,
+          "valid": 12,
+          "sources": 4,
+          "accuracy": 0.25,
+          "chance": 0.25,
+          "majority": 0.25
+        },
+        "plaque": {
+          "train": 0,
+          "valid": 0,
+          "sources": 0,
+          "accuracy": null
+        }
+      }
+    },
+    "square": {
+      "overall": {
+        "train": 960,
+        "valid": 200,
+        "sources": 8,
+        "accuracy": 0.7300000190734863,
+        "chance": 0.125,
+        "majority": 0.125
+      },
+      "exact_label_signature": {
+        "train": 294,
+        "valid": 121,
+        "sources": 8,
+        "accuracy": 0.5702479481697083,
+        "chance": 0.125,
+        "majority": 0.35537190082644626
+      },
+      "within_condition": {
+        "caries": {
+          "train": 120,
+          "valid": 45,
+          "sources": 5,
+          "accuracy": 0.6666666865348816,
+          "chance": 0.2,
+          "majority": 0.2
+        },
+        "calculus": {
+          "train": 8,
+          "valid": 8,
+          "sources": 4,
+          "accuracy": 0.5,
+          "chance": 0.25,
+          "majority": 0.25
+        },
+        "hypodontia": {
+          "train": 3,
+          "valid": 6,
+          "sources": 3,
+          "accuracy": null
+        },
+        "mouth_ulcer": {
+          "train": 44,
+          "valid": 40,
+          "sources": 4,
+          "accuracy": 0.75,
+          "chance": 0.25,
+          "majority": 0.25
+        },
+        "tooth_discoloration": {
+          "train": 3,
+          "valid": 30,
+          "sources": 3,
+          "accuracy": null
+        },
+        "gingivitis": {
+          "train": 12,
+          "valid": 12,
+          "sources": 4,
+          "accuracy": 0.5,
+          "chance": 0.25,
+          "majority": 0.25
+        },
+        "plaque": {
+          "train": 0,
+          "valid": 0,
+          "sources": 0,
+          "accuracy": null
+        }
+      }
+    },
+    "white_balance_crop": {
+      "overall": {
+        "train": 960,
+        "valid": 200,
+        "sources": 8,
+        "accuracy": 0.8050000071525574,
+        "chance": 0.125,
+        "majority": 0.125
+      },
+      "exact_label_signature": {
+        "train": 294,
+        "valid": 121,
+        "sources": 8,
+        "accuracy": 0.586776852607727,
+        "chance": 0.125,
+        "majority": 0.35537190082644626
+      },
+      "within_condition": {
+        "caries": {
+          "train": 120,
+          "valid": 45,
+          "sources": 5,
+          "accuracy": 0.6222222447395325,
+          "chance": 0.2,
+          "majority": 0.2
+        },
+        "calculus": {
+          "train": 8,
+          "valid": 8,
+          "sources": 4,
+          "accuracy": 0.375,
+          "chance": 0.25,
+          "majority": 0.25
+        },
+        "hypodontia": {
+          "train": 3,
+          "valid": 6,
+          "sources": 3,
+          "accuracy": null
+        },
+        "mouth_ulcer": {
+          "train": 44,
+          "valid": 40,
+          "sources": 4,
+          "accuracy": 0.75,
+          "chance": 0.25,
+          "majority": 0.25
+        },
+        "tooth_discoloration": {
+          "train": 3,
+          "valid": 30,
+          "sources": 3,
+          "accuracy": null
+        },
+        "gingivitis": {
+          "train": 12,
+          "valid": 12,
+          "sources": 4,
+          "accuracy": 0.25,
+          "chance": 0.25,
+          "majority": 0.25
+        },
+        "plaque": {
+          "train": 0,
+          "valid": 0,
+          "sources": 0,
+          "accuracy": null
+        }
+      }
+    },
+    "geometry": {
+      "overall": {
+        "train": 960,
+        "valid": 200,
+        "sources": 8,
+        "accuracy": 0.7850000262260437,
+        "chance": 0.125,
+        "majority": 0.125
+      },
+      "exact_label_signature": {
+        "train": 294,
+        "valid": 121,
+        "sources": 8,
+        "accuracy": 0.5785123705863953,
+        "chance": 0.125,
+        "majority": 0.35537190082644626
+      },
+      "within_condition": {
+        "caries": {
+          "train": 120,
+          "valid": 45,
+          "sources": 5,
+          "accuracy": 0.6222222447395325,
+          "chance": 0.2,
+          "majority": 0.2
+        },
+        "calculus": {
+          "train": 8,
+          "valid": 8,
+          "sources": 4,
+          "accuracy": 0.5,
+          "chance": 0.25,
+          "majority": 0.25
+        },
+        "hypodontia": {
+          "train": 3,
+          "valid": 6,
+          "sources": 3,
+          "accuracy": null
+        },
+        "mouth_ulcer": {
+          "train": 44,
+          "valid": 40,
+          "sources": 4,
+          "accuracy": 0.699999988079071,
+          "chance": 0.25,
+          "majority": 0.25
+        },
+        "tooth_discoloration": {
+          "train": 3,
+          "valid": 30,
+          "sources": 3,
+          "accuracy": null
+        },
+        "gingivitis": {
+          "train": 12,
+          "valid": 12,
+          "sources": 4,
+          "accuracy": 0.3333333432674408,
+          "chance": 0.25,
+          "majority": 0.25
+        },
+        "plaque": {
+          "train": 0,
+          "valid": 0,
+          "sources": 0,
+          "accuracy": null
+        }
+      }
+    },
+    "photometry": {
+      "overall": {
+        "train": 960,
+        "valid": 200,
+        "sources": 8,
+        "accuracy": 0.7549999952316284,
+        "chance": 0.125,
+        "majority": 0.125
+      },
+      "exact_label_signature": {
+        "train": 294,
+        "valid": 121,
+        "sources": 8,
+        "accuracy": 0.5785123705863953,
+        "chance": 0.125,
+        "majority": 0.35537190082644626
+      },
+      "within_condition": {
+        "caries": {
+          "train": 120,
+          "valid": 45,
+          "sources": 5,
+          "accuracy": 0.6666666865348816,
+          "chance": 0.2,
+          "majority": 0.2
+        },
+        "calculus": {
+          "train": 8,
+          "valid": 8,
+          "sources": 4,
+          "accuracy": 0.5,
+          "chance": 0.25,
+          "majority": 0.25
+        },
+        "hypodontia": {
+          "train": 3,
+          "valid": 6,
+          "sources": 3,
+          "accuracy": null
+        },
+        "mouth_ulcer": {
+          "train": 44,
+          "valid": 40,
+          "sources": 4,
+          "accuracy": 0.7749999761581421,
+          "chance": 0.25,
+          "majority": 0.25
+        },
+        "tooth_discoloration": {
+          "train": 3,
+          "valid": 30,
+          "sources": 3,
+          "accuracy": null
+        },
+        "gingivitis": {
+          "train": 12,
+          "valid": 12,
+          "sources": 4,
+          "accuracy": 0.3333333432674408,
+          "chance": 0.25,
+          "majority": 0.25
+        },
+        "plaque": {
+          "train": 0,
+          "valid": 0,
+          "sources": 0,
+          "accuracy": null
+        }
+      }
+    }
+  },
+  "held_source_transfer": {
+    "original": {
+      "macro_ap": 0.5591916130501474,
+      "classes": {
+        "caries": {
+          "positive": 123,
+          "unlabelled_or_negative": 225,
+          "ap": 0.4252795673707445,
+          "auc": 0.5551942186088528,
+          "tp_at_0.5": 75,
+          "fp_at_0.5": 120,
+          "recall_at_0.5": 0.6097560975609756,
+          "precision_at_0.5": 0.38461538461538464,
+          "f1_at_0.5": 0.4716981132075472,
+          "fpr_at_0.5": 0.5333333333333333
+        },
+        "calculus": {
+          "positive": 116,
+          "unlabelled_or_negative": 217,
+          "ap": 0.4785189145476212,
+          "auc": 0.662919116478627,
+          "tp_at_0.5": 21,
+          "fp_at_0.5": 18,
+          "recall_at_0.5": 0.1810344827586207,
+          "precision_at_0.5": 0.5384615384615384,
+          "f1_at_0.5": 0.2709677419354839,
+          "fpr_at_0.5": 0.08294930875576037
+        },
+        "hypodontia": {
+          "positive": 47,
+          "unlabelled_or_negative": 287,
+          "ap": 0.1550650702298684,
+          "auc": 0.509155608273408,
+          "tp_at_0.5": 0,
+          "fp_at_0.5": 1,
+          "recall_at_0.5": 0.0,
+          "precision_at_0.5": 0.0,
+          "f1_at_0.5": 0.0,
+          "fpr_at_0.5": 0.003484320557491289
+        },
+        "mouth_ulcer": {
+          "positive": 137,
+          "unlabelled_or_negative": 226,
+          "ap": 0.8132867683543081,
+          "auc": 0.8525612040565855,
+          "tp_at_0.5": 75,
+          "fp_at_0.5": 15,
+          "recall_at_0.5": 0.5474452554744526,
+          "precision_at_0.5": 0.8333333333333334,
+          "f1_at_0.5": 0.6607929515418502,
+          "fpr_at_0.5": 0.06637168141592921
+        },
+        "tooth_discoloration": {
+          "positive": 168,
+          "unlabelled_or_negative": 188,
+          "ap": 0.7422137558929389,
+          "auc": 0.7479103343465046,
+          "tp_at_0.5": 25,
+          "fp_at_0.5": 1,
+          "recall_at_0.5": 0.1488095238095238,
+          "precision_at_0.5": 0.9615384615384616,
+          "f1_at_0.5": 0.25773195876288657,
+          "fpr_at_0.5": 0.005319148936170213
+        },
+        "gingivitis": {
+          "positive": 105,
+          "unlabelled_or_negative": 215,
+          "ap": 0.7407856019054031,
+          "auc": 0.81125138427464,
+          "tp_at_0.5": 64,
+          "fp_at_0.5": 27,
+          "recall_at_0.5": 0.6095238095238096,
+          "precision_at_0.5": 0.7032967032967034,
+          "f1_at_0.5": 0.6530612244897959,
+          "fpr_at_0.5": 0.12558139534883722
+        },
+        "plaque": {
+          "positive": 0,
+          "unlabelled_or_negative": 364,
+          "ap": null,
+          "auc": null,
+          "tp_at_0.5": 0,
+          "fp_at_0.5": 1,
+          "recall_at_0.5": null,
+          "precision_at_0.5": 0.0,
+          "f1_at_0.5": 0.0,
+          "fpr_at_0.5": 0.0027472527472527475
+        }
+      },
+      "matched_negatives": {
+        "caries": {
+          "pooled": {
+            "pairs": 61,
+            "ranking_accuracy": 0.8032786885245902,
+            "mean_score_gap": 0.3346328753586782,
+            "mean_cosine": 0.799702835864708
+          },
+          "sources": {
+            "kaggle": {
+              "pairs": 27,
+              "ranking_accuracy": 1.0,
+              "mean_score_gap": 0.6647041531202073,
+              "mean_cosine": 0.7717603422977306
+            },
+            "oral_diseases": {
+              "pairs": 5,
+              "ranking_accuracy": 0.6,
+              "mean_score_gap": 0.0776812209864147,
+              "mean_cosine": 0.8035979747772217
+            },
+            "oral_diseases_2": {
+              "pairs": 29,
+              "ranking_accuracy": 0.6551724137931034,
+              "mean_score_gap": 0.07162714336902418,
+              "mean_cosine": 0.8250466852352537
+            }
+          }
+        },
+        "calculus": {
+          "pooled": {
+            "pairs": 13,
+            "ranking_accuracy": 0.46153846153846156,
+            "mean_score_gap": 0.008471488903384082,
+            "mean_cosine": 0.837760906953078
+          },
+          "sources": {
+            "oral_diseases_2": {
+              "pairs": 13,
+              "ranking_accuracy": 0.46153846153846156,
+              "mean_score_gap": 0.008471488903384082,
+              "mean_cosine": 0.837760906953078
+            }
+          }
+        },
+        "hypodontia": {
+          "pooled": {
+            "pairs": 38,
+            "ranking_accuracy": 0.47368421052631576,
+            "mean_score_gap": 0.0014860972089656187,
+            "mean_cosine": 0.769387246746766
+          },
+          "sources": {
+            "oral_diseases_2": {
+              "pairs": 38,
+              "ranking_accuracy": 0.47368421052631576,
+              "mean_score_gap": 0.0014860972089656187,
+              "mean_cosine": 0.769387246746766
+            }
+          }
+        },
+        "mouth_ulcer": {
+          "pooled": {
+            "pairs": 75,
+            "ranking_accuracy": 0.92,
+            "mean_score_gap": 0.5441481364270051,
+            "mean_cosine": 0.7292670639355977
+          },
+          "sources": {
+            "oral_diseases": {
+              "pairs": 13,
+              "ranking_accuracy": 1.0,
+              "mean_score_gap": 0.5543997906721555,
+              "mean_cosine": 0.7899356209314786
+            },
+            "oral_diseases_2": {
+              "pairs": 62,
+              "ranking_accuracy": 0.9032258064516129,
+              "mean_score_gap": 0.541998596020764,
+              "mean_cosine": 0.7165462374687195
+            }
+          }
+        },
+        "tooth_discoloration": {
+          "pooled": {
+            "pairs": 54,
+            "ranking_accuracy": 0.7962962962962963,
+            "mean_score_gap": 0.17639559842198785,
+            "mean_cosine": 0.7836019805184117
+          },
+          "sources": {
+            "oral_diseases": {
+              "pairs": 20,
+              "ranking_accuracy": 0.9,
+              "mean_score_gap": 0.17921298849978484,
+              "mean_cosine": 0.7391005307435989
+            },
+            "oral_diseases_2": {
+              "pairs": 34,
+              "ranking_accuracy": 0.7352941176470589,
+              "mean_score_gap": 0.1747383101409308,
+              "mean_cosine": 0.8097793039153603
+            }
+          }
+        },
+        "gingivitis": {
+          "pooled": {
+            "pairs": 68,
+            "ranking_accuracy": 0.7647058823529411,
+            "mean_score_gap": 0.39562758822071104,
+            "mean_cosine": 0.7768009550431195
+          },
+          "sources": {
+            "kaggle": {
+              "pairs": 22,
+              "ranking_accuracy": 1.0,
+              "mean_score_gap": 0.6802157585995949,
+              "mean_cosine": 0.7643013433976606
+            },
+            "oral_diseases": {
+              "pairs": 26,
+              "ranking_accuracy": 0.7692307692307693,
+              "mean_score_gap": 0.39635870165455767,
+              "mean_cosine": 0.7483171774790838
+            },
+            "oral_diseases_2": {
+              "pairs": 20,
+              "ranking_accuracy": 0.5,
+              "mean_score_gap": 0.08163015333993826,
+              "mean_cosine": 0.8275794386863708
+            }
+          }
+        },
+        "plaque": {
+          "pooled": {
+            "pairs": 0,
+            "ranking_accuracy": null,
+            "mean_score_gap": null,
+            "mean_cosine": null
+          },
+          "sources": {}
+        }
+      },
+      "representation_source_probe": {
+        "train": 574,
+        "valid": 175,
+        "sources": 7,
+        "accuracy": 0.822857141494751,
+        "chance": 0.14285714285714285,
+        "majority": 0.14285714285714285
+      },
+      "representation_signature_probe": {
+        "train": 166,
+        "valid": 78,
+        "sources": 7,
+        "accuracy": 0.692307710647583,
+        "chance": 0.14285714285714285,
+        "majority": 0.3717948717948718
+      }
+    },
+    "white_balance": {
+      "macro_ap": 0.5451271685690412,
+      "classes": {
+        "caries": {
+          "positive": 123,
+          "unlabelled_or_negative": 225,
+          "ap": 0.41856524417692553,
+          "auc": 0.5519060523938573,
+          "tp_at_0.5": 72,
+          "fp_at_0.5": 117,
+          "recall_at_0.5": 0.5853658536585366,
+          "precision_at_0.5": 0.38095238095238093,
+          "f1_at_0.5": 0.46153846153846156,
+          "fpr_at_0.5": 0.52
+        },
+        "calculus": {
+          "positive": 116,
+          "unlabelled_or_negative": 217,
+          "ap": 0.4735777146630448,
+          "auc": 0.6707055458445892,
+          "tp_at_0.5": 18,
+          "fp_at_0.5": 24,
+          "recall_at_0.5": 0.15517241379310345,
+          "precision_at_0.5": 0.42857142857142855,
+          "f1_at_0.5": 0.22784810126582278,
+          "fpr_at_0.5": 0.11059907834101383
+        },
+        "hypodontia": {
+          "positive": 47,
+          "unlabelled_or_negative": 287,
+          "ap": 0.13593749365424754,
+          "auc": 0.4622284824671955,
+          "tp_at_0.5": 0,
+          "fp_at_0.5": 2,
+          "recall_at_0.5": 0.0,
+          "precision_at_0.5": 0.0,
+          "f1_at_0.5": 0.0,
+          "fpr_at_0.5": 0.006968641114982578
+        },
+        "mouth_ulcer": {
+          "positive": 137,
+          "unlabelled_or_negative": 226,
+          "ap": 0.8072662077970041,
+          "auc": 0.850268070538079,
+          "tp_at_0.5": 74,
+          "fp_at_0.5": 22,
+          "recall_at_0.5": 0.5401459854014599,
+          "precision_at_0.5": 0.7708333333333334,
+          "f1_at_0.5": 0.6351931330472103,
+          "fpr_at_0.5": 0.09734513274336283
+        },
+        "tooth_discoloration": {
+          "positive": 168,
+          "unlabelled_or_negative": 188,
+          "ap": 0.7008633893895118,
+          "auc": 0.7538627152988855,
+          "tp_at_0.5": 20,
+          "fp_at_0.5": 6,
+          "recall_at_0.5": 0.11904761904761904,
+          "precision_at_0.5": 0.7692307692307693,
+          "f1_at_0.5": 0.20618556701030927,
+          "fpr_at_0.5": 0.031914893617021274
+        },
+        "gingivitis": {
+          "positive": 105,
+          "unlabelled_or_negative": 215,
+          "ap": 0.7345529617335134,
+          "auc": 0.81421926910299,
+          "tp_at_0.5": 71,
+          "fp_at_0.5": 21,
+          "recall_at_0.5": 0.6761904761904762,
+          "precision_at_0.5": 0.7717391304347826,
+          "f1_at_0.5": 0.7208121827411168,
+          "fpr_at_0.5": 0.09767441860465116
+        },
+        "plaque": {
+          "positive": 0,
+          "unlabelled_or_negative": 364,
+          "ap": null,
+          "auc": null,
+          "tp_at_0.5": 0,
+          "fp_at_0.5": 2,
+          "recall_at_0.5": null,
+          "precision_at_0.5": 0.0,
+          "f1_at_0.5": 0.0,
+          "fpr_at_0.5": 0.005494505494505495
+        }
+      },
+      "matched_negatives": {
+        "caries": {
+          "pooled": {
+            "pairs": 61,
+            "ranking_accuracy": 0.7049180327868853,
+            "mean_score_gap": 0.35280619582283446,
+            "mean_cosine": 0.8081632549645471
+          },
+          "sources": {
+            "kaggle": {
+              "pairs": 27,
+              "ranking_accuracy": 1.0,
+              "mean_score_gap": 0.73311113372997,
+              "mean_cosine": 0.7795194762724417
+            },
+            "oral_diseases": {
+              "pairs": 5,
+              "ranking_accuracy": 0.8,
+              "mean_score_gap": 0.4336442932486534,
+              "mean_cosine": 0.8196356415748596
+            },
+            "oral_diseases_2": {
+              "pairs": 29,
+              "ranking_accuracy": 0.41379310344827586,
+              "mean_score_gap": -0.01520841833653635,
+              "mean_cosine": 0.8328536029519706
+            }
+          }
+        },
+        "calculus": {
+          "pooled": {
+            "pairs": 13,
+            "ranking_accuracy": 0.46153846153846156,
+            "mean_score_gap": -0.013625194461872945,
+            "mean_cosine": 0.8350191574830276
+          },
+          "sources": {
+            "oral_diseases_2": {
+              "pairs": 13,
+              "ranking_accuracy": 0.46153846153846156,
+              "mean_score_gap": -0.013625194461872945,
+              "mean_cosine": 0.8350191574830276
+            }
+          }
+        },
+        "hypodontia": {
+          "pooled": {
+            "pairs": 38,
+            "ranking_accuracy": 0.5263157894736842,
+            "mean_score_gap": -0.01065391550333803,
+            "mean_cosine": 0.7692448308593348
+          },
+          "sources": {
+            "oral_diseases_2": {
+              "pairs": 38,
+              "ranking_accuracy": 0.5263157894736842,
+              "mean_score_gap": -0.01065391550333803,
+              "mean_cosine": 0.7692448308593348
+            }
+          }
+        },
+        "mouth_ulcer": {
+          "pooled": {
+            "pairs": 75,
+            "ranking_accuracy": 0.8666666666666667,
+            "mean_score_gap": 0.4473263253147403,
+            "mean_cosine": 0.7381668996810913
+          },
+          "sources": {
+            "oral_diseases": {
+              "pairs": 13,
+              "ranking_accuracy": 0.9230769230769231,
+              "mean_score_gap": 0.5505589613547692,
+              "mean_cosine": 0.8071067562470069
+            },
+            "oral_diseases_2": {
+              "pairs": 62,
+              "ranking_accuracy": 0.8548387096774194,
+              "mean_score_gap": 0.42568077259666975,
+              "mean_cosine": 0.7237117684656574
+            }
+          }
+        },
+        "tooth_discoloration": {
+          "pooled": {
+            "pairs": 54,
+            "ranking_accuracy": 0.6666666666666666,
+            "mean_score_gap": 0.1486296736900975,
+            "mean_cosine": 0.7908648042767136
+          },
+          "sources": {
+            "oral_diseases": {
+              "pairs": 20,
+              "ranking_accuracy": 0.8,
+              "mean_score_gap": 0.1613413273007609,
+              "mean_cosine": 0.7644172370433807
+            },
+            "oral_diseases_2": {
+              "pairs": 34,
+              "ranking_accuracy": 0.5882352941176471,
+              "mean_score_gap": 0.14115223038970726,
+              "mean_cosine": 0.8064221967669094
+            }
+          }
+        },
+        "gingivitis": {
+          "pooled": {
+            "pairs": 68,
+            "ranking_accuracy": 0.8382352941176471,
+            "mean_score_gap": 0.4732959523509421,
+            "mean_cosine": 0.7796463624519461
+          },
+          "sources": {
+            "kaggle": {
+              "pairs": 22,
+              "ranking_accuracy": 1.0,
+              "mean_score_gap": 0.8395391179312189,
+              "mean_cosine": 0.7665327570655129
+            },
+            "oral_diseases": {
+              "pairs": 26,
+              "ranking_accuracy": 0.8461538461538461,
+              "mean_score_gap": 0.4471509892296476,
+              "mean_cosine": 0.7579696820332453
+            },
+            "oral_diseases_2": {
+              "pairs": 20,
+              "ranking_accuracy": 0.65,
+              "mean_score_gap": 0.10441692227032036,
+              "mean_cosine": 0.8222510129213333
+            }
+          }
+        },
+        "plaque": {
+          "pooled": {
+            "pairs": 0,
+            "ranking_accuracy": null,
+            "mean_score_gap": null,
+            "mean_cosine": null
+          },
+          "sources": {}
+        }
+      },
+      "representation_source_probe": {
+        "train": 574,
+        "valid": 175,
+        "sources": 7,
+        "accuracy": 0.868571400642395,
+        "chance": 0.14285714285714285,
+        "majority": 0.14285714285714285
+      },
+      "representation_signature_probe": {
+        "train": 166,
+        "valid": 78,
+        "sources": 7,
+        "accuracy": 0.692307710647583,
+        "chance": 0.14285714285714285,
+        "majority": 0.3717948717948718
+      }
+    },
+    "crop": {
+      "macro_ap": 0.5528623812479051,
+      "classes": {
+        "caries": {
+          "positive": 123,
+          "unlabelled_or_negative": 225,
+          "ap": 0.46203187425384673,
+          "auc": 0.5868112014453478,
+          "tp_at_0.5": 72,
+          "fp_at_0.5": 114,
+          "recall_at_0.5": 0.5853658536585366,
+          "precision_at_0.5": 0.3870967741935484,
+          "f1_at_0.5": 0.46601941747572817,
+          "fpr_at_0.5": 0.5066666666666667
+        },
+        "calculus": {
+          "positive": 116,
+          "unlabelled_or_negative": 217,
+          "ap": 0.44955842261745577,
+          "auc": 0.6454393770856507,
+          "tp_at_0.5": 22,
+          "fp_at_0.5": 26,
+          "recall_at_0.5": 0.1896551724137931,
+          "precision_at_0.5": 0.4583333333333333,
+          "f1_at_0.5": 0.2682926829268293,
+          "fpr_at_0.5": 0.11981566820276497
+        },
+        "hypodontia": {
+          "positive": 47,
+          "unlabelled_or_negative": 287,
+          "ap": 0.10954561408035846,
+          "auc": 0.3639261620579732,
+          "tp_at_0.5": 0,
+          "fp_at_0.5": 0,
+          "recall_at_0.5": 0.0,
+          "precision_at_0.5": 0.0,
+          "f1_at_0.5": 0.0,
+          "fpr_at_0.5": 0.0
+        },
+        "mouth_ulcer": {
+          "positive": 137,
+          "unlabelled_or_negative": 226,
+          "ap": 0.7967415332798486,
+          "auc": 0.8693559847555068,
+          "tp_at_0.5": 72,
+          "fp_at_0.5": 15,
+          "recall_at_0.5": 0.5255474452554745,
+          "precision_at_0.5": 0.8275862068965517,
+          "f1_at_0.5": 0.6428571428571429,
+          "fpr_at_0.5": 0.06637168141592921
+        },
+        "tooth_discoloration": {
+          "positive": 168,
+          "unlabelled_or_negative": 188,
+          "ap": 0.7998140310833725,
+          "auc": 0.8128166160081054,
+          "tp_at_0.5": 38,
+          "fp_at_0.5": 3,
+          "recall_at_0.5": 0.2261904761904762,
+          "precision_at_0.5": 0.926829268292683,
+          "f1_at_0.5": 0.36363636363636365,
+          "fpr_at_0.5": 0.015957446808510637
+        },
+        "gingivitis": {
+          "positive": 105,
+          "unlabelled_or_negative": 215,
+          "ap": 0.6994828121725487,
+          "auc": 0.7650498338870432,
+          "tp_at_0.5": 64,
+          "fp_at_0.5": 30,
+          "recall_at_0.5": 0.6095238095238096,
+          "precision_at_0.5": 0.6808510638297872,
+          "f1_at_0.5": 0.6432160804020101,
+          "fpr_at_0.5": 0.13953488372093023
+        },
+        "plaque": {
+          "positive": 0,
+          "unlabelled_or_negative": 364,
+          "ap": null,
+          "auc": null,
+          "tp_at_0.5": 0,
+          "fp_at_0.5": 4,
+          "recall_at_0.5": null,
+          "precision_at_0.5": 0.0,
+          "f1_at_0.5": 0.0,
+          "fpr_at_0.5": 0.01098901098901099
+        }
+      },
+      "matched_negatives": {
+        "caries": {
+          "pooled": {
+            "pairs": 61,
+            "ranking_accuracy": 0.7377049180327869,
+            "mean_score_gap": 0.34053682981700195,
+            "mean_cosine": 0.8008279575676215
+          },
+          "sources": {
+            "kaggle": {
+              "pairs": 27,
+              "ranking_accuracy": 0.9629629629629629,
+              "mean_score_gap": 0.6892168113478908,
+              "mean_cosine": 0.7720021141899956
+            },
+            "oral_diseases": {
+              "pairs": 5,
+              "ranking_accuracy": 0.6,
+              "mean_score_gap": 0.030143594741821288,
+              "mean_cosine": 0.8032601594924926
+            },
+            "oral_diseases_2": {
+              "pairs": 29,
+              "ranking_accuracy": 0.5517241379310345,
+              "mean_score_gap": 0.06941981857706761,
+              "mean_cosine": 0.8272464665873297
+            }
+          }
+        },
+        "calculus": {
+          "pooled": {
+            "pairs": 13,
+            "ranking_accuracy": 0.3076923076923077,
+            "mean_score_gap": -0.12019405958618826,
+            "mean_cosine": 0.8294213047394385
+          },
+          "sources": {
+            "oral_diseases_2": {
+              "pairs": 13,
+              "ranking_accuracy": 0.3076923076923077,
+              "mean_score_gap": -0.12019405958618826,
+              "mean_cosine": 0.8294213047394385
+            }
+          }
+        },
+        "hypodontia": {
+          "pooled": {
+            "pairs": 38,
+            "ranking_accuracy": 0.2631578947368421,
+            "mean_score_gap": -0.009583948142550836,
+            "mean_cosine": 0.7702350663511377
+          },
+          "sources": {
+            "oral_diseases_2": {
+              "pairs": 38,
+              "ranking_accuracy": 0.2631578947368421,
+              "mean_score_gap": -0.009583948142550836,
+              "mean_cosine": 0.7702350663511377
+            }
+          }
+        },
+        "mouth_ulcer": {
+          "pooled": {
+            "pairs": 75,
+            "ranking_accuracy": 0.9333333333333333,
+            "mean_score_gap": 0.497965421192348,
+            "mean_cosine": 0.7215301330884297
+          },
+          "sources": {
+            "oral_diseases": {
+              "pairs": 13,
+              "ranking_accuracy": 0.7692307692307693,
+              "mean_score_gap": 0.2715455793703978,
+              "mean_cosine": 0.7843833840810336
+            },
+            "oral_diseases_2": {
+              "pairs": 62,
+              "ranking_accuracy": 0.967741935483871,
+              "mean_score_gap": 0.5454405493163053,
+              "mean_cosine": 0.7083512256222386
+            }
+          }
+        },
+        "tooth_discoloration": {
+          "pooled": {
+            "pairs": 54,
+            "ranking_accuracy": 0.7037037037037037,
+            "mean_score_gap": 0.20023420726485913,
+            "mean_cosine": 0.7831369859200937
+          },
+          "sources": {
+            "oral_diseases": {
+              "pairs": 20,
+              "ranking_accuracy": 0.75,
+              "mean_score_gap": 0.18018144646193832,
+              "mean_cosine": 0.734106007218361
+            },
+            "oral_diseases_2": {
+              "pairs": 34,
+              "ranking_accuracy": 0.6764705882352942,
+              "mean_score_gap": 0.21202994891363608,
+              "mean_cosine": 0.8119787380975836
+            }
+          }
+        },
+        "gingivitis": {
+          "pooled": {
+            "pairs": 68,
+            "ranking_accuracy": 0.7058823529411765,
+            "mean_score_gap": 0.3045618390901569,
+            "mean_cosine": 0.7671127433285994
+          },
+          "sources": {
+            "kaggle": {
+              "pairs": 22,
+              "ranking_accuracy": 0.9090909090909091,
+              "mean_score_gap": 0.7346118791147919,
+              "mean_cosine": 0.7658491622317921
+            },
+            "oral_diseases": {
+              "pairs": 26,
+              "ranking_accuracy": 0.7307692307692307,
+              "mean_score_gap": 0.19372456435275337,
+              "mean_cosine": 0.7307538779882284
+            },
+            "oral_diseases_2": {
+              "pairs": 20,
+              "ranking_accuracy": 0.45,
+              "mean_score_gap": -0.02440474777831696,
+              "mean_cosine": 0.8157692074775695
+            }
+          }
+        },
+        "plaque": {
+          "pooled": {
+            "pairs": 0,
+            "ranking_accuracy": null,
+            "mean_score_gap": null,
+            "mean_cosine": null
+          },
+          "sources": {}
+        }
+      },
+      "representation_source_probe": {
+        "train": 574,
+        "valid": 175,
+        "sources": 7,
+        "accuracy": 0.8342857360839844,
+        "chance": 0.14285714285714285,
+        "majority": 0.14285714285714285
+      },
+      "representation_signature_probe": {
+        "train": 166,
+        "valid": 78,
+        "sources": 7,
+        "accuracy": 0.6410256624221802,
+        "chance": 0.14285714285714285,
+        "majority": 0.3717948717948718
+      }
+    },
+    "square": {
+      "macro_ap": 0.5168214885727818,
+      "classes": {
+        "caries": {
+          "positive": 123,
+          "unlabelled_or_negative": 225,
+          "ap": 0.4653619533272435,
+          "auc": 0.5777958446251129,
+          "tp_at_0.5": 82,
+          "fp_at_0.5": 137,
+          "recall_at_0.5": 0.6666666666666666,
+          "precision_at_0.5": 0.3744292237442922,
+          "f1_at_0.5": 0.47953216374269003,
+          "fpr_at_0.5": 0.6088888888888889
+        },
+        "calculus": {
+          "positive": 116,
+          "unlabelled_or_negative": 217,
+          "ap": 0.44879933751505025,
+          "auc": 0.6319323057365327,
+          "tp_at_0.5": 15,
+          "fp_at_0.5": 18,
+          "recall_at_0.5": 0.12931034482758622,
+          "precision_at_0.5": 0.45454545454545453,
+          "f1_at_0.5": 0.20134228187919462,
+          "fpr_at_0.5": 0.08294930875576037
+        },
+        "hypodontia": {
+          "positive": 47,
+          "unlabelled_or_negative": 287,
+          "ap": 0.10849587121515236,
+          "auc": 0.3829787234042553,
+          "tp_at_0.5": 0,
+          "fp_at_0.5": 3,
+          "recall_at_0.5": 0.0,
+          "precision_at_0.5": 0.0,
+          "f1_at_0.5": 0.0,
+          "fpr_at_0.5": 0.010452961672473868
+        },
+        "mouth_ulcer": {
+          "positive": 137,
+          "unlabelled_or_negative": 226,
+          "ap": 0.7861614055214897,
+          "auc": 0.8381564498417415,
+          "tp_at_0.5": 64,
+          "fp_at_0.5": 13,
+          "recall_at_0.5": 0.46715328467153283,
+          "precision_at_0.5": 0.8311688311688312,
+          "f1_at_0.5": 0.5981308411214953,
+          "fpr_at_0.5": 0.05752212389380531
+        },
+        "tooth_discoloration": {
+          "positive": 168,
+          "unlabelled_or_negative": 188,
+          "ap": 0.6628924417665366,
+          "auc": 0.6689463019250254,
+          "tp_at_0.5": 16,
+          "fp_at_0.5": 1,
+          "recall_at_0.5": 0.09523809523809523,
+          "precision_at_0.5": 0.9411764705882353,
+          "f1_at_0.5": 0.17297297297297298,
+          "fpr_at_0.5": 0.005319148936170213
+        },
+        "gingivitis": {
+          "positive": 105,
+          "unlabelled_or_negative": 215,
+          "ap": 0.6292179220912181,
+          "auc": 0.7634108527131783,
+          "tp_at_0.5": 52,
+          "fp_at_0.5": 37,
+          "recall_at_0.5": 0.49523809523809526,
+          "precision_at_0.5": 0.5842696629213483,
+          "f1_at_0.5": 0.5360824742268041,
+          "fpr_at_0.5": 0.17209302325581396
+        },
+        "plaque": {
+          "positive": 0,
+          "unlabelled_or_negative": 364,
+          "ap": null,
+          "auc": null,
+          "tp_at_0.5": 0,
+          "fp_at_0.5": 2,
+          "recall_at_0.5": null,
+          "precision_at_0.5": 0.0,
+          "f1_at_0.5": 0.0,
+          "fpr_at_0.5": 0.005494505494505495
+        }
+      },
+      "matched_negatives": {
+        "caries": {
+          "pooled": {
+            "pairs": 61,
+            "ranking_accuracy": 0.8032786885245902,
+            "mean_score_gap": 0.3418438475680171,
+            "mean_cosine": 0.7881413434372574
+          },
+          "sources": {
+            "kaggle": {
+              "pairs": 27,
+              "ranking_accuracy": 1.0,
+              "mean_score_gap": 0.6724865357952055,
+              "mean_cosine": 0.7571376517966941
+            },
+            "oral_diseases": {
+              "pairs": 5,
+              "ranking_accuracy": 0.6,
+              "mean_score_gap": 0.207717340614181,
+              "mean_cosine": 0.7964261293411254
+            },
+            "oral_diseases_2": {
+              "pairs": 29,
+              "ranking_accuracy": 0.6551724137931034,
+              "mean_score_gap": 0.05712936317612385,
+              "mean_cosine": 0.815578438084701
+            }
+          }
+        },
+        "calculus": {
+          "pooled": {
+            "pairs": 13,
+            "ranking_accuracy": 0.5384615384615384,
+            "mean_score_gap": -0.09167027935528985,
+            "mean_cosine": 0.832309181873615
+          },
+          "sources": {
+            "oral_diseases_2": {
+              "pairs": 13,
+              "ranking_accuracy": 0.5384615384615384,
+              "mean_score_gap": -0.09167027935528985,
+              "mean_cosine": 0.832309181873615
+            }
+          }
+        },
+        "hypodontia": {
+          "pooled": {
+            "pairs": 38,
+            "ranking_accuracy": 0.39473684210526316,
+            "mean_score_gap": -0.04846648624975627,
+            "mean_cosine": 0.7566520210943724
+          },
+          "sources": {
+            "oral_diseases_2": {
+              "pairs": 38,
+              "ranking_accuracy": 0.39473684210526316,
+              "mean_score_gap": -0.04846648624975627,
+              "mean_cosine": 0.7566520210943724
+            }
+          }
+        },
+        "mouth_ulcer": {
+          "pooled": {
+            "pairs": 75,
+            "ranking_accuracy": 0.9466666666666667,
+            "mean_score_gap": 0.4886778134643585,
+            "mean_cosine": 0.7275994658470154
+          },
+          "sources": {
+            "oral_diseases": {
+              "pairs": 13,
+              "ranking_accuracy": 0.8461538461538461,
+              "mean_score_gap": 0.4852575409011199,
+              "mean_cosine": 0.8027103726680462
+            },
+            "oral_diseases_2": {
+              "pairs": 62,
+              "ranking_accuracy": 0.967741935483871,
+              "mean_score_gap": 0.4893949673889086,
+              "mean_cosine": 0.7118504047393799
+            }
+          }
+        },
+        "tooth_discoloration": {
+          "pooled": {
+            "pairs": 54,
+            "ranking_accuracy": 0.7592592592592593,
+            "mean_score_gap": 0.14372656582337287,
+            "mean_cosine": 0.7809530783582617
+          },
+          "sources": {
+            "oral_diseases": {
+              "pairs": 20,
+              "ranking_accuracy": 0.7,
+              "mean_score_gap": 0.04904043936403468,
+              "mean_cosine": 0.738473254442215
+            },
+            "oral_diseases_2": {
+              "pairs": 34,
+              "ranking_accuracy": 0.7941176470588235,
+              "mean_score_gap": 0.19942428727004238,
+              "mean_cosine": 0.8059412100735832
+            }
+          }
+        },
+        "gingivitis": {
+          "pooled": {
+            "pairs": 68,
+            "ranking_accuracy": 0.7941176470588235,
+            "mean_score_gap": 0.2874818444560172,
+            "mean_cosine": 0.7661787731682553
+          },
+          "sources": {
+            "kaggle": {
+              "pairs": 22,
+              "ranking_accuracy": 0.9545454545454546,
+              "mean_score_gap": 0.644825422056866,
+              "mean_cosine": 0.7539208748123862
+            },
+            "oral_diseases": {
+              "pairs": 26,
+              "ranking_accuracy": 0.7692307692307693,
+              "mean_score_gap": 0.15924102384059763,
+              "mean_cosine": 0.7403180312651855
+            },
+            "oral_diseases_2": {
+              "pairs": 20,
+              "ranking_accuracy": 0.65,
+              "mean_score_gap": 0.06111697589512914,
+              "mean_cosine": 0.8132814258337021
+            }
+          }
+        },
+        "plaque": {
+          "pooled": {
+            "pairs": 0,
+            "ranking_accuracy": null,
+            "mean_score_gap": null,
+            "mean_cosine": null
+          },
+          "sources": {}
+        }
+      },
+      "representation_source_probe": {
+        "train": 574,
+        "valid": 175,
+        "sources": 7,
+        "accuracy": 0.8285714387893677,
+        "chance": 0.14285714285714285,
+        "majority": 0.14285714285714285
+      },
+      "representation_signature_probe": {
+        "train": 166,
+        "valid": 78,
+        "sources": 7,
+        "accuracy": 0.692307710647583,
+        "chance": 0.14285714285714285,
+        "majority": 0.3717948717948718
+      }
+    },
+    "white_balance_crop": {
+      "macro_ap": 0.5510094535285593,
+      "classes": {
+        "caries": {
+          "positive": 123,
+          "unlabelled_or_negative": 225,
+          "ap": 0.4739473423210775,
+          "auc": 0.5783559168925022,
+          "tp_at_0.5": 75,
+          "fp_at_0.5": 124,
+          "recall_at_0.5": 0.6097560975609756,
+          "precision_at_0.5": 0.3768844221105528,
+          "f1_at_0.5": 0.4658385093167702,
+          "fpr_at_0.5": 0.5511111111111111
+        },
+        "calculus": {
+          "positive": 116,
+          "unlabelled_or_negative": 217,
+          "ap": 0.4489674283219474,
+          "auc": 0.6492134117273161,
+          "tp_at_0.5": 21,
+          "fp_at_0.5": 22,
+          "recall_at_0.5": 0.1810344827586207,
+          "precision_at_0.5": 0.4883720930232558,
+          "f1_at_0.5": 0.2641509433962264,
+          "fpr_at_0.5": 0.10138248847926268
+        },
+        "hypodontia": {
+          "positive": 47,
+          "unlabelled_or_negative": 287,
+          "ap": 0.13540658833803787,
+          "auc": 0.4797983542145452,
+          "tp_at_0.5": 0,
+          "fp_at_0.5": 1,
+          "recall_at_0.5": 0.0,
+          "precision_at_0.5": 0.0,
+          "f1_at_0.5": 0.0,
+          "fpr_at_0.5": 0.003484320557491289
+        },
+        "mouth_ulcer": {
+          "positive": 137,
+          "unlabelled_or_negative": 226,
+          "ap": 0.7958564929298154,
+          "auc": 0.8410955364640527,
+          "tp_at_0.5": 70,
+          "fp_at_0.5": 15,
+          "recall_at_0.5": 0.5109489051094891,
+          "precision_at_0.5": 0.8235294117647058,
+          "f1_at_0.5": 0.6306306306306306,
+          "fpr_at_0.5": 0.06637168141592921
+        },
+        "tooth_discoloration": {
+          "positive": 168,
+          "unlabelled_or_negative": 188,
+          "ap": 0.7565446336012152,
+          "auc": 0.7941679331306991,
+          "tp_at_0.5": 38,
+          "fp_at_0.5": 8,
+          "recall_at_0.5": 0.2261904761904762,
+          "precision_at_0.5": 0.8260869565217391,
+          "f1_at_0.5": 0.35514018691588783,
+          "fpr_at_0.5": 0.0425531914893617
+        },
+        "gingivitis": {
+          "positive": 105,
+          "unlabelled_or_negative": 215,
+          "ap": 0.6953342356592629,
+          "auc": 0.7972535991140642,
+          "tp_at_0.5": 61,
+          "fp_at_0.5": 31,
+          "recall_at_0.5": 0.580952380952381,
+          "precision_at_0.5": 0.6630434782608695,
+          "f1_at_0.5": 0.6192893401015228,
+          "fpr_at_0.5": 0.14418604651162792
+        },
+        "plaque": {
+          "positive": 0,
+          "unlabelled_or_negative": 364,
+          "ap": null,
+          "auc": null,
+          "tp_at_0.5": 0,
+          "fp_at_0.5": 2,
+          "recall_at_0.5": null,
+          "precision_at_0.5": 0.0,
+          "f1_at_0.5": 0.0,
+          "fpr_at_0.5": 0.005494505494505495
+        }
+      },
+      "matched_negatives": {
+        "caries": {
+          "pooled": {
+            "pairs": 61,
+            "ranking_accuracy": 0.7213114754098361,
+            "mean_score_gap": 0.3756423934255956,
+            "mean_cosine": 0.8011844793304068
+          },
+          "sources": {
+            "kaggle": {
+              "pairs": 27,
+              "ranking_accuracy": 0.9629629629629629,
+              "mean_score_gap": 0.7600215168462859,
+              "mean_cosine": 0.7683069728038929
+            },
+            "oral_diseases": {
+              "pairs": 5,
+              "ranking_accuracy": 0.8,
+              "mean_score_gap": 0.3762811243534088,
+              "mean_cosine": 0.8291433691978455
+            },
+            "oral_diseases_2": {
+              "pairs": 29,
+              "ranking_accuracy": 0.4827586206896552,
+              "mean_score_gap": 0.017662049046364325,
+              "mean_cosine": 0.8269740733607062
+            }
+          }
+        },
+        "calculus": {
+          "pooled": {
+            "pairs": 13,
+            "ranking_accuracy": 0.38461538461538464,
+            "mean_score_gap": -0.12967561471920747,
+            "mean_cosine": 0.8231474436246432
+          },
+          "sources": {
+            "oral_diseases_2": {
+              "pairs": 13,
+              "ranking_accuracy": 0.38461538461538464,
+              "mean_score_gap": -0.12967561471920747,
+              "mean_cosine": 0.8231474436246432
+            }
+          }
+        },
+        "hypodontia": {
+          "pooled": {
+            "pairs": 38,
+            "ranking_accuracy": 0.47368421052631576,
+            "mean_score_gap": 0.004129157936212754,
+            "mean_cosine": 0.7724481130901136
+          },
+          "sources": {
+            "oral_diseases_2": {
+              "pairs": 38,
+              "ranking_accuracy": 0.47368421052631576,
+              "mean_score_gap": 0.004129157936212754,
+              "mean_cosine": 0.7724481130901136
+            }
+          }
+        },
+        "mouth_ulcer": {
+          "pooled": {
+            "pairs": 75,
+            "ranking_accuracy": 0.8933333333333333,
+            "mean_score_gap": 0.4826921288420757,
+            "mean_cosine": 0.7229398393630981
+          },
+          "sources": {
+            "oral_diseases": {
+              "pairs": 13,
+              "ranking_accuracy": 0.8461538461538461,
+              "mean_score_gap": 0.2887927262255779,
+              "mean_cosine": 0.7886966329354507
+            },
+            "oral_diseases_2": {
+              "pairs": 62,
+              "ranking_accuracy": 0.9032258064516129,
+              "mean_score_gap": 0.5233484551971478,
+              "mean_cosine": 0.7091521245817984
+            }
+          }
+        },
+        "tooth_discoloration": {
+          "pooled": {
+            "pairs": 54,
+            "ranking_accuracy": 0.7222222222222222,
+            "mean_score_gap": 0.1509164175357135,
+            "mean_cosine": 0.7815529704093933
+          },
+          "sources": {
+            "oral_diseases": {
+              "pairs": 20,
+              "ranking_accuracy": 0.8,
+              "mean_score_gap": 0.1593541199574247,
+              "mean_cosine": 0.7453573793172836
+            },
+            "oral_diseases_2": {
+              "pairs": 34,
+              "ranking_accuracy": 0.6764705882352942,
+              "mean_score_gap": 0.145953063170001,
+              "mean_cosine": 0.8028444945812225
+            }
+          }
+        },
+        "gingivitis": {
+          "pooled": {
+            "pairs": 68,
+            "ranking_accuracy": 0.75,
+            "mean_score_gap": 0.3555952370610184,
+            "mean_cosine": 0.7752222497673595
+          },
+          "sources": {
+            "kaggle": {
+              "pairs": 22,
+              "ranking_accuracy": 1.0,
+              "mean_score_gap": 0.7834459384056655,
+              "mean_cosine": 0.7709358361634341
+            },
+            "oral_diseases": {
+              "pairs": 26,
+              "ranking_accuracy": 0.6153846153846154,
+              "mean_score_gap": 0.20919426365827137,
+              "mean_cosine": 0.7455968925586114
+            },
+            "oral_diseases_2": {
+              "pairs": 20,
+              "ranking_accuracy": 0.65,
+              "mean_score_gap": 0.07528073100547772,
+              "mean_cosine": 0.8184502691030502
+            }
+          }
+        },
+        "plaque": {
+          "pooled": {
+            "pairs": 0,
+            "ranking_accuracy": null,
+            "mean_score_gap": null,
+            "mean_cosine": null
+          },
+          "sources": {}
+        }
+      },
+      "representation_source_probe": {
+        "train": 574,
+        "valid": 175,
+        "sources": 7,
+        "accuracy": 0.8571428656578064,
+        "chance": 0.14285714285714285,
+        "majority": 0.14285714285714285
+      },
+      "representation_signature_probe": {
+        "train": 166,
+        "valid": 78,
+        "sources": 7,
+        "accuracy": 0.6794871687889099,
+        "chance": 0.14285714285714285,
+        "majority": 0.3717948717948718
+      }
+    },
+    "geometry": {
+      "macro_ap": 0.5459832888986343,
+      "classes": {
+        "caries": {
+          "positive": 123,
+          "unlabelled_or_negative": 225,
+          "ap": 0.3690229320143046,
+          "auc": 0.5017524841915085,
+          "tp_at_0.5": 61,
+          "fp_at_0.5": 110,
+          "recall_at_0.5": 0.4959349593495935,
+          "precision_at_0.5": 0.3567251461988304,
+          "f1_at_0.5": 0.41496598639455784,
+          "fpr_at_0.5": 0.4888888888888889
+        },
+        "calculus": {
+          "positive": 116,
+          "unlabelled_or_negative": 217,
+          "ap": 0.479237742078479,
+          "auc": 0.6637533767678373,
+          "tp_at_0.5": 25,
+          "fp_at_0.5": 22,
+          "recall_at_0.5": 0.21551724137931033,
+          "precision_at_0.5": 0.5319148936170213,
+          "f1_at_0.5": 0.3067484662576687,
+          "fpr_at_0.5": 0.10138248847926268
+        },
+        "hypodontia": {
+          "positive": 47,
+          "unlabelled_or_negative": 287,
+          "ap": 0.11997945389967295,
+          "auc": 0.430647194009934,
+          "tp_at_0.5": 0,
+          "fp_at_0.5": 0,
+          "recall_at_0.5": 0.0,
+          "precision_at_0.5": 0.0,
+          "f1_at_0.5": 0.0,
+          "fpr_at_0.5": 0.0
+        },
+        "mouth_ulcer": {
+          "positive": 137,
+          "unlabelled_or_negative": 226,
+          "ap": 0.8589004148461479,
+          "auc": 0.8797881273819521,
+          "tp_at_0.5": 72,
+          "fp_at_0.5": 10,
+          "recall_at_0.5": 0.5255474452554745,
+          "precision_at_0.5": 0.8780487804878049,
+          "f1_at_0.5": 0.6575342465753424,
+          "fpr_at_0.5": 0.04424778761061947
+        },
+        "tooth_discoloration": {
+          "positive": 168,
+          "unlabelled_or_negative": 188,
+          "ap": 0.712064680484047,
+          "auc": 0.7076051165146909,
+          "tp_at_0.5": 35,
+          "fp_at_0.5": 3,
+          "recall_at_0.5": 0.20833333333333334,
+          "precision_at_0.5": 0.9210526315789473,
+          "f1_at_0.5": 0.33980582524271846,
+          "fpr_at_0.5": 0.015957446808510637
+        },
+        "gingivitis": {
+          "positive": 105,
+          "unlabelled_or_negative": 215,
+          "ap": 0.736694510069155,
+          "auc": 0.8210409745293467,
+          "tp_at_0.5": 77,
+          "fp_at_0.5": 51,
+          "recall_at_0.5": 0.7333333333333333,
+          "precision_at_0.5": 0.6015625,
+          "f1_at_0.5": 0.6609442060085837,
+          "fpr_at_0.5": 0.2372093023255814
+        },
+        "plaque": {
+          "positive": 0,
+          "unlabelled_or_negative": 364,
+          "ap": null,
+          "auc": null,
+          "tp_at_0.5": 0,
+          "fp_at_0.5": 0,
+          "recall_at_0.5": null,
+          "precision_at_0.5": 0.0,
+          "f1_at_0.5": 0.0,
+          "fpr_at_0.5": 0.0
+        }
+      },
+      "matched_negatives": {
+        "caries": {
+          "pooled": {
+            "pairs": 61,
+            "ranking_accuracy": 0.7049180327868853,
+            "mean_score_gap": 0.29966579434188984,
+            "mean_cosine": 0.799702835864708
+          },
+          "sources": {
+            "kaggle": {
+              "pairs": 27,
+              "ranking_accuracy": 1.0,
+              "mean_score_gap": 0.6709561573074164,
+              "mean_cosine": 0.7717603422977306
+            },
+            "oral_diseases": {
+              "pairs": 5,
+              "ranking_accuracy": 0.4,
+              "mean_score_gap": -0.03918649993720465,
+              "mean_cosine": 0.8035979747772217
+            },
+            "oral_diseases_2": {
+              "pairs": 29,
+              "ranking_accuracy": 0.4827586206896552,
+              "mean_score_gap": 0.01240447266348477,
+              "mean_cosine": 0.8250466852352537
+            }
+          }
+        },
+        "calculus": {
+          "pooled": {
+            "pairs": 13,
+            "ranking_accuracy": 0.23076923076923078,
+            "mean_score_gap": -0.04104514969647145,
+            "mean_cosine": 0.837760906953078
+          },
+          "sources": {
+            "oral_diseases_2": {
+              "pairs": 13,
+              "ranking_accuracy": 0.23076923076923078,
+              "mean_score_gap": -0.04104514969647145,
+              "mean_cosine": 0.837760906953078
+            }
+          }
+        },
+        "hypodontia": {
+          "pooled": {
+            "pairs": 38,
+            "ranking_accuracy": 0.3157894736842105,
+            "mean_score_gap": -0.019123707785758216,
+            "mean_cosine": 0.769387246746766
+          },
+          "sources": {
+            "oral_diseases_2": {
+              "pairs": 38,
+              "ranking_accuracy": 0.3157894736842105,
+              "mean_score_gap": -0.019123707785758216,
+              "mean_cosine": 0.769387246746766
+            }
+          }
+        },
+        "mouth_ulcer": {
+          "pooled": {
+            "pairs": 75,
+            "ranking_accuracy": 0.9333333333333333,
+            "mean_score_gap": 0.5502568228635937,
+            "mean_cosine": 0.7292670639355977
+          },
+          "sources": {
+            "oral_diseases": {
+              "pairs": 13,
+              "ranking_accuracy": 1.0,
+              "mean_score_gap": 0.6272698786252966,
+              "mean_cosine": 0.7899356209314786
+            },
+            "oral_diseases_2": {
+              "pairs": 62,
+              "ranking_accuracy": 0.9193548387096774,
+              "mean_score_gap": 0.5341089240748496,
+              "mean_cosine": 0.7165462374687195
+            }
+          }
+        },
+        "tooth_discoloration": {
+          "pooled": {
+            "pairs": 54,
+            "ranking_accuracy": 0.7592592592592593,
+            "mean_score_gap": 0.18615110766188958,
+            "mean_cosine": 0.7836019805184117
+          },
+          "sources": {
+            "oral_diseases": {
+              "pairs": 20,
+              "ranking_accuracy": 0.9,
+              "mean_score_gap": 0.15815360686756322,
+              "mean_cosine": 0.7391005307435989
+            },
+            "oral_diseases_2": {
+              "pairs": 34,
+              "ranking_accuracy": 0.6764705882352942,
+              "mean_score_gap": 0.2026202257761992,
+              "mean_cosine": 0.8097793039153603
+            }
+          }
+        },
+        "gingivitis": {
+          "pooled": {
+            "pairs": 68,
+            "ranking_accuracy": 0.75,
+            "mean_score_gap": 0.3490450470126234,
+            "mean_cosine": 0.7768009550431195
+          },
+          "sources": {
+            "kaggle": {
+              "pairs": 22,
+              "ranking_accuracy": 0.9545454545454546,
+              "mean_score_gap": 0.6896933342160826,
+              "mean_cosine": 0.7643013433976606
+            },
+            "oral_diseases": {
+              "pairs": 26,
+              "ranking_accuracy": 0.7307692307692307,
+              "mean_score_gap": 0.30508560109704447,
+              "mean_cosine": 0.7483171774790838
+            },
+            "oral_diseases_2": {
+              "pairs": 20,
+              "ranking_accuracy": 0.55,
+              "mean_score_gap": 0.03147921077907086,
+              "mean_cosine": 0.8275794386863708
+            }
+          }
+        },
+        "plaque": {
+          "pooled": {
+            "pairs": 0,
+            "ranking_accuracy": null,
+            "mean_score_gap": null,
+            "mean_cosine": null
+          },
+          "sources": {}
+        }
+      },
+      "representation_source_probe": {
+        "train": 574,
+        "valid": 175,
+        "sources": 7,
+        "accuracy": 0.7257142663002014,
+        "chance": 0.14285714285714285,
+        "majority": 0.14285714285714285
+      },
+      "representation_signature_probe": {
+        "train": 166,
+        "valid": 78,
+        "sources": 7,
+        "accuracy": 0.6410256624221802,
+        "chance": 0.14285714285714285,
+        "majority": 0.3717948717948718
+      }
+    },
+    "photometry": {
+      "macro_ap": 0.5567259004185933,
+      "classes": {
+        "caries": {
+          "positive": 123,
+          "unlabelled_or_negative": 225,
+          "ap": 0.402915375394943,
+          "auc": 0.549159891598916,
+          "tp_at_0.5": 78,
+          "fp_at_0.5": 117,
+          "recall_at_0.5": 0.6341463414634146,
+          "precision_at_0.5": 0.4,
+          "f1_at_0.5": 0.49056603773584906,
+          "fpr_at_0.5": 0.52
+        },
+        "calculus": {
+          "positive": 116,
+          "unlabelled_or_negative": 217,
+          "ap": 0.4959637955478103,
+          "auc": 0.6713014460511679,
+          "tp_at_0.5": 21,
+          "fp_at_0.5": 17,
+          "recall_at_0.5": 0.1810344827586207,
+          "precision_at_0.5": 0.5526315789473685,
+          "f1_at_0.5": 0.2727272727272727,
+          "fpr_at_0.5": 0.07834101382488479
+        },
+        "hypodontia": {
+          "positive": 47,
+          "unlabelled_or_negative": 287,
+          "ap": 0.14192843194392166,
+          "auc": 0.49766476388168135,
+          "tp_at_0.5": 0,
+          "fp_at_0.5": 1,
+          "recall_at_0.5": 0.0,
+          "precision_at_0.5": 0.0,
+          "f1_at_0.5": 0.0,
+          "fpr_at_0.5": 0.003484320557491289
+        },
+        "mouth_ulcer": {
+          "positive": 137,
+          "unlabelled_or_negative": 226,
+          "ap": 0.8182783858464875,
+          "auc": 0.8531425618500097,
+          "tp_at_0.5": 76,
+          "fp_at_0.5": 15,
+          "recall_at_0.5": 0.5547445255474452,
+          "precision_at_0.5": 0.8351648351648352,
+          "f1_at_0.5": 0.6666666666666666,
+          "fpr_at_0.5": 0.06637168141592921
+        },
+        "tooth_discoloration": {
+          "positive": 168,
+          "unlabelled_or_negative": 188,
+          "ap": 0.7405926738290015,
+          "auc": 0.7510764944275583,
+          "tp_at_0.5": 23,
+          "fp_at_0.5": 3,
+          "recall_at_0.5": 0.13690476190476192,
+          "precision_at_0.5": 0.8846153846153846,
+          "f1_at_0.5": 0.23711340206185566,
+          "fpr_at_0.5": 0.015957446808510637
+        },
+        "gingivitis": {
+          "positive": 105,
+          "unlabelled_or_negative": 215,
+          "ap": 0.7406767399493956,
+          "auc": 0.8095238095238095,
+          "tp_at_0.5": 66,
+          "fp_at_0.5": 27,
+          "recall_at_0.5": 0.6285714285714286,
+          "precision_at_0.5": 0.7096774193548387,
+          "f1_at_0.5": 0.6666666666666666,
+          "fpr_at_0.5": 0.12558139534883722
+        },
+        "plaque": {
+          "positive": 0,
+          "unlabelled_or_negative": 364,
+          "ap": null,
+          "auc": null,
+          "tp_at_0.5": 0,
+          "fp_at_0.5": 2,
+          "recall_at_0.5": null,
+          "precision_at_0.5": 0.0,
+          "f1_at_0.5": 0.0,
+          "fpr_at_0.5": 0.005494505494505495
+        }
+      },
+      "matched_negatives": {
+        "caries": {
+          "pooled": {
+            "pairs": 61,
+            "ranking_accuracy": 0.819672131147541,
+            "mean_score_gap": 0.3361522882972123,
+            "mean_cosine": 0.799702835864708
+          },
+          "sources": {
+            "kaggle": {
+              "pairs": 27,
+              "ranking_accuracy": 1.0,
+              "mean_score_gap": 0.6757291820982506,
+              "mean_cosine": 0.7717603422977306
+            },
+            "oral_diseases": {
+              "pairs": 5,
+              "ranking_accuracy": 0.6,
+              "mean_score_gap": 0.08444347529148218,
+              "mean_cosine": 0.8035979747772217
+            },
+            "oral_diseases_2": {
+              "pairs": 29,
+              "ranking_accuracy": 0.6896551724137931,
+              "mean_score_gap": 0.06339256182826798,
+              "mean_cosine": 0.8250466852352537
+            }
+          }
+        },
+        "calculus": {
+          "pooled": {
+            "pairs": 13,
+            "ranking_accuracy": 0.38461538461538464,
+            "mean_score_gap": -0.0433660269392511,
+            "mean_cosine": 0.837760906953078
+          },
+          "sources": {
+            "oral_diseases_2": {
+              "pairs": 13,
+              "ranking_accuracy": 0.38461538461538464,
+              "mean_score_gap": -0.0433660269392511,
+              "mean_cosine": 0.837760906953078
+            }
+          }
+        },
+        "hypodontia": {
+          "pooled": {
+            "pairs": 38,
+            "ranking_accuracy": 0.42105263157894735,
+            "mean_score_gap": -0.009140186224708725,
+            "mean_cosine": 0.769387246746766
+          },
+          "sources": {
+            "oral_diseases_2": {
+              "pairs": 38,
+              "ranking_accuracy": 0.42105263157894735,
+              "mean_score_gap": -0.009140186224708725,
+              "mean_cosine": 0.769387246746766
+            }
+          }
+        },
+        "mouth_ulcer": {
+          "pooled": {
+            "pairs": 75,
+            "ranking_accuracy": 0.9066666666666666,
+            "mean_score_gap": 0.5763099013020595,
+            "mean_cosine": 0.7292670639355977
+          },
+          "sources": {
+            "oral_diseases": {
+              "pairs": 13,
+              "ranking_accuracy": 1.0,
+              "mean_score_gap": 0.5867576367006853,
+              "mean_cosine": 0.7899356209314786
+            },
+            "oral_diseases_2": {
+              "pairs": 62,
+              "ranking_accuracy": 0.8870967741935484,
+              "mean_score_gap": 0.5741192471055735,
+              "mean_cosine": 0.7165462374687195
+            }
+          }
+        },
+        "tooth_discoloration": {
+          "pooled": {
+            "pairs": 54,
+            "ranking_accuracy": 0.8148148148148148,
+            "mean_score_gap": 0.16615769181441498,
+            "mean_cosine": 0.7836019805184117
+          },
+          "sources": {
+            "oral_diseases": {
+              "pairs": 20,
+              "ranking_accuracy": 0.9,
+              "mean_score_gap": 0.18479151178034953,
+              "mean_cosine": 0.7391005307435989
+            },
+            "oral_diseases_2": {
+              "pairs": 34,
+              "ranking_accuracy": 0.7647058823529411,
+              "mean_score_gap": 0.1551966212462182,
+              "mean_cosine": 0.8097793039153603
+            }
+          }
+        },
+        "gingivitis": {
+          "pooled": {
+            "pairs": 68,
+            "ranking_accuracy": 0.75,
+            "mean_score_gap": 0.3943666160022771,
+            "mean_cosine": 0.7768009550431195
+          },
+          "sources": {
+            "kaggle": {
+              "pairs": 22,
+              "ranking_accuracy": 1.0,
+              "mean_score_gap": 0.6980486080600795,
+              "mean_cosine": 0.7643013433976606
+            },
+            "oral_diseases": {
+              "pairs": 26,
+              "ranking_accuracy": 0.7307692307692307,
+              "mean_score_gap": 0.40877022594213486,
+              "mean_cosine": 0.7483171774790838
+            },
+            "oral_diseases_2": {
+              "pairs": 20,
+              "ranking_accuracy": 0.5,
+              "mean_score_gap": 0.041591731816879474,
+              "mean_cosine": 0.8275794386863708
+            }
+          }
+        },
+        "plaque": {
+          "pooled": {
+            "pairs": 0,
+            "ranking_accuracy": null,
+            "mean_score_gap": null,
+            "mean_cosine": null
+          },
+          "sources": {}
+        }
+      },
+      "representation_source_probe": {
+        "train": 574,
+        "valid": 175,
+        "sources": 7,
+        "accuracy": 0.8628571629524231,
+        "chance": 0.14285714285714285,
+        "majority": 0.14285714285714285
+      },
+      "representation_signature_probe": {
+        "train": 166,
+        "valid": 78,
+        "sources": 7,
+        "accuracy": 0.6282051205635071,
+        "chance": 0.14285714285714285,
+        "majority": 0.3717948717948718
+      }
+    }
+  },
+  "domain_adversarial": {
+    "0.0": {
+      "macro_ap": 0.5591916130501474,
+      "classes": {
+        "caries": {
+          "positive": 123,
+          "unlabelled_or_negative": 225,
+          "ap": 0.4252795673707445,
+          "auc": 0.5551942186088528,
+          "tp_at_0.5": 75,
+          "fp_at_0.5": 120,
+          "recall_at_0.5": 0.6097560975609756,
+          "precision_at_0.5": 0.38461538461538464,
+          "f1_at_0.5": 0.4716981132075472,
+          "fpr_at_0.5": 0.5333333333333333
+        },
+        "calculus": {
+          "positive": 116,
+          "unlabelled_or_negative": 217,
+          "ap": 0.4785189145476212,
+          "auc": 0.662919116478627,
+          "tp_at_0.5": 21,
+          "fp_at_0.5": 18,
+          "recall_at_0.5": 0.1810344827586207,
+          "precision_at_0.5": 0.5384615384615384,
+          "f1_at_0.5": 0.2709677419354839,
+          "fpr_at_0.5": 0.08294930875576037
+        },
+        "hypodontia": {
+          "positive": 47,
+          "unlabelled_or_negative": 287,
+          "ap": 0.1550650702298684,
+          "auc": 0.509155608273408,
+          "tp_at_0.5": 0,
+          "fp_at_0.5": 1,
+          "recall_at_0.5": 0.0,
+          "precision_at_0.5": 0.0,
+          "f1_at_0.5": 0.0,
+          "fpr_at_0.5": 0.003484320557491289
+        },
+        "mouth_ulcer": {
+          "positive": 137,
+          "unlabelled_or_negative": 226,
+          "ap": 0.8132867683543081,
+          "auc": 0.8525612040565855,
+          "tp_at_0.5": 75,
+          "fp_at_0.5": 15,
+          "recall_at_0.5": 0.5474452554744526,
+          "precision_at_0.5": 0.8333333333333334,
+          "f1_at_0.5": 0.6607929515418502,
+          "fpr_at_0.5": 0.06637168141592921
+        },
+        "tooth_discoloration": {
+          "positive": 168,
+          "unlabelled_or_negative": 188,
+          "ap": 0.7422137558929389,
+          "auc": 0.7479103343465046,
+          "tp_at_0.5": 25,
+          "fp_at_0.5": 1,
+          "recall_at_0.5": 0.1488095238095238,
+          "precision_at_0.5": 0.9615384615384616,
+          "f1_at_0.5": 0.25773195876288657,
+          "fpr_at_0.5": 0.005319148936170213
+        },
+        "gingivitis": {
+          "positive": 105,
+          "unlabelled_or_negative": 215,
+          "ap": 0.7407856019054031,
+          "auc": 0.81125138427464,
+          "tp_at_0.5": 64,
+          "fp_at_0.5": 27,
+          "recall_at_0.5": 0.6095238095238096,
+          "precision_at_0.5": 0.7032967032967034,
+          "f1_at_0.5": 0.6530612244897959,
+          "fpr_at_0.5": 0.12558139534883722
+        },
+        "plaque": {
+          "positive": 0,
+          "unlabelled_or_negative": 364,
+          "ap": null,
+          "auc": null,
+          "tp_at_0.5": 0,
+          "fp_at_0.5": 1,
+          "recall_at_0.5": null,
+          "precision_at_0.5": 0.0,
+          "f1_at_0.5": 0.0,
+          "fpr_at_0.5": 0.0027472527472527475
+        }
+      },
+      "matched_negatives": {
+        "caries": {
+          "pooled": {
+            "pairs": 61,
+            "ranking_accuracy": 0.8032786885245902,
+            "mean_score_gap": 0.3346328753586782,
+            "mean_cosine": 0.799702835864708
+          },
+          "sources": {
+            "kaggle": {
+              "pairs": 27,
+              "ranking_accuracy": 1.0,
+              "mean_score_gap": 0.6647041531202073,
+              "mean_cosine": 0.7717603422977306
+            },
+            "oral_diseases": {
+              "pairs": 5,
+              "ranking_accuracy": 0.6,
+              "mean_score_gap": 0.0776812209864147,
+              "mean_cosine": 0.8035979747772217
+            },
+            "oral_diseases_2": {
+              "pairs": 29,
+              "ranking_accuracy": 0.6551724137931034,
+              "mean_score_gap": 0.07162714336902418,
+              "mean_cosine": 0.8250466852352537
+            }
+          }
+        },
+        "calculus": {
+          "pooled": {
+            "pairs": 13,
+            "ranking_accuracy": 0.46153846153846156,
+            "mean_score_gap": 0.008471488903384082,
+            "mean_cosine": 0.837760906953078
+          },
+          "sources": {
+            "oral_diseases_2": {
+              "pairs": 13,
+              "ranking_accuracy": 0.46153846153846156,
+              "mean_score_gap": 0.008471488903384082,
+              "mean_cosine": 0.837760906953078
+            }
+          }
+        },
+        "hypodontia": {
+          "pooled": {
+            "pairs": 38,
+            "ranking_accuracy": 0.47368421052631576,
+            "mean_score_gap": 0.0014860972089656187,
+            "mean_cosine": 0.769387246746766
+          },
+          "sources": {
+            "oral_diseases_2": {
+              "pairs": 38,
+              "ranking_accuracy": 0.47368421052631576,
+              "mean_score_gap": 0.0014860972089656187,
+              "mean_cosine": 0.769387246746766
+            }
+          }
+        },
+        "mouth_ulcer": {
+          "pooled": {
+            "pairs": 75,
+            "ranking_accuracy": 0.92,
+            "mean_score_gap": 0.5441481364270051,
+            "mean_cosine": 0.7292670639355977
+          },
+          "sources": {
+            "oral_diseases": {
+              "pairs": 13,
+              "ranking_accuracy": 1.0,
+              "mean_score_gap": 0.5543997906721555,
+              "mean_cosine": 0.7899356209314786
+            },
+            "oral_diseases_2": {
+              "pairs": 62,
+              "ranking_accuracy": 0.9032258064516129,
+              "mean_score_gap": 0.541998596020764,
+              "mean_cosine": 0.7165462374687195
+            }
+          }
+        },
+        "tooth_discoloration": {
+          "pooled": {
+            "pairs": 54,
+            "ranking_accuracy": 0.7962962962962963,
+            "mean_score_gap": 0.17639559842198785,
+            "mean_cosine": 0.7836019805184117
+          },
+          "sources": {
+            "oral_diseases": {
+              "pairs": 20,
+              "ranking_accuracy": 0.9,
+              "mean_score_gap": 0.17921298849978484,
+              "mean_cosine": 0.7391005307435989
+            },
+            "oral_diseases_2": {
+              "pairs": 34,
+              "ranking_accuracy": 0.7352941176470589,
+              "mean_score_gap": 0.1747383101409308,
+              "mean_cosine": 0.8097793039153603
+            }
+          }
+        },
+        "gingivitis": {
+          "pooled": {
+            "pairs": 68,
+            "ranking_accuracy": 0.7647058823529411,
+            "mean_score_gap": 0.39562758822071104,
+            "mean_cosine": 0.7768009550431195
+          },
+          "sources": {
+            "kaggle": {
+              "pairs": 22,
+              "ranking_accuracy": 1.0,
+              "mean_score_gap": 0.6802157585995949,
+              "mean_cosine": 0.7643013433976606
+            },
+            "oral_diseases": {
+              "pairs": 26,
+              "ranking_accuracy": 0.7692307692307693,
+              "mean_score_gap": 0.39635870165455767,
+              "mean_cosine": 0.7483171774790838
+            },
+            "oral_diseases_2": {
+              "pairs": 20,
+              "ranking_accuracy": 0.5,
+              "mean_score_gap": 0.08163015333993826,
+              "mean_cosine": 0.8275794386863708
+            }
+          }
+        },
+        "plaque": {
+          "pooled": {
+            "pairs": 0,
+            "ranking_accuracy": null,
+            "mean_score_gap": null,
+            "mean_cosine": null
+          },
+          "sources": {}
+        }
+      },
+      "representation_source_probe": {
+        "train": 574,
+        "valid": 175,
+        "sources": 7,
+        "accuracy": 0.822857141494751,
+        "chance": 0.14285714285714285,
+        "majority": 0.14285714285714285
+      },
+      "representation_signature_probe": {
+        "train": 166,
+        "valid": 78,
+        "sources": 7,
+        "accuracy": 0.692307710647583,
+        "chance": 0.14285714285714285,
+        "majority": 0.3717948717948718
+      }
+    },
+    "0.1": {
+      "macro_ap": 0.5518199511453371,
+      "classes": {
+        "caries": {
+          "positive": 123,
+          "unlabelled_or_negative": 225,
+          "ap": 0.4253726942245012,
+          "auc": 0.5881481481481482,
+          "tp_at_0.5": 70,
+          "fp_at_0.5": 93,
+          "recall_at_0.5": 0.5691056910569106,
+          "precision_at_0.5": 0.4294478527607362,
+          "f1_at_0.5": 0.48951048951048953,
+          "fpr_at_0.5": 0.41333333333333333
+        },
+        "calculus": {
+          "positive": 116,
+          "unlabelled_or_negative": 217,
+          "ap": 0.46859125618062325,
+          "auc": 0.6463928174161767,
+          "tp_at_0.5": 20,
+          "fp_at_0.5": 18,
+          "recall_at_0.5": 0.1724137931034483,
+          "precision_at_0.5": 0.5263157894736842,
+          "f1_at_0.5": 0.2597402597402597,
+          "fpr_at_0.5": 0.08294930875576037
+        },
+        "hypodontia": {
+          "positive": 47,
+          "unlabelled_or_negative": 287,
+          "ap": 0.12395085372962701,
+          "auc": 0.43865371784416934,
+          "tp_at_0.5": 0,
+          "fp_at_0.5": 1,
+          "recall_at_0.5": 0.0,
+          "precision_at_0.5": 0.0,
+          "f1_at_0.5": 0.0,
+          "fpr_at_0.5": 0.003484320557491289
+        },
+        "mouth_ulcer": {
+          "positive": 137,
+          "unlabelled_or_negative": 226,
+          "ap": 0.815936948418979,
+          "auc": 0.8583424843356372,
+          "tp_at_0.5": 91,
+          "fp_at_0.5": 31,
+          "recall_at_0.5": 0.6642335766423357,
+          "precision_at_0.5": 0.7459016393442623,
+          "f1_at_0.5": 0.7027027027027027,
+          "fpr_at_0.5": 0.13716814159292035
+        },
+        "tooth_discoloration": {
+          "positive": 168,
+          "unlabelled_or_negative": 188,
+          "ap": 0.743176866434453,
+          "auc": 0.7565539513677811,
+          "tp_at_0.5": 25,
+          "fp_at_0.5": 1,
+          "recall_at_0.5": 0.1488095238095238,
+          "precision_at_0.5": 0.9615384615384616,
+          "f1_at_0.5": 0.25773195876288657,
+          "fpr_at_0.5": 0.005319148936170213
+        },
+        "gingivitis": {
+          "positive": 105,
+          "unlabelled_or_negative": 215,
+          "ap": 0.7338910878838393,
+          "auc": 0.8081063122923589,
+          "tp_at_0.5": 61,
+          "fp_at_0.5": 22,
+          "recall_at_0.5": 0.580952380952381,
+          "precision_at_0.5": 0.7349397590361446,
+          "f1_at_0.5": 0.648936170212766,
+          "fpr_at_0.5": 0.10232558139534884
+        },
+        "plaque": {
+          "positive": 0,
+          "unlabelled_or_negative": 364,
+          "ap": null,
+          "auc": null,
+          "tp_at_0.5": 0,
+          "fp_at_0.5": 5,
+          "recall_at_0.5": null,
+          "precision_at_0.5": 0.0,
+          "f1_at_0.5": 0.0,
+          "fpr_at_0.5": 0.013736263736263736
+        }
+      },
+      "matched_negatives": {
+        "caries": {
+          "pooled": {
+            "pairs": 61,
+            "ranking_accuracy": 0.8360655737704918,
+            "mean_score_gap": 0.3543648993723227,
+            "mean_cosine": 0.799702835864708
+          },
+          "sources": {
+            "kaggle": {
+              "pairs": 27,
+              "ranking_accuracy": 1.0,
+              "mean_score_gap": 0.6084599115506366,
+              "mean_cosine": 0.7717603422977306
+            },
+            "oral_diseases": {
+              "pairs": 5,
+              "ranking_accuracy": 0.8,
+              "mean_score_gap": 0.05793328494401066,
+              "mean_cosine": 0.8035979747772217
+            },
+            "oral_diseases_2": {
+              "pairs": 29,
+              "ranking_accuracy": 0.6896551724137931,
+              "mean_score_gap": 0.16890258017670493,
+              "mean_cosine": 0.8250466852352537
+            }
+          }
+        },
+        "calculus": {
+          "pooled": {
+            "pairs": 13,
+            "ranking_accuracy": 0.46153846153846156,
+            "mean_score_gap": -0.010896616597444965,
+            "mean_cosine": 0.837760906953078
+          },
+          "sources": {
+            "oral_diseases_2": {
+              "pairs": 13,
+              "ranking_accuracy": 0.46153846153846156,
+              "mean_score_gap": -0.010896616597444965,
+              "mean_cosine": 0.837760906953078
+            }
+          }
+        },
+        "hypodontia": {
+          "pooled": {
+            "pairs": 38,
+            "ranking_accuracy": 0.39473684210526316,
+            "mean_score_gap": -0.022563976596565657,
+            "mean_cosine": 0.769387246746766
+          },
+          "sources": {
+            "oral_diseases_2": {
+              "pairs": 38,
+              "ranking_accuracy": 0.39473684210526316,
+              "mean_score_gap": -0.022563976596565657,
+              "mean_cosine": 0.769387246746766
+            }
+          }
+        },
+        "mouth_ulcer": {
+          "pooled": {
+            "pairs": 75,
+            "ranking_accuracy": 0.8933333333333333,
+            "mean_score_gap": 0.5425192463894685,
+            "mean_cosine": 0.7292670639355977
+          },
+          "sources": {
+            "oral_diseases": {
+              "pairs": 13,
+              "ranking_accuracy": 1.0,
+              "mean_score_gap": 0.578450912466416,
+              "mean_cosine": 0.7899356209314786
+            },
+            "oral_diseases_2": {
+              "pairs": 62,
+              "ranking_accuracy": 0.8709677419354839,
+              "mean_score_gap": 0.5349851873733343,
+              "mean_cosine": 0.7165462374687195
+            }
+          }
+        },
+        "tooth_discoloration": {
+          "pooled": {
+            "pairs": 54,
+            "ranking_accuracy": 0.8148148148148148,
+            "mean_score_gap": 0.197736058002866,
+            "mean_cosine": 0.7836019805184117
+          },
+          "sources": {
+            "oral_diseases": {
+              "pairs": 20,
+              "ranking_accuracy": 0.95,
+              "mean_score_gap": 0.27802545779850335,
+              "mean_cosine": 0.7391005307435989
+            },
+            "oral_diseases_2": {
+              "pairs": 34,
+              "ranking_accuracy": 0.7352941176470589,
+              "mean_score_gap": 0.15050699929954992,
+              "mean_cosine": 0.8097793039153603
+            }
+          }
+        },
+        "gingivitis": {
+          "pooled": {
+            "pairs": 68,
+            "ranking_accuracy": 0.7794117647058824,
+            "mean_score_gap": 0.3963398923555467,
+            "mean_cosine": 0.7768009550431195
+          },
+          "sources": {
+            "kaggle": {
+              "pairs": 22,
+              "ranking_accuracy": 1.0,
+              "mean_score_gap": 0.7464632838541134,
+              "mean_cosine": 0.7643013433976606
+            },
+            "oral_diseases": {
+              "pairs": 26,
+              "ranking_accuracy": 0.8461538461538461,
+              "mean_score_gap": 0.3838012347313662,
+              "mean_cosine": 0.7483171774790838
+            },
+            "oral_diseases_2": {
+              "pairs": 20,
+              "ranking_accuracy": 0.45,
+              "mean_score_gap": 0.027504416618558025,
+              "mean_cosine": 0.8275794386863708
+            }
+          }
+        },
+        "plaque": {
+          "pooled": {
+            "pairs": 0,
+            "ranking_accuracy": null,
+            "mean_score_gap": null,
+            "mean_cosine": null
+          },
+          "sources": {}
+        }
+      },
+      "representation_source_probe": {
+        "train": 574,
+        "valid": 175,
+        "sources": 7,
+        "accuracy": 0.8285714387893677,
+        "chance": 0.14285714285714285,
+        "majority": 0.14285714285714285
+      },
+      "representation_signature_probe": {
+        "train": 166,
+        "valid": 78,
+        "sources": 7,
+        "accuracy": 0.692307710647583,
+        "chance": 0.14285714285714285,
+        "majority": 0.3717948717948718
+      }
+    }
+  },
+  "pairwise_conditions": {
+    "caries": [
+      {
+        "sources": [
+          "hibogi",
+          "kaggle"
+        ],
+        "probes": {
+          "original": {
+            "train": 160,
+            "valid": 60,
+            "sources": 2,
+            "accuracy": 1.0,
+            "chance": 0.5,
+            "majority": 0.5
+          },
+          "white_balance_crop": {
+            "train": 160,
+            "valid": 60,
+            "sources": 2,
+            "accuracy": 0.9833333492279053,
+            "chance": 0.5,
+            "majority": 0.5
+          },
+          "metadata": {
+            "train": 160,
+            "valid": 60,
+            "sources": 2,
+            "accuracy": 0.9666666388511658,
+            "chance": 0.5,
+            "majority": 0.5
+          },
+          "color": {
+            "train": 160,
+            "valid": 60,
+            "sources": 2,
+            "accuracy": 0.7333333492279053,
+            "chance": 0.5,
+            "majority": 0.5
+          },
+          "border": {
+            "train": 160,
+            "valid": 60,
+            "sources": 2,
+            "accuracy": 0.7833333611488342,
+            "chance": 0.5,
+            "majority": 0.5
+          }
+        }
+      },
+      {
+        "sources": [
+          "hibogi",
+          "ods"
+        ],
+        "probes": {
+          "original": {
+            "train": 122,
+            "valid": 40,
+            "sources": 2,
+            "accuracy": 0.925000011920929,
+            "chance": 0.5,
+            "majority": 0.5
+          },
+          "white_balance_crop": {
+            "train": 122,
+            "valid": 40,
+            "sources": 2,
+            "accuracy": 0.949999988079071,
+            "chance": 0.5,
+            "majority": 0.5
+          },
+          "metadata": {
+            "train": 122,
+            "valid": 40,
+            "sources": 2,
+            "accuracy": 1.0,
+            "chance": 0.5,
+            "majority": 0.5
+          },
+          "color": {
+            "train": 122,
+            "valid": 40,
+            "sources": 2,
+            "accuracy": 0.7749999761581421,
+            "chance": 0.5,
+            "majority": 0.5
+          },
+          "border": {
+            "train": 122,
+            "valid": 40,
+            "sources": 2,
+            "accuracy": 0.925000011920929,
+            "chance": 0.5,
+            "majority": 0.5
+          }
+        }
+      },
+      {
+        "sources": [
+          "hibogi",
+          "oral_diseases"
+        ],
+        "probes": {
+          "original": {
+            "train": 152,
+            "valid": 48,
+            "sources": 2,
+            "accuracy": 0.875,
+            "chance": 0.5,
+            "majority": 0.5
+          },
+          "white_balance_crop": {
+            "train": 152,
+            "valid": 48,
+            "sources": 2,
+            "accuracy": 0.8333333134651184,
+            "chance": 0.5,
+            "majority": 0.5
+          },
+          "metadata": {
+            "train": 152,
+            "valid": 48,
+            "sources": 2,
+            "accuracy": 0.6875,
+            "chance": 0.5,
+            "majority": 0.5
+          },
+          "color": {
+            "train": 152,
+            "valid": 48,
+            "sources": 2,
+            "accuracy": 0.625,
+            "chance": 0.5,
+            "majority": 0.5
+          },
+          "border": {
+            "train": 152,
+            "valid": 48,
+            "sources": 2,
+            "accuracy": 0.6875,
+            "chance": 0.5,
+            "majority": 0.5
+          }
+        }
+      },
+      {
+        "sources": [
+          "hibogi",
+          "oral_diseases_2"
+        ],
+        "probes": {
+          "original": {
+            "train": 48,
+            "valid": 18,
+            "sources": 2,
+            "accuracy": 0.9444444179534912,
+            "chance": 0.5,
+            "majority": 0.5
+          },
+          "white_balance_crop": {
+            "train": 48,
+            "valid": 18,
+            "sources": 2,
+            "accuracy": 1.0,
+            "chance": 0.5,
+            "majority": 0.5
+          },
+          "metadata": {
+            "train": 48,
+            "valid": 18,
+            "sources": 2,
+            "accuracy": 0.8888888955116272,
+            "chance": 0.5,
+            "majority": 0.5
+          },
+          "color": {
+            "train": 48,
+            "valid": 18,
+            "sources": 2,
+            "accuracy": 0.6666666865348816,
+            "chance": 0.5,
+            "majority": 0.5
+          },
+          "border": {
+            "train": 48,
+            "valid": 18,
+            "sources": 2,
+            "accuracy": 0.7222222089767456,
+            "chance": 0.5,
+            "majority": 0.5
+          }
+        }
+      },
+      {
+        "sources": [
+          "kaggle",
+          "ods"
+        ],
+        "probes": {
+          "original": {
+            "train": 122,
+            "valid": 40,
+            "sources": 2,
+            "accuracy": 0.9750000238418579,
+            "chance": 0.5,
+            "majority": 0.5
+          },
+          "white_balance_crop": {
+            "train": 122,
+            "valid": 40,
+            "sources": 2,
+            "accuracy": 1.0,
+            "chance": 0.5,
+            "majority": 0.5
+          },
+          "metadata": {
+            "train": 122,
+            "valid": 40,
+            "sources": 2,
+            "accuracy": 1.0,
+            "chance": 0.5,
+            "majority": 0.5
+          },
+          "color": {
+            "train": 122,
+            "valid": 40,
+            "sources": 2,
+            "accuracy": 0.925000011920929,
+            "chance": 0.5,
+            "majority": 0.5
+          },
+          "border": {
+            "train": 122,
+            "valid": 40,
+            "sources": 2,
+            "accuracy": 0.925000011920929,
+            "chance": 0.5,
+            "majority": 0.5
+          }
+        }
+      },
+      {
+        "sources": [
+          "kaggle",
+          "oral_diseases"
+        ],
+        "probes": {
+          "original": {
+            "train": 152,
+            "valid": 48,
+            "sources": 2,
+            "accuracy": 0.75,
+            "chance": 0.5,
+            "majority": 0.5
+          },
+          "white_balance_crop": {
+            "train": 152,
+            "valid": 48,
+            "sources": 2,
+            "accuracy": 0.75,
+            "chance": 0.5,
+            "majority": 0.5
+          },
+          "metadata": {
+            "train": 152,
+            "valid": 48,
+            "sources": 2,
+            "accuracy": 0.6666666865348816,
+            "chance": 0.5,
+            "majority": 0.5
+          },
+          "color": {
+            "train": 152,
+            "valid": 48,
+            "sources": 2,
+            "accuracy": 0.5416666865348816,
+            "chance": 0.5,
+            "majority": 0.5
+          },
+          "border": {
+            "train": 152,
+            "valid": 48,
+            "sources": 2,
+            "accuracy": 0.6041666865348816,
+            "chance": 0.5,
+            "majority": 0.5
+          }
+        }
+      },
+      {
+        "sources": [
+          "kaggle",
+          "oral_diseases_2"
+        ],
+        "probes": {
+          "original": {
+            "train": 48,
+            "valid": 18,
+            "sources": 2,
+            "accuracy": 0.6666666865348816,
+            "chance": 0.5,
+            "majority": 0.5
+          },
+          "white_balance_crop": {
+            "train": 48,
+            "valid": 18,
+            "sources": 2,
+            "accuracy": 0.5555555820465088,
+            "chance": 0.5,
+            "majority": 0.5
+          },
+          "metadata": {
+            "train": 48,
+            "valid": 18,
+            "sources": 2,
+            "accuracy": 0.7777777910232544,
+            "chance": 0.5,
+            "majority": 0.5
+          },
+          "color": {
+            "train": 48,
+            "valid": 18,
+            "sources": 2,
+            "accuracy": 0.4444444477558136,
+            "chance": 0.5,
+            "majority": 0.5
+          },
+          "border": {
+            "train": 48,
+            "valid": 18,
+            "sources": 2,
+            "accuracy": 0.6666666865348816,
+            "chance": 0.5,
+            "majority": 0.5
+          }
+        }
+      },
+      {
+        "sources": [
+          "ods",
+          "oral_diseases"
+        ],
+        "probes": {
+          "original": {
+            "train": 122,
+            "valid": 40,
+            "sources": 2,
+            "accuracy": 0.875,
+            "chance": 0.5,
+            "majority": 0.5
+          },
+          "white_balance_crop": {
+            "train": 122,
+            "valid": 40,
+            "sources": 2,
+            "accuracy": 1.0,
+            "chance": 0.5,
+            "majority": 0.5
+          },
+          "metadata": {
+            "train": 122,
+            "valid": 40,
+            "sources": 2,
+            "accuracy": 1.0,
+            "chance": 0.5,
+            "majority": 0.5
+          },
+          "color": {
+            "train": 122,
+            "valid": 40,
+            "sources": 2,
+            "accuracy": 0.6499999761581421,
+            "chance": 0.5,
+            "majority": 0.5
+          },
+          "border": {
+            "train": 122,
+            "valid": 40,
+            "sources": 2,
+            "accuracy": 0.7749999761581421,
+            "chance": 0.5,
+            "majority": 0.5
+          }
+        }
+      },
+      {
+        "sources": [
+          "ods",
+          "oral_diseases_2"
+        ],
+        "probes": {
+          "original": {
+            "train": 48,
+            "valid": 18,
+            "sources": 2,
+            "accuracy": 1.0,
+            "chance": 0.5,
+            "majority": 0.5
+          },
+          "white_balance_crop": {
+            "train": 48,
+            "valid": 18,
+            "sources": 2,
+            "accuracy": 1.0,
+            "chance": 0.5,
+            "majority": 0.5
+          },
+          "metadata": {
+            "train": 48,
+            "valid": 18,
+            "sources": 2,
+            "accuracy": 0.8888888955116272,
+            "chance": 0.5,
+            "majority": 0.5
+          },
+          "color": {
+            "train": 48,
+            "valid": 18,
+            "sources": 2,
+            "accuracy": 0.6666666865348816,
+            "chance": 0.5,
+            "majority": 0.5
+          },
+          "border": {
+            "train": 48,
+            "valid": 18,
+            "sources": 2,
+            "accuracy": 0.7222222089767456,
+            "chance": 0.5,
+            "majority": 0.5
+          }
+        }
+      },
+      {
+        "sources": [
+          "oral_diseases",
+          "oral_diseases_2"
+        ],
+        "probes": {
+          "original": {
+            "train": 48,
+            "valid": 18,
+            "sources": 2,
+            "accuracy": 0.8333333134651184,
+            "chance": 0.5,
+            "majority": 0.5
+          },
+          "white_balance_crop": {
+            "train": 48,
+            "valid": 18,
+            "sources": 2,
+            "accuracy": 0.7222222089767456,
+            "chance": 0.5,
+            "majority": 0.5
+          },
+          "metadata": {
+            "train": 48,
+            "valid": 18,
+            "sources": 2,
+            "accuracy": 0.7222222089767456,
+            "chance": 0.5,
+            "majority": 0.5
+          },
+          "color": {
+            "train": 48,
+            "valid": 18,
+            "sources": 2,
+            "accuracy": 0.4444444477558136,
+            "chance": 0.5,
+            "majority": 0.5
+          },
+          "border": {
+            "train": 48,
+            "valid": 18,
+            "sources": 2,
+            "accuracy": 0.6111111044883728,
+            "chance": 0.5,
+            "majority": 0.5
+          }
+        }
+      }
+    ],
+    "calculus": [
+      {
+        "sources": [
+          "kaggle",
+          "ods"
+        ],
+        "probes": {
+          "original": {
+            "train": 88,
+            "valid": 32,
+            "sources": 2,
+            "accuracy": 0.96875,
+            "chance": 0.5,
+            "majority": 0.5
+          },
+          "white_balance_crop": {
+            "train": 88,
+            "valid": 32,
+            "sources": 2,
+            "accuracy": 0.96875,
+            "chance": 0.5,
+            "majority": 0.5
+          },
+          "metadata": {
+            "train": 88,
+            "valid": 32,
+            "sources": 2,
+            "accuracy": 1.0,
+            "chance": 0.5,
+            "majority": 0.5
+          },
+          "color": {
+            "train": 88,
+            "valid": 32,
+            "sources": 2,
+            "accuracy": 0.59375,
+            "chance": 0.5,
+            "majority": 0.5
+          },
+          "border": {
+            "train": 88,
+            "valid": 32,
+            "sources": 2,
+            "accuracy": 0.875,
+            "chance": 0.5,
+            "majority": 0.5
+          }
+        }
+      },
+      {
+        "sources": [
+          "kaggle",
+          "oral_diseases"
+        ],
+        "probes": {
+          "original": {
+            "train": 102,
+            "valid": 24,
+            "sources": 2,
+            "accuracy": 0.5416666865348816,
+            "chance": 0.5,
+            "majority": 0.5
+          },
+          "white_balance_crop": {
+            "train": 102,
+            "valid": 24,
+            "sources": 2,
+            "accuracy": 0.7083333134651184,
+            "chance": 0.5,
+            "majority": 0.5
+          },
+          "metadata": {
+            "train": 102,
+            "valid": 24,
+            "sources": 2,
+            "accuracy": 0.6666666865348816,
+            "chance": 0.5,
+            "majority": 0.5
+          },
+          "color": {
+            "train": 102,
+            "valid": 24,
+            "sources": 2,
+            "accuracy": 0.5,
+            "chance": 0.5,
+            "majority": 0.5
+          },
+          "border": {
+            "train": 102,
+            "valid": 24,
+            "sources": 2,
+            "accuracy": 0.5833333134651184,
+            "chance": 0.5,
+            "majority": 0.5
+          }
+        }
+      },
+      {
+        "sources": [
+          "ods",
+          "oral_diseases"
+        ],
+        "probes": {
+          "original": {
+            "train": 88,
+            "valid": 24,
+            "sources": 2,
+            "accuracy": 0.9583333134651184,
+            "chance": 0.5,
+            "majority": 0.5
+          },
+          "white_balance_crop": {
+            "train": 88,
+            "valid": 24,
+            "sources": 2,
+            "accuracy": 0.9583333134651184,
+            "chance": 0.5,
+            "majority": 0.5
+          },
+          "metadata": {
+            "train": 88,
+            "valid": 24,
+            "sources": 2,
+            "accuracy": 1.0,
+            "chance": 0.5,
+            "majority": 0.5
+          },
+          "color": {
+            "train": 88,
+            "valid": 24,
+            "sources": 2,
+            "accuracy": 0.6666666865348816,
+            "chance": 0.5,
+            "majority": 0.5
+          },
+          "border": {
+            "train": 88,
+            "valid": 24,
+            "sources": 2,
+            "accuracy": 0.75,
+            "chance": 0.5,
+            "majority": 0.5
+          }
+        }
+      }
+    ],
+    "hypodontia": [
+      {
+        "sources": [
+          "kaggle",
+          "oral_diseases_2"
+        ],
+        "probes": {
+          "original": {
+            "train": 46,
+            "valid": 12,
+            "sources": 2,
+            "accuracy": 0.6666666865348816,
+            "chance": 0.5,
+            "majority": 0.5
+          },
+          "white_balance_crop": {
+            "train": 46,
+            "valid": 12,
+            "sources": 2,
+            "accuracy": 0.8333333134651184,
+            "chance": 0.5,
+            "majority": 0.5
+          },
+          "metadata": {
+            "train": 46,
+            "valid": 12,
+            "sources": 2,
+            "accuracy": 0.25,
+            "chance": 0.5,
+            "majority": 0.5
+          },
+          "color": {
+            "train": 46,
+            "valid": 12,
+            "sources": 2,
+            "accuracy": 0.9166666865348816,
+            "chance": 0.5,
+            "majority": 0.5
+          },
+          "border": {
+            "train": 46,
+            "valid": 12,
+            "sources": 2,
+            "accuracy": 0.8333333134651184,
+            "chance": 0.5,
+            "majority": 0.5
+          }
+        }
+      }
+    ],
+    "mouth_ulcer": [
+      {
+        "sources": [
+          "autooral",
+          "oral_diseases"
+        ],
+        "probes": {
+          "original": {
+            "train": 74,
+            "valid": 20,
+            "sources": 2,
+            "accuracy": 1.0,
+            "chance": 0.5,
+            "majority": 0.5
+          },
+          "white_balance_crop": {
+            "train": 74,
+            "valid": 20,
+            "sources": 2,
+            "accuracy": 1.0,
+            "chance": 0.5,
+            "majority": 0.5
+          },
+          "metadata": {
+            "train": 74,
+            "valid": 20,
+            "sources": 2,
+            "accuracy": 0.8999999761581421,
+            "chance": 0.5,
+            "majority": 0.5
+          },
+          "color": {
+            "train": 74,
+            "valid": 20,
+            "sources": 2,
+            "accuracy": 0.800000011920929,
+            "chance": 0.5,
+            "majority": 0.5
+          },
+          "border": {
+            "train": 74,
+            "valid": 20,
+            "sources": 2,
+            "accuracy": 0.800000011920929,
+            "chance": 0.5,
+            "majority": 0.5
+          }
+        }
+      },
+      {
+        "sources": [
+          "autooral",
+          "oral_diseases_2"
+        ],
+        "probes": {
+          "original": {
+            "train": 160,
+            "valid": 46,
+            "sources": 2,
+            "accuracy": 1.0,
+            "chance": 0.5,
+            "majority": 0.5
+          },
+          "white_balance_crop": {
+            "train": 160,
+            "valid": 46,
+            "sources": 2,
+            "accuracy": 1.0,
+            "chance": 0.5,
+            "majority": 0.5
+          },
+          "metadata": {
+            "train": 160,
+            "valid": 46,
+            "sources": 2,
+            "accuracy": 0.95652174949646,
+            "chance": 0.5,
+            "majority": 0.5
+          },
+          "color": {
+            "train": 160,
+            "valid": 46,
+            "sources": 2,
+            "accuracy": 0.8913043737411499,
+            "chance": 0.5,
+            "majority": 0.5
+          },
+          "border": {
+            "train": 160,
+            "valid": 46,
+            "sources": 2,
+            "accuracy": 0.8913043737411499,
+            "chance": 0.5,
+            "majority": 0.5
+          }
+        }
+      },
+      {
+        "sources": [
+          "autooral",
+          "oraltrid"
+        ],
+        "probes": {
+          "original": {
+            "train": 160,
+            "valid": 50,
+            "sources": 2,
+            "accuracy": 1.0,
+            "chance": 0.5,
+            "majority": 0.5
+          },
+          "white_balance_crop": {
+            "train": 160,
+            "valid": 50,
+            "sources": 2,
+            "accuracy": 1.0,
+            "chance": 0.5,
+            "majority": 0.5
+          },
+          "metadata": {
+            "train": 160,
+            "valid": 50,
+            "sources": 2,
+            "accuracy": 0.8999999761581421,
+            "chance": 0.5,
+            "majority": 0.5
+          },
+          "color": {
+            "train": 160,
+            "valid": 50,
+            "sources": 2,
+            "accuracy": 0.8999999761581421,
+            "chance": 0.5,
+            "majority": 0.5
+          },
+          "border": {
+            "train": 160,
+            "valid": 50,
+            "sources": 2,
+            "accuracy": 0.8600000143051147,
+            "chance": 0.5,
+            "majority": 0.5
+          }
+        }
+      },
+      {
+        "sources": [
+          "oral_diseases",
+          "oral_diseases_2"
+        ],
+        "probes": {
+          "original": {
+            "train": 74,
+            "valid": 20,
+            "sources": 2,
+            "accuracy": 0.800000011920929,
+            "chance": 0.5,
+            "majority": 0.5
+          },
+          "white_balance_crop": {
+            "train": 74,
+            "valid": 20,
+            "sources": 2,
+            "accuracy": 0.699999988079071,
+            "chance": 0.5,
+            "majority": 0.5
+          },
+          "metadata": {
+            "train": 74,
+            "valid": 20,
+            "sources": 2,
+            "accuracy": 0.44999998807907104,
+            "chance": 0.5,
+            "majority": 0.5
+          },
+          "color": {
+            "train": 74,
+            "valid": 20,
+            "sources": 2,
+            "accuracy": 0.6499999761581421,
+            "chance": 0.5,
+            "majority": 0.5
+          },
+          "border": {
+            "train": 74,
+            "valid": 20,
+            "sources": 2,
+            "accuracy": 0.8500000238418579,
+            "chance": 0.5,
+            "majority": 0.5
+          }
+        }
+      },
+      {
+        "sources": [
+          "oral_diseases",
+          "oraltrid"
+        ],
+        "probes": {
+          "original": {
+            "train": 74,
+            "valid": 20,
+            "sources": 2,
+            "accuracy": 0.8999999761581421,
+            "chance": 0.5,
+            "majority": 0.5
+          },
+          "white_balance_crop": {
+            "train": 74,
+            "valid": 20,
+            "sources": 2,
+            "accuracy": 0.800000011920929,
+            "chance": 0.5,
+            "majority": 0.5
+          },
+          "metadata": {
+            "train": 74,
+            "valid": 20,
+            "sources": 2,
+            "accuracy": 1.0,
+            "chance": 0.5,
+            "majority": 0.5
+          },
+          "color": {
+            "train": 74,
+            "valid": 20,
+            "sources": 2,
+            "accuracy": 0.949999988079071,
+            "chance": 0.5,
+            "majority": 0.5
+          },
+          "border": {
+            "train": 74,
+            "valid": 20,
+            "sources": 2,
+            "accuracy": 0.800000011920929,
+            "chance": 0.5,
+            "majority": 0.5
+          }
+        }
+      },
+      {
+        "sources": [
+          "oral_diseases_2",
+          "oraltrid"
+        ],
+        "probes": {
+          "original": {
+            "train": 160,
+            "valid": 46,
+            "sources": 2,
+            "accuracy": 0.9347826242446899,
+            "chance": 0.5,
+            "majority": 0.5
+          },
+          "white_balance_crop": {
+            "train": 160,
+            "valid": 46,
+            "sources": 2,
+            "accuracy": 0.9130434989929199,
+            "chance": 0.5,
+            "majority": 0.5
+          },
+          "metadata": {
+            "train": 160,
+            "valid": 46,
+            "sources": 2,
+            "accuracy": 1.0,
+            "chance": 0.5,
+            "majority": 0.5
+          },
+          "color": {
+            "train": 160,
+            "valid": 46,
+            "sources": 2,
+            "accuracy": 0.8913043737411499,
+            "chance": 0.5,
+            "majority": 0.5
+          },
+          "border": {
+            "train": 160,
+            "valid": 46,
+            "sources": 2,
+            "accuracy": 0.8260869383811951,
+            "chance": 0.5,
+            "majority": 0.5
+          }
+        }
+      }
+    ],
+    "tooth_discoloration": [
+      {
+        "sources": [
+          "kaggle",
+          "oral_diseases"
+        ],
+        "probes": {
+          "original": {
+            "train": 122,
+            "valid": 20,
+            "sources": 2,
+            "accuracy": 0.6499999761581421,
+            "chance": 0.5,
+            "majority": 0.5
+          },
+          "white_balance_crop": {
+            "train": 122,
+            "valid": 20,
+            "sources": 2,
+            "accuracy": 0.550000011920929,
+            "chance": 0.5,
+            "majority": 0.5
+          },
+          "metadata": {
+            "train": 122,
+            "valid": 20,
+            "sources": 2,
+            "accuracy": 0.8500000238418579,
+            "chance": 0.5,
+            "majority": 0.5
+          },
+          "color": {
+            "train": 122,
+            "valid": 20,
+            "sources": 2,
+            "accuracy": 0.4000000059604645,
+            "chance": 0.5,
+            "majority": 0.5
+          },
+          "border": {
+            "train": 122,
+            "valid": 20,
+            "sources": 2,
+            "accuracy": 0.5,
+            "chance": 0.5,
+            "majority": 0.5
+          }
+        }
+      },
+      {
+        "sources": [
+          "kaggle",
+          "oral_diseases_2"
+        ],
+        "probes": {
+          "original": {
+            "train": 52,
+            "valid": 20,
+            "sources": 2,
+            "accuracy": 0.8500000238418579,
+            "chance": 0.5,
+            "majority": 0.5
+          },
+          "white_balance_crop": {
+            "train": 52,
+            "valid": 20,
+            "sources": 2,
+            "accuracy": 0.8500000238418579,
+            "chance": 0.5,
+            "majority": 0.5
+          },
+          "metadata": {
+            "train": 52,
+            "valid": 20,
+            "sources": 2,
+            "accuracy": 0.8500000238418579,
+            "chance": 0.5,
+            "majority": 0.5
+          },
+          "color": {
+            "train": 52,
+            "valid": 20,
+            "sources": 2,
+            "accuracy": 0.44999998807907104,
+            "chance": 0.5,
+            "majority": 0.5
+          },
+          "border": {
+            "train": 52,
+            "valid": 20,
+            "sources": 2,
+            "accuracy": 0.75,
+            "chance": 0.5,
+            "majority": 0.5
+          }
+        }
+      },
+      {
+        "sources": [
+          "oral_diseases",
+          "oral_diseases_2"
+        ],
+        "probes": {
+          "original": {
+            "train": 52,
+            "valid": 20,
+            "sources": 2,
+            "accuracy": 0.75,
+            "chance": 0.5,
+            "majority": 0.5
+          },
+          "white_balance_crop": {
+            "train": 52,
+            "valid": 20,
+            "sources": 2,
+            "accuracy": 0.550000011920929,
+            "chance": 0.5,
+            "majority": 0.5
+          },
+          "metadata": {
+            "train": 52,
+            "valid": 20,
+            "sources": 2,
+            "accuracy": 0.6000000238418579,
+            "chance": 0.5,
+            "majority": 0.5
+          },
+          "color": {
+            "train": 52,
+            "valid": 20,
+            "sources": 2,
+            "accuracy": 0.4000000059604645,
+            "chance": 0.5,
+            "majority": 0.5
+          },
+          "border": {
+            "train": 52,
+            "valid": 20,
+            "sources": 2,
+            "accuracy": 0.550000011920929,
+            "chance": 0.5,
+            "majority": 0.5
+          }
+        }
+      }
+    ],
+    "gingivitis": [
+      {
+        "sources": [
+          "gingivitisseg",
+          "kaggle"
+        ],
+        "probes": {
+          "original": {
+            "train": 110,
+            "valid": 20,
+            "sources": 2,
+            "accuracy": 0.8999999761581421,
+            "chance": 0.5,
+            "majority": 0.5
+          },
+          "white_balance_crop": {
+            "train": 110,
+            "valid": 20,
+            "sources": 2,
+            "accuracy": 0.8999999761581421,
+            "chance": 0.5,
+            "majority": 0.5
+          },
+          "metadata": {
+            "train": 110,
+            "valid": 20,
+            "sources": 2,
+            "accuracy": 0.949999988079071,
+            "chance": 0.5,
+            "majority": 0.5
+          },
+          "color": {
+            "train": 110,
+            "valid": 20,
+            "sources": 2,
+            "accuracy": 0.800000011920929,
+            "chance": 0.5,
+            "majority": 0.5
+          },
+          "border": {
+            "train": 110,
+            "valid": 20,
+            "sources": 2,
+            "accuracy": 0.75,
+            "chance": 0.5,
+            "majority": 0.5
+          }
+        }
+      },
+      {
+        "sources": [
+          "gingivitisseg",
+          "oral_diseases"
+        ],
+        "probes": {
+          "original": {
+            "train": 160,
+            "valid": 42,
+            "sources": 2,
+            "accuracy": 0.9047619104385376,
+            "chance": 0.5,
+            "majority": 0.5
+          },
+          "white_balance_crop": {
+            "train": 160,
+            "valid": 42,
+            "sources": 2,
+            "accuracy": 0.9047619104385376,
+            "chance": 0.5,
+            "majority": 0.5
+          },
+          "metadata": {
+            "train": 160,
+            "valid": 42,
+            "sources": 2,
+            "accuracy": 0.7857142686843872,
+            "chance": 0.5,
+            "majority": 0.5
+          },
+          "color": {
+            "train": 160,
+            "valid": 42,
+            "sources": 2,
+            "accuracy": 0.8095238208770752,
+            "chance": 0.5,
+            "majority": 0.5
+          },
+          "border": {
+            "train": 160,
+            "valid": 42,
+            "sources": 2,
+            "accuracy": 0.738095223903656,
+            "chance": 0.5,
+            "majority": 0.5
+          }
+        }
+      },
+      {
+        "sources": [
+          "kaggle",
+          "oral_diseases"
+        ],
+        "probes": {
+          "original": {
+            "train": 110,
+            "valid": 20,
+            "sources": 2,
+            "accuracy": 0.800000011920929,
+            "chance": 0.5,
+            "majority": 0.5
+          },
+          "white_balance_crop": {
+            "train": 110,
+            "valid": 20,
+            "sources": 2,
+            "accuracy": 0.699999988079071,
+            "chance": 0.5,
+            "majority": 0.5
+          },
+          "metadata": {
+            "train": 110,
+            "valid": 20,
+            "sources": 2,
+            "accuracy": 0.800000011920929,
+            "chance": 0.5,
+            "majority": 0.5
+          },
+          "color": {
+            "train": 110,
+            "valid": 20,
+            "sources": 2,
+            "accuracy": 0.699999988079071,
+            "chance": 0.5,
+            "majority": 0.5
+          },
+          "border": {
+            "train": 110,
+            "valid": 20,
+            "sources": 2,
+            "accuracy": 0.6000000238418579,
+            "chance": 0.5,
+            "majority": 0.5
+          }
+        }
+      }
+    ],
+    "plaque": []
+  },
+  "notes": "All source probes balance sources within each split. Within-condition controls only the target; exact signatures also control recorded co-labels. Missing labels are weak negatives. Crop removes the outer eighth; square stretches the image. Augmentations use one fixed view per photo. Held-source metrics use source-supported positives and unlabelled negatives."
+}

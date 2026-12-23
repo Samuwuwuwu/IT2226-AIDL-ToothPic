@@ -6,7 +6,12 @@ pytest.importorskip("torchvision")
 pytest.importorskip("cv2")
 
 from aidl_ml.detection import CLASSES
-from aidl_ml.detection.classifier_transfer import scoped_views, training_record
+from aidl_ml.detection.classifier_transfer import (
+    hard_negative_views,
+    mio_zero_views,
+    scoped_views,
+    training_record,
+)
 from aidl_ml.detection.shortcut_study import (
     auc,
     balanced_weights,
@@ -17,6 +22,12 @@ from aidl_ml.detection.shortcut_study import (
     metric,
     paired_source_examples,
     targets,
+)
+from aidl_ml.detection.source_forensics import (
+    balance,
+    cohort,
+    pairwise_conditions,
+    transform,
 )
 
 
@@ -108,3 +119,68 @@ def test_scoped_views_keep_original_draws_and_only_change_mio_labels():
     assert set(control[-1]["ambiguous"]) == set(CLASSES)
     assert candidate[-1]["positive"] == ["gingivitis"]
     assert set(candidate[-1]["ambiguous"]) == set(CLASSES) - {"gingivitis"}
+
+
+def test_hard_negatives_strengthen_single_positives_and_school_only():
+    train = [row("a", ("caries",), id="a"), row("b", ("caries", "plaque"), id="b")]
+    extras = [row("school_normal", id="s")]
+    records = {r["id"]: training_record({**r, "group": r["id"]}, r["id"], curated=False)
+               for r in train + extras}
+    views = hard_negative_views(train, extras, records)
+    assert set(views["candidates"][-1]["negative"]) == set(CLASSES)
+    assert views["baseline"][-1]["negative"] == []
+    for control, candidate in zip(views["baseline"][:-1], views["candidates"][:-1], strict=True):
+        assert control["id"] == candidate["id"]
+        if len(candidate["positive"]) == 1:
+            assert set(candidate["negative"]) == set(CLASSES) - set(candidate["positive"])
+        else:
+            assert candidate["negative"] == []
+
+
+def test_source_cohort_never_selects_test_and_balances_signatures():
+    rows = []
+    for source in ("a", "b"):
+        for split, count in (("train", 22), ("valid", 6), ("test", 2)):
+            for i in range(count):
+                rows.append(row(source, ("caries",), split=split, id=f"{source}:{split}:{i}"))
+    selected, sources = cohort(rows)
+    assert sources == ["a", "b"]
+    assert all(rows[i]["split"] != "test" for i in selected)
+    balanced = balance(rows, selected, signature=True)
+    assert len(balanced) == len(selected)
+
+
+def test_forensic_views_keep_tensor_shape():
+    from PIL import Image
+
+    r = row(id="sample")
+    im = Image.new("RGB", (320, 180), (140, 80, 50))
+    for view in ("white_balance", "crop", "square", "white_balance_crop", "geometry", "photometry"):
+        assert transform(im, view, r).shape == (3, 224, 224)
+
+
+def test_mio_all_zero_changes_only_healthy_examples():
+    train = [row("a", ("caries",), id="a")]
+    extras = [row("mio", id="h", label="healthy", negative=["gingivitis"]),
+              row("mio", ("gingivitis",), id="g", label="gingivitis")]
+    records = {r["id"]: training_record({**r, "group": r["id"]}, r["id"]) for r in train + extras}
+    views = mio_zero_views(train, extras, records)
+    assert views["baseline"][0] == views["candidates"][0]
+    assert views["candidates"][1]["positive"] == []
+    assert set(views["candidates"][1]["negative"]) == set(CLASSES)
+    assert views["candidates"][2] == views["baseline"][2]
+
+
+def test_pairwise_probe_balances_sources_without_using_test(monkeypatch):
+    rows = [row(source, ("caries",), id=f"{source}:{split}:{i}", split=split)
+            for source in ("a", "b") for split, n in (("train", 15), ("valid", 5), ("test", 3))
+            for i in range(n)]
+    def check_probe(x, rows, train, valid, names):
+        assert {rows[i]["split"] for i in train} == {"train"}
+        assert {rows[i]["split"] for i in valid} == {"valid"}
+        assert len(train) == 30 and len(valid) == 10
+        return {"accuracy": 1.0}
+
+    monkeypatch.setattr("aidl_ml.detection.source_forensics.source_probe", check_probe)
+    result = pairwise_conditions({"original": np.zeros((len(rows), 2))}, rows)
+    assert result["caries"][0]["sources"] == ["a", "b"]

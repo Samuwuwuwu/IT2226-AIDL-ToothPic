@@ -32,15 +32,16 @@ def digest_ids(rows):
     return hashlib.sha256("\n".join(r["id"] for r in rows).encode()).hexdigest()
 
 
-def training_record(row, path):
+def training_record(row, path, curated=True):
     positive, ambiguous = set(row["positive"]), set(row["ambiguous"])
     if row["source"] == "mio":
         ambiguous.update(c for c in CLASSES if c != "gingivitis")
-    _, w = targets(row, "curated_balanced_extra")
-    for i, c in enumerate(CLASSES):
-        if c in positive and not w[i]:
-            positive.remove(c)
-            ambiguous.add(c)
+    if curated:
+        _, w = targets(row, "curated_balanced_extra")
+        for i, c in enumerate(CLASSES):
+            if c in positive and not w[i]:
+                positive.remove(c)
+                ambiguous.add(c)
     return {"id": row["id"], "group": row["group"], "path": str(path),
             "positive": sorted(positive), "ambiguous": sorted(ambiguous),
             "negative": row.get("negative", []), "raw": sorted(set(row["positive"]) | set(row["ambiguous"]))}
@@ -83,6 +84,36 @@ def scoped_views(train, extras, records):
     return {"baseline": original + masked, "candidates": original + mio}
 
 
+def hard_negative_views(train, extras, records):
+    """Compare weak labels against all-zero school and single-positive negatives."""
+    original = sample_training(train, records, len(train))
+    school = [records[r["id"]] for r in extras if r["source"] == "school_normal"]
+
+    def strengthen(record):
+        positive = set(record["positive"])
+        ambiguous = set(record["ambiguous"])
+        if record.get("school_normal"):
+            return {**record, "positive": [], "ambiguous": [], "negative": list(CLASSES)}
+        if len(positive) == 1:
+            return {**record, "negative": sorted(set(record.get("negative", [])) |
+                    (set(CLASSES) - positive - ambiguous))}
+        return record
+
+    school = [{**r, "school_normal": True} for r in school]
+    return {"baseline": original + school,
+            "candidates": [strengthen(r) for r in original + school]}
+
+
+def mio_zero_views(train, extras, records):
+    """Test all-zero healthy MIO labels against gingiva-only supervision."""
+    original = sample_training(train, records, len(train))
+    mio = [r for r in extras if r["source"] == "mio"]
+    control = [records[r["id"]] for r in mio]
+    candidate = [{**records[r["id"]], "positive": [], "ambiguous": [], "negative": list(CLASSES)}
+                 if r["label"] == "healthy" else records[r["id"]] for r in mio]
+    return {"baseline": original + control, "candidates": original + candidate}
+
+
 def experiment(cache, output, epochs, batch, workers, device, held_source="ods", scope="mixed"):
     if output.exists():
         raise FileExistsError(output)
@@ -98,8 +129,10 @@ def experiment(cache, output, epochs, batch, workers, device, held_source="ods",
     valid = [r for r in base if r["split"] == "valid" and r["group"] not in held_groups]
     challenge = [r for r in base if r["split"] in ("train", "valid") and held_source in r["sources"]]
     extra_train = [r for r in rows[n:] if fraction_group(r["group"]) < .7]
-    if scope == "gingivitis":
+    if scope in ("gingivitis", "mio_all_zero"):
         extra_train = [r for r in extra_train if r["source"] == "mio"]
+    elif scope == "hard_negatives":
+        extra_train = [r for r in extra_train if r["source"] == "school_normal"]
     extra_valid_idx = [i for i in range(n, len(rows)) if fraction_group(rows[i]["group"]) >= .7]
     extra_valid = [rows[i] for i in extra_valid_idx]
     if {r["group"] for r in train + extra_train} & {r["group"] for r in valid + challenge + extra_valid}:
@@ -111,12 +144,17 @@ def experiment(cache, output, epochs, batch, workers, device, held_source="ods",
     with tempfile.TemporaryDirectory(prefix="dental_transfer_") as tmp:
         paths = materialize(rows[n:], Path(tmp))
         used = train + valid + challenge + rows[n:]
-        records = {r["id"]: training_record(r, paths.get(r["id"], r.get("path"))) for r in used}
+        records = {r["id"]: training_record(r, paths.get(r["id"], r.get("path")),
+                                          curated=scope != "hard_negatives") for r in used}
         valid_records = [records[r["id"]] for r in valid]
         eval_rows = challenge + extra_valid
         eval_records = [records[r["id"]] for r in eval_rows]
         if scope == "gingivitis":
             views = scoped_views(train, extra_train, records)
+        elif scope == "hard_negatives":
+            views = hard_negative_views(train, extra_train, records)
+        elif scope == "mio_all_zero":
+            views = mio_zero_views(train, extra_train, records)
         else:
             views = {"baseline": sample_training(train, records, len(train)),
                      "candidates": sample_training(train + extra_train, records, len(train))}
@@ -143,14 +181,18 @@ def experiment(cache, output, epochs, batch, workers, device, held_source="ods",
                   Path(__file__).with_name("image_classifier.py")),
               "script_sha256": sha(Path(__file__)), "epochs": epochs, "batch": batch, "seed": 42,
               "held_source": held_source, "scope": scope,
-              "train_presentations_per_epoch": len(train) + (len(extra_train) if scope == "gingivitis" else 0),
+              "train_presentations_per_epoch": len(train) + (len(extra_train) if scope != "mixed" else 0),
               "candidate_train_images": len(extra_train),
               "validation_images": len(valid), "validation_ids_sha256": digest_ids(valid),
               f"{held_source}_challenge_images": len(challenge), f"{held_source}_ids_sha256": digest_ids(challenge),
               "candidate_holdout_ids_sha256": digest_ids(extra_valid), "results": results,
               "notes": f"Both arms exclude {held_source} families. "
                        + ("Both arms see the same MIO images. Only the candidate receives their gingivitis labels. "
-                          if scope == "gingivitis" else "Candidates add scoped MIO labels and weak school normals. ")
+                          if scope == "gingivitis" else
+                          "The candidate gives school normals and unambiguous single-positive negatives full weight. "
+                          if scope == "hard_negatives" else
+                          "The candidate gives healthy MIO photos all-zero labels. " if scope == "mio_all_zero" else
+                          "Candidates add scoped MIO labels and weak school normals. ")
                        +
                        f"Checkpoint selection uses non-{held_source} validation. MIO holdout shares its source with training. "
                        "Missing labels remain weak negatives."}
@@ -166,7 +208,7 @@ def main():
     parser.add_argument("--workers", type=int, default=2)
     parser.add_argument("--device", default="cuda")
     parser.add_argument("--held-source", default="ods")
-    parser.add_argument("--scope", choices=("mixed", "gingivitis"), default="mixed")
+    parser.add_argument("--scope", choices=("mixed", "gingivitis", "hard_negatives", "mio_all_zero"), default="mixed")
     args = parser.parse_args()
     if args.epochs < 1 or args.batch < 1 or args.workers < 0:
         parser.error("Invalid training settings")

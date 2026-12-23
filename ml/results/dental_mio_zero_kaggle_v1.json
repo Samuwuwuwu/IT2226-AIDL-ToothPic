@@ -1,0 +1,732 @@
+{
+  "manifest_sha256": "b897a7b5e246d9c770d73f909e5314493a9a6df2abde52fac5f256878c096cb4",
+  "cache_sha256": "a9c54c64535e0c16a66fc75f1ba876ac649c17b62f16ec69a713622431754a14",
+  "features_sha256": "3ee5d67a6c7cab8c2ea732f29c25ea3dc837e48a1bfe6e4b784dede8e4497138",
+  "trainer_sha256": "df975d5fbb2549f26518ac1ca81658d674042df0ba5a2a4211380c4da2640d7c",
+  "script_sha256": "ace66100ffade6ab86b83a0ab8cb1e33e46a2ba663a23e97a0b25bd491f9f694",
+  "epochs": 5,
+  "batch": 32,
+  "seed": 42,
+  "held_source": "kaggle",
+  "scope": "mio_all_zero",
+  "train_presentations_per_epoch": 8935,
+  "candidate_train_images": 349,
+  "validation_images": 1010,
+  "validation_ids_sha256": "4e9ed3193d2c6212813e4e5da5a459fbabb832eae73c19a8ec6dbfc16f6b42fb",
+  "kaggle_challenge_images": 232,
+  "kaggle_ids_sha256": "e1617833c7e6e89d50da401490d7c67f331252811a3714d466f35ffa448c1dab",
+  "candidate_holdout_ids_sha256": "874221e45a434483d7b21744d7fa3e6edf88bb83b9b28992e1133dd32320058e",
+  "results": {
+    "baseline": {
+      "checkpoint_sha256": "fdc8995055ecdf9e6ede62b7383af0dd72d70a77f1d38be3afd656e90f03418d",
+      "best_epoch": 5,
+      "history": [
+        {
+          "epoch": 1,
+          "loss": 0.40467613765171595,
+          "macro_ap": 0.6502164486811599
+        },
+        {
+          "epoch": 2,
+          "loss": 0.23645567212785992,
+          "macro_ap": 0.6716407744881785
+        },
+        {
+          "epoch": 3,
+          "loss": 0.13825713566371373,
+          "macro_ap": 0.6966037492041093
+        },
+        {
+          "epoch": 4,
+          "loss": 0.07289761134556362,
+          "macro_ap": 0.7373874814258479
+        },
+        {
+          "epoch": 5,
+          "loss": 0.04381699221474784,
+          "macro_ap": 0.7539853712478853
+        }
+      ],
+      "non_kaggle_validation": {
+        "macro_ap": 0.7539853712478853,
+        "classes": {
+          "caries": {
+            "positive_images": 525,
+            "scored_images": 1010,
+            "ap": 0.9747154597044455,
+            "thresholds": {
+              "0.25": {
+                "tp": 516,
+                "fp": 127,
+                "fn": 9,
+                "precision": 0.80248833592535,
+                "recall": 0.9828571428571429,
+                "f1": 0.8835616438356165
+              },
+              "0.5": {
+                "tp": 504,
+                "fp": 88,
+                "fn": 21,
+                "precision": 0.8513513513513513,
+                "recall": 0.96,
+                "f1": 0.9024171888988362
+              }
+            }
+          },
+          "calculus": {
+            "positive_images": 17,
+            "scored_images": 849,
+            "ap": 0.27308850187332184,
+            "thresholds": {
+              "0.25": {
+                "tp": 7,
+                "fp": 40,
+                "fn": 10,
+                "precision": 0.14893617021276595,
+                "recall": 0.4117647058823529,
+                "f1": 0.21875
+              },
+              "0.5": {
+                "tp": 7,
+                "fp": 18,
+                "fn": 10,
+                "precision": 0.28,
+                "recall": 0.4117647058823529,
+                "f1": 0.3333333333333333
+              }
+            }
+          },
+          "hypodontia": {
+            "positive_images": 16,
+            "scored_images": 1010,
+            "ap": 0.7458744960250102,
+            "thresholds": {
+              "0.25": {
+                "tp": 13,
+                "fp": 38,
+                "fn": 3,
+                "precision": 0.2549019607843137,
+                "recall": 0.8125,
+                "f1": 0.38805970149253727
+              },
+              "0.5": {
+                "tp": 13,
+                "fp": 16,
+                "fn": 3,
+                "precision": 0.4482758620689655,
+                "recall": 0.8125,
+                "f1": 0.5777777777777777
+              }
+            }
+          },
+          "mouth_ulcer": {
+            "positive_images": 105,
+            "scored_images": 1010,
+            "ap": 0.9929523836628152,
+            "thresholds": {
+              "0.25": {
+                "tp": 104,
+                "fp": 22,
+                "fn": 1,
+                "precision": 0.8253968253968254,
+                "recall": 0.9904761904761905,
+                "f1": 0.9004329004329005
+              },
+              "0.5": {
+                "tp": 104,
+                "fp": 9,
+                "fn": 1,
+                "precision": 0.9203539823008849,
+                "recall": 0.9904761904761905,
+                "f1": 0.9541284403669724
+              }
+            }
+          },
+          "tooth_discoloration": {
+            "positive_images": 29,
+            "scored_images": 1010,
+            "ap": 0.7608892418392033,
+            "thresholds": {
+              "0.25": {
+                "tp": 24,
+                "fp": 45,
+                "fn": 5,
+                "precision": 0.34782608695652173,
+                "recall": 0.8275862068965517,
+                "f1": 0.48979591836734687
+              },
+              "0.5": {
+                "tp": 24,
+                "fp": 27,
+                "fn": 5,
+                "precision": 0.47058823529411764,
+                "recall": 0.8275862068965517,
+                "f1": 0.6
+              }
+            }
+          },
+          "gingivitis": {
+            "positive_images": 148,
+            "scored_images": 1010,
+            "ap": 0.9697971496678996,
+            "thresholds": {
+              "0.25": {
+                "tp": 144,
+                "fp": 33,
+                "fn": 4,
+                "precision": 0.8135593220338984,
+                "recall": 0.972972972972973,
+                "f1": 0.8861538461538462
+              },
+              "0.5": {
+                "tp": 140,
+                "fp": 25,
+                "fn": 8,
+                "precision": 0.8484848484848485,
+                "recall": 0.9459459459459459,
+                "f1": 0.8945686900958466
+              }
+            }
+          },
+          "plaque": {
+            "positive_images": 84,
+            "scored_images": 1010,
+            "ap": 0.5605803659625018,
+            "thresholds": {
+              "0.25": {
+                "tp": 78,
+                "fp": 157,
+                "fn": 6,
+                "precision": 0.33191489361702126,
+                "recall": 0.9285714285714286,
+                "f1": 0.48902821316614414
+              },
+              "0.5": {
+                "tp": 73,
+                "fp": 137,
+                "fn": 11,
+                "precision": 0.3476190476190476,
+                "recall": 0.8690476190476191,
+                "f1": 0.49659863945578225
+              }
+            }
+          }
+        },
+        "micro": {
+          "0.25": {
+            "tp": 886,
+            "fp": 462,
+            "fn": 38,
+            "precision": 0.6572700296735905,
+            "recall": 0.9588744588744589,
+            "f1": 0.7799295774647887
+          },
+          "0.5": {
+            "tp": 865,
+            "fp": 320,
+            "fn": 59,
+            "precision": 0.729957805907173,
+            "recall": 0.9361471861471862,
+            "f1": 0.8202939781887151
+          }
+        }
+      },
+      "kaggle_challenge": {
+        "caries": {
+          "positive": 153,
+          "unlabelled_or_negative": 45,
+          "ap": 0.9617459988000747,
+          "auc": 0.8953522149600581,
+          "tp_at_0.5": 133,
+          "fp_at_0.5": 12,
+          "recall_at_0.5": 0.869281045751634,
+          "precision_at_0.5": 0.9172413793103448,
+          "f1_at_0.5": 0.8926174496644296,
+          "fpr_at_0.5": 0.26666666666666666
+        },
+        "calculus": {
+          "positive": 0,
+          "unlabelled_or_negative": 124,
+          "ap": null,
+          "auc": null,
+          "tp_at_0.5": 0,
+          "fp_at_0.5": 28,
+          "recall_at_0.5": null,
+          "precision_at_0.5": 0.0,
+          "f1_at_0.5": 0.0,
+          "fpr_at_0.5": 0.22580645161290322
+        },
+        "hypodontia": {
+          "positive": 0,
+          "unlabelled_or_negative": 203,
+          "ap": null,
+          "auc": null,
+          "tp_at_0.5": 0,
+          "fp_at_0.5": 14,
+          "recall_at_0.5": null,
+          "precision_at_0.5": 0.0,
+          "f1_at_0.5": 0.0,
+          "fpr_at_0.5": 0.06896551724137931
+        },
+        "mouth_ulcer": {
+          "positive": 19,
+          "unlabelled_or_negative": 207,
+          "ap": 0.7081797840431087,
+          "auc": 0.9178743961352657,
+          "tp_at_0.5": 15,
+          "fp_at_0.5": 40,
+          "recall_at_0.5": 0.7894736842105263,
+          "precision_at_0.5": 0.2727272727272727,
+          "f1_at_0.5": 0.40540540540540543,
+          "fpr_at_0.5": 0.1932367149758454
+        },
+        "tooth_discoloration": {
+          "positive": 12,
+          "unlabelled_or_negative": 145,
+          "ap": 0.633814035056271,
+          "auc": 0.9224137931034483,
+          "tp_at_0.5": 11,
+          "fp_at_0.5": 54,
+          "recall_at_0.5": 0.9166666666666666,
+          "precision_at_0.5": 0.16923076923076924,
+          "f1_at_0.5": 0.2857142857142857,
+          "fpr_at_0.5": 0.3724137931034483
+        },
+        "gingivitis": {
+          "positive": 58,
+          "unlabelled_or_negative": 158,
+          "ap": 0.9375615891465819,
+          "auc": 0.9726102138804016,
+          "tp_at_0.5": 53,
+          "fp_at_0.5": 18,
+          "recall_at_0.5": 0.9137931034482759,
+          "precision_at_0.5": 0.7464788732394366,
+          "f1_at_0.5": 0.8217054263565892,
+          "fpr_at_0.5": 0.11392405063291139
+        },
+        "plaque": {
+          "positive": 0,
+          "unlabelled_or_negative": 230,
+          "ap": null,
+          "auc": null,
+          "tp_at_0.5": 0,
+          "fp_at_0.5": 0,
+          "recall_at_0.5": null,
+          "precision_at_0.5": 0.0,
+          "f1_at_0.5": 0.0,
+          "fpr_at_0.5": 0.0
+        }
+      },
+      "candidate_holdout": {
+        "mio": {
+          "metrics": {
+            "gingivitis": {
+              "positive": 106,
+              "unlabelled_or_negative": 52,
+              "ap": 0.8875182330277349,
+              "auc": 0.8049709724238027,
+              "tp_at_0.5": 91,
+              "fp_at_0.5": 27,
+              "recall_at_0.5": 0.8584905660377359,
+              "precision_at_0.5": 0.7711864406779662,
+              "f1_at_0.5": 0.8125,
+              "fpr_at_0.5": 0.5192307692307693
+            }
+          },
+          "matched": {
+            "pairs": 52,
+            "ranking_accuracy": 0.6923076923076923,
+            "mean_positive_minus_healthy": 0.30358628045695907,
+            "notes": "Nearest frozen embeddings within MIO, different numeric prefixes. These are visual matches. They have no established patient pairing."
+          }
+        },
+        "school_normal_weak": {
+          "caries": {
+            "images": 77,
+            "fpr_at_0.5": 0.7272727272727273
+          },
+          "calculus": {
+            "images": 77,
+            "fpr_at_0.5": 0.38961038961038963
+          },
+          "hypodontia": {
+            "images": 77,
+            "fpr_at_0.5": 0.012987012987012988
+          },
+          "mouth_ulcer": {
+            "images": 77,
+            "fpr_at_0.5": 0.2857142857142857
+          },
+          "tooth_discoloration": {
+            "images": 77,
+            "fpr_at_0.5": 0.0
+          },
+          "gingivitis": {
+            "images": 77,
+            "fpr_at_0.5": 0.05194805194805195
+          },
+          "plaque": {
+            "images": 77,
+            "fpr_at_0.5": 0.0
+          }
+        }
+      }
+    },
+    "candidates": {
+      "checkpoint_sha256": "d65b83b93809e87424359f804bb43b666edc20fa633d311089678a79623b3961",
+      "best_epoch": 5,
+      "history": [
+        {
+          "epoch": 1,
+          "loss": 0.3959192820957729,
+          "macro_ap": 0.6341421708478173
+        },
+        {
+          "epoch": 2,
+          "loss": 0.2295811244419643,
+          "macro_ap": 0.6227834883024554
+        },
+        {
+          "epoch": 3,
+          "loss": 0.12880071912493024,
+          "macro_ap": 0.6454656839582087
+        },
+        {
+          "epoch": 4,
+          "loss": 0.06710711206708636,
+          "macro_ap": 0.6987468228413303
+        },
+        {
+          "epoch": 5,
+          "loss": 0.04019974299839565,
+          "macro_ap": 0.7100449985930617
+        }
+      ],
+      "non_kaggle_validation": {
+        "macro_ap": 0.7100449985930617,
+        "classes": {
+          "caries": {
+            "positive_images": 525,
+            "scored_images": 1010,
+            "ap": 0.9737232745505248,
+            "thresholds": {
+              "0.25": {
+                "tp": 512,
+                "fp": 135,
+                "fn": 13,
+                "precision": 0.7913446676970634,
+                "recall": 0.9752380952380952,
+                "f1": 0.8737201365187712
+              },
+              "0.5": {
+                "tp": 504,
+                "fp": 93,
+                "fn": 21,
+                "precision": 0.8442211055276382,
+                "recall": 0.96,
+                "f1": 0.8983957219251336
+              }
+            }
+          },
+          "calculus": {
+            "positive_images": 17,
+            "scored_images": 849,
+            "ap": 0.2173949277096353,
+            "thresholds": {
+              "0.25": {
+                "tp": 8,
+                "fp": 29,
+                "fn": 9,
+                "precision": 0.21621621621621623,
+                "recall": 0.47058823529411764,
+                "f1": 0.29629629629629634
+              },
+              "0.5": {
+                "tp": 7,
+                "fp": 19,
+                "fn": 10,
+                "precision": 0.2692307692307692,
+                "recall": 0.4117647058823529,
+                "f1": 0.3255813953488372
+              }
+            }
+          },
+          "hypodontia": {
+            "positive_images": 16,
+            "scored_images": 1010,
+            "ap": 0.634704436667759,
+            "thresholds": {
+              "0.25": {
+                "tp": 11,
+                "fp": 48,
+                "fn": 5,
+                "precision": 0.1864406779661017,
+                "recall": 0.6875,
+                "f1": 0.29333333333333333
+              },
+              "0.5": {
+                "tp": 10,
+                "fp": 19,
+                "fn": 6,
+                "precision": 0.3448275862068966,
+                "recall": 0.625,
+                "f1": 0.4444444444444445
+              }
+            }
+          },
+          "mouth_ulcer": {
+            "positive_images": 105,
+            "scored_images": 1010,
+            "ap": 0.9894386317313624,
+            "thresholds": {
+              "0.25": {
+                "tp": 103,
+                "fp": 18,
+                "fn": 2,
+                "precision": 0.8512396694214877,
+                "recall": 0.9809523809523809,
+                "f1": 0.911504424778761
+              },
+              "0.5": {
+                "tp": 103,
+                "fp": 8,
+                "fn": 2,
+                "precision": 0.9279279279279279,
+                "recall": 0.9809523809523809,
+                "f1": 0.9537037037037037
+              }
+            }
+          },
+          "tooth_discoloration": {
+            "positive_images": 29,
+            "scored_images": 1010,
+            "ap": 0.603698702731552,
+            "thresholds": {
+              "0.25": {
+                "tp": 24,
+                "fp": 45,
+                "fn": 5,
+                "precision": 0.34782608695652173,
+                "recall": 0.8275862068965517,
+                "f1": 0.48979591836734687
+              },
+              "0.5": {
+                "tp": 21,
+                "fp": 24,
+                "fn": 8,
+                "precision": 0.4666666666666667,
+                "recall": 0.7241379310344828,
+                "f1": 0.5675675675675675
+              }
+            }
+          },
+          "gingivitis": {
+            "positive_images": 148,
+            "scored_images": 1010,
+            "ap": 0.9774430686172366,
+            "thresholds": {
+              "0.25": {
+                "tp": 141,
+                "fp": 27,
+                "fn": 7,
+                "precision": 0.8392857142857143,
+                "recall": 0.9527027027027027,
+                "f1": 0.8924050632911392
+              },
+              "0.5": {
+                "tp": 140,
+                "fp": 17,
+                "fn": 8,
+                "precision": 0.89171974522293,
+                "recall": 0.9459459459459459,
+                "f1": 0.9180327868852459
+              }
+            }
+          },
+          "plaque": {
+            "positive_images": 84,
+            "scored_images": 1010,
+            "ap": 0.5739119481433621,
+            "thresholds": {
+              "0.25": {
+                "tp": 77,
+                "fp": 151,
+                "fn": 7,
+                "precision": 0.33771929824561403,
+                "recall": 0.9166666666666666,
+                "f1": 0.49358974358974356
+              },
+              "0.5": {
+                "tp": 73,
+                "fp": 138,
+                "fn": 11,
+                "precision": 0.3459715639810427,
+                "recall": 0.8690476190476191,
+                "f1": 0.49491525423728816
+              }
+            }
+          }
+        },
+        "micro": {
+          "0.25": {
+            "tp": 876,
+            "fp": 453,
+            "fn": 48,
+            "precision": 0.6591422121896162,
+            "recall": 0.948051948051948,
+            "f1": 0.7776298268974701
+          },
+          "0.5": {
+            "tp": 858,
+            "fp": 318,
+            "fn": 66,
+            "precision": 0.7295918367346939,
+            "recall": 0.9285714285714286,
+            "f1": 0.8171428571428572
+          }
+        }
+      },
+      "kaggle_challenge": {
+        "caries": {
+          "positive": 153,
+          "unlabelled_or_negative": 45,
+          "ap": 0.9737607817181888,
+          "auc": 0.9231663035584604,
+          "tp_at_0.5": 134,
+          "fp_at_0.5": 9,
+          "recall_at_0.5": 0.8758169934640523,
+          "precision_at_0.5": 0.9370629370629371,
+          "f1_at_0.5": 0.9054054054054054,
+          "fpr_at_0.5": 0.2
+        },
+        "calculus": {
+          "positive": 0,
+          "unlabelled_or_negative": 124,
+          "ap": null,
+          "auc": null,
+          "tp_at_0.5": 0,
+          "fp_at_0.5": 28,
+          "recall_at_0.5": null,
+          "precision_at_0.5": 0.0,
+          "f1_at_0.5": 0.0,
+          "fpr_at_0.5": 0.22580645161290322
+        },
+        "hypodontia": {
+          "positive": 0,
+          "unlabelled_or_negative": 203,
+          "ap": null,
+          "auc": null,
+          "tp_at_0.5": 0,
+          "fp_at_0.5": 10,
+          "recall_at_0.5": null,
+          "precision_at_0.5": 0.0,
+          "f1_at_0.5": 0.0,
+          "fpr_at_0.5": 0.04926108374384237
+        },
+        "mouth_ulcer": {
+          "positive": 19,
+          "unlabelled_or_negative": 207,
+          "ap": 0.7108605893039096,
+          "auc": 0.8848207475209764,
+          "tp_at_0.5": 14,
+          "fp_at_0.5": 40,
+          "recall_at_0.5": 0.7368421052631579,
+          "precision_at_0.5": 0.25925925925925924,
+          "f1_at_0.5": 0.3835616438356164,
+          "fpr_at_0.5": 0.1932367149758454
+        },
+        "tooth_discoloration": {
+          "positive": 12,
+          "unlabelled_or_negative": 145,
+          "ap": 0.640119882853873,
+          "auc": 0.9258620689655173,
+          "tp_at_0.5": 12,
+          "fp_at_0.5": 45,
+          "recall_at_0.5": 1.0,
+          "precision_at_0.5": 0.21052631578947367,
+          "f1_at_0.5": 0.34782608695652173,
+          "fpr_at_0.5": 0.3103448275862069
+        },
+        "gingivitis": {
+          "positive": 58,
+          "unlabelled_or_negative": 158,
+          "ap": 0.9334599161995959,
+          "auc": 0.9692274116106504,
+          "tp_at_0.5": 54,
+          "fp_at_0.5": 24,
+          "recall_at_0.5": 0.9310344827586207,
+          "precision_at_0.5": 0.6923076923076923,
+          "f1_at_0.5": 0.7941176470588235,
+          "fpr_at_0.5": 0.1518987341772152
+        },
+        "plaque": {
+          "positive": 0,
+          "unlabelled_or_negative": 230,
+          "ap": null,
+          "auc": null,
+          "tp_at_0.5": 0,
+          "fp_at_0.5": 0,
+          "recall_at_0.5": null,
+          "precision_at_0.5": 0.0,
+          "f1_at_0.5": 0.0,
+          "fpr_at_0.5": 0.0
+        }
+      },
+      "candidate_holdout": {
+        "mio": {
+          "metrics": {
+            "gingivitis": {
+              "positive": 106,
+              "unlabelled_or_negative": 52,
+              "ap": 0.914301626553755,
+              "auc": 0.8339078374455733,
+              "tp_at_0.5": 87,
+              "fp_at_0.5": 21,
+              "recall_at_0.5": 0.8207547169811321,
+              "precision_at_0.5": 0.8055555555555556,
+              "f1_at_0.5": 0.8130841121495327,
+              "fpr_at_0.5": 0.40384615384615385
+            }
+          },
+          "matched": {
+            "pairs": 52,
+            "ranking_accuracy": 0.8269230769230769,
+            "mean_positive_minus_healthy": 0.33555472901879024,
+            "notes": "Nearest frozen embeddings within MIO, different numeric prefixes. These are visual matches. They have no established patient pairing."
+          }
+        },
+        "school_normal_weak": {
+          "caries": {
+            "images": 77,
+            "fpr_at_0.5": 0.7532467532467533
+          },
+          "calculus": {
+            "images": 77,
+            "fpr_at_0.5": 0.3116883116883117
+          },
+          "hypodontia": {
+            "images": 77,
+            "fpr_at_0.5": 0.025974025974025976
+          },
+          "mouth_ulcer": {
+            "images": 77,
+            "fpr_at_0.5": 0.2857142857142857
+          },
+          "tooth_discoloration": {
+            "images": 77,
+            "fpr_at_0.5": 0.0
+          },
+          "gingivitis": {
+            "images": 77,
+            "fpr_at_0.5": 0.025974025974025976
+          },
+          "plaque": {
+            "images": 77,
+            "fpr_at_0.5": 0.0
+          }
+        }
+      }
+    }
+  },
+  "notes": "Both arms exclude kaggle families. The candidate gives healthy MIO photos all-zero labels. Checkpoint selection uses non-kaggle validation. MIO holdout shares its source with training. Missing labels remain weak negatives."
+}
