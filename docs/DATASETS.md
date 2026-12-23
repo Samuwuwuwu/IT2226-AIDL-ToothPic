@@ -8,6 +8,9 @@ quality-screened dataset with a new family-aware split. The
 provenance. The [detection guide](DETECTION_TRAINING.md) covers training and
 evaluation. Patient independence remains unverified.
 
+The [v1 freeze and v2 candidate audit](data/DENTAL_V2_WORKING.md) records
+the current source comparisons. V2 has no official split or training export yet.
+
 Active classes are caries, calculus, hypodontia including missing tooth,
 mouth ulcer, tooth discoloration, gingivitis and plaque. Erythroplakia,
 leukoplakia and lichen planus remain in the registry as excluded findings.
