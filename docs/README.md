@@ -20,6 +20,7 @@ preserves earlier experiments and audits for reference.
 - [Dataset register](DATASETS.md) - sources, labels and rights
 - [Canonical dental dataset](data/DENTAL_CANONICAL.md) - build, quality policy and verification
 - [Dental registry](data/DENTAL_REGISTRY.md) - matching, selection and coverage
+- [Dental V2 reconstruction proposal](data/DENTAL_V2_RECONSTRUCTION.md) - annotation audit, source selection and implementation plan
 
 ## Machine learning
 

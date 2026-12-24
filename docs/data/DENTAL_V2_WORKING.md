@@ -1,5 +1,8 @@
 # Dental v1 freeze and v2 candidate audit
 
+See the [V2 reconstruction proposal](DENTAL_V2_RECONSTRUCTION.md) for the
+source-by-source annotation audit and the proposed automated build.
+
 The [v1 lock](dental_canonical_v1.lock.json) still identifies the official
 10,997-photo export in `data/detection/dental_canonical/`. Its manifest hash is
 `b897a7b5e246d9c770d73f909e5314493a9a6df2abde52fac5f256878c096cb4`.
