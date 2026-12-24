@@ -18,6 +18,9 @@ def observed_source_scopes(provenance, split):
         if row["split"] == split:
             for annotation in row["source_annotations"]:
                 observed[annotation["source"]].add(annotation["target"])
+            if row.get("normal_control"):
+                for source in row["sources"]:
+                    observed[source].update(CLASSES)
     return {source: [c for c in CLASSES if c in targets] for source, targets in sorted(observed.items())}
 
 
@@ -84,6 +87,33 @@ def summarize_images(records, confidence, source_scope=None, positive_only=False
             "interpretation": interpretation}
 
 
+def normal_control_scoped_classification(records, confidence):
+    """Score image presence from labeled positives plus complete normal controls."""
+    controls = [r for r in records if r.get("normal_control")]
+    if not controls:
+        return None
+    classes, totals = {}, Counter()
+    for cls in CLASSES:
+        positives = [r for r in records if cls in r["positive_classes"]]
+        if not positives:
+            classes[cls] = {"positive_images": 0, "normal_control_negatives": len(controls),
+                            "precision": None, "recall": None, "f1": None}
+            continue
+        tp = sum(r["max_scores"].get(cls, 0.0) >= confidence for r in positives)
+        fn = len(positives) - tp
+        fp = sum(r["max_scores"].get(cls, 0.0) >= confidence for r in controls)
+        tn = len(controls) - fp
+        values = rates(tp, fp, fn)
+        classes[cls] = {"positive_images": len(positives), "normal_control_negatives": len(controls),
+                        "tp": tp, "fp": fp, "fn": fn, "tn": tn, **values}
+        totals.update(tp=tp, fp=fp, fn=fn, tn=tn)
+    scored = [row["f1"] for row in classes.values() if row["f1"] is not None]
+    micro = rates(totals["tp"], totals["fp"], totals["fn"])
+    return {"confidence": confidence, "negative_population": "complete normal controls only",
+            "classes": classes, "macro_f1": sum(scored) / len(scored) if scored else None,
+            "macro_classes": len(scored), "micro": micro}
+
+
 def image_records(model, dataset, split, confidence, device, imgsz, batch):
     config = yaml.safe_load(dataset.read_text(encoding="utf8"))
     root = Path(config["path"]).resolve()
@@ -99,7 +129,7 @@ def image_records(model, dataset, split, confidence, device, imgsz, batch):
         raise ValueError("Duplicate or misplaced evaluation image")
     seen = set()
     results = model.predict(source=str(location), stream=True, conf=confidence, device=device,
-                            imgsz=imgsz, batch=batch, iou=0.5, max_det=1000,
+                            imgsz=imgsz, batch=batch, iou=0.7, max_det=300,
                             agnostic_nms=False, augment=False, verbose=False, save=False)
     for result in results:
         ident = Path(result.path).stem
@@ -113,7 +143,8 @@ def image_records(model, dataset, split, confidence, device, imgsz, batch):
                 cls = CLASSES[int(cls_index)]
                 scores[cls] = max(scores.get(cls, 0.0), float(score))
         yield {"image_id": ident, "positive_classes": sorted({a["target"] for a in row["source_annotations"]}),
-               "coverage_assumed": row["coverage_assumed"], "sources": row["sources"], "max_scores": scores}
+               "coverage_assumed": row["coverage_assumed"], "sources": row["sources"],
+               "normal_control": bool(row.get("normal_control")), "max_scores": scores}
     if seen != expected:
         raise ValueError("Predictions did not cover the requested split")
 
@@ -124,12 +155,12 @@ def evaluate_images(model, checkpoint, dataset, split, output, confidence, devic
     if list(model.names.values()) != list(CLASSES):
         raise ValueError("Unexpected checkpoint classes")
     output.mkdir(parents=True, exist_ok=False)
-    from aidl_ml.detection.dataset_export import POLICY
+    from aidl_ml.detection.dataset_export import POLICY, V2_POLICY
     config = yaml.safe_load(dataset.read_text(encoding="utf8"))
     root = Path(config["path"])
     export = json.loads((root / "export.json").read_text(encoding="utf8"))
     provenance = json.loads((root / "provenance.json").read_text(encoding="utf8"))
-    positive_only = export.get("policy") == POLICY
+    positive_only = export.get("policy") in {POLICY, V2_POLICY}
     records = []
     with (output / "image_predictions.jsonl").open("w", encoding="utf8") as stream:
         for record in image_records(model, dataset, split, confidence, device, imgsz, batch):
@@ -139,6 +170,19 @@ def evaluate_images(model, checkpoint, dataset, split, output, confidence, devic
               "confidence": confidence, "imgsz": imgsz,
               "overall": summarize_images(records, confidence, positive_only=positive_only),
               "sources": {}}
+    controls = [r for r in records if r.get("normal_control")]
+    if controls:
+        per_class = {c: {"false_alarm_images": sum(r["max_scores"].get(c, 0.0) >= confidence for r in controls),
+                         "false_alarm_rate": sum(r["max_scores"].get(c, 0.0) >= confidence for r in controls) / len(controls)}
+                     for c in CLASSES}
+        any_false_alarm = sum(any(r["max_scores"].get(c, 0.0) >= confidence for c in CLASSES)
+                              for r in controls)
+        report["normal_controls"] = {"images": len(controls), "images_with_any_disease_prediction": any_false_alarm,
+                                      "any_disease_false_alarm_rate": any_false_alarm / len(controls),
+                                      "per_class": per_class}
+        if export.get("policy") == V2_POLICY:
+            report["normal_control_scoped_image_classification"] = normal_control_scoped_classification(
+                records, confidence)
     if positive_only:
         report["manifest_sha256"] = export["files_sha256"]["manifest.jsonl"]
         report["closed_world_proxy"] = summarize_images(records, confidence, assume_unlabelled_negative=True)
@@ -171,12 +215,17 @@ def main():
     if args.split == "test" and not args.confirm_final_test:
         parser.error("Test evaluation requires --confirm-final-test after model selection")
     from ultralytics import YOLO
-    from aidl_ml.detection.dataset_export import OFFICIAL_ROOT, POLICY, validate_export
+    from aidl_ml.detection.dataset_export import (
+        OFFICIAL_ROOT, OFFICIAL_V2_ROOT, POLICY, V2_POLICY, validate_export,
+    )
     from aidl_ml.detection.checkpoint_provenance import verify_checkpoint
     config = yaml.safe_load(args.data.read_text(encoding="utf8"))
     root = Path(config["path"]).resolve()
     export = json.loads((root / "export.json").read_text(encoding="utf8"))
-    if export.get("policy") != POLICY or root != OFFICIAL_ROOT.resolve() or args.data.resolve() != root / "dataset.yaml":
+    policy = export.get("policy")
+    expected_root = (OFFICIAL_ROOT if policy == POLICY else
+                     OFFICIAL_V2_ROOT if policy == V2_POLICY else None)
+    if expected_root is None or root != expected_root.resolve() or args.data.resolve() != root / "dataset.yaml":
         raise ValueError("Use the frozen canonical dataset.yaml")
     validate_export(root)
     verify_checkpoint(args.checkpoint)

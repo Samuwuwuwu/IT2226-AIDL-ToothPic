@@ -1,21 +1,26 @@
-# Dental v1 freeze and v2 candidate audit
+# Dental V1 freeze and V2 official dataset
 
-See the [V2 reconstruction proposal](DENTAL_V2_RECONSTRUCTION.md) for the
-source-by-source annotation audit and the proposed automated build.
+See the [V2 source-selection decision](DENTAL_V2_SOURCE_DECISION.md) for the
+current policy and the
+[earlier reconstruction audit](DENTAL_V2_RECONSTRUCTION.md) for source evidence.
 
-The [v1 lock](dental_canonical_v1.lock.json) still identifies the official
+The [V1 lock](dental_canonical_v1.lock.json) identifies the frozen
 10,997-photo export in `data/detection/dental_canonical/`. Its manifest hash is
 `b897a7b5e246d9c770d73f909e5314493a9a6df2abde52fac5f256878c096cb4`.
 The verified snapshot is `data/detection/history/dental_canonical_b897a7b5e246d9c7.zip`.
 It contains the export metadata, lock and locally materialized images. Another
 6,534 images are referenced in `data/detection/v3_source/images/`. Keep that
-directory with the snapshot to retain the full dataset. The official export and
-its training and evaluation locks are unchanged.
+directory with the snapshot to retain the full dataset. V1 remains unchanged.
 
-V2 is currently a **candidate inventory**. It combines the frozen v1 baseline
-with an audit of three new sources. It has no final split, training export or
-v2 model. Unlinked groups are possible additions, not a count of proven new
-patients or clinically verified labels.
+V2 is now the official export at `data/detection/dental_canonical_v2/`, locked
+by `docs/data/dental_canonical_v2.lock.json`. It contains 3,604 images split
+2,895/354/355 and 317 all-zero normal controls. The seven output names remain
+for interface compatibility, but plaque has zero positive families and is
+not supported for training or evaluation. Use the partial-label trainer for
+V2. The [realized family chart](../../ml/runs/detection/v2_reconstruction_audit/official_v2_class_families.png)
+and [source/class counts](../../ml/runs/detection/v2_reconstruction_audit/official_v2_source_class_counts.csv)
+come from the locked manifest. The candidate inventory analysis below is
+historical evidence, not the official V2 population.
 
 ## Audit results
 

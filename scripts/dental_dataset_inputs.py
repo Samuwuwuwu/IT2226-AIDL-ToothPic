@@ -44,6 +44,10 @@ NEW_SOURCES = {
     },
 }
 CROSS_AUDIT = Path("data/audits/dental_new_source_links_v1")
+V2_INVENTORY = Path("data/detection/v2_working/manifest.jsonl")
+HEALTHY_ROWS = Path("ml/runs/shortcut_study_v1/rows.json")
+SONATA_LABELS = {"Caries": "caries", "Calculus": "calculus",
+                 "Mouth_Ulcer": "mouth_ulcer", "Tooth_Discoloration": "tooth_discoloration"}
 
 
 def candidate_archive(source):
@@ -78,8 +82,9 @@ def read_json(path):
 
 
 class Inputs:
-    def __init__(self, stack):
+    def __init__(self, stack, v2_policy=False):
         self.stack = stack
+        self.v2_policy = v2_policy
         self.stores = {}
         self.transforms = {}
         self.registry = sorted(jsonl(REGISTRY), key=lambda row: row["image_id"])
@@ -96,8 +101,9 @@ class Inputs:
                                 annotation["target"], annotation["mapping"] = target, basis
             self.nodes[r["image_id"]] = {
                 "id": r["image_id"], "sha256": r["sha256"], "ref": r["image_ref"],
-                "source": r["source"], "name": r["name"], "evidence": r["evidence"],
-                "selectable": True,
+                "source": "school_normal" if v2_policy and r.get("school_normal_label_only") else r["source"],
+                "name": r["name"], "evidence": r["evidence"],
+                "selectable": True, "normal_control": bool(r.get("school_normal_label_only")),
             }
         # The saved match index discarded unknown labels. Re-read the pinned
         # archives to recover labels covered by the current class policy.
@@ -133,6 +139,11 @@ class Inputs:
                               "original": boxes, "split": r["member"].split("/")[0],
                               "sha256": r["sha256"]}],
             }
+        self.v2_sonata_rows = []
+        self.normal_groups = {}
+        if v2_policy:
+            self._add_sonata()
+            self._add_healthy_controls()
         self.pixels = {r["sha256"]: r["metrics"] for r in jsonl(PIXELS) if "metrics" in r}
         self.spatial = {r["image_id"].removeprefix("img_"): r["spatial"] for r in jsonl(HEALTH)}
         self.colors = {r["image_id"].removeprefix("img_"): r["metrics"] for r in jsonl(COLORS)}
@@ -173,13 +184,85 @@ class Inputs:
     def _raw(self, ident):
         node = self.nodes[ident]
         ref = node["ref"]
-        if ref["path"] not in self.stores:
-            self.stores[ref["path"]] = self.stack.enter_context(ImageStore(Path(ref["path"])))
-        with self.stores[ref["path"]].open(ref["member"]) as stream:
-            raw = stream.read()
+        if ref.get("type") == "file":
+            raw = Path(ref["path"]).read_bytes()
+        else:
+            if ref["path"] not in self.stores:
+                self.stores[ref["path"]] = self.stack.enter_context(ImageStore(Path(ref["path"])))
+            with self.stores[ref["path"]].open(ref["member"]) as stream:
+                raw = stream.read()
         if hashlib.sha256(raw).hexdigest() != node["sha256"]:
             raise ValueError(f"Image hash mismatch: {ident}")
         return raw
+
+    def _add_sonata(self):
+        """Load Sonata native boxes and the already-built V2 family links."""
+        seen = set()
+        by_photo, by_split = {}, {}
+        for row in jsonl(V2_INVENTORY):
+            if row["source"] != "sonata":
+                continue
+            image_path = Path(row["image"])
+            label_path = Path("data/external/research_candidates/sonata_detection_95a4034/label") / Path(row["id"]).name
+            annotation_raw = label_path.read_bytes()
+            if hashlib.sha256(annotation_raw).hexdigest() != row["annotation_sha256"]:
+                raise ValueError(f"Sonata annotation hash mismatch: {label_path}")
+            data = json.loads(annotation_raw)
+            boxes = []
+            for shape in data.get("shapes", []):
+                target = SONATA_LABELS.get(shape.get("label"))
+                points = shape.get("points") or []
+                if target not in CLASSES or len(points) < 2:
+                    continue
+                xs, ys = zip(*points)
+                width, height = data["imageWidth"], data["imageHeight"]
+                lo_x, hi_x = max(0., min(xs) / width), min(1., max(xs) / width)
+                lo_y, hi_y = max(0., min(ys) / height), min(1., max(ys) / height)
+                if hi_x <= lo_x or hi_y <= lo_y:
+                    continue
+                boxes.append({"target": target, "original_label": shape["label"],
+                              "box": [lo_x, lo_y, hi_x, hi_y], "kind": "source_labelme",
+                              "mapping": "source_mapping", "annotation_ref": label_path.as_posix()})
+            ident = "sonata_" + row["image_sha256"]
+            if ident in seen:
+                continue
+            seen.add(ident)
+            raw = image_path.read_bytes()
+            if hashlib.sha256(raw).hexdigest() != row["image_sha256"]:
+                raise ValueError(f"Sonata image hash mismatch: {row['id']}")
+            name = image_path.name
+            evidence = {"source": "sonata", "name": name, "split": None,
+                        "sha256": row["image_sha256"], "original": boxes, "projected": boxes}
+            self.nodes[ident] = {"id": ident, "sha256": row["image_sha256"], "ref":
+                {"type": "file", "path": image_path.as_posix()}, "source": "sonata",
+                "name": name, "evidence": [evidence], "selectable": True, "normal_control": False}
+            self.v2_sonata_rows.append({**row, "node_id": ident})
+            by_photo.setdefault(row["photo_family_id"], []).append(ident)
+            by_split.setdefault(row["split_group_id"], []).append(ident)
+        self.sonata_photo_groups = list(by_photo.values())
+        self.sonata_split_groups = list(by_split.values())
+
+    def _add_healthy_controls(self):
+        """Use the already-deduplicated healthy MIO images as all-zero controls."""
+        metadata = read_json(HEALTHY_ROWS)
+        rows = metadata["rows"][metadata["canonical_count"]:]
+        groups = {}
+        seen = set()
+        self.mio_archive_paths = set()
+        for row in rows:
+            if row.get("source") != "mio" or row.get("label") != "healthy":
+                continue
+            ident = "mio_healthy_" + row["sha256"]
+            if ident in seen:
+                continue
+            seen.add(ident)
+            self.mio_archive_paths.add(row["archive"])
+            ref = {"type": "zip", "path": row["archive"], "member": row["member"]}
+            self.nodes[ident] = {"id": ident, "sha256": row["sha256"], "ref": ref,
+                "source": "mio_healthy", "name": row["member"], "evidence": [],
+                "selectable": True, "normal_control": True}
+            groups.setdefault(row["group"], []).append(ident)
+        self.normal_groups = groups
 
     def graph_edges(self):
         exact, candidates, seen = [], [], {}
@@ -221,7 +304,31 @@ class Inputs:
             transform = np.asarray(link["transform"])
             self.transforms[a, b] = transform
             self.transforms[b, a] = np.linalg.inv(transform)
-        return exact, candidates
+        split_only = []
+        if self.v2_policy:
+            sonata_by_id = {r["id"]: r["node_id"] for r in self.v2_sonata_rows}
+            registry_ids = {r["image_id"] for r in self.registry}
+            for row in self.v2_sonata_rows:
+                ident = row["node_id"]
+                for match in row.get("v1_matches", []):
+                    if match["id"] in registry_ids:
+                        candidates.append((ident, match["id"]))
+            for members in self.sonata_photo_groups:
+                candidates.extend((members[0], ident) for ident in members[1:])
+            for members in self.sonata_split_groups:
+                split_only.extend((members[0], ident) for ident in members[1:])
+            for members in self.normal_groups.values():
+                split_only.extend((members[0], ident) for ident in members[1:])
+            known_nodes = registry_ids | set(self.candidate_ids)
+            for ident, node in sorted(self.nodes.items()):
+                if ident in known_nodes:
+                    continue
+                digest = node["sha256"]
+                if digest in seen:
+                    exact.append((ident, seen[digest]))
+                else:
+                    seen[digest] = ident
+        return exact, candidates, split_only
 
     def pairs(self):
         expected = [r["image_id"] for r in self.registry]
@@ -304,6 +411,9 @@ class Inputs:
     def fingerprints(self):
         paths = [REGISTRY, FAMILIES, QUERIES, MATCHES, PIXELS, HEALTH, COLORS, DECLARATIONS,
                  REVIEW, COLOR_REVIEW, REPRO, *(p for p in (TRIAGE, SAMPLE) if p.exists())]
+        if self.v2_policy:
+            paths.extend((V2_INVENTORY, HEALTHY_ROWS))
+            paths.extend(Path(path) for path in self.mio_archive_paths)
         paths.extend(candidate_archive(source) for source in ARCHIVES)
         paths.extend(p for source in NEW_SOURCES.values() for p in
                      (source["archive"], source["audit"] / "matches.jsonl", source["audit"] / "run_config.json"))

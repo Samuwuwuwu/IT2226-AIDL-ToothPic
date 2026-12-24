@@ -36,9 +36,14 @@ def evaluate(checkpoint, dataset, split, output, device, imgsz, batch, by_source
     root = Path(config["path"]).resolve()
     provenance = json.loads((root / "provenance.json").read_text(encoding="utf8"))
     export_path = root / "export.json"
-    from aidl_ml.detection.dataset_export import OFFICIAL_ROOT, POLICY, validate_export
+    from aidl_ml.detection.dataset_export import (
+        OFFICIAL_ROOT, OFFICIAL_V2_ROOT, POLICY, V2_POLICY, validate_export,
+    )
     export = json.loads(export_path.read_text(encoding="utf8")) if export_path.exists() else {}
-    if (export.get("policy") != POLICY or root != OFFICIAL_ROOT.resolve()
+    policy = export.get("policy")
+    expected_root = (OFFICIAL_ROOT if policy == POLICY else
+                     OFFICIAL_V2_ROOT if policy == V2_POLICY else None)
+    if (expected_root is None or root != expected_root.resolve()
             or dataset.resolve() != root / "dataset.yaml"):
         raise ValueError("Use the frozen canonical dataset.yaml")
     validate_export(root)
@@ -69,7 +74,7 @@ def evaluate(checkpoint, dataset, split, output, device, imgsz, batch, by_source
               "checkpoint_sha256": digest(checkpoint), "dataset_sha256": digest(dataset),
               "overall": summarize(metrics), "sources": {},
               "limitations": "Metrics use available boxes. Missing annotations can appear as false positives. Source subsets may share images."}
-    if export.get("policy") == POLICY:
+    if export.get("policy") in {POLICY, V2_POLICY}:
         report["manifest_sha256"] = export["files_sha256"]["manifest.jsonl"]
         report["provenance_sha256"] = export["files_sha256"]["provenance.json"]
     confusion = getattr(getattr(metrics, "confusion_matrix", None), "matrix", None)
@@ -104,6 +109,11 @@ def evaluate(checkpoint, dataset, split, output, device, imgsz, batch, by_source
         image_report = evaluate_images(model, checkpoint, dataset, split, output / "image_level",
                                        image_confidence, device, imgsz, batch, by_source)
         report["image_level"] = image_report["overall"]
+        if "normal_controls" in image_report:
+            report["normal_controls"] = image_report["normal_controls"]
+        if "normal_control_scoped_image_classification" in image_report:
+            report["normal_control_scoped_image_classification"] = image_report[
+                "normal_control_scoped_image_classification"]
         if "closed_world_proxy" in image_report:
             report["image_level_closed_world_proxy"] = image_report["closed_world_proxy"]
     report["elapsed_seconds"] = round(time.monotonic() - started, 2)

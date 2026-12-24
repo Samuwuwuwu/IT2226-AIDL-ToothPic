@@ -39,9 +39,9 @@ def label_paths(paths, source, root, allow_test=False):
 def use_label_view(dataset):
     config = yaml.safe_load(Path(dataset).read_text(encoding='utf8'))
     root = Path(config['path']).resolve()
-    from aidl_ml.detection.dataset_export import POLICY
+    from aidl_ml.detection.dataset_export import POLICY, V2_POLICY
     export = json.loads((root / 'export.json').read_text(encoding='utf8'))
-    if export.get('policy') == POLICY:
+    if export.get('policy') in {POLICY, V2_POLICY}:
         import ultralytics.data.dataset as dataset_module
         provenance = json.loads((root / 'provenance.json').read_text(encoding='utf8'))
         labels = {Path(row['image_path']).resolve(): root / 'labels' / row['split'] / (ident + '.txt')

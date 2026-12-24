@@ -52,7 +52,9 @@ def stratified_counts(sizes):
 def assign_pooled(families, seed):
     strata = collections.defaultdict(list)
     for family in families:
-        if family["annotations"]:
+        if family.get("normal_control"):
+            strata[family["primary_source"], ("normal_control",)].append(family)
+        elif family["annotations"]:
             targets = tuple(sorted({a["target"] for a in family["annotations"]}))
             strata[family["primary_source"], targets].append(family)
         else:

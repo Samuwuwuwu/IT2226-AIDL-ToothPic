@@ -12,10 +12,13 @@ from aidl_ml.detection.data import sha, yolo_line
 from aidl_ml.detection.dataset_pipeline import validate_splits
 
 POLICY = "dental-canonical-v1"
+V2_POLICY = "dental-canonical-v2"
 SPLITS = ("train", "valid", "test")
 REPOSITORY = Path(__file__).resolve().parents[4]
 OFFICIAL_ROOT = REPOSITORY / "data/detection/dental_canonical"
 OFFICIAL_LOCK = REPOSITORY / "docs/data/dental_canonical_v1.lock.json"
+OFFICIAL_V2_ROOT = REPOSITORY / "data/detection/dental_canonical_v2"
+OFFICIAL_V2_LOCK = REPOSITORY / "docs/data/dental_canonical_v2.lock.json"
 
 
 def portable_provenance_sha256(provenance):
@@ -57,7 +60,7 @@ def read_manifest(root):
         return list(map(json.loads, stream))
 
 
-def write_export(stage, destination, records, materialize, inputs, links, metadata):
+def write_export(stage, destination, records, materialize, inputs, links, metadata, policy=POLICY):
     validate_splits(records)
     write_jsonl(stage / "manifest.jsonl", records)
     write_jsonl(stage / "leakage_links.jsonl", links)
@@ -75,17 +78,20 @@ def write_export(stage, destination, records, materialize, inputs, links, metada
                       if image.is_relative_to(stage) else image.resolve())
         lists[split].append(image_path.as_posix())
         labels = [yolo_line(a["target"], a["box"]) for a in row["annotations"]]
-        if not labels:
-            raise ValueError(f"Empty positive image: {ident}")
-        (stage / "labels" / split / (ident + ".txt")).write_text("\n".join(labels) + "\n", encoding="utf8")
+        label_text = "\n".join(labels) + ("\n" if labels else "")
+        (stage / "labels" / split / (ident + ".txt")).write_text(label_text, encoding="utf8")
         annotations = [{k: a[k] for k in ("target", "box", "source", "kind") if k in a}
                        for a in row["annotations"]]
-        sources = sorted({a["source"] for a in annotations})
-        provenance[ident] = {"split": split, "sources": sources, "coverage_assumed": row["coverage_assumed"],
+        sources = sorted({a["source"] for a in annotations}) or [row["primary_source"]]
+        provenance[ident] = {"split": split, "sources": sources, "primary_source": row["primary_source"],
+                             "normal_control": bool(row.get("normal_control")),
+                             "coverage_assumed": row["coverage_assumed"],
                              "supervision": row["supervision"], "source_annotations": annotations,
+                             "normal_control": bool(row.get("normal_control")),
                              "source_sha256": row["sha256"], "image_sha256": sha(image),
                              "image_file": image.name, "image_path": image_path.as_posix(),
-                             "split_group_id": row["split_group_id"]}
+                             "split_group_id": row["split_group_id"],
+                             "image_labels": row.get("image_labels", {})}
     for split in SPLITS:
         listing = sorted(lists[split], key=lambda p: Path(p).stem)
         (stage / (split + ".txt")).write_text("\n".join(listing) + "\n", encoding="utf8")
@@ -93,8 +99,9 @@ def write_export(stage, destination, records, materialize, inputs, links, metada
               "test": "test.txt", "names": list(CLASSES)}
     (stage / "dataset.yaml").write_text(yaml.safe_dump(config, sort_keys=False), encoding="utf8")
     write_json(stage / "provenance.json", provenance)
-    metadata = {**metadata, "policy": POLICY, "classes": list(CLASSES), "images": len(provenance),
-                "include_pseudo": any(r["supervision"] != "source_positive_only" for r in provenance.values()),
+    metadata = {**metadata, "policy": policy, "classes": list(CLASSES), "images": len(provenance),
+                "include_pseudo": any(r["supervision"] in {"source_and_pseudo", "school_pseudo_only"}
+                                      for r in provenance.values()),
                 "files_sha256": {name: sha(stage / name) for name in
                 ("manifest.jsonl", "leakage_links.jsonl", "dataset.yaml", "provenance.json",
                  *(s + ".txt" for s in SPLITS))}}
@@ -104,7 +111,7 @@ def write_export(stage, destination, records, materialize, inputs, links, metada
 def validate_export(root, verify_images=True, destination=None, check_lock=True):
     root = Path(root).resolve()
     export = json.loads((root / "export.json").read_text(encoding="utf8"))
-    if export.get("policy") != POLICY:
+    if export.get("policy") not in {POLICY, V2_POLICY}:
         raise ValueError("Expected a canonical dental export")
     for name, digest in export["files_sha256"].items():
         if sha(root / name) != digest:
@@ -116,8 +123,11 @@ def validate_export(root, verify_images=True, destination=None, check_lock=True)
     records = read_manifest(root)
     validate_splits(records)
     provenance = json.loads((root / "provenance.json").read_text(encoding="utf8"))
-    if check_lock and Path(destination or root).resolve() == OFFICIAL_ROOT.resolve():
-        lock = json.loads(OFFICIAL_LOCK.read_text(encoding="utf8"))
+    root_path = Path(destination or root).resolve()
+    lock_path = (OFFICIAL_LOCK if root_path == OFFICIAL_ROOT.resolve() else
+                 OFFICIAL_V2_LOCK if root_path == OFFICIAL_V2_ROOT.resolve() else None)
+    if check_lock and lock_path is not None:
+        lock = json.loads(lock_path.read_text(encoding="utf8"))
         validate_frozen_contract(export, provenance, records, lock)
     expected = {r["image_id"]: r for r in records if r["status"] == "accepted"}
     if set(provenance) != set(expected):

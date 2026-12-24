@@ -52,11 +52,24 @@ def validate_training_yaml(dataset, allow_pseudo=False):
         raise ValueError("Dataset class order does not match the model interface")
     root = Path(config["path"]).resolve()
     export = json.loads((root / "export.json").read_text(encoding="utf8"))
-    from aidl_ml.detection.dataset_export import POLICY, validate_export
-    if export.get("policy") == POLICY:
+    from aidl_ml.detection.dataset_export import POLICY, V2_POLICY, validate_export
+    if export.get("policy") in {POLICY, V2_POLICY}:
         if dataset.resolve() != root / "dataset.yaml":
             raise ValueError("Use the frozen canonical dataset.yaml")
         validate_export(root)
+        import ultralytics.data.dataset as dataset_module
+        from aidl_ml.detection.label_view import use_label_view
+        for key, split in (("train", "train"), ("val", "valid"), ("test", "test")):
+            location = (root / config[key]).resolve()
+            paths = (sorted(p for p in location.iterdir() if p.is_file()) if location.is_dir() else
+                     [Path(line).resolve() for line in location.read_text(encoding="utf8").splitlines() if line])
+            expected = [root / "labels" / split / (path.stem + ".txt") for path in paths]
+            if not all(path.is_file() for path in expected):
+                raise ValueError(f"Missing frozen label files for {key}")
+            with use_label_view(dataset):
+                mapped = [Path(p).resolve() for p in dataset_module.img2label_paths([str(p) for p in paths])]
+            if mapped != [p.resolve() for p in expected]:
+                raise ValueError(f"Official {key} images do not map to their frozen labels")
         return root
     if export["include_pseudo"] and not allow_pseudo:
         raise ValueError("Pseudo-label export requires --allow-pseudo")
@@ -114,11 +127,16 @@ def main():
 
     config = yaml.safe_load(args.data.read_text(encoding="utf8"))
     export = json.loads((Path(config["path"]).resolve() / "export.json").read_text(encoding="utf8"))
-    from aidl_ml.detection.dataset_export import OFFICIAL_ROOT, POLICY
-    canonical = export.get("policy") == POLICY
-    if not canonical or args.data.resolve() != (OFFICIAL_ROOT / "dataset.yaml").resolve():
+    from aidl_ml.detection.dataset_export import (OFFICIAL_ROOT, OFFICIAL_V2_ROOT,
+                                                  POLICY, V2_POLICY)
+    policy = export.get("policy")
+    expected_yaml = (OFFICIAL_ROOT / "dataset.yaml" if policy == POLICY else
+                     OFFICIAL_V2_ROOT / "dataset.yaml" if policy == V2_POLICY else None)
+    if expected_yaml is None or args.data.resolve() != expected_yaml.resolve():
         parser.error("Training requires the official frozen dental dataset.")
-    args.mode = args.mode or "standard"
+    args.mode = args.mode or ("partial" if policy == V2_POLICY else "standard")
+    if policy == V2_POLICY and args.mode != "partial":
+        parser.error("V2 has source-positive-only labels; use --mode partial.")
 
     import torch
     import ultralytics
@@ -151,7 +169,7 @@ def main():
     dirty = bool(subprocess.run(["git", "status", "--porcelain"], capture_output=True, text=True).stdout.strip())
     metadata = {"arguments": {k: str(v) if isinstance(v, Path) else v for k, v in vars(args).items()},
                 "dataset_sha256": digest(dataset), "export_sha256": digest(args.data.parent / "export.json"),
-                "manifest_sha256": export["files_sha256"]["manifest.jsonl"], "dataset_policy": POLICY,
+                "manifest_sha256": export["files_sha256"]["manifest.jsonl"], "dataset_policy": policy,
                 "provenance_sha256": digest(args.data.parent / "provenance.json"),
                 "initial_checkpoint_sha256": digest(checkpoint) if checkpoint.is_file() else None,
                 "started_utc": datetime.now(timezone.utc).isoformat(), "git": git, "git_dirty": dirty,

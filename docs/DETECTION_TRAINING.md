@@ -1,33 +1,41 @@
 # Dental detection training
 
-The [canonical dental dataset](data/DENTAL_CANONICAL.md) is the official
-training and evaluation population. Its manifest is frozen by the
-[dataset lock](data/dental_canonical_v1.lock.json). Previous detector runs used
-superseded populations and are ineligible for official evaluation or Scan.
-Their metrics and run metadata remain available in `ml/results/` and
-`ml/runs/detection/` for historical provenance. Their weights were removed.
+V2 is the current official dataset; V1 remains frozen for historical comparison.
+V2 is locked by [the V2 dataset lock](data/dental_canonical_v2.lock.json) and
+has six classes with positive supervision. Plaque has zero positive families,
+so do not describe a V2 model as a complete seven-condition detector. V2 uses
+the partial-label trainer because absent source labels are unknown. Its 119
+school-normal and 198 MIO healthy-gingiva controls (317 total) are complete
+all-zero examples.
+See the [canonical dataset guide](data/DENTAL_CANONICAL.md) and
+[V2 source decision](data/DENTAL_V2_SOURCE_DECISION.md).
 
 ## Verify and train
 
-Run from the repository root with the ML environment installed. The commands
-below are examples. No training has been performed as part of freezing the data.
+Run from the repository root with the ML environment installed. The V2 data
+build is frozen before training; training outputs stay in local run folders.
 
 ```powershell
 $env:PYTHONPATH = "$PWD\ml\src"
-ml\.venv\Scripts\python.exe -B scripts\build_dental_dataset.py --verify
-ml\.venv\Scripts\python.exe -m aidl_ml.detection.train --mode standard --model ml\checkpoints\yolo11\yolo11s.pt --name canonical_yolo11s_new --device 0
+ml\.venv\Scripts\python.exe -B scripts\build_dental_dataset.py --verify --v2
+ml\.venv\Scripts\python.exe -m aidl_ml.detection.train --data data\detection\dental_canonical_v2\dataset.yaml --mode partial --model ml\checkpoints\yolo11\yolo11s.pt --epochs 50 --batch 8 --imgsz 640 --seed 42 --name dental_v2_yolo11s_partial_s42_labelroutefix --device 0
 ```
 
-The command uses standard loss, seed 42 and training-only geometric
+The V2 command uses source-scope masked loss, seed 42 and training-only geometric
 augmentation. The CLI defaults to standard loss when `--mode` is omitted.
 School teacher boxes are included in training only. Use `--device cpu` for CPU execution. Choose a fresh run name for
 each experiment. Training records the manifest hash and writes a provenance
-sidecar beside each final `best.pt` and `last.pt` checkpoint.
+sidecar beside each final `best.pt` and `last.pt` checkpoint. V2 training also
+writes `image_presence_metrics.jsonl` in the run directory, with per-class
+image-presence counts and F1 plus macro F1 for each validation epoch at
+confidence 0.25. The macro includes only classes with positive validation
+examples; negatives are the complete normal controls, and unlabeled
+disease-image/class pairs remain unknown.
 
 ## Evaluate
 
 ```powershell
-ml\.venv\Scripts\python.exe -m aidl_ml.detection.evaluate --checkpoint ml\runs\detection\canonical_yolo11s\weights\best.pt --output ml\runs\detection\canonical_yolo11s_val
+ml\.venv\Scripts\python.exe -m aidl_ml.detection.evaluate --checkpoint ml\runs\detection\dental_v2_yolo11s_partial_s42_labelroutefix\weights\best.pt --data data\detection\dental_canonical_v2\dataset.yaml --by-source --output ml\runs\detection\dental_v2_yolo11s_partial_s42_labelroutefix_val
 ```
 
 The evaluator checks checkpoint provenance and the frozen dataset. Box metrics
@@ -36,6 +44,16 @@ counts are reported separately. Missing annotations are unknown, so image-level
 precision and F1 remain unset in the positive-only report. The separate
 `image_level_closed_world_proxy` treats every unlabelled class as absent and
 reports F1 for comparison. It can count real unlabelled findings as errors.
+The V2 report also counts disease predictions on the complete all-zero normal
+control set at the requested image confidence. It reports
+`normal_control_scoped_image_classification`, which computes per-class and
+macro F1 from annotated positive images plus these normal controls as negatives.
+Disease images without a positive annotation for a class remain unknown and are
+excluded. The macro averages classes with positive examples only, so V2's
+unsupported plaque class is not included. Scores use each class's highest YOLO
+box confidence (default threshold 0.25); they measure image presence, not box
+localization. The report includes the positive and normal-negative counts per
+class so this narrow negative population is visible.
 Box F1 uses the Ultralytics validation operating point. Use validation for model selection. After
 selection, add `--split test --confirm-final-test` and use a new output path for
 the final test.
@@ -44,6 +62,54 @@ the final test.
 class scope comes from that source's exported boxes in the selected split.
 Box evaluation uses the merged labels on those images. The report records the
 scope and any requested sources without boxes in the split.
+
+## V2 YOLO11s run
+
+Run `dental_v2_yolo11s_partial_s42_labelroutefix` used YOLO11s, partial-label
+loss, seed 42, 640px inputs, batch 8 and 50 epochs on the locked V2 export.
+Training resumed from `last.pt` at epoch 8 to attach image-presence logging;
+the optimizer state, training recipe and data were retained. Box metrics cover
+epochs 1-50. Image-presence metrics cover epochs 8-50 in
+[`image_presence_metrics.jsonl`](../ml/runs/detection/dental_v2_yolo11s_partial_s42_labelroutefix/image_presence_metrics.jsonl).
+Epochs 1-7 have no image-presence rows. The chart is
+[`v2_epoch_metrics.png`](../ml/runs/detection/dental_v2_yolo11s_partial_s42_labelroutefix/v2_epoch_metrics.png).
+
+The detector checkpoint was selected by box validation fitness at epoch 43.
+The highest validation image macro F1 was 0.937 at epoch 49, so those are two
+different checkpoints. The final test below uses the box-selected
+`best.pt`; test was not used to select it.
+
+| Metric | Validation | Test |
+| --- | ---: | ---: |
+| Box mAP50 | 0.413 | 0.428 |
+| Box mAP50-95 | 0.245 | 0.238 |
+| Image-presence macro F1 at confidence 0.25 | 0.918 | 0.933 |
+| Normal controls with any disease prediction | 5 / 36 | 1 / 36 |
+
+Image-presence F1 treats each class's strongest YOLO box as an image-level
+prediction. Its only negatives are the 36 complete normal controls in each
+split. Other disease images without that class label stay unknown. The macro
+therefore covers six supported classes; plaque has no positive V2 supervision
+and is excluded. These scores show strong separation from the included normal
+controls, but do not measure false alarms on a broad, independently collected
+healthy-mouth population.
+
+| Class | Positive test images | Image F1 | Box AP50-95 |
+| --- | ---: | ---: | ---: |
+| Caries | 57 | 0.954 | 0.455 |
+| Calculus | 52 | 0.980 | 0.311 |
+| Hypodontia | 30 | 0.846 | 0.105 |
+| Mouth ulcer | 78 | 0.901 | 0.191 |
+| Tooth discoloration | 35 | 0.941 | 0.146 |
+| Gingivitis | 120 | 0.974 | 0.219 |
+
+The gap is now measured instead of guessed: image presence is strong across
+these six labels, while box localization remains much weaker for hypodontia,
+discoloration and gingivitis. The full
+[validation report](../ml/runs/detection/dental_v2_yolo11s_partial_s42_labelroutefix_val/metrics.json)
+and [single final test report](../ml/runs/detection/dental_v2_yolo11s_partial_s42_labelroutefix_test/metrics.json)
+include per-class metrics, source slices, normal-control false alarms and
+hashes.
 
 ## Scan
 
@@ -58,7 +124,7 @@ PNG or WebP, 10 MiB and 25 million pixels. Scores are uncalibrated. An empty
 result does not establish oral health. The app does not save the photo or send
 it to the conversation provider.
 
-## Current controlled runs
+## Historical V1 controlled runs
 
 The two completed YOLO11s runs use the official manifest
 `b897a7b5e246d9c770d73f909e5314493a9a6df2abde52fac5f256878c096cb4`, seed 42,

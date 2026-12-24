@@ -1,0 +1,21 @@
+{
+  "classes": [
+    "caries",
+    "calculus",
+    "hypodontia",
+    "mouth_ulcer",
+    "tooth_discoloration",
+    "gingivitis",
+    "plaque"
+  ],
+  "leakage_links_sha256": "4b3e97f2ce8914a13067f7055d945625bd02a18150393f11754886daa209e074",
+  "manifest_sha256": "b8b1e0d53068c29ff9cf2ee1a1e112b916a21895f6ddccabe7d557a78f43a044",
+  "policy": "dental-canonical-v2",
+  "portable_provenance_sha256": "5be3120ef1bd703c0c7e85fd482236e3f21112cdb08d0ac526f2ec36259f3d3a",
+  "seed": 42,
+  "splits": {
+    "test": 355,
+    "train": 2895,
+    "valid": 354
+  }
+}

@@ -1,5 +1,10 @@
 # ToothPic V2 dataset audit and reconstruction proposal
 
+This is the earlier audit and reconstruction proposal. Its source-selection
+and merge recommendations were superseded by the
+[V2 source-selection decision](DENTAL_V2_SOURCE_DECISION.md). The source
+observations below remain useful as historical evidence.
+
 The current V2 inventory contains **2,709 photo families**. There are 1,072
 with known V1 links and 1,637 without. Both are eligible. The reconstruction
 preflight selects **3,598 families across six classes**, plus up to **649

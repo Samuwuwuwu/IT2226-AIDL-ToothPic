@@ -11,6 +11,31 @@ from aidl_ml.detection.quality import inspect_boxes
 from aidl_ml.detection.quality_view import deduplicate
 
 HOLDOUT_ORIGINS = {"source_native", "source_unaugmented"}
+SOURCE_OWNERS = {
+    "caries": ("sonata",),
+    "calculus": ("sonata",),
+    "hypodontia": ("dental_dataset", "lna_v6", "hypodontia"),
+    "mouth_ulcer": ("lesi", "oraltrid", "autooral"),
+    "tooth_discoloration": ("oral_diseases_2", "sonata"),
+    "gingivitis": ("gingivitisseg", "lesi"),
+    "plaque": (),
+}
+
+
+def choose_source_evidence(evidence, policy=None):
+    """Choose one allowed annotation source per class and photo family."""
+    if policy is None:
+        return evidence
+    selected_source = {}
+    for target, sources in policy.items():
+        present = {e["source"] for e in evidence if any(a["target"] == target for a in e["projected"])}
+        selected_source[target] = next((source for source in sources if source in present), None)
+    result = []
+    for e in evidence:
+        boxes = [a for a in e["projected"] if selected_source.get(a["target"]) == e["source"]]
+        if boxes:
+            result.append({**e, "projected": boxes})
+    return result
 
 
 def attach_school_pseudo(source_boxes, pseudo_boxes):
@@ -29,8 +54,9 @@ def attach_school_pseudo(source_boxes, pseudo_boxes):
 
 
 def build_records(inputs, allocate, seed=42, progress=print):
-    exact, links = inputs.graph_edges()
-    photos, splits = photo_graph(inputs.nodes, exact, inputs.pairs(), links)
+    source_policy = SOURCE_OWNERS if getattr(inputs, "v2_policy", False) else None
+    exact, links, split_only = inputs.graph_edges()
+    photos, splits = photo_graph(inputs.nodes, exact, inputs.pairs(), links, split_only)
     split_of = {ident: group_id("split_", members) for members in splits for ident in members}
     records = []
     for number, members in enumerate(photos, 1):
@@ -45,14 +71,22 @@ def build_records(inputs, allocate, seed=42, progress=print):
                 "source_memberships": [{"node": n["id"], "source": e["source"], "name": e["name"],
                     "split": e.get("split"), "sha256": e.get("sha256")}
                     for n in nodes for e in n["evidence"]]}
-        if not any(a["target"] in CLASSES and ((e["source"] == "school") == (a.get("kind") == "pseudo"))
-                   for n in nodes for e in n["evidence"]
-                   for a in (e.get("projected") or [])):
+        has_allowed_source_box = any(
+            e["source"] in source_policy.get(a["target"], ())
+            for n in nodes for e in n["evidence"] for a in (e.get("projected") or [])) if source_policy else any(
+            a["target"] in CLASSES and ((e["source"] == "school") == (a.get("kind") == "pseudo"))
+            for n in nodes for e in n["evidence"] for a in (e.get("projected") or []))
+        has_normal_control = bool(source_policy) and any(n.get("normal_control") for n in nodes)
+        if not has_allowed_source_box and not has_normal_control:
             records.append({**base, "status": "excluded", "reason": "no_projectable_source_boxes"})
             continue
 
+        candidate_nodes = [n for n in nodes if n.get("normal_control")] if not has_allowed_source_box else nodes
         ranked = sorted(({**n, "originality": originality(n["name"], n["source"], inputs.declarations),
                           "quality_reasons": []} for n in nodes), key=representative_rank)
+        if has_normal_control and not has_allowed_source_box:
+            ranked = sorted(({**n, "originality": originality(n["name"], n["source"], inputs.declarations),
+                              "quality_reasons": []} for n in candidate_nodes), key=representative_rank)
         decisions, selected = [], None
         for candidate in ranked:
             if not candidate["selectable"]:
@@ -77,6 +111,10 @@ def build_records(inputs, allocate, seed=42, progress=print):
             continue
 
         evidence, unresolved, pseudo = inputs.projected_evidence(members, selected["id"])
+        evidence = choose_source_evidence(evidence, source_policy)
+        is_normal = has_normal_control and not has_allowed_source_box
+        if is_normal:
+            pseudo = []
         anchors = [{**a, "source": e["source"], "source_image": e["name"]}
                    for e in evidence for a in e["projected"]
                    if e["name"] == selected["name"] and e["source"] == selected["source"]]
@@ -92,10 +130,15 @@ def build_records(inputs, allocate, seed=42, progress=print):
                "decisions": decisions, "annotations": boxes, "pseudo_annotations": pseudo, "unresolved": unresolved,
                "merge_stats": dict(merge_stats), "deduplicated": dict(duplicates),
                "annotation_flags": flags, "coverage_assumed": classes,
-               "unknown_classes": sorted(set(CLASSES) - set(classes))}
-        if not (boxes or pseudo) or critical:
+               "unknown_classes": sorted(set(CLASSES) - set(classes)),
+               "normal_control": is_normal, "image_labels": {"normal": is_normal}}
+        if not (boxes or pseudo) and not is_normal or critical:
             row.update(status="excluded", reason="critical_annotation_conflict" if critical else "no_merged_boxes")
         else:
+            if is_normal:
+                row["coverage_assumed"] = list(CLASSES)
+                row["unknown_classes"] = []
+                row["supervision"] = "normal_all_zero_control"
             row["status"] = "accepted"
         records.append(row)
     assign_splits(records, allocate, seed)
@@ -116,11 +159,14 @@ def assign_splits(records, allocate, seed):
         return boxes
 
     units = [{"image_id": ident, "primary_source": min(r["primary_source"] for r in rows),
+              "normal_control": (all(r.get("normal_control") for r in rows)
+                                 and not any(source_boxes(r) for r in rows)),
               "annotations": [a for r in rows for a in (source_boxes(r) or r.get("pseudo_annotations", []))]}
              for ident, rows in sorted(groups.items())]
     allocate(units, seed)
     eligible = {ident for ident, rows in groups.items()
-                if all(r["originality"] in HOLDOUT_ORIGINS and source_boxes(r) for r in rows)}
+                if all(r["originality"] in HOLDOUT_ORIGINS
+                       and (source_boxes(r) or r.get("normal_control")) for r in rows)}
     # Swap eligible training groups into holdouts where possible. Keep the
     # allocator's group counts and prefer the same class stratum.
     from aidl_ml.detection.dataset_families import group_id
@@ -150,9 +196,12 @@ def assign_splits(records, allocate, seed):
                 pseudo = row.get("pseudo_annotations", []) if split == "train" else []
                 row["annotations"] = attach_school_pseudo(source, pseudo) if pseudo else source
                 classes = sorted({a["target"] for a in row["annotations"]})
-                row["coverage_assumed"] = classes
-                row["unknown_classes"] = sorted(set(CLASSES) - set(classes))
-                row["supervision"] = ("source_and_pseudo" if source else "school_pseudo_only") if pseudo else "source_positive_only"
+                row["coverage_assumed"] = list(CLASSES) if row.get("normal_control") else classes
+                row["unknown_classes"] = [] if row.get("normal_control") else sorted(set(CLASSES) - set(classes))
+                row["image_labels"] = {"normal": bool(row.get("normal_control"))}
+                row["supervision"] = (("source_and_pseudo" if source else "school_pseudo_only") if pseudo
+                                       else "normal_all_zero_control" if row.get("normal_control")
+                                       else "source_positive_only")
     validate_splits(records)
 
 

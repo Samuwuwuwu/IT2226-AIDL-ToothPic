@@ -1,5 +1,31 @@
 # Canonical dental detection dataset
 
+## Current official dataset: V2
+
+V2 is the current official training/evaluation export at
+`data/detection/dental_canonical_v2/`, with lock
+[`dental_canonical_v2.lock.json`](dental_canonical_v2.lock.json). V1 is frozen
+and retained separately at `data/detection/dental_canonical/` with its own
+lock and historical runs.
+
+V2 has 3,604 images: 2,895 train, 354 validation and 355 test. Its source
+ownership, family split, quality decisions and actual class counts are in the
+[V2 source decision](DENTAL_V2_SOURCE_DECISION.md). There are 317 school-normal
+and MIO healthy-gingiva all-zero controls. Plaque has no positive families;
+the export keeps the seven-name interface for compatibility, but plaque is
+not supported for training or evaluation. Use the partial-label trainer for
+V2 so unrecorded classes on disease-positive images are not treated as
+verified negatives.
+
+Verify V2 with:
+
+```powershell
+$env:PYTHONPATH = "$PWD\ml\src;$PWD\scripts"
+ml\.venv\Scripts\python.exe -B scripts\build_dental_dataset.py --verify --v2
+```
+
+## Frozen V1 dataset (historical)
+
 The pipeline builds one frozen manifest and one YOLO export in
 `data/detection/dental_canonical/`. Historical registries, splits, screening
 outputs, reports and run metadata remain available. Old detector weights were

@@ -30,6 +30,8 @@ def quality_decision(metrics, color=None, recorded=()):
 
 def originality(name, source, declarations, spatial=None):
     """Classify available source evidence without claiming to know upstream history."""
+    if source in {"school_normal", "mio_healthy", "sonata"}:
+        return "source_native"
     if _AUGMENTED_NAME.search(name):
         return "transformed"
     if spatial and any(spatial[k]["rotated"] for k in ("white_padding", "black_padding")):

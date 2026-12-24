@@ -30,7 +30,7 @@ def group_id(prefix, members):
     return prefix + digest[:24]
 
 
-def photo_graph(ids, exact_edges, pairs, candidate_edges):
+def photo_graph(ids, exact_edges, pairs, candidate_edges, split_only_edges=()):
     """Keep strong photo identity separate from broader split-only links.
 
     Existing match evidence supplies all edges. A broad link can keep two
@@ -53,5 +53,7 @@ def photo_graph(ids, exact_edges, pairs, candidate_edges):
     for a, b in candidate_edges:
         # Candidate audit links have already passed its strong-match check.
         photos.join(a, b)
+        splits.join(a, b)
+    for a, b in split_only_edges:
         splits.join(a, b)
     return photos.groups(), splits.groups()
