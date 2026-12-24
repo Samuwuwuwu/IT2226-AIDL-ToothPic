@@ -70,9 +70,11 @@ loss, seed 42, 640px inputs, batch 8 and 50 epochs on the locked V2 export.
 Training resumed from `last.pt` at epoch 8 to attach image-presence logging;
 the optimizer state, training recipe and data were retained. Box metrics cover
 epochs 1-50. Image-presence metrics cover epochs 8-50 in
-[`image_presence_metrics.jsonl`](../ml/runs/detection/dental_v2_yolo11s_partial_s42_labelroutefix/image_presence_metrics.jsonl).
+[`dental_v2_yolo11s_image_presence_epochs.jsonl`](data/dental_v2_yolo11s_image_presence_epochs.jsonl).
+The box curve data is in
+[`dental_v2_yolo11s_box_epochs.csv`](data/dental_v2_yolo11s_box_epochs.csv).
 Epochs 1-7 have no image-presence rows. The chart is
-[`v2_epoch_metrics.png`](../ml/runs/detection/dental_v2_yolo11s_partial_s42_labelroutefix/v2_epoch_metrics.png).
+[`dental_v2_yolo11s_epoch_metrics.png`](data/dental_v2_yolo11s_epoch_metrics.png).
 
 The detector checkpoint was selected by box validation fitness at epoch 43.
 The highest validation image macro F1 was 0.937 at epoch 49, so those are two
@@ -105,11 +107,9 @@ healthy-mouth population.
 
 The gap is now measured instead of guessed: image presence is strong across
 these six labels, while box localization remains much weaker for hypodontia,
-discoloration and gingivitis. The full
-[validation report](../ml/runs/detection/dental_v2_yolo11s_partial_s42_labelroutefix_val/metrics.json)
-and [single final test report](../ml/runs/detection/dental_v2_yolo11s_partial_s42_labelroutefix_test/metrics.json)
-include per-class metrics, source slices, normal-control false alarms and
-hashes.
+discoloration and gingivitis. Full per-source JSON reports remain in the local
+run folders; the compact epoch series and the final per-class summary above are
+the published result artifacts.
 
 ## Scan
 
