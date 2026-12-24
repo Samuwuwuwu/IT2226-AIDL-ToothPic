@@ -205,3 +205,60 @@ population and the reported scores are unchanged.
   The [interim audit](../ml/runs/detection/canonical_yolo11s_standard/validation_error_audit.json)
   records source counts and unmatched predictions. Unlabelled findings can
   produce unmatched predictions, so their correctness remains unknown.
+
+## V1 and V2 test comparison
+
+To compare the newer run with V1 under a closer setup match, the saved V1
+`canonical_yolo11s_baseline` checkpoint was evaluated on its frozen test split
+with the same evaluator as V2. Both runs use YOLO11s, partial-label mode, seed
+42, 50 epochs, batch 8 and 640px inputs. V2 resumed its run at epoch 8 to add
+image-presence tracking; the test comparison is descriptive, not a controlled
+estimate of the effect of changing the dataset.
+
+| Test result | V1 | V2 |
+| --- | ---: | ---: |
+| Test images | 1,049 | 355 |
+| Box mAP50 | 0.167 | 0.428 |
+| Box mAP50-95 | 0.076 | 0.238 |
+| Image-presence macro F1 | unavailable | 0.933 across six supported classes* |
+
+V2 has no plaque-positive test examples, so plaque is unscored. The frozen test
+sets also have different sizes and source/class mixes; overlap between their
+photo families has not been ruled out. The scores therefore show each model's
+agreement on its own test population, not a paired result. V2's box AP increased
+for each of its six supported classes, while mouth-ulcer image recall moved
+from 0.848 to 0.821.
+
+Checkpoint SHA-256: V1
+`ca5d5ea0e72352c8b0dbadee000b437709697ac02736f53f99105dd5b8d26926`; V2
+`c2ad80ba5e0623ae64baec2736fe06f5d5b1af9362c7224c4921ddf57d30aa4b`.
+
+| Class | V1 AP50 / AP50-95 | V2 AP50 / AP50-95 | Image recall V1 / V2 |
+| --- | ---: | ---: | ---: |
+| Caries | 0.239 / 0.096 | 0.661 / 0.455 | 0.673 / 0.912 |
+| Calculus | 0.086 / 0.037 | 0.439 / 0.311 | 0.380 / 0.962 |
+| Hypodontia | 0.058 / 0.019 | 0.325 / 0.105 | 0.647 / 0.733 |
+| Mouth ulcer | 0.325 / 0.140 | 0.468 / 0.191 | 0.848 / 0.821 |
+| Tooth discoloration | 0.037 / 0.016 | 0.261 / 0.146 | 0.902 / 0.914 |
+| Gingivitis | 0.293 / 0.148 | 0.416 / 0.219 | 0.851 / 0.950 |
+| Plaque | 0.131 / 0.075 | unscored | 0.848 / unscored |
+
+The V2 image F1 uses its annotated positive images and 36 complete normal
+controls as negatives at confidence 0.25. V1 has no equivalent complete
+negative population, so its positive-only image recall is not an F1 comparison.
+The row-normalized box confusion plot includes unmatched predictions and boxes
+at the validator operating point; incomplete annotations can make some apparent
+false positives ambiguous.
+
+- [Box AP comparison](data/dental_v1_v2_box_ap_test.png)
+- [Image recall comparison](data/dental_v1_v2_image_recall_test.png)
+- [Box confusion matrices](data/dental_v1_v2_box_confusion_test.png)
+- [Per-class metrics CSV](data/dental_v1_v2_per_class_test_metrics.csv)
+
+The inspected truth/prediction contact sheets are local-only because they
+contain dental photographs. In the current checkout they are under
+`ml/runs/detection/v1_v2_sameconfig_comparison/`.
+
+*V2 image macro F1 is scoped to the six classes with test positives and the
+complete normal controls; plaque is omitted because it has no positive test
+examples.
