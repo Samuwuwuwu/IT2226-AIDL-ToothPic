@@ -97,15 +97,40 @@ once, on 355 images and 1,189 reference boxes.
 | Box macro F1 | 0.4913 |
 | Box AP50 | 0.4705 |
 | Box AP50-95 | 0.2619 |
-| Positive-only image recall | 0.7232 |
-| Closed-world image F1 proxy at confidence 0.25 | 0.7301 |
+| Image-level closed-world macro precision (confidence 0.25) | 0.7457 |
+| Image-level closed-world macro recall (confidence 0.25) | 0.7232 |
+| Image-level closed-world macro F1 (confidence 0.25) | 0.7301 |
 
-The image F1 proxy treats every unlabelled condition as absent. That is the
-experiment's deliberately aggressive cross-class-negative assumption, not a
-fully verified diagnosis score. The stricter positive-only image evaluation
-supports recall only. The 36 complete normal controls had a 4/36 any-class
-false-alarm rate (11.1%); that is a small negative sample, so it does not
-establish general-population specificity.
+The final training policy is `cross_class_closed_world`: every active class
+without an exported positive box on an image is trained as absent. The primary
+image-level test metric now follows that same rule: an unlabelled class on a
+photo is counted absent. Its confusion matrix is shown below. This is aligned
+with the training objective, but label omissions can still make real
+co-occurring findings count as false positives. Positive-only recall (0.7232)
+is kept as a separate diagnostic; it counts labelled positives and ignores
+unlabelled classes, so it cannot provide precision or F1. The 36 complete normal
+controls had a 4/36 any-class false-alarm rate (11.1%); that small cohort does
+not establish general-population specificity.
+
+| Class | TN | FP | FN | TP | Image F1 |
+|---|---:|---:|---:|---:|---:|
+| Caries | 281 | 17 | 10 | 47 | 0.777 |
+| Calculus | 280 | 23 | 12 | 40 | 0.696 |
+| Hypodontia | 315 | 10 | 11 | 19 | 0.644 |
+| Mouth ulcer | 275 | 2 | 17 | 61 | 0.865 |
+| Tooth discoloration | 305 | 15 | 15 | 20 | 0.571 |
+| Gingivitis | 226 | 9 | 29 | 91 | 0.827 |
+
+These are six one-versus-rest image-presence matrices. Each panel has actual
+absent/present as rows and predicted absent/present as columns. A prediction
+counts as present if the detector's highest-confidence box for that class is
+at least 0.25 anywhere in the image. So yes: if an image has a caries label
+and the model predicts caries in the wrong place, that is still an image-level
+true positive. The box-level evaluation can count the same prediction as a
+false positive and the labelled box as a false negative because they do not
+overlap enough.
+
+![Closed-world image-level confusion matrices](figures/toothpic_v2_yolo_image_level_confusion.png)
 
 | Class | Test box AP50-95 | Test box AP50 | Box P / R / F1 | Reference boxes |
 |---|---:|---:|---:|---:|
@@ -122,17 +147,22 @@ overlays show many misses are near or on the annotated tooth/gum region but
 disagree with the reference box extent. That is consistent with annotation
 geometry still limiting box scores; it does not make those misses correct.
 
-The final checkpoint, plots, full per-class metrics, confusion matrix and
-validation error sheets are in
-`ml/runs/detection/v2_yolo_final_mosaic_s42/`. The test metrics are in its
-`test_evaluation/` directory. The chart files are local run artifacts and are
-not committed with this report.
+The box-level confusion matrix uses Ultralytics' validation default confidence
+cutoff of 0.001 and IoU match cutoff of 0.50. Its large background column is
+unmatched predicted boxes, including many weak candidates; it does not mean the
+model predicted background for every image. The bottom background row counts
+missed reference boxes. Read the image-level panels above for class presence
+at the 0.25 confidence threshold.
+
+The final checkpoint, full raw metrics and validation error sheets are local
+under `ml/runs/detection/v2_yolo_final_mosaic_s42/`. The summary plots below
+are committed with this report.
 
 ![Final training curve](figures/toothpic_v2_yolo_training_curve.png)
 
 ![Frozen test class metrics](figures/toothpic_v2_yolo_test_class_metrics.png)
 
-![Frozen test confusion matrix](figures/toothpic_v2_yolo_test_confusion_matrix.png)
+![Box-level test confusion matrix at confidence 0.001](figures/toothpic_v2_yolo_test_confusion_matrix.png)
 
 ## Run
 
