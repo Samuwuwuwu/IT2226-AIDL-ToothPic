@@ -1,0 +1,116 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1333" height="790" viewBox="0 0 1333 790">
+<rect width="100%" height="100%" fill="white"/>
+<style>text{font-family:Arial,sans-serif;fill:#302f2c}.title{font-size:25px;font-weight:bold}.sub{font-size:14px}.cell{font-size:17px;font-weight:bold}</style>
+<text x="28" y="40" class="title">Per-class detector AP50-95 change vs parent</text>
+<text x="28" y="70" class="sub">Green = up; red = down. One seed, so tiny changes may be noise.</text>
+<text x="379.0" y="140" text-anchor="middle" class="sub">caries</text>
+<text x="547.0" y="140" text-anchor="middle" class="sub">calculus</text>
+<text x="715.0" y="140" text-anchor="middle" class="sub">hypodontia</text>
+<text x="883.0" y="140" text-anchor="middle" class="sub">ulcer</text>
+<text x="1051.0" y="140" text-anchor="middle" class="sub">discoloration</text>
+<text x="1219.0" y="140" text-anchor="middle" class="sub">gingivitis</text>
+<text x="281" y="201" text-anchor="end" class="sub">cross class negatives</text>
+<rect x="295" y="160" width="165" height="67" fill="#9be79b" stroke="#d4d4d4"/>
+<text x="377.5" y="203" text-anchor="middle" class="cell">+0.074</text>
+<rect x="463" y="160" width="165" height="67" fill="#a7e9a7" stroke="#d4d4d4"/>
+<text x="545.5" y="203" text-anchor="middle" class="cell">+0.061</text>
+<rect x="631" y="160" width="165" height="67" fill="#9be79b" stroke="#d4d4d4"/>
+<text x="713.5" y="203" text-anchor="middle" class="cell">+0.097</text>
+<rect x="799" y="160" width="165" height="67" fill="#c3efc3" stroke="#d4d4d4"/>
+<text x="881.5" y="203" text-anchor="middle" class="cell">+0.038</text>
+<rect x="967" y="160" width="165" height="67" fill="#9be79b" stroke="#d4d4d4"/>
+<text x="1049.5" y="203" text-anchor="middle" class="cell">+0.070</text>
+<rect x="1135" y="160" width="165" height="67" fill="#e5f5e5" stroke="#d4d4d4"/>
+<text x="1217.5" y="203" text-anchor="middle" class="cell">+0.012</text>
+<text x="281" y="271" text-anchor="end" class="sub">family balanced sampling</text>
+<rect x="295" y="230" width="165" height="67" fill="#f7eaea" stroke="#d4d4d4"/>
+<text x="377.5" y="273" text-anchor="middle" class="cell">-0.007</text>
+<rect x="463" y="230" width="165" height="67" fill="#d0f1d0" stroke="#d4d4d4"/>
+<text x="545.5" y="273" text-anchor="middle" class="cell">+0.029</text>
+<rect x="631" y="230" width="165" height="67" fill="#f7e3e3" stroke="#d4d4d4"/>
+<text x="713.5" y="273" text-anchor="middle" class="cell">-0.011</text>
+<rect x="799" y="230" width="165" height="67" fill="#f4d1d1" stroke="#d4d4d4"/>
+<text x="881.5" y="273" text-anchor="middle" class="cell">-0.023</text>
+<rect x="967" y="230" width="165" height="67" fill="#f8f1f1" stroke="#d4d4d4"/>
+<text x="1049.5" y="273" text-anchor="middle" class="cell">-0.002</text>
+<rect x="1135" y="230" width="165" height="67" fill="#f7e3e3" stroke="#d4d4d4"/>
+<text x="1217.5" y="273" text-anchor="middle" class="cell">-0.011</text>
+<text x="281" y="341" text-anchor="end" class="sub">clahe</text>
+<rect x="295" y="300" width="165" height="67" fill="#f1f8f1" stroke="#d4d4d4"/>
+<text x="377.5" y="343" text-anchor="middle" class="cell">+0.003</text>
+<rect x="463" y="300" width="165" height="67" fill="#b2ebb2" stroke="#d4d4d4"/>
+<text x="545.5" y="343" text-anchor="middle" class="cell">+0.052</text>
+<rect x="631" y="300" width="165" height="67" fill="#f5d3d3" stroke="#d4d4d4"/>
+<text x="713.5" y="343" text-anchor="middle" class="cell">-0.022</text>
+<rect x="799" y="300" width="165" height="67" fill="#f5d7d7" stroke="#d4d4d4"/>
+<text x="881.5" y="343" text-anchor="middle" class="cell">-0.019</text>
+<rect x="967" y="300" width="165" height="67" fill="#f6dede" stroke="#d4d4d4"/>
+<text x="1049.5" y="343" text-anchor="middle" class="cell">-0.015</text>
+<rect x="1135" y="300" width="165" height="67" fill="#e3f5e3" stroke="#d4d4d4"/>
+<text x="1217.5" y="343" text-anchor="middle" class="cell">+0.013</text>
+<text x="281" y="411" text-anchor="end" class="sub">illumination normalization</text>
+<rect x="295" y="370" width="165" height="67" fill="#ecf7ec" stroke="#d4d4d4"/>
+<text x="377.5" y="413" text-anchor="middle" class="cell">+0.006</text>
+<rect x="463" y="370" width="165" height="67" fill="#f6dede" stroke="#d4d4d4"/>
+<text x="545.5" y="413" text-anchor="middle" class="cell">-0.015</text>
+<rect x="631" y="370" width="165" height="67" fill="#f1b6b6" stroke="#d4d4d4"/>
+<text x="713.5" y="413" text-anchor="middle" class="cell">-0.042</text>
+<rect x="799" y="370" width="165" height="67" fill="#f4cfcf" stroke="#d4d4d4"/>
+<text x="881.5" y="413" text-anchor="middle" class="cell">-0.025</text>
+<rect x="967" y="370" width="165" height="67" fill="#f6dfdf" stroke="#d4d4d4"/>
+<text x="1049.5" y="413" text-anchor="middle" class="cell">-0.014</text>
+<rect x="1135" y="370" width="165" height="67" fill="#e1f5e1" stroke="#d4d4d4"/>
+<text x="1217.5" y="413" text-anchor="middle" class="cell">+0.015</text>
+<text x="281" y="481" text-anchor="end" class="sub">perspective warp</text>
+<rect x="295" y="440" width="165" height="67" fill="#ee9595" stroke="#d4d4d4"/>
+<text x="377.5" y="483" text-anchor="middle" class="cell">-0.064</text>
+<rect x="463" y="440" width="165" height="67" fill="#f5d2d2" stroke="#d4d4d4"/>
+<text x="545.5" y="483" text-anchor="middle" class="cell">-0.023</text>
+<rect x="631" y="440" width="165" height="67" fill="#f0a8a8" stroke="#d4d4d4"/>
+<text x="713.5" y="483" text-anchor="middle" class="cell">-0.051</text>
+<rect x="799" y="440" width="165" height="67" fill="#f4c9c9" stroke="#d4d4d4"/>
+<text x="881.5" y="483" text-anchor="middle" class="cell">-0.029</text>
+<rect x="967" y="440" width="165" height="67" fill="#f8f2f2" stroke="#d4d4d4"/>
+<text x="1049.5" y="483" text-anchor="middle" class="cell">-0.001</text>
+<rect x="1135" y="440" width="165" height="67" fill="#f6e1e1" stroke="#d4d4d4"/>
+<text x="1217.5" y="483" text-anchor="middle" class="cell">-0.013</text>
+<text x="281" y="551" text-anchor="end" class="sub">box loss emphasis</text>
+<rect x="295" y="510" width="165" height="67" fill="#f7e9e9" stroke="#d4d4d4"/>
+<text x="377.5" y="553" text-anchor="middle" class="cell">-0.007</text>
+<rect x="463" y="510" width="165" height="67" fill="#f6e0e0" stroke="#d4d4d4"/>
+<text x="545.5" y="553" text-anchor="middle" class="cell">-0.014</text>
+<rect x="631" y="510" width="165" height="67" fill="#efa2a2" stroke="#d4d4d4"/>
+<text x="713.5" y="553" text-anchor="middle" class="cell">-0.056</text>
+<rect x="799" y="510" width="165" height="67" fill="#f5d7d7" stroke="#d4d4d4"/>
+<text x="881.5" y="553" text-anchor="middle" class="cell">-0.020</text>
+<rect x="967" y="510" width="165" height="67" fill="#f4f8f4" stroke="#d4d4d4"/>
+<text x="1049.5" y="553" text-anchor="middle" class="cell">+0.000</text>
+<rect x="1135" y="510" width="165" height="67" fill="#eff7ef" stroke="#d4d4d4"/>
+<text x="1217.5" y="553" text-anchor="middle" class="cell">+0.005</text>
+<text x="281" y="621" text-anchor="end" class="sub">dfl loss emphasis</text>
+<rect x="295" y="580" width="165" height="67" fill="#f7e9e9" stroke="#d4d4d4"/>
+<text x="377.5" y="623" text-anchor="middle" class="cell">-0.007</text>
+<rect x="463" y="580" width="165" height="67" fill="#cff1cf" stroke="#d4d4d4"/>
+<text x="545.5" y="623" text-anchor="middle" class="cell">+0.029</text>
+<rect x="631" y="580" width="165" height="67" fill="#f3c1c1" stroke="#d4d4d4"/>
+<text x="713.5" y="623" text-anchor="middle" class="cell">-0.034</text>
+<rect x="799" y="580" width="165" height="67" fill="#f7e8e8" stroke="#d4d4d4"/>
+<text x="881.5" y="623" text-anchor="middle" class="cell">-0.008</text>
+<rect x="967" y="580" width="165" height="67" fill="#f6dfdf" stroke="#d4d4d4"/>
+<text x="1049.5" y="623" text-anchor="middle" class="cell">-0.014</text>
+<rect x="1135" y="580" width="165" height="67" fill="#e2f5e2" stroke="#d4d4d4"/>
+<text x="1217.5" y="623" text-anchor="middle" class="cell">+0.014</text>
+<text x="281" y="691" text-anchor="end" class="sub">longer training</text>
+<rect x="295" y="650" width="165" height="67" fill="#a7e9a7" stroke="#d4d4d4"/>
+<text x="377.5" y="693" text-anchor="middle" class="cell">+0.060</text>
+<rect x="463" y="650" width="165" height="67" fill="#cdf1cd" stroke="#d4d4d4"/>
+<text x="545.5" y="693" text-anchor="middle" class="cell">+0.031</text>
+<rect x="631" y="650" width="165" height="67" fill="#f0a9a9" stroke="#d4d4d4"/>
+<text x="713.5" y="693" text-anchor="middle" class="cell">-0.051</text>
+<rect x="799" y="650" width="165" height="67" fill="#ecf7ec" stroke="#d4d4d4"/>
+<text x="881.5" y="693" text-anchor="middle" class="cell">+0.006</text>
+<rect x="967" y="650" width="165" height="67" fill="#bdedbd" stroke="#d4d4d4"/>
+<text x="1049.5" y="693" text-anchor="middle" class="cell">+0.043</text>
+<rect x="1135" y="650" width="165" height="67" fill="#aeeaae" stroke="#d4d4d4"/>
+<text x="1217.5" y="693" text-anchor="middle" class="cell">+0.055</text>
+</svg>

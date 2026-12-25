@@ -5,57 +5,44 @@
 - Frozen V2 manifest SHA-256: b8b1e0d53068c29ff9cf2ee1a1e112b916a21895f6ddccabe7d557a78f43a044.
 - Split: 2,895 train / 354 validation / 355 test images. The orchestrator did not evaluate test.
 - Six active classes; plaque is excluded because the V2 training set has no plaque positives.
-- Validation-only run. Dataset labels, official split, and test population were not changed.
+- Validation-only run; dataset labels, official split, and test population were not changed.
 
-## Challenge arm scores
+## Corrected headline results
 
-Screen selection used the training results.csv validation mAP50-95 metric. The promotion margin was +0.010 absolute over the current champion.
+A fresh pass evaluated all nine best checkpoints with the same validation population and each arm's own preprocessing. The older standalone per-class pass accidentally evaluated CLAHE and illumination-normalization checkpoints on raw validation images. `run_v2_yolo_challenges.py::write_class_metrics` now applies the configured view during future validation passes. Training-history scores remain the original recorded scores.
 
-| Arm | Epochs | Best epoch | Validation mAP50-95 | Delta vs baseline | Promoted |
-|---|---:|---:|---:|---:|---|
-| champion-six-class-baseline | 10 | 10 | 0.20130 | +0.00000 | yes |
-| cross-class-negatives | 10 | 10 | 0.25773 | +0.05643 | yes |
-| family-balanced-sampling | 10 | 10 | 0.25398 | +0.05268 | no |
-| clahe | 10 | 10 | 0.26495 | +0.06365 | no |
-| illumination-normalization | 10 | 10 | 0.24754 | +0.04624 | no |
-| perspective-warp | 10 | 10 | 0.22823 | +0.02693 | no |
-| box-loss-emphasis | 10 | 10 | 0.24588 | +0.04458 | no |
-| dfl-loss-emphasis | 10 | 10 | 0.25423 | +0.05293 | no |
-| longer-training | 50 | 48 | 0.28395 | +0.08265 | yes |
-
-## What changed the score
-
-- Baseline, 10 epochs: **0.20130**.
-- Cross-class closed-world negatives, 10 epochs: **0.25773** (+0.05643 absolute).
-- Same cross-class-negative recipe, 50-epoch schedule: **0.28395** in the orchestrator's epoch-selection metric; best checkpoint was epoch 48 (+0.02622 over the 10-epoch cross-negative arm, +0.08265 over baseline).
-- This is a single-seed screen. The long schedule is a promising candidate, not a multi-seed result.
-- Family sampling, CLAHE, and DFL emphasis were close in seed 42 but did not clear the fixed +0.010 promotion margin. Illumination normalization and perspective warp did not help this run.
-
-## Final selected checkpoint: class metrics
-
-| Class | Precision | Recall | AP50 | AP50-95 | Reference boxes |
+| Arm | Best epoch | History mAP50-95 | Rechecked mAP50-95 | Delta vs parent | Image-level macro F1 |
 |---|---:|---:|---:|---:|---:|
-| caries | 0.582 | 0.702 | 0.731 | 0.464 | 124 |
-| calculus | 0.535 | 0.652 | 0.592 | 0.427 | 247 |
-| hypodontia | 0.317 | 0.179 | 0.136 | 0.083 | 28 |
-| mouth_ulcer | 0.621 | 0.494 | 0.508 | 0.236 | 245 |
-| tooth_discoloration | 0.485 | 0.315 | 0.438 | 0.263 | 149 |
-| gingivitis | 0.592 | 0.398 | 0.448 | 0.238 | 284 |
+| Baseline | 10 | 0.20130 | 0.20237 | — | 0.82283* |
+| Cross-class negatives | 10 | 0.25773 | 0.26094 | +0.05857 | 0.67681 |
+| Family-balanced sampling | 10 | 0.25398 | 0.25670 | -0.00424 | 0.66973 |
+| CLAHE | 10 | 0.26495 | 0.26285 | +0.00191 | 0.64947 |
+| Illumination normalization | 10 | 0.24754 | 0.24862 | -0.01231 | 0.65134 |
+| Perspective warp | 10 | 0.22823 | 0.23087 | -0.03007 | 0.68769 |
+| Box-loss emphasis | 10 | 0.24588 | 0.24578 | -0.01515 | 0.64296 |
+| DFL-loss emphasis | 10 | 0.25423 | 0.25756 | -0.00337 | 0.66178 |
+| Longer training | 48 | 0.28395 | 0.28506 | +0.02412 | 0.72073 |
 
-Standalone final validation on the selected checkpoint reported mAP50 **0.47566** and mAP50-95 **0.28506**. The training-history selection value is **0.28395**; this small difference is from the separate final validation pass.
+`*` Baseline image F1 only scores positive images plus 36 normal controls as negatives. Later arms score all 354 validation images using the closed-world cross-condition rule. Do not compare baseline F1 to later F1.
 
-## Image-level presence and visual error bank
+## Readout
 
-- Image-level macro F1 at confidence 0.25: **0.721** over the 354 validation images. Under this ablation, the six-class cross-condition closed-world rule treats non-target conditions as negatives; this is not directly comparable to the older normal-controls-only F1.
-- Error bank: validation split, confidence 0.25, IoU 0.50. It records TP/FP/FN counts and contact sheets for each active class.
-- Visual spot-check: hypodontia sheets contain dense, overlapping tooth/gap targets; discoloration false positives include broad tooth-row annotations and varied source imagery. These remain annotation/target-geometry problems, not something extra epochs alone can repair.
+- Cross-class negatives improved all six detector classes over baseline; this is the broadest useful change.
+- Longer training is the strongest candidate: +0.024 mAP50-95 over the cross-negative recipe, but hypodontia falls by about 0.050 AP50-95. This is still seed 42 only.
+- CLAHE is nearly tied overall and gives a notable calculus gain, while other classes are flat/down. Candidate for targeted multi-seed confirmation, not a global promotion.
+- Family sampling is mixed; illumination normalization, perspective, box gain 9 and DFL gain 2 do not improve aggregate localization here.
+- Perspective improves image-level F1 a little while hurting box AP. Presence and localization are telling different stories.
+- Test remains untouched. Seeds 43 and 44 are still needed.
 
-## Files
+## Detailed artifacts
 
-- session.json: full recipes, hashes, run commands, scores, per-class metrics, and outcomes.
-- screen_results.png: challenge-arm and final per-class charts.
-- final_validation/class_metrics.json: selected-checkpoint class metrics.
-- final_validation/error_bank/error_bank.json and JPEGs: validation errors with overlays.
-- Each runs/<arm>_s42/ directory includes results.csv, results.png, weights, and experiment metadata.
+- [Full per-arm, per-class and image-presence analysis](detailed_experiment_analysis.md)
+- [Per-class detector metrics and challenger deltas](per_class_box_metrics.csv)
+- [Per-class image-presence confusion metrics](image_presence_metrics.csv)
+- [All epoch-level training/validation metrics](all_epoch_metrics.csv)
+- [Corrected aggregate and final per-class plot](screen_results_corrected.svg)
+- [Per-class AP50-95 challenger delta heatmap](per_class_ap_delta_heatmap.svg)
+- `session.json`, `metrics_rechecked.json`, and each `runs/<arm>_s42/results.csv` retain the underlying records.
+- `screen_results.png` is the older history-based plot; `screen_results_corrected.svg` uses the common recheck for arm comparisons.
 
-No test metrics are reported. Seeds 43 and 44 are still needed before claiming the long-schedule gain is reproducible.
+The 50-epoch run selected epoch 48. The final validation pass reported mAP50 0.47566 and mAP50-95 0.28506; history selected 0.28395. This small pass-to-pass difference is normal. No test metrics are reported.

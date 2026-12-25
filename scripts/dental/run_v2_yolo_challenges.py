@@ -129,9 +129,25 @@ def write_class_metrics(run: Path, view_path: Path, device: str, batch: int, out
 
     model = YOLO(str(run / "weights/best.pt"))
     data = yaml.safe_load(view_path.read_text(encoding="utf8"))
+    preprocess = data.get("toothpic_preprocess", "none")
+    validator = None
+    if preprocess != "none":
+        from ultralytics.models.yolo.detect.val import DetectionValidator
+        from aidl_ml.detection.partial import PhotometricView
+
+        class PreprocessedDetectionValidator(DetectionValidator):
+            def build_dataset(self, img_path, mode="val", batch=None):
+                dataset = super().build_dataset(img_path, mode=mode, batch=batch)
+                transforms = getattr(dataset, "transforms", None)
+                if transforms is None or not hasattr(transforms, "transforms"):
+                    raise RuntimeError("YOLO validation transform pipeline changed; refusing silent preprocessing skip")
+                transforms.transforms.insert(0, PhotometricView(preprocess))
+                return dataset
+
+        validator = PreprocessedDetectionValidator
     from aidl_ml.detection.label_view import use_label_view
     with use_label_view(view_path):
-        result = model.val(data=str(view_path.resolve()), split="val", imgsz=640, batch=batch,
+        result = model.val(validator=validator, data=str(view_path.resolve()), split="val", imgsz=640, batch=batch,
                            device=device, workers=0, plots=False, project=str(output.resolve()),
                            name="validation_summary", exist_ok=False, verbose=False)
     rows = {}
