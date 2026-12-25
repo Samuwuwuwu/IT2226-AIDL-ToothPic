@@ -77,5 +77,5 @@
 <rect x="1583.1" y="443.9" width="49.1" height="266.1" fill="#b77932" stroke="#555"/>
 <text x="1607.7" y="435.9" text-anchor="middle" class="small">0.238</text>
 <text x="1607.7" y="732.0" text-anchor="middle" class="small">gingivitis</text>
-<text x="42" y="870" class="subtitle">Corrected pass applies each arm's configured preprocessing to validation. Detailed class deltas are in the accompanying report and CSV.</text>
+<text x="42" y="870" class="subtitle">CLAHE and illumination transform validation too; these are not train-only augmentation or raw-inference results. See detailed report.</text>
 </svg>
