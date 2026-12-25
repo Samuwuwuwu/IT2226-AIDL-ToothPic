@@ -1,0 +1,70 @@
+{
+  "split": "validation",
+  "confidence_threshold": 0.25,
+  "iou_threshold": 0.5,
+  "counts": {
+    "caries": {
+      "tp": 88,
+      "fp": 58,
+      "fn": 36
+    },
+    "calculus": {
+      "tp": 167,
+      "fp": 159,
+      "fn": 80
+    },
+    "hypodontia": {
+      "tp": 5,
+      "fp": 17,
+      "fn": 23
+    },
+    "mouth_ulcer": {
+      "tp": 122,
+      "fp": 87,
+      "fn": 123
+    },
+    "tooth_discoloration": {
+      "tp": 60,
+      "fp": 59,
+      "fn": 89
+    },
+    "gingivitis": {
+      "tp": 117,
+      "fp": 115,
+      "fn": 167
+    }
+  },
+  "contact_sheets": [
+    "D:\\Projects\\IT2226-AIDL-ToothPic\\ml\\runs\\detection\\v2_yolo_challenges_20261224_overnight\\final_validation\\error_bank\\caries_fp_1.jpg",
+    "D:\\Projects\\IT2226-AIDL-ToothPic\\ml\\runs\\detection\\v2_yolo_challenges_20261224_overnight\\final_validation\\error_bank\\caries_fp_2.jpg",
+    "D:\\Projects\\IT2226-AIDL-ToothPic\\ml\\runs\\detection\\v2_yolo_challenges_20261224_overnight\\final_validation\\error_bank\\caries_fp_3.jpg",
+    "D:\\Projects\\IT2226-AIDL-ToothPic\\ml\\runs\\detection\\v2_yolo_challenges_20261224_overnight\\final_validation\\error_bank\\caries_fn_1.jpg",
+    "D:\\Projects\\IT2226-AIDL-ToothPic\\ml\\runs\\detection\\v2_yolo_challenges_20261224_overnight\\final_validation\\error_bank\\caries_fn_2.jpg",
+    "D:\\Projects\\IT2226-AIDL-ToothPic\\ml\\runs\\detection\\v2_yolo_challenges_20261224_overnight\\final_validation\\error_bank\\calculus_fp_1.jpg",
+    "D:\\Projects\\IT2226-AIDL-ToothPic\\ml\\runs\\detection\\v2_yolo_challenges_20261224_overnight\\final_validation\\error_bank\\calculus_fp_2.jpg",
+    "D:\\Projects\\IT2226-AIDL-ToothPic\\ml\\runs\\detection\\v2_yolo_challenges_20261224_overnight\\final_validation\\error_bank\\calculus_fp_3.jpg",
+    "D:\\Projects\\IT2226-AIDL-ToothPic\\ml\\runs\\detection\\v2_yolo_challenges_20261224_overnight\\final_validation\\error_bank\\calculus_fn_1.jpg",
+    "D:\\Projects\\IT2226-AIDL-ToothPic\\ml\\runs\\detection\\v2_yolo_challenges_20261224_overnight\\final_validation\\error_bank\\calculus_fn_2.jpg",
+    "D:\\Projects\\IT2226-AIDL-ToothPic\\ml\\runs\\detection\\v2_yolo_challenges_20261224_overnight\\final_validation\\error_bank\\calculus_fn_3.jpg",
+    "D:\\Projects\\IT2226-AIDL-ToothPic\\ml\\runs\\detection\\v2_yolo_challenges_20261224_overnight\\final_validation\\error_bank\\hypodontia_fp_1.jpg",
+    "D:\\Projects\\IT2226-AIDL-ToothPic\\ml\\runs\\detection\\v2_yolo_challenges_20261224_overnight\\final_validation\\error_bank\\hypodontia_fn_1.jpg",
+    "D:\\Projects\\IT2226-AIDL-ToothPic\\ml\\runs\\detection\\v2_yolo_challenges_20261224_overnight\\final_validation\\error_bank\\mouth_ulcer_fp_1.jpg",
+    "D:\\Projects\\IT2226-AIDL-ToothPic\\ml\\runs\\detection\\v2_yolo_challenges_20261224_overnight\\final_validation\\error_bank\\mouth_ulcer_fp_2.jpg",
+    "D:\\Projects\\IT2226-AIDL-ToothPic\\ml\\runs\\detection\\v2_yolo_challenges_20261224_overnight\\final_validation\\error_bank\\mouth_ulcer_fp_3.jpg",
+    "D:\\Projects\\IT2226-AIDL-ToothPic\\ml\\runs\\detection\\v2_yolo_challenges_20261224_overnight\\final_validation\\error_bank\\mouth_ulcer_fn_1.jpg",
+    "D:\\Projects\\IT2226-AIDL-ToothPic\\ml\\runs\\detection\\v2_yolo_challenges_20261224_overnight\\final_validation\\error_bank\\mouth_ulcer_fn_2.jpg",
+    "D:\\Projects\\IT2226-AIDL-ToothPic\\ml\\runs\\detection\\v2_yolo_challenges_20261224_overnight\\final_validation\\error_bank\\mouth_ulcer_fn_3.jpg",
+    "D:\\Projects\\IT2226-AIDL-ToothPic\\ml\\runs\\detection\\v2_yolo_challenges_20261224_overnight\\final_validation\\error_bank\\tooth_discoloration_fp_1.jpg",
+    "D:\\Projects\\IT2226-AIDL-ToothPic\\ml\\runs\\detection\\v2_yolo_challenges_20261224_overnight\\final_validation\\error_bank\\tooth_discoloration_fp_2.jpg",
+    "D:\\Projects\\IT2226-AIDL-ToothPic\\ml\\runs\\detection\\v2_yolo_challenges_20261224_overnight\\final_validation\\error_bank\\tooth_discoloration_fp_3.jpg",
+    "D:\\Projects\\IT2226-AIDL-ToothPic\\ml\\runs\\detection\\v2_yolo_challenges_20261224_overnight\\final_validation\\error_bank\\tooth_discoloration_fn_1.jpg",
+    "D:\\Projects\\IT2226-AIDL-ToothPic\\ml\\runs\\detection\\v2_yolo_challenges_20261224_overnight\\final_validation\\error_bank\\tooth_discoloration_fn_2.jpg",
+    "D:\\Projects\\IT2226-AIDL-ToothPic\\ml\\runs\\detection\\v2_yolo_challenges_20261224_overnight\\final_validation\\error_bank\\tooth_discoloration_fn_3.jpg",
+    "D:\\Projects\\IT2226-AIDL-ToothPic\\ml\\runs\\detection\\v2_yolo_challenges_20261224_overnight\\final_validation\\error_bank\\gingivitis_fp_1.jpg",
+    "D:\\Projects\\IT2226-AIDL-ToothPic\\ml\\runs\\detection\\v2_yolo_challenges_20261224_overnight\\final_validation\\error_bank\\gingivitis_fp_2.jpg",
+    "D:\\Projects\\IT2226-AIDL-ToothPic\\ml\\runs\\detection\\v2_yolo_challenges_20261224_overnight\\final_validation\\error_bank\\gingivitis_fp_3.jpg",
+    "D:\\Projects\\IT2226-AIDL-ToothPic\\ml\\runs\\detection\\v2_yolo_challenges_20261224_overnight\\final_validation\\error_bank\\gingivitis_fn_1.jpg",
+    "D:\\Projects\\IT2226-AIDL-ToothPic\\ml\\runs\\detection\\v2_yolo_challenges_20261224_overnight\\final_validation\\error_bank\\gingivitis_fn_2.jpg",
+    "D:\\Projects\\IT2226-AIDL-ToothPic\\ml\\runs\\detection\\v2_yolo_challenges_20261224_overnight\\final_validation\\error_bank\\gingivitis_fn_3.jpg"
+  ]
+}

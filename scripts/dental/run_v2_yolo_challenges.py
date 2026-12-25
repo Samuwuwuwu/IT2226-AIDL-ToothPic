@@ -1,0 +1,518 @@
+"""Run the V2 detector champion/challenger screen; never evaluates test data."""
+
+from __future__ import annotations
+
+import argparse
+import csv
+import hashlib
+import json
+import os
+import shutil
+import subprocess
+import sys
+import time
+from datetime import datetime, timezone
+from pathlib import Path
+
+import yaml
+
+REPO = Path(__file__).resolve().parents[2]
+sys.path.insert(0, str(REPO / "ml/src"))
+PLAN = REPO / "ml/configs/dental_v2_challenges.yaml"
+DATA = REPO / "data/detection/dental_canonical_v2/dataset.yaml"
+MODEL = REPO / "ml/checkpoints/yolo11/yolo11s.pt"
+
+
+def sha(path: Path) -> str:
+    h = hashlib.sha256()
+    with path.open("rb") as stream:
+        for block in iter(lambda: stream.read(1024 * 1024), b""):
+            h.update(block)
+    return h.hexdigest()
+
+
+def code_fingerprint() -> dict:
+    paths = [PLAN, Path(__file__).resolve(), REPO / "ml/src/aidl_ml/detection/train.py",
+             REPO / "ml/src/aidl_ml/detection/partial.py",
+             REPO / "ml/src/aidl_ml/detection/label_view.py",
+             REPO / "ml/src/aidl_ml/detection/dataset_export.py"]
+    rows = {path.relative_to(REPO).as_posix(): sha(path) for path in paths}
+    digest = hashlib.sha256(json.dumps(rows, sort_keys=True).encode()).hexdigest()
+    return {"files": rows, "sha256": digest}
+
+
+def write_json(path: Path, payload: dict) -> None:
+    path.parent.mkdir(parents=True, exist_ok=True)
+    temporary = path.with_suffix(path.suffix + ".tmp")
+    temporary.write_text(json.dumps(payload, indent=2) + "\n", encoding="utf8")
+    os.replace(temporary, path)
+
+
+def process_is_alive(pid: int) -> bool:
+    if os.name == "nt":
+        import ctypes
+        from ctypes import wintypes
+        kernel = ctypes.windll.kernel32
+        kernel.OpenProcess.argtypes = (wintypes.DWORD, wintypes.BOOL, wintypes.DWORD)
+        kernel.OpenProcess.restype = wintypes.HANDLE
+        kernel.GetExitCodeProcess.argtypes = (wintypes.HANDLE, ctypes.POINTER(wintypes.DWORD))
+        kernel.GetExitCodeProcess.restype = wintypes.BOOL
+        kernel.CloseHandle.argtypes = (wintypes.HANDLE,)
+        kernel.CloseHandle.restype = wintypes.BOOL
+        handle = kernel.OpenProcess(0x1000, False, pid)  # PROCESS_QUERY_LIMITED_INFORMATION
+        if not handle:
+            return kernel.GetLastError() == 5  # Access denied means it exists but is not ours to inspect.
+        try:
+            code = wintypes.DWORD()
+            return bool(kernel.GetExitCodeProcess(handle, ctypes.byref(code)) and code.value == 259)
+        finally:
+            kernel.CloseHandle(handle)
+    try:
+        os.kill(pid, 0)
+        return True
+    except ProcessLookupError:
+        return False
+    except PermissionError:
+        return True
+
+
+def best_validation(run: Path) -> tuple[int, float]:
+    results = run / "results.csv"
+    if not results.is_file():
+        raise FileNotFoundError(f"Missing training results: {results}")
+    with results.open(newline="", encoding="utf8") as stream:
+        rows = list(csv.DictReader(stream))
+    metric = "metrics/mAP50-95(B)"
+    valid = [(int(float(row["epoch"])), float(row[metric])) for row in rows
+             if row.get(metric, "").strip()]
+    if not valid:
+        raise ValueError(f"No validation {metric} values in {results}")
+    return max(valid, key=lambda item: (item[1], -item[0]))
+
+
+def make_view(base: dict, active_classes: list[str], recipe: dict) -> dict:
+    view = dict(base)
+    view["names"] = active_classes
+    view["toothpic_negative_policy"] = recipe["negative_policy"]
+    view["toothpic_family_sampling"] = recipe["family_sampling"]
+    view["toothpic_preprocess"] = recipe["preprocess"]
+    view["toothpic_perspective"] = recipe["perspective"]
+    view["toothpic_box_gain"] = recipe["box_gain"]
+    view["toothpic_dfl_gain"] = recipe["dfl_gain"]
+    return view
+
+
+def apply_arm(recipe: dict, arm: dict) -> dict:
+    updated = dict(recipe)
+    change = arm.get("changes", {})
+    if "cross_class_unboxed_targets" in change:
+        updated["negative_policy"] = "cross_class_closed_world"
+    if "sampling" in change:
+        updated["family_sampling"] = True
+    if change.get("preprocessing"):
+        updated["preprocess"] = change["preprocessing"]
+    if "perspective" in change:
+        updated["perspective"] = float(change["perspective"])
+    if "box_loss_gain" in change:
+        updated["box_gain"] = float(change["box_loss_gain"])
+    if "dfl_loss_gain" in change:
+        updated["dfl_gain"] = float(change["dfl_loss_gain"])
+    if "epochs" in change:
+        updated["epochs"] = int(change["epochs"])
+    return updated
+
+
+def write_class_metrics(run: Path, view_path: Path, device: str, batch: int, output: Path) -> dict:
+    # Re-evaluate validation only to save per-class metrics. The test split is never selected here.
+    import torch
+    from ultralytics import YOLO
+
+    model = YOLO(str(run / "weights/best.pt"))
+    data = yaml.safe_load(view_path.read_text(encoding="utf8"))
+    from aidl_ml.detection.label_view import use_label_view
+    with use_label_view(view_path):
+        result = model.val(data=str(view_path.resolve()), split="val", imgsz=640, batch=batch,
+                           device=device, workers=0, plots=False, project=str(output.resolve()),
+                           name="validation_summary", exist_ok=False, verbose=False)
+    rows = {}
+    for i, class_id in enumerate(result.box.ap_class_index):
+        name = data["names"][int(class_id)]
+        rows[name] = {"precision": float(result.box.p[i]), "recall": float(result.box.r[i]),
+                      "ap50": float(result.box.ap50[i]), "ap50_95": float(result.box.ap[i]),
+                      "reference_boxes": int(result.nt_per_class[int(class_id)])}
+    val_entry = data["val"]
+    val_path = Path(val_entry)
+    if not val_path.is_absolute():
+        val_path = Path(data["path"]) / val_path
+    images = list(val_path.iterdir()) if val_path.is_dir() else [p for p in val_path.read_text().splitlines() if p]
+    report = {"split": "validation", "images": len(images), "classes": rows,
+              "map50": float(result.box.map50), "map50_95": float(result.box.map)}
+    write_json(output / "class_metrics.json", report)
+    return report
+
+
+def box_iou(left: list[float], right: list[float]) -> float:
+    x1, y1 = max(left[0], right[0]), max(left[1], right[1])
+    x2, y2 = min(left[2], right[2]), min(left[3], right[3])
+    intersection = max(0.0, x2 - x1) * max(0.0, y2 - y1)
+    area_left = max(0.0, left[2] - left[0]) * max(0.0, left[3] - left[1])
+    area_right = max(0.0, right[2] - right[0]) * max(0.0, right[3] - right[1])
+    union = area_left + area_right - intersection
+    return intersection / union if union > 0 else 0.0
+
+
+def write_error_bank(checkpoint: Path, view_path: Path, device: str, batch: int, output: Path) -> dict:
+    """Save a validation-only FP/FN bank at conf=.25 and IoU=.50 for inspection."""
+    import cv2
+    from ultralytics import YOLO
+
+    data = yaml.safe_load(view_path.read_text(encoding="utf8"))
+    root = Path(data["path"]).resolve()
+    val_path = Path(data["val"])
+    if not val_path.is_absolute():
+        val_path = root / val_path
+    images = (sorted(p for p in val_path.iterdir() if p.suffix.lower() in
+                     {".jpg", ".jpeg", ".png", ".bmp", ".webp"}) if val_path.is_dir() else
+              [Path(p.strip()) for p in val_path.read_text(encoding="utf8").splitlines() if p.strip()])
+    if not images:
+        raise ValueError("Validation split contains no images for error-bank generation")
+    labels = {}
+    for path in images:
+        label_path = root / "labels/valid" / f"{path.stem}.txt"
+        rows = []
+        if label_path.is_file():
+            for line in label_path.read_text(encoding="utf8").splitlines():
+                values = line.split()
+                if len(values) != 5:
+                    continue
+                cls, cx, cy, width, height = int(float(values[0])), *map(float, values[1:])
+                image = cv2.imread(str(path))
+                if image is None:
+                    raise ValueError(f"Unreadable validation image: {path}")
+                ih, iw = image.shape[:2]
+                rows.append({"class_id": cls,
+                             "xyxy": [(cx - width / 2) * iw, (cy - height / 2) * ih,
+                                      (cx + width / 2) * iw, (cy + height / 2) * ih]})
+        labels[path.resolve()] = rows
+
+    model = YOLO(str(checkpoint))
+    counts = {name: {"tp": 0, "fp": 0, "fn": 0} for name in data["names"]}
+    errors = {name: {"fp": [], "fn": []} for name in data["names"]}
+    predictions = model.predict(source=[str(p) for p in images], stream=True, imgsz=640,
+                                batch=batch, device=device, conf=0.25, iou=0.7,
+                                workers=0, verbose=False, save=False)
+    for result in predictions:
+        image_path = Path(result.path).resolve()
+        image = cv2.imread(str(image_path))
+        if image is None:
+            raise ValueError(f"Unreadable validation image: {image_path}")
+        gt = labels[image_path]
+        pred = []
+        if result.boxes is not None:
+            for box in result.boxes:
+                pred.append({"class_id": int(box.cls.item()), "confidence": float(box.conf.item()),
+                             "xyxy": [float(v) for v in box.xyxy[0].tolist()]})
+        for class_id, name in enumerate(data["names"]):
+            gt_indices = [i for i, row in enumerate(gt) if row["class_id"] == class_id]
+            pred_indices = [i for i, row in enumerate(pred) if row["class_id"] == class_id]
+            matched_gt = set()
+            matched_pred = set()
+            pairs = sorted(((box_iou(pred[p]["xyxy"], gt[g]["xyxy"]), p, g)
+                            for p in pred_indices for g in gt_indices), reverse=True)
+            for overlap, p, g in pairs:
+                if overlap < 0.5:
+                    break
+                if p not in matched_pred and g not in matched_gt:
+                    matched_pred.add(p)
+                    matched_gt.add(g)
+            false_positives = [p for p in pred_indices if p not in matched_pred]
+            false_negatives = [g for g in gt_indices if g not in matched_gt]
+            counts[name]["tp"] += len(matched_pred)
+            counts[name]["fp"] += len(false_positives)
+            counts[name]["fn"] += len(false_negatives)
+            for p in false_positives:
+                errors[name]["fp"].append({"image": str(image_path), "focus": pred[p]["xyxy"],
+                                           "confidence": pred[p]["confidence"], "gt": gt, "pred": pred})
+            for g in false_negatives:
+                errors[name]["fn"].append({"image": str(image_path), "focus": gt[g]["xyxy"],
+                                           "confidence": None, "gt": gt, "pred": pred})
+
+    output.mkdir(parents=True, exist_ok=True)
+    sheets = []
+    cell_w, cell_h, cols, per_sheet = 400, 300, 4, 24
+    for name, groups in errors.items():
+        for kind, rows in groups.items():
+            if not rows:
+                continue
+            if kind == "fp":
+                rows.sort(key=lambda row: row["confidence"], reverse=True)
+            for sheet_index in range(0, min(len(rows), per_sheet * 3), per_sheet):
+                selected = rows[sheet_index:sheet_index + per_sheet]
+                sheet = __import__("numpy").full((cell_h * ((len(selected) + cols - 1) // cols),
+                                                   cell_w * cols, 3), 245, dtype="uint8")
+                for index, item in enumerate(selected):
+                    image = cv2.imread(item["image"])
+                    ih, iw = image.shape[:2]
+                    scale = min((cell_w - 12) / iw, (cell_h - 38) / ih)
+                    resized = cv2.resize(image, (max(1, round(iw * scale)), max(1, round(ih * scale))))
+                    ox = (index % cols) * cell_w + (cell_w - resized.shape[1]) // 2
+                    oy = (index // cols) * cell_h + 28
+                    sheet[oy:oy + resized.shape[0], ox:ox + resized.shape[1]] = resized
+                    cv2.putText(sheet, f"{kind.upper()} {name} {index + sheet_index + 1}",
+                                ((index % cols) * cell_w + 6, (index // cols) * cell_h + 18),
+                                cv2.FONT_HERSHEY_SIMPLEX, 0.48, (20, 20, 20), 1, cv2.LINE_AA)
+                    for row in item["gt"]:
+                        x1, y1, x2, y2 = [int(v * scale) for v in row["xyxy"]]
+                        cv2.rectangle(sheet, (ox + x1, oy + y1), (ox + x2, oy + y2), (0, 180, 0), 2)
+                    for row in item["pred"]:
+                        x1, y1, x2, y2 = [int(v * scale) for v in row["xyxy"]]
+                        color = (0, 0, 255) if row["class_id"] == data["names"].index(name) else (255, 120, 0)
+                        cv2.rectangle(sheet, (ox + x1, oy + y1), (ox + x2, oy + y2), color, 2)
+                destination = output / f"{name}_{kind}_{sheet_index // per_sheet + 1}.jpg"
+                if not cv2.imwrite(str(destination), sheet):
+                    raise OSError(f"Could not write contact sheet: {destination}")
+                sheets.append(str(destination))
+    report = {"split": "validation", "confidence_threshold": 0.25, "iou_threshold": 0.5,
+              "counts": counts, "contact_sheets": sheets}
+    write_json(output / "error_bank.json", report)
+    return report
+
+
+def preflight(session: Path, device: str, batch: int) -> dict:
+    import torch
+    import ultralytics
+    from aidl_ml.detection.dataset_export import validate_export
+
+    plan = yaml.safe_load(PLAN.read_text(encoding="utf8"))
+    base = yaml.safe_load(DATA.read_text(encoding="utf8"))
+    export = json.loads((DATA.parent / "export.json").read_text(encoding="utf8"))
+    if export.get("policy") != "dental-canonical-v2":
+        raise ValueError("The frozen V2 export is not present")
+    checked = validate_export(DATA.parent)
+    if checked["manifest_sha256"] != export["files_sha256"]["manifest.jsonl"]:
+        raise ValueError("V2 manifest validation returned a different digest")
+    if not MODEL.is_file():
+        raise FileNotFoundError(f"Pinned YOLO11s initialization is missing: {MODEL}")
+    if device.lower() not in {"cpu", "-1"} and not torch.cuda.is_available():
+        raise RuntimeError("CUDA was requested but PyTorch cannot see a CUDA device")
+    if batch < 1:
+        raise ValueError("Batch size must be positive")
+    free_bytes = shutil.disk_usage(session.parent).free
+    if free_bytes < 1024**3:
+        raise RuntimeError(f"Only {free_bytes / 1024**3:.2f} GiB free; refusing a long run below 1 GiB")
+    active = list(plan["active_classes"])
+    if active != list(base["names"][:6]) or len(base["names"]) != 7:
+        raise ValueError("Unexpected V2 class order; refusing to train a mismapped six-class head")
+    return {"plan": plan, "base": base, "export": export, "checked_export": checked,
+            "environment": {"python": sys.version, "torch": torch.__version__,
+                            "ultralytics": ultralytics.__version__,
+                            "gpu": torch.cuda.get_device_name(0) if torch.cuda.is_available() else "CPU",
+                            "free_disk_bytes_at_start": free_bytes}}
+
+
+def run(session: Path, device: str, seed: int, batch: int) -> int:
+    check = preflight(session, device, batch)
+    plan, base, export = check["plan"], check["base"], check["export"]
+    code_hashes = code_fingerprint()
+    active = list(plan["active_classes"])
+    lock_path = REPO / "docs/data/dental_canonical_v2.lock.json"
+    provenance_path = DATA.parent / "provenance.json"
+    manifest_sha = export["files_sha256"]["manifest.jsonl"]
+    if session.exists() and any(session.iterdir()):
+        state_path = session / "session.json"
+        if not state_path.is_file():
+            raise FileExistsError(f"Session directory is non-empty but has no state: {session}")
+        state = json.loads(state_path.read_text(encoding="utf8"))
+        for key, expected in (("plan_sha256", sha(PLAN)), ("manifest_sha256", export["files_sha256"]["manifest.jsonl"]),
+                              ("model_sha256", sha(MODEL)), ("code_sha256", code_hashes["sha256"])):
+            if state.get(key) != expected:
+                raise ValueError(f"Existing session {key} differs; refusing unsafe resume")
+    else:
+        session.mkdir(parents=True, exist_ok=True)
+        state = {"schema_version": 1, "created_utc": datetime.now(timezone.utc).isoformat(),
+                 "status": "running", "plan_sha256": sha(PLAN),
+                 "dataset_lock_sha256": sha(lock_path), "manifest_sha256": manifest_sha,
+                 "provenance_sha256": sha(provenance_path), "model_sha256": sha(MODEL),
+                 "code_sha256": code_hashes["sha256"], "code_files_sha256": code_hashes["files"],
+                 "code_revision": subprocess.run(["git", "rev-parse", "HEAD"], cwd=REPO,
+                     capture_output=True, text=True, check=True).stdout.strip(),
+                 "training_environment": check["environment"],
+                 "device": device, "batch": batch, "screen_seed": seed,
+                 "test_policy": "not evaluated by this orchestrator", "champion": None, "arms": {}}
+        write_json(session / "session.json", state)
+
+    recipe = {"negative_policy": "positive_classes_only", "family_sampling": False,
+              "preprocess": "none", "perspective": 0.0, "box_gain": 7.5, "dfl_gain": 1.5,
+              "epochs": int(plan["fixed_training"]["epochs"])}
+    if state.get("champion"):
+        recipe.update(state["champion"]["recipe"])
+    config_dir = session / "configs"
+    config_dir.mkdir(exist_ok=True)
+    run_root = session / "runs"
+    run_root.mkdir(exist_ok=True)
+    arm_defs = plan["arms"]
+    if state["champion"]:
+        # A resumed session starts after the last recorded arm, retaining its champion recipe.
+        completed = [arm_id for arm_id, row in state["arms"].items() if row.get("status") == "completed"]
+        next_index = max((next((i for i,a in enumerate(arm_defs) if a["id"] == arm_id), -1) for arm_id in completed), default=-1) + 1
+        arm_defs = arm_defs[next_index:]
+        recipe.update(state["champion"]["recipe"])
+
+    for index, arm in enumerate(arm_defs):
+        arm_id = arm["id"]
+        candidate = recipe if arm["kind"] == "baseline" else apply_arm(recipe, arm)
+        candidate = dict(candidate)
+        arm_state = state["arms"].get(arm_id, {})
+        arm_dir = run_root / f"{arm_id}_s{seed}"
+        view_path = config_dir / f"{arm_id}_s{seed}.yaml"
+        view = make_view(base, active, candidate)
+        view_path.write_text(yaml.safe_dump(view, sort_keys=False), encoding="utf8")
+        command = [sys.executable, "-u", "-m", "aidl_ml.detection.train", "--data", str(view_path),
+                   "--model", str(MODEL), "--mode", "partial", "--epochs", str(candidate["epochs"]),
+                   "--batch", str(batch), "--imgsz", "640", "--device", device, "--seed", str(seed),
+                   "--patience", "15", "--project", str(run_root), "--name", arm_dir.name]
+        if arm_state.get("status") in {"running", "failed"}:
+            last = arm_dir / "weights/last.pt"
+            if last.is_file():
+                command.extend(["--resume", str(last)])
+        arm_state.update({"status": "running", "arm_id": arm_id, "parent_champion":
+                          state["champion"]["arm_id"] if state.get("champion") else None,
+                          "recipe": candidate, "view_sha256": sha(view_path), "command": command,
+                          "started_utc": datetime.now(timezone.utc).isoformat()})
+        state["arms"][arm_id] = arm_state
+        write_json(session / "session.json", state)
+        log_path = session / f"{arm_id}_s{seed}.log"
+        with log_path.open("a", encoding="utf8") as log:
+            log.write(f"\n=== {datetime.now(timezone.utc).isoformat()} {command!r} ===\n")
+            log.flush()
+            env = os.environ.copy()
+            env["PYTHONPATH"] = str(REPO / "ml/src") + os.pathsep + env.get("PYTHONPATH", "")
+            process = subprocess.run(command, cwd=REPO, env=env, stdout=log, stderr=subprocess.STDOUT)
+        arm_state["exit_code"] = process.returncode
+        arm_state["log"] = str(log_path)
+        arm_state["run_dir"] = str(arm_dir)
+        if process.returncode != 0:
+            arm_state["status"] = "failed"
+            arm_state["finished_utc"] = datetime.now(timezone.utc).isoformat()
+            state["arms"][arm_id] = arm_state
+            write_json(session / "session.json", state)
+            print(f"FAILED {arm_id}; see {log_path}; continuing with current champion", flush=True)
+            continue
+        try:
+            epoch, score = best_validation(arm_dir)
+        except Exception as exc:
+            arm_state.update({"status": "failed", "error": str(exc),
+                              "finished_utc": datetime.now(timezone.utc).isoformat()})
+            state["arms"][arm_id] = arm_state
+            write_json(session / "session.json", state)
+            print(f"FAILED {arm_id} metrics: {exc}; continuing", flush=True)
+            continue
+        arm_state.update({"status": "completed", "best_epoch": epoch, "validation_map50_95": score,
+                          "finished_utc": datetime.now(timezone.utc).isoformat()})
+        try:
+            detailed = write_class_metrics(arm_dir, view_path, device, batch, arm_dir / "detailed_validation")
+            arm_state["validation_by_class"] = detailed
+            presence_path = arm_dir / "image_presence_metrics.jsonl"
+            if presence_path.is_file():
+                presence = [json.loads(line) for line in presence_path.read_text(encoding="utf8").splitlines()
+                            if line.strip()]
+                matching = [row for row in presence if row.get("epoch") == epoch]
+                if matching:
+                    arm_state["image_presence_at_best_box_epoch"] = matching[-1]
+                    arm_state["known_negative_confusion_counts"] = {
+                        name: {key: values.get(key, 0) for key in ("fp", "tn")}
+                        for name, values in matching[-1].get("classes", {}).items()}
+            arm_state["contact_sheet_paths"] = []
+        except Exception as exc:
+            arm_state["validation_detail_error"] = str(exc)
+        champion_score = state["champion"]["validation_map50_95"] if state.get("champion") else None
+        min_delta = float(plan["promotion"].get("minimum_screen_improvement", 0.01))
+        promoted = champion_score is None or score > champion_score + min_delta
+        arm_state["promoted"] = promoted
+        if promoted:
+            arm_state["promotion_reason"] = ("higher validation box mAP50-95 by more than "
+                                              f"{min_delta:.3f}; provisional one-seed screen")
+            state["champion"] = {"arm_id": arm_id, "recipe": candidate, "validation_map50_95": score,
+                                 "best_epoch": epoch, "checkpoint": str(arm_dir / "weights/best.pt"),
+                                 "confirmation": "pending three-seed confirmation"}
+            recipe = candidate
+        else:
+            arm_state["promotion_reason"] = f"did not exceed champion by the {min_delta:.3f} screening margin"
+        state["arms"][arm_id] = arm_state
+        write_json(session / "session.json", state)
+        print(f"DONE {arm_id}: val mAP50-95={score:.4f}, best epoch={epoch}, promoted={promoted}", flush=True)
+
+    if state.get("champion"):
+        champ = state["champion"]
+        try:
+            report_dir = session / "final_validation"
+            if not (report_dir / "class_metrics.json").is_file():
+                report = write_class_metrics(Path(champ["checkpoint"]).parent.parent,
+                    config_dir / f"{champ['arm_id']}_s{seed}.yaml", device, batch, report_dir)
+                champ["validation_class_metrics"] = report
+            if not (report_dir / "error_bank.json").is_file():
+                errors = write_error_bank(Path(champ["checkpoint"]),
+                    config_dir / f"{champ['arm_id']}_s{seed}.yaml", device, batch, report_dir / "error_bank")
+                champ["known_box_errors_at_conf_0_25_iou_0_50"] = errors["counts"]
+                champ["contact_sheet_paths"] = errors["contact_sheets"]
+                state["arms"][champ["arm_id"]]["known_box_errors_at_conf_0_25_iou_0_50"] = errors["counts"]
+                state["arms"][champ["arm_id"]]["contact_sheet_paths"] = errors["contact_sheets"]
+            state["champion"] = champ
+        except Exception as exc:
+            state["final_validation_error"] = str(exc)
+        state["finished_utc"] = datetime.now(timezone.utc).isoformat()
+        state["status"] = "screen_complete_confirmation_pending"
+        write_json(session / "session.json", state)
+    else:
+        state["finished_utc"] = datetime.now(timezone.utc).isoformat()
+        state["status"] = "failed_no_champion"
+        write_json(session / "session.json", state)
+    print(f"Session state: {session / 'session.json'}", flush=True)
+    return 0
+
+
+def main() -> int:
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--session", type=Path, required=True, help="Unique or existing resumable session directory")
+    parser.add_argument("--device", default="0")
+    parser.add_argument("--seed", type=int, default=42)
+    parser.add_argument("--batch", type=int, default=8)
+    parser.add_argument("--preflight-only", action="store_true", help="Validate data, model, GPU and disk without training")
+    args = parser.parse_args()
+    session = args.session if args.session.is_absolute() else REPO / args.session
+    session = session.resolve()
+    session.parent.mkdir(parents=True, exist_ok=True)
+    if args.preflight_only:
+        check = preflight(session, args.device, args.batch)
+        print(json.dumps({"status": "preflight_passed", "dataset": check["checked_export"],
+                          "training_environment": check["environment"]}, indent=2), flush=True)
+        return 0
+    lock = session.parent / (session.name + ".lock")
+    try:
+        descriptor = os.open(lock, os.O_CREAT | os.O_EXCL | os.O_WRONLY)
+    except FileExistsError:
+        try:
+            lock_text = lock.read_text(encoding="utf8")
+            owner_pid = int(lock_text.split("=", 1)[1].strip())
+        except (OSError, ValueError, IndexError):
+            raise SystemExit(f"Lock file {lock} is unreadable; refusing to risk two trainers")
+        if process_is_alive(owner_pid):
+            raise SystemExit(f"Another challenge runner is active as PID {owner_pid}; refusing a duplicate run")
+        lock.unlink()
+        try:
+            descriptor = os.open(lock, os.O_CREAT | os.O_EXCL | os.O_WRONLY)
+        except FileExistsError:
+            raise SystemExit(f"Another process claimed {lock} while clearing a stale lock")
+    try:
+        os.write(descriptor, f"pid={os.getpid()}\n".encode())
+        os.close(descriptor)
+        return run(session, args.device, args.seed, args.batch)
+    finally:
+        try:
+            lock.unlink()
+        except FileNotFoundError:
+            pass
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

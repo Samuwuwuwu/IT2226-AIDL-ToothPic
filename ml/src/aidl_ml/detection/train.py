@@ -48,14 +48,21 @@ def subset_yaml(dataset, train_count, val_count, seed):
 
 def validate_training_yaml(dataset, allow_pseudo=False):
     config = yaml.safe_load(dataset.read_text(encoding="utf8"))
-    if list(config["names"]) != list(CLASSES):
-        raise ValueError("Dataset class order does not match the model interface")
     root = Path(config["path"]).resolve()
     export = json.loads((root / "export.json").read_text(encoding="utf8"))
     from aidl_ml.detection.dataset_export import POLICY, V2_POLICY, validate_export
     if export.get("policy") in {POLICY, V2_POLICY}:
-        if dataset.resolve() != root / "dataset.yaml":
-            raise ValueError("Use the frozen canonical dataset.yaml")
+        base = yaml.safe_load((root / "dataset.yaml").read_text(encoding="utf8"))
+        names = list(config["names"])
+        if names != list(base["names"]):
+            if export.get("policy") != V2_POLICY or names != list(CLASSES[:-1]):
+                raise ValueError("Only the V2 six-class view may change the exported class list")
+        for key in ("path", "train", "val", "test"):
+            if config.get(key) != base.get(key):
+                raise ValueError(f"Training view changed the frozen {key} split")
+        if config.get("toothpic_negative_policy", "positive_classes_only") not in {
+                "positive_classes_only", "cross_class_closed_world"}:
+            raise ValueError("Unknown V2 negative supervision policy")
         validate_export(root)
         import ultralytics.data.dataset as dataset_module
         from aidl_ml.detection.label_view import use_label_view
@@ -66,6 +73,11 @@ def validate_training_yaml(dataset, allow_pseudo=False):
             expected = [root / "labels" / split / (path.stem + ".txt") for path in paths]
             if not all(path.is_file() for path in expected):
                 raise ValueError(f"Missing frozen label files for {key}")
+            if len(names) == 6:
+                for label in expected:
+                    for line in label.read_text(encoding="utf8").splitlines():
+                        if line.strip() and int(float(line.split()[0])) >= len(names):
+                            raise ValueError(f"Six-class view contains unsupported target: {label}")
             with use_label_view(dataset):
                 mapped = [Path(p).resolve() for p in dataset_module.img2label_paths([str(p) for p in paths])]
             if mapped != [p.resolve() for p in expected]:
@@ -103,8 +115,10 @@ def validate_resume(checkpoint, dataset, args):
     for key in ("mode", "epochs", "batch", "imgsz", "seed", "patience", "save_period"):
         if previous["arguments"].get(key, False) != getattr(args, key):
             raise ValueError(f"Resume setting differs: {key}")
+    current_config = yaml.safe_load(Path(dataset).read_text(encoding="utf8"))
+    data_root = Path(current_config["path"]).resolve()
     provenance_hash = previous.get("provenance_sha256")
-    if provenance_hash and provenance_hash != digest(Path(args.data).parent / "provenance.json"):
+    if provenance_hash and provenance_hash != digest(data_root / "provenance.json"):
         raise ValueError("Resume provenance differs from the original run")
 
 
@@ -130,9 +144,9 @@ def main():
     from aidl_ml.detection.dataset_export import (OFFICIAL_ROOT, OFFICIAL_V2_ROOT,
                                                   POLICY, V2_POLICY)
     policy = export.get("policy")
-    expected_yaml = (OFFICIAL_ROOT / "dataset.yaml" if policy == POLICY else
-                     OFFICIAL_V2_ROOT / "dataset.yaml" if policy == V2_POLICY else None)
-    if expected_yaml is None or args.data.resolve() != expected_yaml.resolve():
+    expected_root = (OFFICIAL_ROOT if policy == POLICY else
+                     OFFICIAL_V2_ROOT if policy == V2_POLICY else None)
+    if expected_root is None or Path(config["path"]).resolve() != expected_root.resolve():
         parser.error("Training requires the official frozen dental dataset.")
     args.mode = args.mode or ("partial" if policy == V2_POLICY else "standard")
     if policy == V2_POLICY and args.mode != "partial":
@@ -153,10 +167,14 @@ def main():
                   imgsz=args.imgsz, device=args.device, seed=args.seed, patience=args.patience,
                   project=str(args.project.resolve()), name=args.name, workers=0,
                   save_period=args.save_period, mosaic=0.0, mixup=0.0, copy_paste=0.0,
-                  close_mosaic=0, plots=False, deterministic=True)
+                  close_mosaic=0, plots=False, deterministic=True,
+                  box=float(config.get("toothpic_box_gain", 7.5)),
+                  dfl=float(config.get("toothpic_dfl_gain", 1.5)),
+                  perspective=float(config.get("toothpic_perspective", 0.0)))
     # Preserve color cues while transforming the image and its boxes together.
     kwargs.update(hsv_h=0.0, hsv_s=0.0, hsv_v=0.0, degrees=0.0,
-                  translate=0.1, scale=0.5, shear=0.0, perspective=0.0,
+                  translate=0.1, scale=0.5, shear=0.0,
+                  perspective=float(config.get("toothpic_perspective", 0.0)),
                   flipud=0.0, fliplr=0.5)
     if args.mode == "partial":
         from aidl_ml.detection.partial import ScopeTrainer
@@ -167,10 +185,11 @@ def main():
     checkpoint = Path(getattr(model, "ckpt_path", "") or args.resume or args.model)
     git = subprocess.run(["git", "rev-parse", "HEAD"], capture_output=True, text=True).stdout.strip()
     dirty = bool(subprocess.run(["git", "status", "--porcelain"], capture_output=True, text=True).stdout.strip())
+    data_root = Path(config["path"]).resolve()
     metadata = {"arguments": {k: str(v) if isinstance(v, Path) else v for k, v in vars(args).items()},
-                "dataset_sha256": digest(dataset), "export_sha256": digest(args.data.parent / "export.json"),
+                "dataset_sha256": digest(dataset), "export_sha256": digest(data_root / "export.json"),
                 "manifest_sha256": export["files_sha256"]["manifest.jsonl"], "dataset_policy": policy,
-                "provenance_sha256": digest(args.data.parent / "provenance.json"),
+                "provenance_sha256": digest(data_root / "provenance.json"),
                 "initial_checkpoint_sha256": digest(checkpoint) if checkpoint.is_file() else None,
                 "started_utc": datetime.now(timezone.utc).isoformat(), "git": git, "git_dirty": dirty,
                 "torch": torch.__version__, "ultralytics": ultralytics.__version__,

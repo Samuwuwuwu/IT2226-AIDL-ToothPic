@@ -1,0 +1,44 @@
+{
+  "arguments": {
+    "data": "D:\\Projects\\IT2226-AIDL-ToothPic\\ml\\runs\\detection\\v2_yolo_challenges_20261224_overnight\\configs\\clahe_s42.yaml",
+    "model": "D:\\Projects\\IT2226-AIDL-ToothPic\\ml\\checkpoints\\yolo11\\yolo11s.pt",
+    "mode": "partial",
+    "epochs": 10,
+    "batch": 8,
+    "imgsz": 640,
+    "device": "0",
+    "seed": 42,
+    "patience": 15,
+    "save_period": 10,
+    "project": "D:\\Projects\\IT2226-AIDL-ToothPic\\ml\\runs\\detection\\v2_yolo_challenges_20261224_overnight\\runs",
+    "name": "clahe_s42",
+    "resume": null
+  },
+  "dataset_sha256": "39448970e3ec5181cb7bc2adb09a38659d87853a7e47730729b1dbf9a194337d",
+  "export_sha256": "87e177f436872d9cfc32a8767fcbb95922afb710719b3b029297cf2023e72dd6",
+  "manifest_sha256": "b8b1e0d53068c29ff9cf2ee1a1e112b916a21895f6ddccabe7d557a78f43a044",
+  "dataset_policy": "dental-canonical-v2",
+  "provenance_sha256": "1bc8eb19a476b56141847843f48f529e7d0b9a941e9482383ad61cc750bf35ee",
+  "initial_checkpoint_sha256": "85a76fe86dd8afe384648546b56a7a78580c7cb7b404fc595f97969322d502d5",
+  "started_utc": "2026-12-24T19:15:30.098888+00:00",
+  "git": "91e34c63dac50db38aff8d9b9daa70484a26f984",
+  "git_dirty": true,
+  "torch": "2.6.0+cu124",
+  "ultralytics": "8.4.245",
+  "hardware": "NVIDIA GeForce RTX 3060",
+  "cuda": "12.4",
+  "status": "completed",
+  "checkpoints": {
+    "best.pt": {
+      "policy": "dental-canonical-v2",
+      "manifest_sha256": "b8b1e0d53068c29ff9cf2ee1a1e112b916a21895f6ddccabe7d557a78f43a044",
+      "checkpoint_sha256": "9667b9c8b5938547c22df9a917006a645563f1bf3a4d2b4dbf9fd318e0308386"
+    },
+    "last.pt": {
+      "policy": "dental-canonical-v2",
+      "manifest_sha256": "b8b1e0d53068c29ff9cf2ee1a1e112b916a21895f6ddccabe7d557a78f43a044",
+      "checkpoint_sha256": "e005f79f38038f89a3a21702050b719a5ca38b37c1271d26eb6d8dead390ad30"
+    }
+  },
+  "elapsed_seconds": 1460.438
+}

@@ -6,6 +6,11 @@ from copy import copy
 from pathlib import Path
 
 import torch
+import yaml
+import cv2
+import numpy as np
+from torch.utils.data import WeightedRandomSampler
+from ultralytics.data.build import InfiniteDataLoader
 from ultralytics.models.yolo.detect import DetectionTrainer, DetectionValidator
 from ultralytics.nn.tasks import DetectionModel
 from ultralytics.utils import RANK
@@ -37,6 +42,7 @@ class ScopeLoss(v8DetectionLoss):
         super().__init__(model)
         self.bce = MaskedBCE()
         self.scopes = model.source_scopes
+        self.class_names = model.class_names
 
     def __call__(self, preds, batch):
         masks = []
@@ -44,7 +50,7 @@ class ScopeLoss(v8DetectionLoss):
             ident = Path(file).stem
             if ident not in self.scopes:
                 raise ValueError(f"Missing coverage for {ident}")
-            masks.append([float(c in self.scopes[ident]) for c in CLASSES])
+            masks.append([float(c in self.scopes[ident]) for c in self.class_names])
         self.bce.coverage = torch.tensor(masks, device=self.device)
         return super().__call__(preds, batch)
 
@@ -54,23 +60,119 @@ class ScopeModel(DetectionModel):
         return ScopeLoss(self)
 
 
+class PhotometricView:
+    """Deterministic image-only preprocessing; boxes and family IDs are untouched."""
+    def __init__(self, mode):
+        self.mode = mode
+
+    def __call__(self, labels):
+        if self.mode == "none":
+            return labels
+        image = labels["img"]
+        # Ultralytics applies this before tensor formatting, in HWC BGR uint8.
+        if not isinstance(image, np.ndarray) or image.ndim != 3 or image.shape[2] != 3:
+            raise TypeError("Expected an HWC BGR image before YOLO formatting")
+        lab = cv2.cvtColor(image, cv2.COLOR_BGR2LAB)
+        light, a, b = cv2.split(lab)
+        if self.mode == "clahe":
+            light = cv2.createCLAHE(clipLimit=2.0, tileGridSize=(8, 8)).apply(light)
+        elif self.mode == "illumination_normalization":
+            field = cv2.GaussianBlur(light, (0, 0), sigmaX=31.0, sigmaY=31.0)
+            corrected = light.astype(np.float32) * (128.0 / np.maximum(field.astype(np.float32), 16.0))
+            light = np.clip(corrected, 0, 255).astype(np.uint8)
+        else:
+            raise ValueError(f"Unknown photometric view: {self.mode}")
+        labels["img"] = cv2.cvtColor(cv2.merge((light, a, b)), cv2.COLOR_LAB2BGR)
+        return labels
+
+
 class ScopeTrainer(DetectionTrainer):
     def get_model(self, cfg=None, weights=None, verbose=True):
         model = self.set_model_names_for_load(
             ScopeModel(cfg, nc=self.data["nc"], ch=self.data["channels"], verbose=verbose and RANK == -1))
-        provenance = json.loads((Path(self.args.data).parent / "provenance.json").read_text(encoding="utf8"))
-        # An image may contain other findings even when its source supports them.
-        # Only supervise negative anchors for classes actually annotated in the image.
-        model.source_scopes = {
-            ident: (list(CLASSES) if row.get("image_labels", {}).get("normal") else
-                    sorted(set(row["coverage_assumed"]) & {a["target"] for a in row["source_annotations"]}))
-            for ident, row in provenance.items() if row["split"] in {"train", "valid"}}
+        data = yaml.safe_load(Path(self.args.data).read_text(encoding="utf8"))
+        model.class_names = list(data["names"])
+        model.negative_policy = data.get("toothpic_negative_policy", "positive_classes_only")
+        model.preprocess = data.get("toothpic_preprocess", "none")
+        model.family_sampling = data.get("toothpic_family_sampling", False)
+        provenance = json.loads((Path(data["path"]) / "provenance.json").read_text(encoding="utf8"))
+        model.source_scopes = {}
+        for ident, row in provenance.items():
+            if row["split"] not in {"train", "valid"}:
+                continue
+            label = Path(data["path"]) / "labels" / row["split"] / f"{ident}.txt"
+            positives = set()
+            for line in label.read_text(encoding="utf8").splitlines():
+                if line.strip():
+                    class_id = int(float(line.split()[0]))
+                    if class_id < len(model.class_names):
+                        positives.add(model.class_names[class_id])
+            if model.negative_policy == "cross_class_closed_world" and not row.get("normal_control"):
+                scope = set(model.class_names)
+            else:
+                scope = positives
+            if row.get("normal_control"):
+                scope = set(model.class_names)
+            model.source_scopes[ident] = sorted(scope)
         if weights:
             model.load(weights)
         return model
 
+    def build_dataset(self, img_path, mode="train", batch=None):
+        dataset = super().build_dataset(img_path, mode, batch)
+        preprocess = getattr(self.model, "preprocess", "none")
+        if preprocess != "none":
+            transforms = getattr(dataset, "transforms", None)
+            if transforms is None or not hasattr(transforms, "transforms"):
+                raise RuntimeError("YOLO dataset transform pipeline changed; refusing silent preprocessing skip")
+            transforms.transforms.insert(0, PhotometricView(preprocess))
+        return dataset
+
+    def get_dataloader(self, dataset_path, batch_size=16, rank=0, mode="train"):
+        if mode != "train" or not getattr(self.model, "family_sampling", False):
+            return super().get_dataloader(dataset_path, batch_size, rank, mode)
+        if rank != -1:
+            raise RuntimeError("Family sampling currently requires a single-process device")
+        dataset = self.build_dataset(dataset_path, mode, batch_size)
+        data = yaml.safe_load(Path(self.args.data).read_text(encoding="utf8"))
+        provenance = json.loads((Path(data["path"]) / "provenance.json").read_text(encoding="utf8"))
+        classes = list(data["names"])
+        counts = Counter()
+        image_rows = []
+        for file in dataset.im_files:
+            row = provenance[Path(file).stem]
+            label = Path(data["path"]) / "labels" / row["split"] / f"{Path(file).stem}.txt"
+            positives = set()
+            for line in label.read_text(encoding="utf8").splitlines():
+                if line.strip():
+                    class_id = int(float(line.split()[0]))
+                    if class_id < len(classes):
+                        positives.add(classes[class_id])
+            image_rows.append((row.get("photo_family_id") or row.get("split_group_id") or Path(file).stem,
+                               positives))
+        family_classes = {}
+        family_sizes = Counter(family for family, _ in image_rows)
+        for family, positives in image_rows:
+            family_classes.setdefault(family, set()).update(positives)
+        for positives in family_classes.values():
+            counts.update(positives)
+        maximum = max(counts.values(), default=1)
+        family_weights = {}
+        for family, positives in family_classes.items():
+            ratios = [np.sqrt(maximum / max(counts[name], 1)) for name in positives]
+            family_weights[family] = min(3.0, float(np.mean(ratios))) if ratios else 1.0
+        weights = torch.as_tensor([family_weights[family] / family_sizes[family]
+                                   for family, _ in image_rows], dtype=torch.double)
+        sampler = WeightedRandomSampler(weights, num_samples=len(dataset), replacement=True,
+                                        generator=torch.Generator().manual_seed(int(self.args.seed)))
+        return InfiniteDataLoader(dataset=dataset, batch_size=min(batch_size, len(dataset)),
+                                  sampler=sampler, shuffle=False, num_workers=0,
+                                  collate_fn=dataset.collate_fn, pin_memory=torch.cuda.is_available(),
+                                  drop_last=False)
+
     def get_validator(self):
-        export = json.loads((Path(self.args.data).resolve().parent / "export.json").read_text(encoding="utf8"))
+        data = yaml.safe_load(Path(self.args.data).read_text(encoding="utf8"))
+        export = json.loads((Path(data["path"]) / "export.json").read_text(encoding="utf8"))
         validator = (ImagePresenceValidator if export.get("policy") == V2_POLICY else DetectionValidator)
         return validator(self.test_loader, save_dir=self.save_dir, args=copy(self.args), _callbacks=self.callbacks)
 
@@ -80,8 +182,11 @@ class ImagePresenceValidator(DetectionValidator):
 
     def __init__(self, dataloader=None, save_dir=None, args=None, _callbacks=None):
         super().__init__(dataloader, save_dir, args, _callbacks)
-        root = Path(self.args.data).resolve().parent
-        self.provenance = json.loads((root / "provenance.json").read_text(encoding="utf8"))
+        data = yaml.safe_load(Path(self.args.data).read_text(encoding="utf8"))
+        self.class_names = list(data["names"])
+        self.negative_policy = data.get("toothpic_negative_policy", "positive_classes_only")
+        self.root = Path(data["path"]).resolve()
+        self.provenance = json.loads((self.root / "provenance.json").read_text(encoding="utf8"))
 
     def __call__(self, trainer=None, model=None, **kwargs):
         if trainer is not None:
@@ -97,16 +202,23 @@ class ImagePresenceValidator(DetectionValidator):
             row = self.provenance[Path(image_path).stem]
             scores = {}
             for class_index, confidence in zip(pred["cls"].tolist(), pred["conf"].tolist()):
-                cls = CLASSES[int(class_index)]
+                cls = self.class_names[int(class_index)]
                 scores[cls] = max(scores.get(cls, 0.0), float(confidence))
-            positives = {annotation["target"] for annotation in row["source_annotations"]}
+            label = self.root / "labels" / row["split"] / f"{Path(image_path).stem}.txt"
+            positives = set()
+            if label.is_file():
+                for line in label.read_text(encoding="utf8").splitlines():
+                    if line.strip():
+                        class_id = int(float(line.split()[0]))
+                        if class_id < len(self.class_names):
+                            positives.add(self.class_names[class_id])
             is_normal = bool(row.get("normal_control"))
-            for cls in CLASSES:
+            for cls in self.class_names:
                 predicted = scores.get(cls, 0.0) >= IMAGE_PRESENCE_CONFIDENCE
                 counts = self.image_presence_counts[cls]
                 if cls in positives:
                     counts["tp" if predicted else "fn"] += 1
-                elif is_normal:
+                elif is_normal or self.negative_policy == "cross_class_closed_world":
                     counts["fp" if predicted else "tn"] += 1
         super().update_metrics(preds, batch)
 

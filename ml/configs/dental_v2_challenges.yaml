@@ -1,0 +1,132 @@
+schema_version: 1
+name: dental-v2-sequential-challenges
+dataset: data/detection/dental_canonical_v2/dataset.yaml
+dataset_policy: dental-canonical-v2
+active_classes:
+  - caries
+  - calculus
+  - hypodontia
+  - mouth_ulcer
+  - tooth_discoloration
+  - gingivitis
+unsupported_classes:
+  plaque: no_positive_supervision
+fixed_training:
+  model: ml/checkpoints/yolo11/yolo11s.pt
+  image_size: 640
+  batch: 8
+  epochs: 10
+  patience: 15
+  seed: 42
+  split: frozen_v2_family_split
+  test_policy: evaluate_once_after_champion_selection
+  optimizer: AdamW
+  mosaic: 0.0
+  mixup: 0.0
+  copy_paste: 0.0
+  color_jitter: disabled
+  degrees: 0.0
+  translate: 0.1
+  scale: 0.5
+  shear: 0.0
+  perspective: 0.0
+  flip_horizontal: 0.5
+  flip_vertical: 0.0
+promotion:
+  primary_metric: box_map50_95
+  minimum_screen_improvement: 0.01
+  report_also:
+    - per_class_box_ap50_95
+    - per_class_precision_recall
+    - known_negative_false_alarms
+    - false_negative_and_false_positive_contact_sheets
+  screening_seeds: [42]
+  confirmation_seeds: [42, 43, 44]
+  close_result_policy: keep_simpler_champion_until_three_seed_comparison
+  test_used_for_selection: false
+arms:
+  - id: champion-six-class-baseline
+    kind: baseline
+    changes: []
+    status: planned
+  - id: cross-class-negatives
+    kind: challenger
+    parent: champion-six-class-baseline
+    changes:
+      cross_class_unboxed_targets: negative
+    status: planned
+  - id: family-balanced-sampling
+    kind: challenger
+    parent: champion
+    changes:
+      sampling: family_level_rare_class_repeat
+      sampling_weight: mean_sqrt_inverse_family_count_for_present_classes
+      sampling_weight_cap: 3.0
+      samples_per_epoch: training_family_image_count
+      materialize_augmented_copies: false
+    status: planned
+  - id: clahe
+    kind: challenger
+    parent: champion
+    changes:
+      preprocessing: clahe
+      channel: LAB_L
+      clip_limit: 2.0
+      tile_grid: [8, 8]
+    status: planned
+  - id: illumination-normalization
+    kind: challenger
+    parent: champion
+    changes:
+      preprocessing: illumination_normalization
+      method: divide_L_by_gaussian_illumination_field
+      gaussian_sigma: 31.0
+      target_L: 128.0
+      illumination_floor: 16.0
+    status: planned
+  - id: perspective-warp
+    kind: challenger
+    parent: champion
+    changes:
+      augmentation: perspective_only
+      perspective: 0.001
+    status: planned
+  - id: box-loss-emphasis
+    kind: challenger
+    parent: champion
+    changes:
+      box_loss_gain: 9.0
+    status: planned
+  - id: dfl-loss-emphasis
+    kind: challenger
+    parent: champion
+    changes:
+      dfl_loss_gain: 2.0
+    status: planned
+  - id: longer-training
+    kind: challenger
+    parent: champion
+    changes:
+      epochs: 50
+      early_stopping: true
+    status: planned
+record_fields:
+  - arm_id
+  - parent_champion
+  - code_revision
+  - dataset_lock_sha256
+  - manifest_sha256
+  - train_split_sha256
+  - validation_split_sha256
+  - initial_checkpoint_sha256
+  - seed
+  - full_training_arguments
+  - training_environment
+  - elapsed_seconds
+  - best_epoch
+  - validation_metrics_by_class
+  - known_negative_confusion_counts
+  - contact_sheet_paths
+  - result
+  - promoted_to_champion
+  - reason
