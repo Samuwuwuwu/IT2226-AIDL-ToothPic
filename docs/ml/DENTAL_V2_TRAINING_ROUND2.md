@@ -100,6 +100,7 @@ once, on 355 images and 1,189 reference boxes.
 | Image-level closed-world macro precision (confidence 0.25) | 0.7457 |
 | Image-level closed-world macro recall (confidence 0.25) | 0.7232 |
 | Image-level closed-world macro F1 (confidence 0.25) | 0.7301 |
+| Image-level closed-world micro F1 (confidence 0.25) | 0.7658 |
 
 The final training policy is `cross_class_closed_world`: every active class
 without an exported positive box on an image is trained as absent. The primary
@@ -121,16 +122,21 @@ not establish general-population specificity.
 | Tooth discoloration | 305 | 15 | 15 | 20 | 0.571 |
 | Gingivitis | 226 | 9 | 29 | 91 | 0.827 |
 
-These are six one-versus-rest image-presence matrices. Each panel has actual
-absent/present as rows and predicted absent/present as columns. A prediction
-counts as present if the detector's highest-confidence box for that class is
-at least 0.25 anywhere in the image. So yes: if an image has a caries label
-and the model predicts caries in the wrong place, that is still an image-level
-true positive. The box-level evaluation can count the same prediction as a
-false positive and the labelled box as a false negative because they do not
-overlap enough.
+This is one combined image-level, multi-label confusion matrix: six conditions
+plus background. Each of the 355 photos contributes one presence/absence
+decision for each of the six conditions. A class counts as predicted present
+when the detector's highest-confidence box for it is at least 0.25 anywhere
+in the photo. So if an image has a caries label and the model predicts caries
+in the wrong place, that is still an image-level true positive. The box-level
+evaluation can count the same prediction as a false positive and the labelled
+box as a false negative because they do not overlap enough. The matrix shows
+class true positives on the diagonal, extra predicted classes in the
+background column, and missed labelled classes in the background row. True
+negatives are omitted to keep the matrix readable; across all 2,130
+image-condition decisions, the micro counts are TP 278, FP 76, FN 94 and TN
+1,682 (micro F1 0.7658). The macro F1 above gives each condition equal weight.
 
-![Closed-world image-level confusion matrices](figures/toothpic_v2_yolo_image_level_confusion.png)
+![Combined closed-world image-level confusion matrix](figures/toothpic_v2_yolo_image_level_confusion.png)
 
 | Class | Test box AP50-95 | Test box AP50 | Box P / R / F1 | Reference boxes |
 |---|---:|---:|---:|---:|
