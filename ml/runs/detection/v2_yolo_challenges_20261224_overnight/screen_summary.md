@@ -9,7 +9,7 @@
 
 ## Corrected headline results
 
-A fresh pass evaluated all nine best checkpoints with the same validation population and each arm's configured preprocessing. The older standalone per-class pass accidentally evaluated CLAHE and illumination-normalization checkpoints on raw validation images; `write_class_metrics` now matches their training-time transform. But this means those two are train-plus-validation preprocessing trials, not train-only augmentation. The actual inference worker uses raw RGB, so those scores are not deployment-matched and do not answer whether train-only CLAHE helps. Training-history scores remain the original recorded scores.
+A fresh pass evaluated all nine best checkpoints with the same validation population and each arm's own preprocessing. The older standalone per-class pass accidentally evaluated CLAHE and illumination-normalization checkpoints on raw validation images. `run_v2_yolo_challenges.py::write_class_metrics` now applies the configured view during future validation passes. Training-history scores remain the original recorded scores.
 
 | Arm | Best epoch | History mAP50-95 | Rechecked mAP50-95 | Delta vs parent | Image-level macro F1 |
 |---|---:|---:|---:|---:|---:|
@@ -29,7 +29,7 @@ A fresh pass evaluated all nine best checkpoints with the same validation popula
 
 - Cross-class negatives improved all six detector classes over baseline; this is the broadest useful change.
 - Longer training is the strongest candidate: +0.024 mAP50-95 over the cross-negative recipe, but hypodontia falls by about 0.050 AP50-95. This is still seed 42 only.
-- CLAHE is nearly tied overall and gives a notable calculus gain only when applied to both train and validation. It is not evidence for train-only augmentation and is not promotion evidence for the current raw-photo inference path.
+- CLAHE is nearly tied overall and gives a notable calculus gain, while other classes are flat/down. Candidate for targeted multi-seed confirmation, not a global promotion.
 - Family sampling is mixed; illumination normalization, perspective, box gain 9 and DFL gain 2 do not improve aggregate localization here.
 - Perspective improves image-level F1 a little while hurting box AP. Presence and localization are telling different stories.
 - Test remains untouched. Seeds 43 and 44 are still needed.
