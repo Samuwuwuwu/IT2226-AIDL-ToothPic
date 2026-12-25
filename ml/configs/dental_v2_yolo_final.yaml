@@ -1,0 +1,54 @@
+schema_version: 1
+name: dental-v2-yolo-final-mosaic
+confirmation_required: false
+dataset: data/detection/dental_canonical_v2/dataset.yaml
+dataset_policy: dental-canonical-v2
+comparison_mode: fixed_control
+active_classes:
+  - caries
+  - calculus
+  - hypodontia
+  - mouth_ulcer
+  - tooth_discoloration
+  - gingivitis
+unsupported_classes:
+  plaque: no_positive_supervision
+
+base_recipe:
+  negative_policy: cross_class_closed_world
+  family_sampling: false
+  preprocess: none
+  preprocess_scope: train_val
+  perspective: 0.0
+  box_gain: 7.5
+  dfl_gain: 1.5
+  epochs: 100
+  minimum_epochs: 50
+  patience: 20
+  optimizer: AdamW
+  lr0: 0.001
+  lrf: 0.01
+  momentum: 0.9
+  weight_decay: 0.0005
+  cos_lr: false
+  warmup_epochs: 3.0
+  cls_pw: 0.0
+  mosaic: 0.25
+  close_mosaic: 5
+  plots: false
+  workers: 4
+  cache: ram
+
+promotion:
+  primary_metric: box_map50_95
+  minimum_screen_improvement: 0.0
+  compare_each_challenger_to: final-mosaic-100ep
+  test_used_for_selection: false
+  validation_population: frozen_v2_validation_354_images
+  image_presence_negative_policy: cross_class_closed_world_for_every_arm
+
+arms:
+  - id: final-mosaic-100ep
+    kind: baseline
+    hypothesis: "Final V2 model using the three-seed-supported mosaic recipe; stop no earlier than epoch 50."
+    changes: {}

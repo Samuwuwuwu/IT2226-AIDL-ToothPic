@@ -165,9 +165,13 @@ def main():
     model = YOLO(str(args.resume or args.model))
     kwargs = dict(data=str(dataset.resolve()), epochs=args.epochs, batch=args.batch,
                   imgsz=args.imgsz, device=args.device, seed=args.seed, patience=args.patience,
-                  project=str(args.project.resolve()), name=args.name, workers=0,
-                  save_period=args.save_period, mosaic=0.0, mixup=0.0, copy_paste=0.0,
-                  close_mosaic=0, plots=False, deterministic=True,
+                  project=str(args.project.resolve()),
+                  name=args.name, workers=int(config.get("toothpic_workers", 0)),
+                  cache=config.get("toothpic_cache", False),
+                  save_period=args.save_period, mosaic=float(config.get("toothpic_mosaic", 0.0)),
+                  mixup=0.0, copy_paste=0.0,
+                  close_mosaic=int(config.get("toothpic_close_mosaic", 0)),
+                  plots=bool(config.get("toothpic_plots", False)), deterministic=True,
                   box=float(config.get("toothpic_box_gain", 7.5)),
                   dfl=float(config.get("toothpic_dfl_gain", 1.5)),
                   perspective=float(config.get("toothpic_perspective", 0.0)))
@@ -176,6 +180,19 @@ def main():
                   translate=0.1, scale=0.5, shear=0.0,
                   perspective=float(config.get("toothpic_perspective", 0.0)),
                   flipud=0.0, fliplr=0.5)
+    optional_training_settings = {
+        "toothpic_optimizer": ("optimizer", str),
+        "toothpic_lr0": ("lr0", float),
+        "toothpic_lrf": ("lrf", float),
+        "toothpic_momentum": ("momentum", float),
+        "toothpic_weight_decay": ("weight_decay", float),
+        "toothpic_cos_lr": ("cos_lr", bool),
+        "toothpic_warmup_epochs": ("warmup_epochs", float),
+        "toothpic_cls_pw": ("cls_pw", float),
+    }
+    for config_key, (argument_key, convert) in optional_training_settings.items():
+        if config_key in config:
+            kwargs[argument_key] = convert(config[config_key])
     if args.mode == "partial":
         from aidl_ml.detection.partial import ScopeTrainer
         kwargs["trainer"] = ScopeTrainer
@@ -192,6 +209,7 @@ def main():
                 "provenance_sha256": digest(data_root / "provenance.json"),
                 "initial_checkpoint_sha256": digest(checkpoint) if checkpoint.is_file() else None,
                 "started_utc": datetime.now(timezone.utc).isoformat(), "git": git, "git_dirty": dirty,
+                "minimum_epochs_before_early_stopping": int(config.get("toothpic_minimum_epochs", 0)),
                 "torch": torch.__version__, "ultralytics": ultralytics.__version__,
                 "hardware": torch.cuda.get_device_name(0) if torch.cuda.is_available() else platform.processor(),
                 "cuda": torch.version.cuda, "status": "running"}
@@ -203,6 +221,26 @@ def main():
         write_metadata(run, metadata)
 
     model.add_callback("on_pretrain_routine_start", record_start)
+
+    def record_effective_training(trainer):
+        selected = ("optimizer", "lr0", "lrf", "momentum", "weight_decay", "cos_lr",
+                    "warmup_epochs", "cls_pw", "mosaic", "close_mosaic", "workers",
+                    "cache", "epochs", "batch", "imgsz", "seed", "patience")
+        metadata["effective_training_arguments"] = {
+            key: getattr(trainer.args, key) for key in selected if hasattr(trainer.args, key)
+        }
+        optimizer = getattr(trainer, "optimizer", None)
+        if optimizer is not None:
+            metadata["resolved_optimizer"] = {
+                "class": type(optimizer).__name__,
+                "groups": [{"lr": group.get("lr"), "weight_decay": group.get("weight_decay"),
+                            "momentum": group.get("momentum"),
+                            "betas": list(group["betas"]) if "betas" in group else None}
+                           for group in optimizer.param_groups],
+            }
+        write_metadata(Path(trainer.save_dir), metadata)
+
+    model.add_callback("on_train_start", record_effective_training)
     try:
         from aidl_ml.detection.label_view import use_label_view
         with use_label_view(dataset):

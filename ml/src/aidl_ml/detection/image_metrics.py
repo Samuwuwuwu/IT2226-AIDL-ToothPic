@@ -11,8 +11,9 @@ from aidl_ml.detection import CLASSES
 from aidl_ml.detection.data import SOURCE_SCOPES, sha
 
 
-def observed_source_scopes(provenance, split):
+def observed_source_scopes(provenance, split, class_names=None):
     """List classes actually exported for each source in this split."""
+    class_names = list(CLASSES if class_names is None else class_names)
     observed = defaultdict(set)
     for row in provenance.values():
         if row["split"] == split:
@@ -21,7 +22,7 @@ def observed_source_scopes(provenance, split):
             if row.get("normal_control"):
                 for source in row["sources"]:
                     observed[source].update(CLASSES)
-    return {source: [c for c in CLASSES if c in targets] for source, targets in sorted(observed.items())}
+    return {source: [c for c in class_names if c in targets] for source, targets in sorted(observed.items())}
 
 
 def rates(tp, fp, fn):
@@ -31,13 +32,15 @@ def rates(tp, fp, fn):
     return {"precision": precision, "recall": recall, "f1": f1}
 
 
-def summarize_images(records, confidence, source_scope=None, positive_only=False, assume_unlabelled_negative=False):
+def summarize_images(records, confidence, source_scope=None, positive_only=False,
+                     assume_unlabelled_negative=False, class_names=None):
     """Score image-class pairs, keeping out-of-scope pairs unknown."""
     if not 0 < confidence <= 1:
         raise ValueError("Confidence must be greater than zero and at most one")
     if positive_only and assume_unlabelled_negative:
         raise ValueError("Choose positive-only scoring or the closed-world proxy")
-    classes = list(CLASSES) if source_scope is None else list(source_scope)
+    class_names = list(CLASSES if class_names is None else class_names)
+    classes = class_names if source_scope is None else [c for c in class_names if c in source_scope]
     counts = {c: Counter() for c in classes}
     seen = set()
     for record in records:
@@ -87,13 +90,14 @@ def summarize_images(records, confidence, source_scope=None, positive_only=False
             "interpretation": interpretation}
 
 
-def normal_control_scoped_classification(records, confidence):
+def normal_control_scoped_classification(records, confidence, class_names=None):
     """Score image presence from labeled positives plus complete normal controls."""
+    class_names = list(CLASSES if class_names is None else class_names)
     controls = [r for r in records if r.get("normal_control")]
     if not controls:
         return None
     classes, totals = {}, Counter()
-    for cls in CLASSES:
+    for cls in class_names:
         positives = [r for r in records if cls in r["positive_classes"]]
         if not positives:
             classes[cls] = {"positive_images": 0, "normal_control_negatives": len(controls),
@@ -140,7 +144,7 @@ def image_records(model, dataset, split, confidence, device, imgsz, batch):
         scores = {}
         if result.boxes is not None:
             for cls_index, score in zip(result.boxes.cls.tolist(), result.boxes.conf.tolist()):
-                cls = CLASSES[int(cls_index)]
+                cls = model.names[int(cls_index)]
                 scores[cls] = max(scores.get(cls, 0.0), float(score))
         yield {"image_id": ident, "positive_classes": sorted({a["target"] for a in row["source_annotations"]}),
                "coverage_assumed": row["coverage_assumed"], "sources": row["sources"],
@@ -152,7 +156,9 @@ def image_records(model, dataset, split, confidence, device, imgsz, batch):
 def evaluate_images(model, checkpoint, dataset, split, output, confidence, device, imgsz, batch, by_source=False):
     if not 0 < confidence <= 1:
         raise ValueError("Confidence must be greater than zero and at most one")
-    if list(model.names.values()) != list(CLASSES):
+    class_names = [model.names[index] for index in range(len(model.names))]
+    if (not class_names or len(set(class_names)) != len(class_names)
+            or class_names != [name for name in CLASSES if name in class_names]):
         raise ValueError("Unexpected checkpoint classes")
     output.mkdir(parents=True, exist_ok=False)
     from aidl_ml.detection.dataset_export import POLICY, V2_POLICY
@@ -168,27 +174,31 @@ def evaluate_images(model, checkpoint, dataset, split, output, confidence, devic
             stream.write(json.dumps(record) + "\n")
     report = {"split": split, "checkpoint_sha256": sha(checkpoint), "dataset_sha256": sha(dataset),
               "confidence": confidence, "imgsz": imgsz,
-              "overall": summarize_images(records, confidence, positive_only=positive_only),
+              "active_classes": class_names,
+              "overall": summarize_images(records, confidence, positive_only=positive_only,
+                                          class_names=class_names),
               "sources": {}}
     controls = [r for r in records if r.get("normal_control")]
     if controls:
         per_class = {c: {"false_alarm_images": sum(r["max_scores"].get(c, 0.0) >= confidence for r in controls),
                          "false_alarm_rate": sum(r["max_scores"].get(c, 0.0) >= confidence for r in controls) / len(controls)}
-                     for c in CLASSES}
-        any_false_alarm = sum(any(r["max_scores"].get(c, 0.0) >= confidence for c in CLASSES)
+                     for c in class_names}
+        any_false_alarm = sum(any(r["max_scores"].get(c, 0.0) >= confidence for c in class_names)
                               for r in controls)
         report["normal_controls"] = {"images": len(controls), "images_with_any_disease_prediction": any_false_alarm,
                                       "any_disease_false_alarm_rate": any_false_alarm / len(controls),
                                       "per_class": per_class}
         if export.get("policy") == V2_POLICY:
             report["normal_control_scoped_image_classification"] = normal_control_scoped_classification(
-                records, confidence)
+                records, confidence, class_names)
     if positive_only:
         report["manifest_sha256"] = export["files_sha256"]["manifest.jsonl"]
-        report["closed_world_proxy"] = summarize_images(records, confidence, assume_unlabelled_negative=True)
+        report["closed_world_proxy"] = summarize_images(
+            records, confidence, assume_unlabelled_negative=True, class_names=class_names)
     if by_source:
         assigned = "valid" if split == "val" else split
-        scopes = observed_source_scopes(provenance, assigned) if positive_only else SOURCE_SCOPES
+        scopes = (observed_source_scopes(provenance, assigned, class_names)
+                  if positive_only else SOURCE_SCOPES)
         sources = scopes if by_source is True else {s: scopes[s] for s in by_source if s in scopes}
         report["source_scope_basis"] = "Classes in exported boxes for each source and split" if positive_only else "Historical source scopes"
         for source, scope in sources.items():

@@ -1,0 +1,54 @@
+schema_version: 1
+name: dental-v2-yolo-mosaic-3seed-confirmation
+dataset: data/detection/dental_canonical_v2/dataset.yaml
+dataset_policy: dental-canonical-v2
+comparison_mode: fixed_control
+active_classes:
+  - caries
+  - calculus
+  - hypodontia
+  - mouth_ulcer
+  - tooth_discoloration
+  - gingivitis
+unsupported_classes:
+  plaque: no_positive_supervision
+
+# Seeds 43 and 44 complete the three-seed mosaic comparison with seed 42.
+# Their controls are the same-seed control runs in the cosine confirmation sessions.
+base_recipe:
+  negative_policy: cross_class_closed_world
+  family_sampling: false
+  preprocess: none
+  preprocess_scope: train_val
+  perspective: 0.0
+  box_gain: 7.5
+  dfl_gain: 1.5
+  epochs: 20
+  patience: 20
+  optimizer: AdamW
+  lr0: 0.001
+  lrf: 0.01
+  momentum: 0.9
+  weight_decay: 0.0005
+  cos_lr: false
+  warmup_epochs: 3.0
+  cls_pw: 0.0
+  mosaic: 0.25
+  close_mosaic: 5
+  plots: true
+  workers: 4
+  cache: ram
+
+promotion:
+  primary_metric: box_map50_95
+  minimum_screen_improvement: 0.01
+  compare_each_challenger_to: control-cross-negatives-20ep
+  test_used_for_selection: false
+  validation_population: frozen_v2_validation_354_images
+  image_presence_negative_policy: cross_class_closed_world_for_every_arm
+
+arms:
+  - id: mosaic-025
+    kind: baseline
+    hypothesis: "Measure the near-tied one-seed mosaic challenger at another matched seed."
+    changes: {}

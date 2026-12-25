@@ -1,0 +1,103 @@
+schema_version: 1
+name: dental-v2-yolo-20ep-fixed-control
+dataset: data/detection/dental_canonical_v2/dataset.yaml
+dataset_policy: dental-canonical-v2
+comparison_mode: fixed_control
+active_classes:
+  - caries
+  - calculus
+  - hypodontia
+  - mouth_ulcer
+  - tooth_discoloration
+  - gingivitis
+unsupported_classes:
+  plaque: no_positive_supervision
+
+# Every arm starts from the same pretrained YOLO11s checkpoint and this recipe.
+# Challenger arms change only the named values in their own changes mapping.
+base_recipe:
+  negative_policy: cross_class_closed_world
+  family_sampling: false
+  preprocess: none
+  preprocess_scope: train_val
+  perspective: 0.0
+  box_gain: 7.5
+  dfl_gain: 1.5
+  epochs: 20
+  patience: 20
+  optimizer: AdamW
+  lr0: 0.001
+  lrf: 0.01
+  momentum: 0.9
+  weight_decay: 0.0005
+  cos_lr: false
+  warmup_epochs: 3.0
+  cls_pw: 0.0
+  mosaic: 0.0
+  close_mosaic: 0
+  plots: false
+  workers: 4
+  cache: ram
+
+promotion:
+  primary_metric: box_map50_95
+  minimum_screen_improvement: 0.01
+  compare_each_challenger_to: control-cross-negatives-20ep
+  test_used_for_selection: false
+  validation_population: frozen_v2_validation_354_images
+  image_presence_negative_policy: cross_class_closed_world_for_every_arm
+  report_also:
+    - per_class_box_ap50_95
+    - per_class_precision_recall
+    - image_presence_confusion_counts_at_0_25
+    - false_positive_and_false_negative_contact_sheets
+
+arms:
+  - id: control-cross-negatives-20ep
+    kind: baseline
+    hypothesis: "A matched 20-epoch reference for this screening round."
+    changes: {}
+  - id: cosine-schedule
+    kind: challenger
+    parent: control-cross-negatives-20ep
+    hypothesis: "Cosine decay may retain useful learning rate later in the short screen."
+    changes:
+      cos_lr: true
+  - id: class-weighted-loss
+    kind: challenger
+    parent: control-cross-negatives-20ep
+    hypothesis: "Moderate inverse-frequency classification weighting may improve underrepresented classes."
+    changes:
+      cls_pw: 0.5
+  - id: mosaic-025
+    kind: challenger
+    parent: control-cross-negatives-20ep
+    hypothesis: "Low-probability mosaic may improve appearance/context variety without dominating the small-lesion scale."
+    changes:
+      mosaic: 0.25
+      close_mosaic: 5
+      plots: true
+
+record_fields:
+  - arm_id
+  - fixed_control_id
+  - code_revision
+  - dataset_lock_sha256
+  - manifest_sha256
+  - validation_split_sha256
+  - initial_checkpoint_sha256
+  - seed
+  - batch
+  - loader_workers
+  - image_cache
+  - full_training_arguments
+  - resolved_optimizer_and_parameter_groups
+  - training_environment
+  - elapsed_seconds
+  - best_epoch
+  - validation_metrics_by_class
+  - image_presence_confusion_counts
+  - augmentation_visualization_paths
+  - result
+  - promoted_to_candidate
+  - reason

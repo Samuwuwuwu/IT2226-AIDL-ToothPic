@@ -30,6 +30,7 @@ preserves earlier experiments and audits for reference.
 - [Dental shortcut study](ml/DENTAL_SHORTCUT_STUDY.md) - source transfer, hard negatives and teacher-box pilot
 - [Dental failure map](ml/DENTAL_FAILURE_MAP.md) - source-held recognition, box errors and healthy-class experiments
 - [V2 detector challenge plan](ml/DENTAL_V2_CHALLENGES.md) - sequential six-class ablations and run-record requirements
+- [V2 YOLO training round 2](ml/DENTAL_V2_TRAINING_ROUND2.md) - fixed-control 20-epoch schedule, class-weight and mosaic screen
 - [School teacher pipeline](ml/SCHOOL_TEACHER_PIPELINE.md) - local processing
 - [School teacher experiments](ml/SCHOOL_TEACHER_EXPERIMENTS.md) - results and limits
 - [HI BOGI evaluation](ml/HIBOGI_TEACHER_EVALUATION.md) - caries benchmark

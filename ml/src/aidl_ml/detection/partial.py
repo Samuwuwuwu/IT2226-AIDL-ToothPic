@@ -15,6 +15,7 @@ from ultralytics.models.yolo.detect import DetectionTrainer, DetectionValidator
 from ultralytics.nn.tasks import DetectionModel
 from ultralytics.utils import RANK
 from ultralytics.utils.loss import v8DetectionLoss
+from ultralytics.utils.torch_utils import EarlyStopping
 
 from aidl_ml.detection import CLASSES
 from aidl_ml.detection.dataset_export import V2_POLICY
@@ -60,6 +61,27 @@ class ScopeModel(DetectionModel):
         return ScopeLoss(self)
 
 
+class MinimumEpochEarlyStopping(EarlyStopping):
+    """Keep Ultralytics patience, but start counting only after a minimum epoch."""
+
+    def __init__(self, patience, minimum_epochs):
+        super().__init__(patience=patience)
+        self.minimum_epochs = int(minimum_epochs)
+        self.started_at_minimum = False
+
+    def __call__(self, epoch, fitness):
+        if fitness is None or epoch < self.minimum_epochs:
+            self.possible_stop = False
+            return False
+        if not self.started_at_minimum:
+            self.best_epoch = epoch
+            self.best_fitness = fitness
+            self.started_at_minimum = True
+            self.possible_stop = False
+            return False
+        return super().__call__(epoch, fitness)
+
+
 class PhotometricView:
     """Deterministic image-only preprocessing; boxes and family IDs are untouched."""
     def __init__(self, mode):
@@ -95,6 +117,9 @@ class ScopeTrainer(DetectionTrainer):
         model.negative_policy = data.get("toothpic_negative_policy", "positive_classes_only")
         model.preprocess = data.get("toothpic_preprocess", "none")
         model.preprocess_scope = data.get("toothpic_preprocess_scope", "train_val")
+        self.toothpic_minimum_epochs = int(data.get("toothpic_minimum_epochs", 0))
+        if self.toothpic_minimum_epochs < 0:
+            raise ValueError("toothpic_minimum_epochs cannot be negative")
         if model.preprocess_scope not in {"train", "train_val"}:
             raise ValueError(f"Unknown preprocessing scope: {model.preprocess_scope}")
         model.family_sampling = data.get("toothpic_family_sampling", False)
@@ -120,6 +145,14 @@ class ScopeTrainer(DetectionTrainer):
         if weights:
             model.load(weights)
         return model
+
+    def _setup_train(self):
+        super()._setup_train()
+        minimum_epochs = self.toothpic_minimum_epochs
+        if minimum_epochs:
+            if minimum_epochs > self.args.epochs:
+                raise ValueError("toothpic_minimum_epochs cannot exceed epochs")
+            self.stopper = MinimumEpochEarlyStopping(self.args.patience, minimum_epochs)
 
     def build_dataset(self, img_path, mode="train", batch=None):
         dataset = super().build_dataset(img_path, mode, batch)

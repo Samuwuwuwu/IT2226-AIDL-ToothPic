@@ -31,8 +31,8 @@ def sha(path: Path) -> str:
     return h.hexdigest()
 
 
-def code_fingerprint() -> dict:
-    paths = [PLAN, Path(__file__).resolve(), REPO / "ml/src/aidl_ml/detection/train.py",
+def code_fingerprint(plan_path: Path = PLAN) -> dict:
+    paths = [plan_path, Path(__file__).resolve(), REPO / "ml/src/aidl_ml/detection/train.py",
              REPO / "ml/src/aidl_ml/detection/partial.py",
              REPO / "ml/src/aidl_ml/detection/label_view.py",
              REPO / "ml/src/aidl_ml/detection/dataset_export.py"]
@@ -100,6 +100,25 @@ def make_view(base: dict, active_classes: list[str], recipe: dict) -> dict:
     view["toothpic_perspective"] = recipe["perspective"]
     view["toothpic_box_gain"] = recipe["box_gain"]
     view["toothpic_dfl_gain"] = recipe["dfl_gain"]
+    training_keys = {
+        "optimizer": "toothpic_optimizer",
+        "lr0": "toothpic_lr0",
+        "lrf": "toothpic_lrf",
+        "momentum": "toothpic_momentum",
+        "weight_decay": "toothpic_weight_decay",
+        "cos_lr": "toothpic_cos_lr",
+        "warmup_epochs": "toothpic_warmup_epochs",
+        "cls_pw": "toothpic_cls_pw",
+        "mosaic": "toothpic_mosaic",
+        "close_mosaic": "toothpic_close_mosaic",
+        "plots": "toothpic_plots",
+        "workers": "toothpic_workers",
+        "cache": "toothpic_cache",
+        "minimum_epochs": "toothpic_minimum_epochs",
+    }
+    for key, view_key in training_keys.items():
+        if key in recipe:
+            view[view_key] = recipe[key]
     return view
 
 
@@ -122,6 +141,11 @@ def apply_arm(recipe: dict, arm: dict) -> dict:
         updated["dfl_gain"] = float(change["dfl_loss_gain"])
     if "epochs" in change:
         updated["epochs"] = int(change["epochs"])
+    for key in ("optimizer", "lr0", "lrf", "momentum", "weight_decay", "cos_lr",
+                "warmup_epochs", "cls_pw", "mosaic", "close_mosaic", "plots", "workers", "cache",
+                "minimum_epochs"):
+        if key in change:
+            updated[key] = change[key]
     return updated
 
 
@@ -298,12 +322,104 @@ def write_error_bank(checkpoint: Path, view_path: Path, device: str, batch: int,
     return report
 
 
-def preflight(session: Path, device: str, batch: int) -> dict:
+def write_summary(session: Path, state: dict, plan: dict) -> None:
+    """Write an interruption-safe experiment summary and per-class CSV."""
+    control_id = next((arm["id"] for arm in plan["arms"] if arm["kind"] == "baseline"), None)
+    control = state.get("arms", {}).get(control_id, {})
+    control_score = control.get("validation_map50_95")
+    lines = [
+        f"# {plan['name']}",
+        "",
+        f"- Status: {state.get('status', 'running')}",
+        f"- Seed: {state.get('screen_seed')}",
+        f"- Dataset manifest SHA-256: {state.get('manifest_sha256')}",
+        "- Test split: not evaluated",
+        f"- Control arm: {control_id}",
+        "",
+        "## Overall results",
+        "",
+        "| Arm | Hypothesis | Best epoch | Val mAP50-95 | Delta vs control | Runtime (min) | Decision |",
+        "|---|---|---:|---:|---:|---:|---|",
+    ]
+    class_rows = []
+    for arm in plan["arms"]:
+        arm_id = arm["id"]
+        result = state.get("arms", {}).get(arm_id, {})
+        score = result.get("validation_map50_95")
+        delta = None if score is None or control_score is None else float(score) - float(control_score)
+        experiment = {}
+        run_dir = Path(result["run_dir"]) if result.get("run_dir") else None
+        if run_dir and (run_dir / "experiment.json").is_file():
+            try:
+                experiment = json.loads((run_dir / "experiment.json").read_text(encoding="utf8"))
+            except (OSError, json.JSONDecodeError):
+                experiment = {}
+        seconds = experiment.get("elapsed_seconds")
+        if seconds is None and result.get("started_utc") and result.get("finished_utc"):
+            try:
+                seconds = (datetime.fromisoformat(result["finished_utc"]) -
+                           datetime.fromisoformat(result["started_utc"])).total_seconds()
+            except (TypeError, ValueError):
+                seconds = None
+        decision = ("pending" if result.get("status") != "completed" else
+                    "control" if arm["kind"] == "baseline" else
+                    "candidate" if result.get("promoted") else "not promoted")
+        score_text = "" if score is None else format(float(score), ".5f")
+        delta_text = "" if delta is None else format(delta, "+.5f")
+        runtime_text = "" if seconds is None else format(float(seconds) / 60, ".1f")
+        lines.append(
+            f"| {arm_id} | {arm.get('hypothesis', '')} | {result.get('best_epoch', '')} | "
+            f"{score_text} | {delta_text} | {runtime_text} | {decision} |"
+        )
+        metrics = result.get("validation_by_class", {}).get("classes", {})
+        control_metrics = control.get("validation_by_class", {}).get("classes", {})
+        for class_name, values in metrics.items():
+            baseline_values = control_metrics.get(class_name, {})
+            class_rows.append({
+                "arm": arm_id,
+                "class": class_name,
+                "precision": values.get("precision"),
+                "recall": values.get("recall"),
+                "ap50": values.get("ap50"),
+                "ap50_95": values.get("ap50_95"),
+                "delta_ap50_95_vs_control": (
+                    None if values.get("ap50_95") is None or baseline_values.get("ap50_95") is None
+                    else values["ap50_95"] - baseline_values["ap50_95"]),
+            })
+    lines.extend(["", "## Per-arm record", ""])
+    for arm in plan["arms"]:
+        result = state.get("arms", {}).get(arm["id"], {})
+        lines.extend([
+            f"### {arm['id']}",
+            "",
+            f"- Suspected: {arm.get('hypothesis', 'No hypothesis recorded.')}",
+            f"- Changed: {json.dumps(arm.get('changes', {}), sort_keys=True)}",
+            f"- Happened: status {result.get('status', 'not started')}, "
+            f"best epoch {result.get('best_epoch', 'n/a')}, "
+            f"validation mAP50-95 {result.get('validation_map50_95', 'n/a')}.",
+            f"- Conclusion: {result.get('promotion_reason', 'pending run')}",
+            "",
+        ])
+    temporary = session / "summary.md.tmp"
+    temporary.write_text("\n".join(lines) + "\n", encoding="utf8")
+    os.replace(temporary, session / "summary.md")
+    if class_rows:
+        columns = ["arm", "class", "precision", "recall", "ap50", "ap50_95",
+                   "delta_ap50_95_vs_control"]
+        temporary_csv = session / "per_class_metrics.csv.tmp"
+        with temporary_csv.open("w", newline="", encoding="utf8") as stream:
+            writer = csv.DictWriter(stream, fieldnames=columns)
+            writer.writeheader()
+            writer.writerows(class_rows)
+        os.replace(temporary_csv, session / "per_class_metrics.csv")
+
+
+def preflight(session: Path, device: str, batch: int, plan_path: Path = PLAN) -> dict:
     import torch
     import ultralytics
     from aidl_ml.detection.dataset_export import validate_export
 
-    plan = yaml.safe_load(PLAN.read_text(encoding="utf8"))
+    plan = yaml.safe_load(plan_path.read_text(encoding="utf8"))
     base = yaml.safe_load(DATA.read_text(encoding="utf8"))
     export = json.loads((DATA.parent / "export.json").read_text(encoding="utf8"))
     if export.get("policy") != "dental-canonical-v2":
@@ -323,17 +439,17 @@ def preflight(session: Path, device: str, batch: int) -> dict:
     active = list(plan["active_classes"])
     if active != list(base["names"][:6]) or len(base["names"]) != 7:
         raise ValueError("Unexpected V2 class order; refusing to train a mismapped six-class head")
-    return {"plan": plan, "base": base, "export": export, "checked_export": checked,
+    return {"plan": plan, "plan_path": plan_path, "base": base, "export": export, "checked_export": checked,
             "environment": {"python": sys.version, "torch": torch.__version__,
                             "ultralytics": ultralytics.__version__,
                             "gpu": torch.cuda.get_device_name(0) if torch.cuda.is_available() else "CPU",
                             "free_disk_bytes_at_start": free_bytes}}
 
 
-def run(session: Path, device: str, seed: int, batch: int) -> int:
-    check = preflight(session, device, batch)
+def run(session: Path, device: str, seed: int, batch: int, plan_path: Path = PLAN) -> int:
+    check = preflight(session, device, batch, plan_path)
     plan, base, export = check["plan"], check["base"], check["export"]
-    code_hashes = code_fingerprint()
+    code_hashes = code_fingerprint(plan_path)
     active = list(plan["active_classes"])
     lock_path = REPO / "docs/data/dental_canonical_v2.lock.json"
     provenance_path = DATA.parent / "provenance.json"
@@ -343,14 +459,14 @@ def run(session: Path, device: str, seed: int, batch: int) -> int:
         if not state_path.is_file():
             raise FileExistsError(f"Session directory is non-empty but has no state: {session}")
         state = json.loads(state_path.read_text(encoding="utf8"))
-        for key, expected in (("plan_sha256", sha(PLAN)), ("manifest_sha256", export["files_sha256"]["manifest.jsonl"]),
+        for key, expected in (("plan_sha256", sha(plan_path)), ("manifest_sha256", export["files_sha256"]["manifest.jsonl"]),
                               ("model_sha256", sha(MODEL)), ("code_sha256", code_hashes["sha256"])):
             if state.get(key) != expected:
                 raise ValueError(f"Existing session {key} differs; refusing unsafe resume")
     else:
         session.mkdir(parents=True, exist_ok=True)
         state = {"schema_version": 1, "created_utc": datetime.now(timezone.utc).isoformat(),
-                 "status": "running", "plan_sha256": sha(PLAN),
+                 "status": "running", "plan_sha256": sha(plan_path),
                  "dataset_lock_sha256": sha(lock_path), "manifest_sha256": manifest_sha,
                  "provenance_sha256": sha(provenance_path), "model_sha256": sha(MODEL),
                  "code_sha256": code_hashes["sha256"], "code_files_sha256": code_hashes["files"],
@@ -361,17 +477,28 @@ def run(session: Path, device: str, seed: int, batch: int) -> int:
                  "test_policy": "not evaluated by this orchestrator", "champion": None, "arms": {}}
         write_json(session / "session.json", state)
 
-    recipe = {"negative_policy": "positive_classes_only", "family_sampling": False,
-              "preprocess": "none", "preprocess_scope": "train_val", "perspective": 0.0, "box_gain": 7.5, "dfl_gain": 1.5,
-              "epochs": int(plan["fixed_training"]["epochs"])}
+    fixed_control = plan.get("comparison_mode") == "fixed_control"
+    if fixed_control:
+        recipe = dict(plan["base_recipe"])
+    else:
+        recipe = {"negative_policy": "positive_classes_only", "family_sampling": False,
+                  "preprocess": "none", "preprocess_scope": "train_val", "perspective": 0.0,
+                  "box_gain": 7.5, "dfl_gain": 1.5,
+                  "epochs": int(plan["fixed_training"]["epochs"])}
     if state.get("champion"):
-        recipe.update(state["champion"]["recipe"])
+        if not fixed_control:
+            recipe.update(state["champion"]["recipe"])
     config_dir = session / "configs"
     config_dir.mkdir(exist_ok=True)
     run_root = session / "runs"
     run_root.mkdir(exist_ok=True)
     arm_defs = plan["arms"]
-    if state["champion"]:
+    if fixed_control:
+        completed = [arm_id for arm_id, row in state["arms"].items() if row.get("status") == "completed"]
+        next_index = max((next((i for i, arm in enumerate(arm_defs) if arm["id"] == arm_id), -1)
+                          for arm_id in completed), default=-1) + 1
+        arm_defs = arm_defs[next_index:]
+    elif state["champion"]:
         # A resumed session starts after the last recorded arm, retaining its champion recipe.
         completed = [arm_id for arm_id, row in state["arms"].items() if row.get("status") == "completed"]
         next_index = max((next((i for i,a in enumerate(arm_defs) if a["id"] == arm_id), -1) for arm_id in completed), default=-1) + 1
@@ -380,7 +507,9 @@ def run(session: Path, device: str, seed: int, batch: int) -> int:
 
     for index, arm in enumerate(arm_defs):
         arm_id = arm["id"]
-        candidate = recipe if arm["kind"] == "baseline" else apply_arm(recipe, arm)
+        parent_recipe = recipe if fixed_control else recipe
+        candidate = (dict(parent_recipe) if arm["kind"] == "baseline" else
+                     apply_arm(recipe if not fixed_control else plan["base_recipe"], arm))
         candidate = dict(candidate)
         arm_state = state["arms"].get(arm_id, {})
         arm_dir = run_root / f"{arm_id}_s{seed}"
@@ -390,13 +519,16 @@ def run(session: Path, device: str, seed: int, batch: int) -> int:
         command = [sys.executable, "-u", "-m", "aidl_ml.detection.train", "--data", str(view_path),
                    "--model", str(MODEL), "--mode", "partial", "--epochs", str(candidate["epochs"]),
                    "--batch", str(batch), "--imgsz", "640", "--device", device, "--seed", str(seed),
-                   "--patience", "15", "--project", str(run_root), "--name", arm_dir.name]
+                   "--patience", str(int(candidate.get("patience", 15))),
+                   "--project", str(run_root), "--name", arm_dir.name]
         if arm_state.get("status") in {"running", "failed"}:
             last = arm_dir / "weights/last.pt"
             if last.is_file():
                 command.extend(["--resume", str(last)])
+        control_id = next((item["id"] for item in plan["arms"] if item["kind"] == "baseline"), None)
         arm_state.update({"status": "running", "arm_id": arm_id, "parent_champion":
-                          state["champion"]["arm_id"] if state.get("champion") else None,
+                          control_id if fixed_control and arm["kind"] != "baseline" else
+                          (state["champion"]["arm_id"] if state.get("champion") else None),
                           "recipe": candidate, "view_sha256": sha(view_path), "command": command,
                           "started_utc": datetime.now(timezone.utc).isoformat()})
         state["arms"][arm_id] = arm_state
@@ -416,6 +548,7 @@ def run(session: Path, device: str, seed: int, batch: int) -> int:
             arm_state["finished_utc"] = datetime.now(timezone.utc).isoformat()
             state["arms"][arm_id] = arm_state
             write_json(session / "session.json", state)
+            write_summary(session, state, plan)
             print(f"FAILED {arm_id}; see {log_path}; continuing with current champion", flush=True)
             continue
         try:
@@ -425,6 +558,7 @@ def run(session: Path, device: str, seed: int, batch: int) -> int:
                               "finished_utc": datetime.now(timezone.utc).isoformat()})
             state["arms"][arm_id] = arm_state
             write_json(session / "session.json", state)
+            write_summary(session, state, plan)
             print(f"FAILED {arm_id} metrics: {exc}; continuing", flush=True)
             continue
         arm_state.update({"status": "completed", "best_epoch": epoch, "validation_map50_95": score,
@@ -445,21 +579,40 @@ def run(session: Path, device: str, seed: int, batch: int) -> int:
             arm_state["contact_sheet_paths"] = []
         except Exception as exc:
             arm_state["validation_detail_error"] = str(exc)
-        champion_score = state["champion"]["validation_map50_95"] if state.get("champion") else None
+        if fixed_control and arm["kind"] != "baseline":
+            control_score = state["arms"].get(control_id, {}).get("validation_map50_95")
+            if control_score is None:
+                raise RuntimeError("Fixed-control challenger completed before its control arm")
+            champion_score = float(control_score)
+        else:
+            champion_score = state["champion"]["validation_map50_95"] if state.get("champion") else None
         min_delta = float(plan["promotion"].get("minimum_screen_improvement", 0.01))
-        promoted = champion_score is None or score > champion_score + min_delta
+        promoted = (arm["kind"] == "baseline" or champion_score is None or
+                    score > champion_score + min_delta)
         arm_state["promoted"] = promoted
         if promoted:
-            arm_state["promotion_reason"] = ("higher validation box mAP50-95 by more than "
-                                              f"{min_delta:.3f}; provisional one-seed screen")
-            state["champion"] = {"arm_id": arm_id, "recipe": candidate, "validation_map50_95": score,
-                                 "best_epoch": epoch, "checkpoint": str(arm_dir / "weights/best.pt"),
-                                 "confirmation": "pending three-seed confirmation"}
-            recipe = candidate
+            if arm["kind"] == "baseline":
+                arm_state["promotion_reason"] = "fixed 20-epoch reference control"
+            else:
+                comparison = " over fixed control" if fixed_control else " over champion"
+                arm_state["promotion_reason"] = (
+                    f"higher validation box mAP50-95 by more than {min_delta:.3f}{comparison}; "
+                    "provisional one-seed screen"
+                )
+            if not state.get("champion") or score > state["champion"]["validation_map50_95"]:
+                state["champion"] = {"arm_id": arm_id, "recipe": candidate, "validation_map50_95": score,
+                                     "best_epoch": epoch, "checkpoint": str(arm_dir / "weights/best.pt"),
+                                     "confirmation": "pending multi-seed confirmation"}
+                if not fixed_control:
+                    recipe = candidate
         else:
-            arm_state["promotion_reason"] = f"did not exceed champion by the {min_delta:.3f} screening margin"
+            reference_name = "fixed control" if fixed_control else "champion"
+            arm_state["promotion_reason"] = (
+                f"did not exceed {reference_name} by the {min_delta:.3f} screening margin"
+            )
         state["arms"][arm_id] = arm_state
         write_json(session / "session.json", state)
+        write_summary(session, state, plan)
         print(f"DONE {arm_id}: val mAP50-95={score:.4f}, best epoch={epoch}, promoted={promoted}", flush=True)
 
     if state.get("champion"):
@@ -481,8 +634,10 @@ def run(session: Path, device: str, seed: int, batch: int) -> int:
         except Exception as exc:
             state["final_validation_error"] = str(exc)
         state["finished_utc"] = datetime.now(timezone.utc).isoformat()
-        state["status"] = "screen_complete_confirmation_pending"
+        state["status"] = ("screen_complete_confirmation_pending"
+                           if plan.get("confirmation_required", True) else "completed")
         write_json(session / "session.json", state)
+        write_summary(session, state, plan)
     else:
         state["finished_utc"] = datetime.now(timezone.utc).isoformat()
         state["status"] = "failed_no_champion"
@@ -494,6 +649,7 @@ def run(session: Path, device: str, seed: int, batch: int) -> int:
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--session", type=Path, required=True, help="Unique or existing resumable session directory")
+    parser.add_argument("--plan", type=Path, default=PLAN, help="Challenge plan YAML")
     parser.add_argument("--device", default="0")
     parser.add_argument("--seed", type=int, default=42)
     parser.add_argument("--batch", type=int, default=8)
@@ -501,9 +657,11 @@ def main() -> int:
     args = parser.parse_args()
     session = args.session if args.session.is_absolute() else REPO / args.session
     session = session.resolve()
+    plan_path = args.plan if args.plan.is_absolute() else REPO / args.plan
+    plan_path = plan_path.resolve()
     session.parent.mkdir(parents=True, exist_ok=True)
     if args.preflight_only:
-        check = preflight(session, args.device, args.batch)
+        check = preflight(session, args.device, args.batch, plan_path)
         print(json.dumps({"status": "preflight_passed", "dataset": check["checked_export"],
                           "training_environment": check["environment"]}, indent=2), flush=True)
         return 0
@@ -526,7 +684,7 @@ def main() -> int:
     try:
         os.write(descriptor, f"pid={os.getpid()}\n".encode())
         os.close(descriptor)
-        return run(session, args.device, args.seed, args.batch)
+        return run(session, args.device, args.seed, args.batch, plan_path)
     finally:
         try:
             lock.unlink()

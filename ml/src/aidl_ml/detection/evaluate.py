@@ -11,12 +11,12 @@ from aidl_ml.detection import CLASSES
 from aidl_ml.detection.train import digest
 
 
-def summarize(metrics):
+def summarize(metrics, class_names=CLASSES):
     box = metrics.box
     rows = {}
     for pos, index in enumerate(box.ap_class_index):
         precision, recall = float(box.p[pos]), float(box.r[pos])
-        rows[CLASSES[int(index)]] = {
+        rows[class_names[int(index)]] = {
             "precision": precision, "recall": recall,
             "f1": 2 * precision * recall / (precision + recall) if precision + recall else 0.0,
             "ap50": float(box.ap50[pos]), "ap50_95": float(box.ap[pos])}
@@ -57,8 +57,17 @@ def evaluate(checkpoint, dataset, split, output, device, imgsz, batch, by_source
         raise ValueError("Unexpected class order")
     output.mkdir(parents=True, exist_ok=False)
     model = YOLO(str(checkpoint))
-    if list(model.names.values()) != list(CLASSES):
+    active_classes = [model.names[index] for index in range(len(model.names))]
+    if (not active_classes or len(set(active_classes)) != len(active_classes)
+            or active_classes != [name for name in CLASSES if name in active_classes]):
         raise ValueError("Unexpected checkpoint classes")
+    if not set(active_classes).issubset(set(config["names"])):
+        raise ValueError("Checkpoint classes are not present in the frozen dataset")
+    scoring_config = dict(config)
+    scoring_config["names"] = active_classes
+    scoring_config["nc"] = len(active_classes)
+    scoring_dataset = output / "active_class_dataset.yaml"
+    scoring_dataset.write_text(yaml.safe_dump(scoring_config, sort_keys=False), encoding="utf8")
     started = time.monotonic()
 
     def validate(data, name, classes=None, plots=False):
@@ -68,11 +77,12 @@ def evaluate(checkpoint, dataset, split, output, device, imgsz, batch, by_source
                              batch=batch, workers=0, classes=classes, plots=plots,
                              project=str(output.resolve()), name=name, exist_ok=True, verbose=False)
 
-    metrics = validate(dataset, "overall", plots=True)
+    metrics = validate(scoring_dataset, "overall", plots=True)
     report = {"split": split, "imgsz": imgsz, "batch": batch, "device": device,
+              "active_classes": active_classes,
               "image_confidence": image_confidence if image_level else None,
               "checkpoint_sha256": digest(checkpoint), "dataset_sha256": digest(dataset),
-              "overall": summarize(metrics), "sources": {},
+              "overall": summarize(metrics, active_classes), "sources": {},
               "limitations": "Metrics use available boxes. Missing annotations can appear as false positives. Source subsets may share images."}
     if export.get("policy") in {POLICY, V2_POLICY}:
         report["manifest_sha256"] = export["files_sha256"]["manifest.jsonl"]
@@ -85,7 +95,7 @@ def evaluate(checkpoint, dataset, split, output, device, imgsz, batch, by_source
         location = root / config[split]
         images = sorted(location.iterdir()) if location.is_dir() else [
             Path(line) for line in location.read_text(encoding="utf8").splitlines() if line]
-        scopes = observed_source_scopes(provenance, "valid" if split == "val" else split)
+        scopes = observed_source_scopes(provenance, "valid" if split == "val" else split, active_classes)
         sources = scopes if by_source is True else {s: scopes[s] for s in by_source if s in scopes}
         report["source_scope_basis"] = "Classes in exported boxes for each source and split"
         if by_source is not True:
@@ -96,14 +106,14 @@ def evaluate(checkpoint, dataset, split, output, device, imgsz, batch, by_source
                 continue
             listing = output / (source + ".txt")
             listing.write_text("\n".join(p.as_posix() for p in selected) + "\n", encoding="utf8")
-            scoped = dict(config)
+            scoped = dict(scoring_config)
             scoped[split] = listing.resolve().as_posix()
             scoped_yaml = output / (source + ".yaml")
             scoped_yaml.write_text(yaml.safe_dump(scoped, sort_keys=False), encoding="utf8")
-            indexes = [CLASSES.index(c) for c in scope]
+            indexes = [active_classes.index(c) for c in scope]
             result = validate(scoped_yaml, source, classes=indexes)
             report["sources"][source] = {"images": len(selected), "observed_scope": scope,
-                                         "metrics": summarize(result)}
+                                         "metrics": summarize(result, active_classes)}
     if image_level:
         from aidl_ml.detection.image_metrics import evaluate_images
         image_report = evaluate_images(model, checkpoint, dataset, split, output / "image_level",
