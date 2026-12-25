@@ -164,6 +164,10 @@ The final checkpoint, full raw metrics and validation error sheets are local
 under `ml/runs/detection/v2_yolo_final_mosaic_s42/`. The summary plots below
 are committed with this report.
 
+Detailed per-arm/per-class validation records, epoch histories for all arms,
+and full frozen-test box and image metrics are committed in
+[the run-record bundle](results/v2_yolo_training_round2/README.md).
+
 ![Final training curve](figures/toothpic_v2_yolo_training_curve.png)
 
 ![Frozen test class metrics](figures/toothpic_v2_yolo_test_class_metrics.png)
