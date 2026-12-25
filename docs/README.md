@@ -19,6 +19,7 @@ preserves earlier experiments and audits for reference.
 
 - [Dataset register](DATASETS.md) - sources, labels and rights
 - [Canonical dental dataset](data/DENTAL_CANONICAL.md) - build, quality policy and verification
+- [ToothPic V2.1 dataset](data/DENTAL_CANONICAL_V2_1.md) - locked pseudo-free training view and soft-box screen
 - [Dental registry](data/DENTAL_REGISTRY.md) - matching, selection and coverage
 - [Dental V2 source-selection decision](data/DENTAL_V2_SOURCE_DECISION.md) - source comparison, school recovery and reconstruction plan
 

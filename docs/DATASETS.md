@@ -43,6 +43,8 @@ The school `data/dataset.zip` has 4,375 images in six folders. It has no
 bounding boxes or supplied train, validation and test partitions. The
 [teacher pipeline](ml/SCHOOL_TEACHER_PIPELINE.md) produces pseudo-labels used in
 canonical training only. Validation and test use source annotations.
+ToothPic V2.1 removes all such teacher boxes; its family split and build policy
+are documented in the [V2.1 dataset guide](data/DENTAL_CANONICAL_V2_1.md).
 The original six-class CNN has its own coursework splits.
 
 [IOP-Compass](https://ditto.ing.unimore.it/iop-compass/) is a planned tooth

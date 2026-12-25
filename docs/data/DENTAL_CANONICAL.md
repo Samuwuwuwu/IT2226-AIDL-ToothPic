@@ -8,6 +8,11 @@ V2 is the current official training/evaluation export at
 and retained separately at `data/detection/dental_canonical/` with its own
 lock and historical runs.
 
+The teacher-free training population is now locked as
+[ToothPic V2.1](DENTAL_CANONICAL_V2_1.md). V2 remains immutable for historical
+comparisons; V2.1 is a derived view with the same validation/test families and
+source-native labels.
+
 V2 has 3,604 images: 2,895 train, 354 validation and 355 test. Its source
 ownership, family split, quality decisions and actual class counts are in the
 [V2 source decision](DENTAL_V2_SOURCE_DECISION.md). There are 317 school-normal

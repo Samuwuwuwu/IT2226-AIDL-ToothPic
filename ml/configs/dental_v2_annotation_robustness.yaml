@@ -1,0 +1,91 @@
+schema_version: 1
+name: dental-v2-annotation-target-robustness
+confirmation_required: false
+dataset: data/detection/dental_canonical_v2/dataset.yaml
+dataset_policy: dental-canonical-v2
+comparison_mode: fixed_control
+segmentation_batch: 8
+active_classes:
+  - caries
+  - calculus
+  - hypodontia
+  - mouth_ulcer
+  - tooth_discoloration
+  - gingivitis
+unsupported_classes:
+  plaque: no_positive_supervision
+
+base_recipe:
+  negative_policy: cross_class_closed_world
+  family_sampling: false
+  preprocess: none
+  preprocess_scope: train_val
+  perspective: 0.0
+  box_gain: 7.5
+  dfl_gain: 1.5
+  epochs: 20
+  patience: 20
+  optimizer: AdamW
+  lr0: 0.001
+  lrf: 0.01
+  momentum: 0.9
+  weight_decay: 0.0005
+  cos_lr: true
+  warmup_epochs: 3.0
+  cls_pw: 0.0
+  mosaic: 0.0
+  close_mosaic: 0
+  plots: false
+  workers: 4
+  cache: ram
+
+promotion:
+  primary_metric: box_map50_95
+  minimum_screen_improvement: 0.0
+  compare_each_challenger_to: fixed_control
+  test_used_for_selection: false
+  validation_population: frozen_v2_validation_354_images
+
+arms:
+  - id: control-current-20ep
+    kind: baseline
+    hypothesis: "Repeat the current best 20-epoch closed-world cosine recipe as the matched reference."
+    changes: {}
+  - id: center-jitter-10pct
+    kind: challenger
+    hypothesis: "Small random center errors may make the detector less brittle to imprecise source boxes."
+    changes:
+      target_jitter: center
+      center_jitter_fraction: 0.10
+  - id: size-jitter-10pct
+    kind: challenger
+    hypothesis: "Small width and height errors may teach tolerance to inconsistent annotation extent."
+    changes:
+      target_jitter: size
+      size_jitter_min: 0.90
+      size_jitter_max: 1.10
+  - id: center-and-size-jitter
+    kind: challenger
+    hypothesis: "The published center and scale perturbations may help jointly, though they can also compound noise."
+    changes:
+      target_jitter: center_size
+      center_jitter_fraction: 0.10
+      size_jitter_min: 0.90
+      size_jitter_max: 1.10
+  - id: mao-online-refinement
+    kind: challenger
+    hypothesis: "After warmup, moving a target halfway toward a same-class prediction above IoU 0.50 may reduce localization noise."
+    changes:
+      mao_refinement: true
+      mao_warmup_epochs: 5
+      mao_iou_threshold: 0.50
+      mao_update_fraction: 0.50
+      workers: 0
+  - id: seg-rectangle-target-control
+    kind: segmentation_probe
+    hypothesis: "A matched YOLO-seg rectangle-target control isolates the architecture and segmentation-loss baseline."
+    target_shape_mode: rectangle_train_targets
+  - id: seg-native-mask-polygon-targets
+    kind: segmentation_probe
+    hypothesis: "Native mask and polygon outlines on eligible training targets may improve localization; validation remains fixed to V2 rectangles."
+    target_shape_mode: native_train_shapes

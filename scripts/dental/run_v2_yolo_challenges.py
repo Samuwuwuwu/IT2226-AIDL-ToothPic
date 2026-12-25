@@ -18,6 +18,8 @@ import yaml
 
 REPO = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(REPO / "ml/src"))
+from aidl_ml.detection.segmentation_view import build_segmentation_view
+
 PLAN = REPO / "ml/configs/dental_v2_challenges.yaml"
 DATA = REPO / "data/detection/dental_canonical_v2/dataset.yaml"
 MODEL = REPO / "ml/checkpoints/yolo11/yolo11s.pt"
@@ -34,6 +36,8 @@ def sha(path: Path) -> str:
 def code_fingerprint(plan_path: Path = PLAN) -> dict:
     paths = [plan_path, Path(__file__).resolve(), REPO / "ml/src/aidl_ml/detection/train.py",
              REPO / "ml/src/aidl_ml/detection/partial.py",
+             REPO / "ml/src/aidl_ml/detection/train_segmentation.py",
+             REPO / "ml/src/aidl_ml/detection/segmentation_view.py",
              REPO / "ml/src/aidl_ml/detection/label_view.py",
              REPO / "ml/src/aidl_ml/detection/dataset_export.py"]
     rows = {path.relative_to(REPO).as_posix(): sha(path) for path in paths}
@@ -100,6 +104,10 @@ def make_view(base: dict, active_classes: list[str], recipe: dict) -> dict:
     view["toothpic_perspective"] = recipe["perspective"]
     view["toothpic_box_gain"] = recipe["box_gain"]
     view["toothpic_dfl_gain"] = recipe["dfl_gain"]
+    for key in ("target_jitter", "center_jitter_fraction", "size_jitter_min", "size_jitter_max",
+                "mao_refinement", "mao_warmup_epochs", "mao_iou_threshold", "mao_update_fraction"):
+        if key in recipe:
+            view["toothpic_" + key] = recipe[key]
     training_keys = {
         "optimizer": "toothpic_optimizer",
         "lr0": "toothpic_lr0",
@@ -141,6 +149,10 @@ def apply_arm(recipe: dict, arm: dict) -> dict:
         updated["dfl_gain"] = float(change["dfl_loss_gain"])
     if "epochs" in change:
         updated["epochs"] = int(change["epochs"])
+    for key in ("target_jitter", "center_jitter_fraction", "size_jitter_min", "size_jitter_max",
+                "mao_refinement", "mao_warmup_epochs", "mao_iou_threshold", "mao_update_fraction"):
+        if key in change:
+            updated[key] = change[key]
     for key in ("optimizer", "lr0", "lrf", "momentum", "weight_decay", "cos_lr",
                 "warmup_epochs", "cls_pw", "mosaic", "close_mosaic", "plots", "workers", "cache",
                 "minimum_epochs"):
@@ -174,7 +186,12 @@ def write_class_metrics(run: Path, view_path: Path, device: str, batch: int, out
 
         validator = PreprocessedDetectionValidator
     from aidl_ml.detection.label_view import use_label_view
-    with use_label_view(view_path):
+    if data.get("toothpic_label_root"):
+        from aidl_ml.detection.segmentation_view import use_segmentation_label_view
+        label_context = use_segmentation_label_view(view_path)
+    else:
+        label_context = use_label_view(view_path)
+    with label_context:
         result = model.val(validator=validator, data=str(view_path.resolve()), split="val", imgsz=640, batch=batch,
                            device=device, workers=0, plots=False, project=str(output.resolve()),
                            name="validation_summary", exist_ok=False, verbose=False)
@@ -338,8 +355,8 @@ def write_summary(session: Path, state: dict, plan: dict) -> None:
         "",
         "## Overall results",
         "",
-        "| Arm | Hypothesis | Best epoch | Val mAP50-95 | Delta vs control | Runtime (min) | Decision |",
-        "|---|---|---:|---:|---:|---:|---|",
+        "| Arm | Hypothesis | Best epoch | Val mAP50-95 | Delta vs control | Delta vs paired seg control | Runtime (min) | Decision |",
+        "|---|---|---:|---:|---:|---:|---:|---|",
     ]
     class_rows = []
     for arm in plan["arms"]:
@@ -347,6 +364,9 @@ def write_summary(session: Path, state: dict, plan: dict) -> None:
         result = state.get("arms", {}).get(arm_id, {})
         score = result.get("validation_map50_95")
         delta = None if score is None or control_score is None else float(score) - float(control_score)
+        paired_id = result.get("matched_segmentation_control_id")
+        paired_score = state.get("arms", {}).get(paired_id, {}).get("validation_map50_95")
+        paired_delta = None if score is None or paired_score is None else float(score) - float(paired_score)
         experiment = {}
         run_dir = Path(result["run_dir"]) if result.get("run_dir") else None
         if run_dir and (run_dir / "experiment.json").is_file():
@@ -361,15 +381,19 @@ def write_summary(session: Path, state: dict, plan: dict) -> None:
                            datetime.fromisoformat(result["started_utc"])).total_seconds()
             except (TypeError, ValueError):
                 seconds = None
-        decision = ("pending" if result.get("status") != "completed" else
+        decision = ("skipped" if result.get("status") == "skipped" else
+                    "pending" if result.get("status") != "completed" else
                     "control" if arm["kind"] == "baseline" else
+                    "architecture probe" if arm["kind"] == "segmentation_probe" else
                     "candidate" if result.get("promoted") else "not promoted")
         score_text = "" if score is None else format(float(score), ".5f")
         delta_text = "" if delta is None else format(delta, "+.5f")
         runtime_text = "" if seconds is None else format(float(seconds) / 60, ".1f")
         lines.append(
             f"| {arm_id} | {arm.get('hypothesis', '')} | {result.get('best_epoch', '')} | "
-            f"{score_text} | {delta_text} | {runtime_text} | {decision} |"
+            f"{score_text} | {delta_text} | "
+            f"{'' if paired_delta is None else format(paired_delta, '+.5f')} | "
+            f"{runtime_text} | {decision} |"
         )
         metrics = result.get("validation_by_class", {}).get("classes", {})
         control_metrics = control.get("validation_by_class", {}).get("classes", {})
@@ -454,16 +478,21 @@ def run(session: Path, device: str, seed: int, batch: int, plan_path: Path = PLA
     lock_path = REPO / "docs/data/dental_canonical_v2.lock.json"
     provenance_path = DATA.parent / "provenance.json"
     manifest_sha = export["files_sha256"]["manifest.jsonl"]
+    state = None
     if session.exists() and any(session.iterdir()):
         state_path = session / "session.json"
-        if not state_path.is_file():
-            raise FileExistsError(f"Session directory is non-empty but has no state: {session}")
-        state = json.loads(state_path.read_text(encoding="utf8"))
-        for key, expected in (("plan_sha256", sha(plan_path)), ("manifest_sha256", export["files_sha256"]["manifest.jsonl"]),
-                              ("model_sha256", sha(MODEL)), ("code_sha256", code_hashes["sha256"])):
-            if state.get(key) != expected:
-                raise ValueError(f"Existing session {key} differs; refusing unsafe resume")
-    else:
+        if state_path.is_file():
+            state = json.loads(state_path.read_text(encoding="utf8"))
+            for key, expected in (("plan_sha256", sha(plan_path)), ("manifest_sha256", export["files_sha256"]["manifest.jsonl"]),
+                                  ("model_sha256", sha(MODEL)), ("code_sha256", code_hashes["sha256"])):
+                if state.get(key) != expected:
+                    raise ValueError(f"Existing session {key} differs; refusing unsafe resume")
+        else:
+            children = list(session.iterdir())
+            allowed = {"segmentation_views", "visuals"}
+            if any(child.name not in allowed or not child.is_dir() for child in children):
+                raise FileExistsError(f"Session directory is non-empty but has no state: {session}")
+    if state is None:
         session.mkdir(parents=True, exist_ok=True)
         state = {"schema_version": 1, "created_utc": datetime.now(timezone.utc).isoformat(),
                  "status": "running", "plan_sha256": sha(plan_path),
@@ -505,6 +534,7 @@ def run(session: Path, device: str, seed: int, batch: int, plan_path: Path = PLA
         arm_defs = arm_defs[next_index:]
         recipe.update(state["champion"]["recipe"])
 
+    segmentation_views = {}
     for index, arm in enumerate(arm_defs):
         arm_id = arm["id"]
         parent_recipe = recipe if fixed_control else recipe
@@ -512,28 +542,62 @@ def run(session: Path, device: str, seed: int, batch: int, plan_path: Path = PLA
                      apply_arm(recipe if not fixed_control else plan["base_recipe"], arm))
         candidate = dict(candidate)
         arm_state = state["arms"].get(arm_id, {})
+        if arm_state.get("status") == "skipped":
+            write_json(session / "session.json", state)
+            write_summary(session, state, plan)
+            print(f"SKIPPED {arm_id}: {arm_state.get('skip_reason', 'marked skipped')}", flush=True)
+            continue
         arm_dir = run_root / f"{arm_id}_s{seed}"
-        view_path = config_dir / f"{arm_id}_s{seed}.yaml"
-        view = make_view(base, active, candidate)
-        view_path.write_text(yaml.safe_dump(view, sort_keys=False), encoding="utf8")
-        command = [sys.executable, "-u", "-m", "aidl_ml.detection.train", "--data", str(view_path),
-                   "--model", str(MODEL), "--mode", "partial", "--epochs", str(candidate["epochs"]),
-                   "--batch", str(batch), "--imgsz", "640", "--device", device, "--seed", str(seed),
-                   "--patience", str(int(candidate.get("patience", 15))),
-                   "--project", str(run_root), "--name", arm_dir.name]
+        segmentation_probe = arm["kind"] == "segmentation_probe"
+        if segmentation_probe:
+            shape_mode = arm["target_shape_mode"]
+            if shape_mode not in segmentation_views:
+                segmentation_views[shape_mode] = build_segmentation_view(
+                    DATA.parent, session / "segmentation_views" / shape_mode,
+                    native_shapes=(shape_mode == "native_train_shapes"),
+                )
+            view_path = Path(segmentation_views[shape_mode]["path"]) / "dataset.yaml"
+            training_batch = int(plan.get("segmentation_batch", 8))
+            command = [
+                sys.executable, "-u", "-m", "aidl_ml.detection.train_segmentation",
+                "--data", str(view_path), "--model", str(MODEL),
+                "--epochs", str(candidate["epochs"]), "--batch", str(training_batch),
+                "--imgsz", "640", "--device", device, "--seed", str(seed),
+                "--patience", str(int(candidate.get("patience", 20))),
+                "--project", str(run_root), "--name", arm_dir.name,
+            ]
+        else:
+            view_path = config_dir / f"{arm_id}_s{seed}.yaml"
+            view = make_view(base, active, candidate)
+            view_path.write_text(yaml.safe_dump(view, sort_keys=False), encoding="utf8")
+            training_batch = batch
+            command = [sys.executable, "-u", "-m", "aidl_ml.detection.train", "--data", str(view_path),
+                       "--model", str(MODEL), "--mode", "partial", "--epochs", str(candidate["epochs"]),
+                       "--batch", str(training_batch), "--imgsz", "640", "--device", device, "--seed", str(seed),
+                       "--patience", str(int(candidate.get("patience", 15))),
+                       "--project", str(run_root), "--name", arm_dir.name]
         if arm_state.get("status") in {"running", "failed"}:
             last = arm_dir / "weights/last.pt"
-            if last.is_file():
+            if last.is_file() and segmentation_probe:
+                command.append("--resume")
+            elif last.is_file():
                 command.extend(["--resume", str(last)])
         control_id = next((item["id"] for item in plan["arms"] if item["kind"] == "baseline"), None)
         arm_state.update({"status": "running", "arm_id": arm_id, "parent_champion":
                           control_id if fixed_control and arm["kind"] != "baseline" else
                           (state["champion"]["arm_id"] if state.get("champion") else None),
                           "recipe": candidate, "view_sha256": sha(view_path), "command": command,
+                          "training_task": "segment" if segmentation_probe else "detect",
+                          "training_batch": training_batch,
                           "started_utc": datetime.now(timezone.utc).isoformat()})
         state["arms"][arm_id] = arm_state
         write_json(session / "session.json", state)
         log_path = session / f"{arm_id}_s{seed}.log"
+        print(
+            f"START {arm_id}: task={arm_state['training_task']} epochs={candidate['epochs']} "
+            f"batch={training_batch} seed={seed}",
+            flush=True,
+        )
         with log_path.open("a", encoding="utf8") as log:
             log.write(f"\n=== {datetime.now(timezone.utc).isoformat()} {command!r} ===\n")
             log.flush()
@@ -564,7 +628,9 @@ def run(session: Path, device: str, seed: int, batch: int, plan_path: Path = PLA
         arm_state.update({"status": "completed", "best_epoch": epoch, "validation_map50_95": score,
                           "finished_utc": datetime.now(timezone.utc).isoformat()})
         try:
-            detailed = write_class_metrics(arm_dir, view_path, device, batch, arm_dir / "detailed_validation")
+            detailed = write_class_metrics(
+                arm_dir, view_path, device, training_batch, arm_dir / "detailed_validation"
+            )
             arm_state["validation_by_class"] = detailed
             presence_path = arm_dir / "image_presence_metrics.jsonl"
             if presence_path.is_file():
@@ -579,7 +645,15 @@ def run(session: Path, device: str, seed: int, batch: int, plan_path: Path = PLA
             arm_state["contact_sheet_paths"] = []
         except Exception as exc:
             arm_state["validation_detail_error"] = str(exc)
-        if fixed_control and arm["kind"] != "baseline":
+        if segmentation_probe:
+            arm_state["matched_segmentation_control_id"] = (
+                "seg-rectangle-target-control" if arm_id == "seg-native-mask-polygon-targets" else None
+            )
+            paired_score = state["arms"].get("seg-rectangle-target-control", {}).get("validation_map50_95")
+            if paired_score is not None:
+                arm_state["delta_vs_matched_segmentation_control"] = score - float(paired_score)
+            champion_score = state["arms"].get(control_id, {}).get("validation_map50_95")
+        elif fixed_control and arm["kind"] != "baseline":
             control_score = state["arms"].get(control_id, {}).get("validation_map50_95")
             if control_score is None:
                 raise RuntimeError("Fixed-control challenger completed before its control arm")
@@ -587,10 +661,15 @@ def run(session: Path, device: str, seed: int, batch: int, plan_path: Path = PLA
         else:
             champion_score = state["champion"]["validation_map50_95"] if state.get("champion") else None
         min_delta = float(plan["promotion"].get("minimum_screen_improvement", 0.01))
-        promoted = (arm["kind"] == "baseline" or champion_score is None or
-                    score > champion_score + min_delta)
+        promoted = (not segmentation_probe and
+                    (arm["kind"] == "baseline" or champion_score is None or
+                     score > champion_score + min_delta))
         arm_state["promoted"] = promoted
-        if promoted:
+        if segmentation_probe:
+            arm_state["promotion_reason"] = (
+                "paired YOLO-seg architecture probe; not eligible to replace the six-class detector"
+            )
+        elif promoted:
             if arm["kind"] == "baseline":
                 arm_state["promotion_reason"] = "fixed 20-epoch reference control"
             else:

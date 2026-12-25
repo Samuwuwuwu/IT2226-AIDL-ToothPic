@@ -137,6 +137,8 @@ def main():
     parser.add_argument("--project", type=Path, default=Path("ml/runs/detection"))
     parser.add_argument("--name", required=True)
     parser.add_argument("--resume", type=Path, help="Resume from a trusted last.pt")
+    parser.add_argument("--allow-derived-v2", action="store_true",
+                        help="Train from a locally derived V2 export with its own provenance (never alters the frozen V2 export).")
     args = parser.parse_args()
 
     config = yaml.safe_load(args.data.read_text(encoding="utf8"))
@@ -146,7 +148,10 @@ def main():
     policy = export.get("policy")
     expected_root = (OFFICIAL_ROOT if policy == POLICY else
                      OFFICIAL_V2_ROOT if policy == V2_POLICY else None)
-    if expected_root is None or Path(config["path"]).resolve() != expected_root.resolve():
+    derived_v2 = (args.allow_derived_v2 and policy == V2_POLICY
+                  and Path(config["path"]).resolve() != OFFICIAL_V2_ROOT.resolve()
+                  and export.get("derived_from") == str(OFFICIAL_V2_ROOT.resolve()))
+    if not derived_v2 and (expected_root is None or Path(config["path"]).resolve() != expected_root.resolve()):
         parser.error("Training requires the official frozen dental dataset.")
     args.mode = args.mode or ("partial" if policy == V2_POLICY else "standard")
     if policy == V2_POLICY and args.mode != "partial":
@@ -250,7 +255,15 @@ def main():
         for checkpoint_path in (model.trainer.best, model.trainer.last):
             if checkpoint_path and Path(checkpoint_path).is_file():
                 path = Path(checkpoint_path)
-                metadata["checkpoints"][path.name] = record_checkpoint(path, metadata["manifest_sha256"])
+                if derived_v2:
+                    record = {"policy": "dental-canonical-v2-derived", "derived_from": export["derived_from"],
+                              "manifest_sha256": metadata["manifest_sha256"],
+                              "checkpoint_sha256": digest(path)}
+                    path.with_suffix(".provenance.json").write_text(json.dumps(record, indent=2) + "\n",
+                                                                      encoding="utf8")
+                    metadata["checkpoints"][path.name] = record
+                else:
+                    metadata["checkpoints"][path.name] = record_checkpoint(path, metadata["manifest_sha256"])
         metadata["status"] = "completed"
     except BaseException:
         metadata["status"] = "interrupted_or_failed"

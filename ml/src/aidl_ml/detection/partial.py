@@ -38,9 +38,31 @@ class MaskedBCE(torch.nn.Module):
         return loss * mask
 
 
+class SoftDistributionDFL(torch.nn.Module):
+    """Gaussian-softened target distribution for the four DFL box-edge distances."""
+
+    def __init__(self, reg_max: int, sigma_bins: float):
+        super().__init__()
+        if reg_max < 2 or sigma_bins <= 0:
+            raise ValueError("Soft DFL requires reg_max >= 2 and positive sigma")
+        self.reg_max = int(reg_max)
+        self.sigma_bins = float(sigma_bins)
+
+    def forward(self, pred_dist: torch.Tensor, target: torch.Tensor) -> torch.Tensor:
+        target = target.clamp(0, self.reg_max - 1 - 0.01)
+        bins = torch.arange(self.reg_max, device=target.device, dtype=target.dtype)
+        weights = torch.exp(-0.5 * ((bins - target.unsqueeze(-1)) / self.sigma_bins).square())
+        weights = weights / weights.sum(-1, keepdim=True).clamp_min(torch.finfo(weights.dtype).tiny)
+        logp = torch.nn.functional.log_softmax(pred_dist.view(*target.shape, self.reg_max), dim=-1)
+        return -(weights * logp).sum(-1).mean(-1, keepdim=True)
+
+
 class ScopeLoss(v8DetectionLoss):
     def __init__(self, model):
         super().__init__(model)
+        soft_sigma = float(getattr(model, "soft_dfl_sigma", 0.0))
+        if soft_sigma > 0:
+            self.bbox_loss.dfl_loss = SoftDistributionDFL(self.reg_max, soft_sigma).to(self.device)
         self.bce = MaskedBCE()
         self.scopes = model.source_scopes
         self.class_names = model.class_names
@@ -108,6 +130,52 @@ class PhotometricView:
         return labels
 
 
+class BoxTargetJitter:
+    """Perturb training boxes after image geometry, immediately before YOLO formatting."""
+
+    def __init__(self, mode: str, center_fraction: float, size_min: float, size_max: float):
+        if mode not in {"center", "size", "center_size"}:
+            raise ValueError(f"Unknown box target jitter mode: {mode}")
+        if not 0.0 <= center_fraction <= 0.5 or not 0.0 < size_min <= size_max:
+            raise ValueError("Invalid box target jitter range")
+        self.mode = mode
+        self.center_fraction = center_fraction
+        self.size_min = size_min
+        self.size_max = size_max
+
+    def __call__(self, labels):
+        instances = labels.get("instances")
+        if instances is None or len(instances) == 0:
+            return labels
+        original_format = instances._bboxes.format
+        normalized = bool(instances.normalized)
+        height, width = labels["img"].shape[:2]
+        bound_w, bound_h = (1.0, 1.0) if normalized else (float(width), float(height))
+        instances.convert_bbox("xywh")
+        boxes = instances.bboxes
+        centers_x, centers_y = boxes[:, 0].copy(), boxes[:, 1].copy()
+        widths, heights = boxes[:, 2].copy(), boxes[:, 3].copy()
+        if self.mode in {"center", "center_size"}:
+            centers_x += np.random.uniform(-self.center_fraction, self.center_fraction, len(boxes)) * widths
+            centers_y += np.random.uniform(-self.center_fraction, self.center_fraction, len(boxes)) * heights
+        if self.mode in {"size", "center_size"}:
+            widths *= np.random.uniform(self.size_min, self.size_max, len(boxes))
+            heights *= np.random.uniform(self.size_min, self.size_max, len(boxes))
+        centers_x = np.clip(centers_x, 0.0, bound_w)
+        centers_y = np.clip(centers_y, 0.0, bound_h)
+        half_w, half_h = widths / 2.0, heights / 2.0
+        x1, x2 = np.maximum(0.0, centers_x - half_w), np.minimum(bound_w, centers_x + half_w)
+        y1, y2 = np.maximum(0.0, centers_y - half_h), np.minimum(bound_h, centers_y + half_h)
+        valid = (x2 > x1) & (y2 > y1)
+        boxes[:, 0] = (x1 + x2) / 2.0
+        boxes[:, 1] = (y1 + y2) / 2.0
+        boxes[:, 2] = x2 - x1
+        boxes[:, 3] = y2 - y1
+        boxes[~valid, 2:] = np.maximum(boxes[~valid, 2:], 1e-6)
+        instances.convert_bbox(original_format)
+        return labels
+
+
 class ScopeTrainer(DetectionTrainer):
     def get_model(self, cfg=None, weights=None, verbose=True):
         model = self.set_model_names_for_load(
@@ -123,6 +191,19 @@ class ScopeTrainer(DetectionTrainer):
         if model.preprocess_scope not in {"train", "train_val"}:
             raise ValueError(f"Unknown preprocessing scope: {model.preprocess_scope}")
         model.family_sampling = data.get("toothpic_family_sampling", False)
+        model.soft_dfl_sigma = float(data.get("toothpic_soft_dfl_sigma", 0.0))
+        model.target_jitter = data.get("toothpic_target_jitter", "none")
+        model.center_jitter_fraction = float(data.get("toothpic_center_jitter_fraction", 0.10))
+        model.size_jitter_min = float(data.get("toothpic_size_jitter_min", 0.90))
+        model.size_jitter_max = float(data.get("toothpic_size_jitter_max", 1.10))
+        model.mao_refinement = bool(data.get("toothpic_mao_refinement", False))
+        model.mao_warmup_epochs = int(data.get("toothpic_mao_warmup_epochs", 5))
+        model.mao_iou_threshold = float(data.get("toothpic_mao_iou_threshold", 0.50))
+        model.mao_update_fraction = float(data.get("toothpic_mao_update_fraction", 0.50))
+        if model.mao_warmup_epochs < 1 or not 0.0 <= model.mao_iou_threshold <= 1.0:
+            raise ValueError("Invalid Mao refinement warmup or IoU threshold")
+        if not 0.0 < model.mao_update_fraction <= 1.0:
+            raise ValueError("Mao update fraction must be in (0, 1]")
         provenance = json.loads((Path(data["path"]) / "provenance.json").read_text(encoding="utf8"))
         model.source_scopes = {}
         for ident, row in provenance.items():
@@ -153,6 +234,10 @@ class ScopeTrainer(DetectionTrainer):
             if minimum_epochs > self.args.epochs:
                 raise ValueError("toothpic_minimum_epochs cannot exceed epochs")
             self.stopper = MinimumEpochEarlyStopping(self.args.patience, minimum_epochs)
+        if getattr(self.model, "mao_refinement", False):
+            if self.world_size > 1:
+                raise RuntimeError("Mao refinement is currently single-process only")
+            self.callbacks["on_fit_epoch_end"].append(self._refine_training_boxes)
 
     def build_dataset(self, img_path, mode="train", batch=None):
         dataset = super().build_dataset(img_path, mode, batch)
@@ -164,7 +249,111 @@ class ScopeTrainer(DetectionTrainer):
             if transforms is None or not hasattr(transforms, "transforms"):
                 raise RuntimeError("YOLO dataset transform pipeline changed; refusing silent preprocessing skip")
             transforms.transforms.insert(0, PhotometricView(preprocess))
+        target_jitter = getattr(self.model, "target_jitter", "none")
+        if mode == "train" and target_jitter != "none":
+            transforms = getattr(dataset, "transforms", None)
+            if transforms is None or not hasattr(transforms, "transforms") or not transforms.transforms:
+                raise RuntimeError("YOLO target transforms are unavailable; refusing a silent jitter skip")
+            transforms.transforms.insert(-1, BoxTargetJitter(
+                target_jitter,
+                float(self.model.center_jitter_fraction),
+                float(self.model.size_jitter_min),
+                float(self.model.size_jitter_max),
+            ))
         return dataset
+
+    @staticmethod
+    def _box_iou_xyxy(left, right):
+        x1 = torch.maximum(left[:, None, 0], right[None, :, 0])
+        y1 = torch.maximum(left[:, None, 1], right[None, :, 1])
+        x2 = torch.minimum(left[:, None, 2], right[None, :, 2])
+        y2 = torch.minimum(left[:, None, 3], right[None, :, 3])
+        intersection = (x2 - x1).clamp(min=0) * (y2 - y1).clamp(min=0)
+        left_area = (left[:, 2] - left[:, 0]).clamp(min=0) * (left[:, 3] - left[:, 1]).clamp(min=0)
+        right_area = (right[:, 2] - right[:, 0]).clamp(min=0) * (right[:, 3] - right[:, 1]).clamp(min=0)
+        return intersection / (left_area[:, None] + right_area[None, :] - intersection).clamp(min=1e-9)
+
+    @torch.no_grad()
+    def _refine_training_boxes(self, trainer):
+        """Mao-style online update: same-class prediction, IoU > threshold, half-step to it."""
+        completed_epoch = int(self.epoch) + 1
+        if completed_epoch < self.model.mao_warmup_epochs or completed_epoch >= int(self.epochs):
+            return
+        dataset = self.train_loader.dataset
+        image_files = list(dataset.im_files)
+        if not image_files:
+            return
+        from ultralytics import YOLO
+
+        current_model = self.ema.ema if getattr(self, "ema", None) is not None else self.model
+        predictor = YOLO(str(self.args.model))
+        predictor.model = current_model
+        predictions = predictor.predict(
+            source=image_files,
+            stream=True,
+            imgsz=int(self.args.imgsz),
+            batch=max(1, min(int(self.args.batch), 16)),
+            device=str(self.device),
+            conf=0.001,
+            iou=0.7,
+            max_det=300,
+            verbose=False,
+            save=False,
+        )
+        file_index = {str(Path(path).resolve()): index for index, path in enumerate(image_files)}
+        prediction_by_index = {}
+        for result in predictions:
+            index = file_index.get(str(Path(result.path).resolve()))
+            if index is None or result.boxes is None or len(result.boxes) == 0:
+                continue
+            height, width = result.orig_shape
+            boxes = result.boxes.xyxy.detach().to("cpu", dtype=torch.float32)
+            boxes[:, (0, 2)] /= max(width, 1)
+            boxes[:, (1, 3)] /= max(height, 1)
+            classes = result.boxes.cls.detach().to("cpu", dtype=torch.int64)
+            prediction_by_index[index] = (boxes.clamp(0.0, 1.0), classes)
+        changed_by_class = Counter()
+        changed = 0
+        fraction = float(self.model.mao_update_fraction)
+        threshold = float(self.model.mao_iou_threshold)
+        for image_index, (predicted_boxes, predicted_classes) in prediction_by_index.items():
+            label = dataset.labels[image_index]
+            classes = np.asarray(label.get("cls", []), dtype=np.int64).reshape(-1)
+            bboxes = np.asarray(label.get("bboxes", []), dtype=np.float32).reshape(-1, 4)
+            if not len(bboxes):
+                continue
+            old = torch.from_numpy(bboxes.copy())
+            centers = old[:, :2]
+            half = old[:, 2:] / 2
+            gt_xyxy = torch.cat((centers - half, centers + half), dim=1).clamp(0.0, 1.0)
+            for target_index, class_id in enumerate(classes):
+                candidates = predicted_boxes[predicted_classes == int(class_id)]
+                if not len(candidates):
+                    continue
+                overlaps = self._box_iou_xyxy(gt_xyxy[target_index:target_index + 1], candidates)[0]
+                match = int(overlaps.argmax())
+                if float(overlaps[match]) <= threshold:
+                    continue
+                refined = gt_xyxy[target_index] * (1.0 - fraction) + candidates[match] * fraction
+                refined[:2] = torch.minimum(refined[:2], refined[2:])
+                center = (refined[:2] + refined[2:]) / 2
+                size = (refined[2:] - refined[:2]).clamp(min=1e-6)
+                bboxes[target_index] = torch.cat((center, size)).numpy()
+                changed += 1
+                if int(class_id) < len(self.model.class_names):
+                    changed_by_class[self.model.class_names[int(class_id)]] += 1
+            label["bboxes"] = bboxes
+        log_path = Path(self.save_dir) / "mao_refinement.jsonl"
+        with log_path.open("a", encoding="utf8") as stream:
+            stream.write(json.dumps({
+                "epoch_completed": completed_epoch,
+                "images_with_predictions": len(prediction_by_index),
+                "boxes_updated": changed,
+                "boxes_updated_by_class": dict(changed_by_class),
+                "iou_threshold": threshold,
+                "update_fraction": fraction,
+            }) + "\n")
+        print(f"Mao box refinement after epoch {completed_epoch}: updated {changed} training boxes", flush=True)
 
     def get_dataloader(self, dataset_path, batch_size=16, rank=0, mode="train"):
         if mode != "train" or not getattr(self.model, "family_sampling", False):
