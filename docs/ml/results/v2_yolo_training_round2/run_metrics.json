@@ -10,9 +10,28 @@
       "provenance_sha256": "1bc8eb19a476b56141847843f48f529e7d0b9a941e9482383ad61cc750bf35ee",
       "model_sha256": "85a76fe86dd8afe384648546b56a7a78580c7cb7b404fc595f97969322d502d5",
       "code_sha256": "43e60274c453e02a953704306328f59e5cbe88837e7bfc7e7e191548fa5cf3ca",
+      "code_files_sha256": {
+        "ml/configs/dental_v2_yolo_20ep_challenges.yaml": "687b65893e4f8c23a2bb7d85aee8407699e4a210fe9e0a992d3782ab534df6e9",
+        "scripts/dental/run_v2_yolo_challenges.py": "c073f9edc88623e92388a2eac141130fcb69eef14543ef15b3b73f8f0344d1f8",
+        "ml/src/aidl_ml/detection/train.py": "1ec0b1bf1d87adc0094f3c770a36c8852acb94212a395bad0035e67787030bba",
+        "ml/src/aidl_ml/detection/partial.py": "338a5d38fcecc8e277d208feacdf2fa90d24419f7b1defcde2284f139d23d180",
+        "ml/src/aidl_ml/detection/label_view.py": "b3dd4a19bc3ea8da7dc213a23a9ef6a05f852bad3f4b529cf1dbb3400dba20b4",
+        "ml/src/aidl_ml/detection/dataset_export.py": "54b856e7b81b84bbc7eadd2abc80ff6c3f3b99dbd8aac92bf8402597dfae2703"
+      },
+      "code_revision": "1e3a840eb9a726af458249155cd50feb071bf629",
+      "training_environment": {
+        "python": "3.12.10 (tags/v3.12.10:0cc8128, Apr  8 2025, 12:21:36) [MSC v.1943 64 bit (AMD64)]",
+        "torch": "2.6.0+cu124",
+        "ultralytics": "8.4.245",
+        "gpu": "NVIDIA GeForce RTX 3060",
+        "free_disk_bytes_at_start": 199542398976
+      },
+      "device": "0",
+      "batch": 8,
       "screen_seed": 42,
       "test_policy": "not evaluated by this orchestrator",
       "abort_reason": "Stopped during epoch 5 after live GPU utilization measured 40%; rerunning every arm with the same larger batch and data-loader settings.",
+      "finished_utc": "2026-12-25T03:46:29.489934+00:00",
       "session": "v2_yolo_20ep_challenges_s42",
       "arms": {
         "control-cross-negatives-20ep": {
@@ -44,27 +63,7 @@
           "started_utc": "2026-12-25T03:35:27.054994+00:00",
           "finished_utc": "2026-12-25T03:46:29.489934+00:00"
         }
-      },
-      "training_environment": {
-        "python": "3.12.10 (tags/v3.12.10:0cc8128, Apr  8 2025, 12:21:36) [MSC v.1943 64 bit (AMD64)]",
-        "torch": "2.6.0+cu124",
-        "ultralytics": "8.4.245",
-        "gpu": "NVIDIA GeForce RTX 3060",
-        "free_disk_bytes_at_start": 199542398976
-      },
-      "device": "0",
-      "batch": 8,
-      "code_revision": "1e3a840eb9a726af458249155cd50feb071bf629",
-      "code_files_sha256": {
-        "ml/configs/dental_v2_yolo_20ep_challenges.yaml": "687b65893e4f8c23a2bb7d85aee8407699e4a210fe9e0a992d3782ab534df6e9",
-        "scripts/dental/run_v2_yolo_challenges.py": "c073f9edc88623e92388a2eac141130fcb69eef14543ef15b3b73f8f0344d1f8",
-        "ml/src/aidl_ml/detection/train.py": "1ec0b1bf1d87adc0094f3c770a36c8852acb94212a395bad0035e67787030bba",
-        "ml/src/aidl_ml/detection/partial.py": "338a5d38fcecc8e277d208feacdf2fa90d24419f7b1defcde2284f139d23d180",
-        "ml/src/aidl_ml/detection/label_view.py": "b3dd4a19bc3ea8da7dc213a23a9ef6a05f852bad3f4b529cf1dbb3400dba20b4",
-        "ml/src/aidl_ml/detection/dataset_export.py": "54b856e7b81b84bbc7eadd2abc80ff6c3f3b99dbd8aac92bf8402597dfae2703"
-      },
-      "finished_utc": "2026-12-25T03:46:29.489934+00:00",
-      "created_utc": "2026-12-25T03:35:26.983996+00:00"
+      }
     },
     {
       "schema_version": 1,
@@ -75,10 +74,203 @@
       "provenance_sha256": "1bc8eb19a476b56141847843f48f529e7d0b9a941e9482383ad61cc750bf35ee",
       "model_sha256": "85a76fe86dd8afe384648546b56a7a78580c7cb7b404fc595f97969322d502d5",
       "code_sha256": "9984e35a775346604aa3c27a06f351bcb992a3932b5f09c8700ace1519ebe576",
+      "code_files_sha256": {
+        "ml/configs/dental_v2_yolo_20ep_challenges.yaml": "2a12aa3c3f724f0b0360b3bb166e91154bd841a322a97a111de05cf0b89f18b7",
+        "scripts/dental/run_v2_yolo_challenges.py": "9a422584a684a052b6d8708700b5a933b520619663e75c68e10388fa184b5c09",
+        "ml/src/aidl_ml/detection/train.py": "e4af52707844d10308060eaf3564eac1181c148457fc52463a7da0cb5407b6d1",
+        "ml/src/aidl_ml/detection/partial.py": "338a5d38fcecc8e277d208feacdf2fa90d24419f7b1defcde2284f139d23d180",
+        "ml/src/aidl_ml/detection/label_view.py": "b3dd4a19bc3ea8da7dc213a23a9ef6a05f852bad3f4b529cf1dbb3400dba20b4",
+        "ml/src/aidl_ml/detection/dataset_export.py": "54b856e7b81b84bbc7eadd2abc80ff6c3f3b99dbd8aac92bf8402597dfae2703"
+      },
+      "code_revision": "1e3a840eb9a726af458249155cd50feb071bf629",
+      "training_environment": {
+        "python": "3.12.10 (tags/v3.12.10:0cc8128, Apr  8 2025, 12:21:36) [MSC v.1943 64 bit (AMD64)]",
+        "torch": "2.6.0+cu124",
+        "ultralytics": "8.4.245",
+        "gpu": "NVIDIA GeForce RTX 3060",
+        "free_disk_bytes_at_start": 199256440832
+      },
+      "device": "0",
+      "batch": 16,
       "screen_seed": 42,
       "test_policy": "not evaluated by this orchestrator",
+      "finished_utc": "2026-12-25T04:41:51.543010+00:00",
       "session": "v2_yolo_20ep_challenges_s42_fast",
       "arms": {
+        "class-weighted-loss": {
+          "status": "completed",
+          "arm_id": "class-weighted-loss",
+          "recipe": {
+            "negative_policy": "cross_class_closed_world",
+            "family_sampling": false,
+            "preprocess": "none",
+            "preprocess_scope": "train_val",
+            "perspective": 0.0,
+            "box_gain": 7.5,
+            "dfl_gain": 1.5,
+            "epochs": 20,
+            "patience": 20,
+            "optimizer": "AdamW",
+            "lr0": 0.001,
+            "lrf": 0.01,
+            "momentum": 0.9,
+            "weight_decay": 0.0005,
+            "cos_lr": false,
+            "warmup_epochs": 3.0,
+            "cls_pw": 0.5,
+            "mosaic": 0.0,
+            "close_mosaic": 0,
+            "plots": false,
+            "workers": 4,
+            "cache": "ram"
+          },
+          "view_sha256": "f8127147a54aaaf43ba32f108618616f755d8473d0726010a71548f06f67a7b0",
+          "started_utc": "2026-12-25T04:13:20.400554+00:00",
+          "finished_utc": "2026-12-25T04:26:12.228645+00:00",
+          "exit_code": 0,
+          "best_epoch": 20,
+          "validation_map50_95": 0.28069,
+          "validation_by_class": {
+            "split": "validation",
+            "images": 354,
+            "classes": {
+              "caries": {
+                "precision": 0.4918843758156982,
+                "recall": 0.7983870967741935,
+                "ap50": 0.7129162372455005,
+                "ap50_95": 0.49034125311783433,
+                "reference_boxes": 124
+              },
+              "calculus": {
+                "precision": 0.50250014050861,
+                "recall": 0.6052160366521236,
+                "ap50": 0.5982870580452431,
+                "ap50_95": 0.4276970306193301,
+                "reference_boxes": 247
+              },
+              "hypodontia": {
+                "precision": 0.4737410335580777,
+                "recall": 0.21428571428571427,
+                "ap50": 0.22278108736768693,
+                "ap50_95": 0.10948520628478002,
+                "reference_boxes": 28
+              },
+              "mouth_ulcer": {
+                "precision": 0.6075692499812637,
+                "recall": 0.46122448979591835,
+                "ap50": 0.4911773262129437,
+                "ap50_95": 0.22372474317413743,
+                "reference_boxes": 245
+              },
+              "tooth_discoloration": {
+                "precision": 0.42201143972681265,
+                "recall": 0.28859060402684567,
+                "ap50": 0.35662381476624255,
+                "ap50_95": 0.22184822239960345,
+                "reference_boxes": 149
+              },
+              "gingivitis": {
+                "precision": 0.5848802280476754,
+                "recall": 0.352112676056338,
+                "ap50": 0.41553932311960406,
+                "ap50_95": 0.2123188276332067,
+                "reference_boxes": 284
+              }
+            },
+            "map50": 0.46622080779287006,
+            "map50_95": 0.28090254720481533
+          },
+          "image_presence_at_best_box_epoch": {
+            "classes": {
+              "calculus": {
+                "f1": 0.6017699115044248,
+                "fn": 17,
+                "fp": 28,
+                "precision": 0.5483870967741935,
+                "recall": 0.6666666666666666,
+                "tn": 275,
+                "tp": 34
+              },
+              "caries": {
+                "f1": 0.736,
+                "fn": 9,
+                "fp": 24,
+                "precision": 0.6571428571428571,
+                "recall": 0.8363636363636363,
+                "tn": 275,
+                "tp": 46
+              },
+              "gingivitis": {
+                "f1": 0.8440366972477064,
+                "fn": 29,
+                "fp": 5,
+                "precision": 0.9484536082474226,
+                "recall": 0.7603305785123967,
+                "tn": 228,
+                "tp": 92
+              },
+              "hypodontia": {
+                "f1": 0.4666666666666667,
+                "fn": 12,
+                "fp": 4,
+                "precision": 0.6363636363636364,
+                "recall": 0.3684210526315789,
+                "tn": 331,
+                "tp": 7
+              },
+              "mouth_ulcer": {
+                "f1": 0.9047619047619048,
+                "fn": 9,
+                "fp": 7,
+                "precision": 0.9156626506024096,
+                "recall": 0.8941176470588236,
+                "tn": 262,
+                "tp": 76
+              },
+              "tooth_discoloration": {
+                "f1": 0.456140350877193,
+                "fn": 22,
+                "fp": 9,
+                "precision": 0.5909090909090909,
+                "recall": 0.37142857142857144,
+                "tn": 310,
+                "tp": 13
+              }
+            },
+            "confidence": 0.25,
+            "epoch": 20,
+            "macro_classes": 6,
+            "macro_f1": 0.6682292551763159
+          },
+          "known_negative_confusion_counts": {
+            "calculus": {
+              "fp": 28,
+              "tn": 275
+            },
+            "caries": {
+              "fp": 24,
+              "tn": 275
+            },
+            "gingivitis": {
+              "fp": 5,
+              "tn": 228
+            },
+            "hypodontia": {
+              "fp": 4,
+              "tn": 331
+            },
+            "mouth_ulcer": {
+              "fp": 7,
+              "tn": 262
+            },
+            "tooth_discoloration": {
+              "fp": 9,
+              "tn": 310
+            }
+          },
+          "promoted": false,
+          "promotion_reason": "did not exceed fixed control by the 0.010 screening margin"
+        },
         "control-cross-negatives-20ep": {
           "status": "completed",
           "arm_id": "control-cross-negatives-20ep",
@@ -427,180 +619,6 @@
           "promoted": true,
           "promotion_reason": "higher validation box mAP50-95 by more than 0.010 over fixed control; provisional one-seed screen"
         },
-        "class-weighted-loss": {
-          "status": "completed",
-          "arm_id": "class-weighted-loss",
-          "recipe": {
-            "negative_policy": "cross_class_closed_world",
-            "family_sampling": false,
-            "preprocess": "none",
-            "preprocess_scope": "train_val",
-            "perspective": 0.0,
-            "box_gain": 7.5,
-            "dfl_gain": 1.5,
-            "epochs": 20,
-            "patience": 20,
-            "optimizer": "AdamW",
-            "lr0": 0.001,
-            "lrf": 0.01,
-            "momentum": 0.9,
-            "weight_decay": 0.0005,
-            "cos_lr": false,
-            "warmup_epochs": 3.0,
-            "cls_pw": 0.5,
-            "mosaic": 0.0,
-            "close_mosaic": 0,
-            "plots": false,
-            "workers": 4,
-            "cache": "ram"
-          },
-          "view_sha256": "f8127147a54aaaf43ba32f108618616f755d8473d0726010a71548f06f67a7b0",
-          "started_utc": "2026-12-25T04:13:20.400554+00:00",
-          "finished_utc": "2026-12-25T04:26:12.228645+00:00",
-          "exit_code": 0,
-          "best_epoch": 20,
-          "validation_map50_95": 0.28069,
-          "validation_by_class": {
-            "split": "validation",
-            "images": 354,
-            "classes": {
-              "caries": {
-                "precision": 0.4918843758156982,
-                "recall": 0.7983870967741935,
-                "ap50": 0.7129162372455005,
-                "ap50_95": 0.49034125311783433,
-                "reference_boxes": 124
-              },
-              "calculus": {
-                "precision": 0.50250014050861,
-                "recall": 0.6052160366521236,
-                "ap50": 0.5982870580452431,
-                "ap50_95": 0.4276970306193301,
-                "reference_boxes": 247
-              },
-              "hypodontia": {
-                "precision": 0.4737410335580777,
-                "recall": 0.21428571428571427,
-                "ap50": 0.22278108736768693,
-                "ap50_95": 0.10948520628478002,
-                "reference_boxes": 28
-              },
-              "mouth_ulcer": {
-                "precision": 0.6075692499812637,
-                "recall": 0.46122448979591835,
-                "ap50": 0.4911773262129437,
-                "ap50_95": 0.22372474317413743,
-                "reference_boxes": 245
-              },
-              "tooth_discoloration": {
-                "precision": 0.42201143972681265,
-                "recall": 0.28859060402684567,
-                "ap50": 0.35662381476624255,
-                "ap50_95": 0.22184822239960345,
-                "reference_boxes": 149
-              },
-              "gingivitis": {
-                "precision": 0.5848802280476754,
-                "recall": 0.352112676056338,
-                "ap50": 0.41553932311960406,
-                "ap50_95": 0.2123188276332067,
-                "reference_boxes": 284
-              }
-            },
-            "map50": 0.46622080779287006,
-            "map50_95": 0.28090254720481533
-          },
-          "image_presence_at_best_box_epoch": {
-            "classes": {
-              "calculus": {
-                "f1": 0.6017699115044248,
-                "fn": 17,
-                "fp": 28,
-                "precision": 0.5483870967741935,
-                "recall": 0.6666666666666666,
-                "tn": 275,
-                "tp": 34
-              },
-              "caries": {
-                "f1": 0.736,
-                "fn": 9,
-                "fp": 24,
-                "precision": 0.6571428571428571,
-                "recall": 0.8363636363636363,
-                "tn": 275,
-                "tp": 46
-              },
-              "gingivitis": {
-                "f1": 0.8440366972477064,
-                "fn": 29,
-                "fp": 5,
-                "precision": 0.9484536082474226,
-                "recall": 0.7603305785123967,
-                "tn": 228,
-                "tp": 92
-              },
-              "hypodontia": {
-                "f1": 0.4666666666666667,
-                "fn": 12,
-                "fp": 4,
-                "precision": 0.6363636363636364,
-                "recall": 0.3684210526315789,
-                "tn": 331,
-                "tp": 7
-              },
-              "mouth_ulcer": {
-                "f1": 0.9047619047619048,
-                "fn": 9,
-                "fp": 7,
-                "precision": 0.9156626506024096,
-                "recall": 0.8941176470588236,
-                "tn": 262,
-                "tp": 76
-              },
-              "tooth_discoloration": {
-                "f1": 0.456140350877193,
-                "fn": 22,
-                "fp": 9,
-                "precision": 0.5909090909090909,
-                "recall": 0.37142857142857144,
-                "tn": 310,
-                "tp": 13
-              }
-            },
-            "confidence": 0.25,
-            "epoch": 20,
-            "macro_classes": 6,
-            "macro_f1": 0.6682292551763159
-          },
-          "known_negative_confusion_counts": {
-            "calculus": {
-              "fp": 28,
-              "tn": 275
-            },
-            "caries": {
-              "fp": 24,
-              "tn": 275
-            },
-            "gingivitis": {
-              "fp": 5,
-              "tn": 228
-            },
-            "hypodontia": {
-              "fp": 4,
-              "tn": 331
-            },
-            "mouth_ulcer": {
-              "fp": 7,
-              "tn": 262
-            },
-            "tooth_discoloration": {
-              "fp": 9,
-              "tn": 310
-            }
-          },
-          "promoted": false,
-          "promotion_reason": "did not exceed fixed control by the 0.010 screening margin"
-        },
         "mosaic-025": {
           "status": "completed",
           "arm_id": "mosaic-025",
@@ -775,27 +793,7 @@
           "promoted": false,
           "promotion_reason": "did not exceed fixed control by the 0.010 screening margin"
         }
-      },
-      "training_environment": {
-        "python": "3.12.10 (tags/v3.12.10:0cc8128, Apr  8 2025, 12:21:36) [MSC v.1943 64 bit (AMD64)]",
-        "torch": "2.6.0+cu124",
-        "ultralytics": "8.4.245",
-        "gpu": "NVIDIA GeForce RTX 3060",
-        "free_disk_bytes_at_start": 199256440832
-      },
-      "device": "0",
-      "batch": 16,
-      "code_revision": "1e3a840eb9a726af458249155cd50feb071bf629",
-      "code_files_sha256": {
-        "ml/configs/dental_v2_yolo_20ep_challenges.yaml": "2a12aa3c3f724f0b0360b3bb166e91154bd841a322a97a111de05cf0b89f18b7",
-        "scripts/dental/run_v2_yolo_challenges.py": "9a422584a684a052b6d8708700b5a933b520619663e75c68e10388fa184b5c09",
-        "ml/src/aidl_ml/detection/train.py": "e4af52707844d10308060eaf3564eac1181c148457fc52463a7da0cb5407b6d1",
-        "ml/src/aidl_ml/detection/partial.py": "338a5d38fcecc8e277d208feacdf2fa90d24419f7b1defcde2284f139d23d180",
-        "ml/src/aidl_ml/detection/label_view.py": "b3dd4a19bc3ea8da7dc213a23a9ef6a05f852bad3f4b529cf1dbb3400dba20b4",
-        "ml/src/aidl_ml/detection/dataset_export.py": "54b856e7b81b84bbc7eadd2abc80ff6c3f3b99dbd8aac92bf8402597dfae2703"
-      },
-      "finished_utc": "2026-12-25T04:41:51.543010+00:00",
-      "created_utc": "2026-12-25T03:47:03.574197+00:00"
+      }
     },
     {
       "schema_version": 1,
@@ -806,8 +804,27 @@
       "provenance_sha256": "1bc8eb19a476b56141847843f48f529e7d0b9a941e9482383ad61cc750bf35ee",
       "model_sha256": "85a76fe86dd8afe384648546b56a7a78580c7cb7b404fc595f97969322d502d5",
       "code_sha256": "8577ca868b2b4020606187f4ee957114130e0d52164e40d440b7a6ef2d15007d",
+      "code_files_sha256": {
+        "ml/configs/dental_v2_yolo_cosine_confirmation.yaml": "3bf231629915588b70d42560ecf52107346f808b18b71c69c75b694e9146fd08",
+        "scripts/dental/run_v2_yolo_challenges.py": "9a422584a684a052b6d8708700b5a933b520619663e75c68e10388fa184b5c09",
+        "ml/src/aidl_ml/detection/train.py": "e4af52707844d10308060eaf3564eac1181c148457fc52463a7da0cb5407b6d1",
+        "ml/src/aidl_ml/detection/partial.py": "338a5d38fcecc8e277d208feacdf2fa90d24419f7b1defcde2284f139d23d180",
+        "ml/src/aidl_ml/detection/label_view.py": "b3dd4a19bc3ea8da7dc213a23a9ef6a05f852bad3f4b529cf1dbb3400dba20b4",
+        "ml/src/aidl_ml/detection/dataset_export.py": "54b856e7b81b84bbc7eadd2abc80ff6c3f3b99dbd8aac92bf8402597dfae2703"
+      },
+      "code_revision": "1e3a840eb9a726af458249155cd50feb071bf629",
+      "training_environment": {
+        "python": "3.12.10 (tags/v3.12.10:0cc8128, Apr  8 2025, 12:21:36) [MSC v.1943 64 bit (AMD64)]",
+        "torch": "2.6.0+cu124",
+        "ultralytics": "8.4.245",
+        "gpu": "NVIDIA GeForce RTX 3060",
+        "free_disk_bytes_at_start": 198304874496
+      },
+      "device": "0",
+      "batch": 16,
       "screen_seed": 43,
       "test_policy": "not evaluated by this orchestrator",
+      "finished_utc": "2026-12-25T05:13:03.350544+00:00",
       "session": "v2_yolo_confirmation_s43",
       "arms": {
         "control-cross-negatives-20ep": {
@@ -1158,27 +1175,7 @@
           "promoted": false,
           "promotion_reason": "did not exceed fixed control by the 0.010 screening margin"
         }
-      },
-      "training_environment": {
-        "python": "3.12.10 (tags/v3.12.10:0cc8128, Apr  8 2025, 12:21:36) [MSC v.1943 64 bit (AMD64)]",
-        "torch": "2.6.0+cu124",
-        "ultralytics": "8.4.245",
-        "gpu": "NVIDIA GeForce RTX 3060",
-        "free_disk_bytes_at_start": 198304874496
-      },
-      "device": "0",
-      "batch": 16,
-      "code_revision": "1e3a840eb9a726af458249155cd50feb071bf629",
-      "code_files_sha256": {
-        "ml/configs/dental_v2_yolo_cosine_confirmation.yaml": "3bf231629915588b70d42560ecf52107346f808b18b71c69c75b694e9146fd08",
-        "scripts/dental/run_v2_yolo_challenges.py": "9a422584a684a052b6d8708700b5a933b520619663e75c68e10388fa184b5c09",
-        "ml/src/aidl_ml/detection/train.py": "e4af52707844d10308060eaf3564eac1181c148457fc52463a7da0cb5407b6d1",
-        "ml/src/aidl_ml/detection/partial.py": "338a5d38fcecc8e277d208feacdf2fa90d24419f7b1defcde2284f139d23d180",
-        "ml/src/aidl_ml/detection/label_view.py": "b3dd4a19bc3ea8da7dc213a23a9ef6a05f852bad3f4b529cf1dbb3400dba20b4",
-        "ml/src/aidl_ml/detection/dataset_export.py": "54b856e7b81b84bbc7eadd2abc80ff6c3f3b99dbd8aac92bf8402597dfae2703"
-      },
-      "finished_utc": "2026-12-25T05:13:03.350544+00:00",
-      "created_utc": "2026-12-25T04:44:42.652054+00:00"
+      }
     },
     {
       "schema_version": 1,
@@ -1189,8 +1186,27 @@
       "provenance_sha256": "1bc8eb19a476b56141847843f48f529e7d0b9a941e9482383ad61cc750bf35ee",
       "model_sha256": "85a76fe86dd8afe384648546b56a7a78580c7cb7b404fc595f97969322d502d5",
       "code_sha256": "8577ca868b2b4020606187f4ee957114130e0d52164e40d440b7a6ef2d15007d",
+      "code_files_sha256": {
+        "ml/configs/dental_v2_yolo_cosine_confirmation.yaml": "3bf231629915588b70d42560ecf52107346f808b18b71c69c75b694e9146fd08",
+        "scripts/dental/run_v2_yolo_challenges.py": "9a422584a684a052b6d8708700b5a933b520619663e75c68e10388fa184b5c09",
+        "ml/src/aidl_ml/detection/train.py": "e4af52707844d10308060eaf3564eac1181c148457fc52463a7da0cb5407b6d1",
+        "ml/src/aidl_ml/detection/partial.py": "338a5d38fcecc8e277d208feacdf2fa90d24419f7b1defcde2284f139d23d180",
+        "ml/src/aidl_ml/detection/label_view.py": "b3dd4a19bc3ea8da7dc213a23a9ef6a05f852bad3f4b529cf1dbb3400dba20b4",
+        "ml/src/aidl_ml/detection/dataset_export.py": "54b856e7b81b84bbc7eadd2abc80ff6c3f3b99dbd8aac92bf8402597dfae2703"
+      },
+      "code_revision": "1e3a840eb9a726af458249155cd50feb071bf629",
+      "training_environment": {
+        "python": "3.12.10 (tags/v3.12.10:0cc8128, Apr  8 2025, 12:21:36) [MSC v.1943 64 bit (AMD64)]",
+        "torch": "2.6.0+cu124",
+        "ultralytics": "8.4.245",
+        "gpu": "NVIDIA GeForce RTX 3060",
+        "free_disk_bytes_at_start": 197818765312
+      },
+      "device": "0",
+      "batch": 16,
       "screen_seed": 44,
       "test_policy": "not evaluated by this orchestrator",
+      "finished_utc": "2026-12-25T05:41:54.882524+00:00",
       "session": "v2_yolo_confirmation_s44",
       "arms": {
         "control-cross-negatives-20ep": {
@@ -1541,27 +1557,7 @@
           "promoted": false,
           "promotion_reason": "did not exceed fixed control by the 0.010 screening margin"
         }
-      },
-      "training_environment": {
-        "python": "3.12.10 (tags/v3.12.10:0cc8128, Apr  8 2025, 12:21:36) [MSC v.1943 64 bit (AMD64)]",
-        "torch": "2.6.0+cu124",
-        "ultralytics": "8.4.245",
-        "gpu": "NVIDIA GeForce RTX 3060",
-        "free_disk_bytes_at_start": 197818765312
-      },
-      "device": "0",
-      "batch": 16,
-      "code_revision": "1e3a840eb9a726af458249155cd50feb071bf629",
-      "code_files_sha256": {
-        "ml/configs/dental_v2_yolo_cosine_confirmation.yaml": "3bf231629915588b70d42560ecf52107346f808b18b71c69c75b694e9146fd08",
-        "scripts/dental/run_v2_yolo_challenges.py": "9a422584a684a052b6d8708700b5a933b520619663e75c68e10388fa184b5c09",
-        "ml/src/aidl_ml/detection/train.py": "e4af52707844d10308060eaf3564eac1181c148457fc52463a7da0cb5407b6d1",
-        "ml/src/aidl_ml/detection/partial.py": "338a5d38fcecc8e277d208feacdf2fa90d24419f7b1defcde2284f139d23d180",
-        "ml/src/aidl_ml/detection/label_view.py": "b3dd4a19bc3ea8da7dc213a23a9ef6a05f852bad3f4b529cf1dbb3400dba20b4",
-        "ml/src/aidl_ml/detection/dataset_export.py": "54b856e7b81b84bbc7eadd2abc80ff6c3f3b99dbd8aac92bf8402597dfae2703"
-      },
-      "finished_utc": "2026-12-25T05:41:54.882524+00:00",
-      "created_utc": "2026-12-25T05:13:26.451177+00:00"
+      }
     },
     {
       "schema_version": 1,
@@ -1572,8 +1568,27 @@
       "provenance_sha256": "1bc8eb19a476b56141847843f48f529e7d0b9a941e9482383ad61cc750bf35ee",
       "model_sha256": "85a76fe86dd8afe384648546b56a7a78580c7cb7b404fc595f97969322d502d5",
       "code_sha256": "6a817c46e870f5cafc8c252a4b9e997a9d7cda67c9178d9c854dfac33e99fb1e",
+      "code_files_sha256": {
+        "ml/configs/dental_v2_yolo_mosaic_confirmation.yaml": "bf7c2ad7d54df1d4fef87f8d8de59213cb2ed09b7adbd2afe6e7260ab948c35f",
+        "scripts/dental/run_v2_yolo_challenges.py": "c917842e525346ebfc144c3cb943216461eac8c601995cba55b75871902ce453",
+        "ml/src/aidl_ml/detection/train.py": "131d6f5ee60acc70220eb5577bdc3222d70bec658869f20a2935f42c388fa8c0",
+        "ml/src/aidl_ml/detection/partial.py": "025ab32188264926db0d9ace79df3f9a1f64385870789e97f0b74e71f601d333",
+        "ml/src/aidl_ml/detection/label_view.py": "b3dd4a19bc3ea8da7dc213a23a9ef6a05f852bad3f4b529cf1dbb3400dba20b4",
+        "ml/src/aidl_ml/detection/dataset_export.py": "54b856e7b81b84bbc7eadd2abc80ff6c3f3b99dbd8aac92bf8402597dfae2703"
+      },
+      "code_revision": "1e3a840eb9a726af458249155cd50feb071bf629",
+      "training_environment": {
+        "python": "3.12.10 (tags/v3.12.10:0cc8128, Apr  8 2025, 12:21:36) [MSC v.1943 64 bit (AMD64)]",
+        "torch": "2.6.0+cu124",
+        "ultralytics": "8.4.245",
+        "gpu": "NVIDIA GeForce RTX 3060",
+        "free_disk_bytes_at_start": 197332439040
+      },
+      "device": "0",
+      "batch": 16,
       "screen_seed": 43,
       "test_policy": "not evaluated by this orchestrator",
+      "finished_utc": "2026-12-25T06:03:37.831175+00:00",
       "session": "v2_yolo_mosaic_s43",
       "arms": {
         "mosaic-025": {
@@ -1750,27 +1765,7 @@
           "promoted": true,
           "promotion_reason": "fixed 20-epoch reference control"
         }
-      },
-      "training_environment": {
-        "python": "3.12.10 (tags/v3.12.10:0cc8128, Apr  8 2025, 12:21:36) [MSC v.1943 64 bit (AMD64)]",
-        "torch": "2.6.0+cu124",
-        "ultralytics": "8.4.245",
-        "gpu": "NVIDIA GeForce RTX 3060",
-        "free_disk_bytes_at_start": 197332439040
-      },
-      "device": "0",
-      "batch": 16,
-      "code_revision": "1e3a840eb9a726af458249155cd50feb071bf629",
-      "code_files_sha256": {
-        "ml/configs/dental_v2_yolo_mosaic_confirmation.yaml": "bf7c2ad7d54df1d4fef87f8d8de59213cb2ed09b7adbd2afe6e7260ab948c35f",
-        "scripts/dental/run_v2_yolo_challenges.py": "c917842e525346ebfc144c3cb943216461eac8c601995cba55b75871902ce453",
-        "ml/src/aidl_ml/detection/train.py": "131d6f5ee60acc70220eb5577bdc3222d70bec658869f20a2935f42c388fa8c0",
-        "ml/src/aidl_ml/detection/partial.py": "025ab32188264926db0d9ace79df3f9a1f64385870789e97f0b74e71f601d333",
-        "ml/src/aidl_ml/detection/label_view.py": "b3dd4a19bc3ea8da7dc213a23a9ef6a05f852bad3f4b529cf1dbb3400dba20b4",
-        "ml/src/aidl_ml/detection/dataset_export.py": "54b856e7b81b84bbc7eadd2abc80ff6c3f3b99dbd8aac92bf8402597dfae2703"
-      },
-      "finished_utc": "2026-12-25T06:03:37.831175+00:00",
-      "created_utc": "2026-12-25T05:48:14.828567+00:00"
+      }
     },
     {
       "schema_version": 1,
@@ -1781,8 +1776,27 @@
       "provenance_sha256": "1bc8eb19a476b56141847843f48f529e7d0b9a941e9482383ad61cc750bf35ee",
       "model_sha256": "85a76fe86dd8afe384648546b56a7a78580c7cb7b404fc595f97969322d502d5",
       "code_sha256": "6a817c46e870f5cafc8c252a4b9e997a9d7cda67c9178d9c854dfac33e99fb1e",
+      "code_files_sha256": {
+        "ml/configs/dental_v2_yolo_mosaic_confirmation.yaml": "bf7c2ad7d54df1d4fef87f8d8de59213cb2ed09b7adbd2afe6e7260ab948c35f",
+        "scripts/dental/run_v2_yolo_challenges.py": "c917842e525346ebfc144c3cb943216461eac8c601995cba55b75871902ce453",
+        "ml/src/aidl_ml/detection/train.py": "131d6f5ee60acc70220eb5577bdc3222d70bec658869f20a2935f42c388fa8c0",
+        "ml/src/aidl_ml/detection/partial.py": "025ab32188264926db0d9ace79df3f9a1f64385870789e97f0b74e71f601d333",
+        "ml/src/aidl_ml/detection/label_view.py": "b3dd4a19bc3ea8da7dc213a23a9ef6a05f852bad3f4b529cf1dbb3400dba20b4",
+        "ml/src/aidl_ml/detection/dataset_export.py": "54b856e7b81b84bbc7eadd2abc80ff6c3f3b99dbd8aac92bf8402597dfae2703"
+      },
+      "code_revision": "1e3a840eb9a726af458249155cd50feb071bf629",
+      "training_environment": {
+        "python": "3.12.10 (tags/v3.12.10:0cc8128, Apr  8 2025, 12:21:36) [MSC v.1943 64 bit (AMD64)]",
+        "torch": "2.6.0+cu124",
+        "ultralytics": "8.4.245",
+        "gpu": "NVIDIA GeForce RTX 3060",
+        "free_disk_bytes_at_start": 197071495168
+      },
+      "device": "0",
+      "batch": 16,
       "screen_seed": 44,
       "test_policy": "not evaluated by this orchestrator",
+      "finished_utc": "2026-12-25T06:19:21.697906+00:00",
       "session": "v2_yolo_mosaic_s44",
       "arms": {
         "mosaic-025": {
@@ -1959,27 +1973,7 @@
           "promoted": true,
           "promotion_reason": "fixed 20-epoch reference control"
         }
-      },
-      "training_environment": {
-        "python": "3.12.10 (tags/v3.12.10:0cc8128, Apr  8 2025, 12:21:36) [MSC v.1943 64 bit (AMD64)]",
-        "torch": "2.6.0+cu124",
-        "ultralytics": "8.4.245",
-        "gpu": "NVIDIA GeForce RTX 3060",
-        "free_disk_bytes_at_start": 197071495168
-      },
-      "device": "0",
-      "batch": 16,
-      "code_revision": "1e3a840eb9a726af458249155cd50feb071bf629",
-      "code_files_sha256": {
-        "ml/configs/dental_v2_yolo_mosaic_confirmation.yaml": "bf7c2ad7d54df1d4fef87f8d8de59213cb2ed09b7adbd2afe6e7260ab948c35f",
-        "scripts/dental/run_v2_yolo_challenges.py": "c917842e525346ebfc144c3cb943216461eac8c601995cba55b75871902ce453",
-        "ml/src/aidl_ml/detection/train.py": "131d6f5ee60acc70220eb5577bdc3222d70bec658869f20a2935f42c388fa8c0",
-        "ml/src/aidl_ml/detection/partial.py": "025ab32188264926db0d9ace79df3f9a1f64385870789e97f0b74e71f601d333",
-        "ml/src/aidl_ml/detection/label_view.py": "b3dd4a19bc3ea8da7dc213a23a9ef6a05f852bad3f4b529cf1dbb3400dba20b4",
-        "ml/src/aidl_ml/detection/dataset_export.py": "54b856e7b81b84bbc7eadd2abc80ff6c3f3b99dbd8aac92bf8402597dfae2703"
-      },
-      "finished_utc": "2026-12-25T06:19:21.697906+00:00",
-      "created_utc": "2026-12-25T06:03:58.901061+00:00"
+      }
     },
     {
       "schema_version": 1,
@@ -1990,8 +1984,27 @@
       "provenance_sha256": "1bc8eb19a476b56141847843f48f529e7d0b9a941e9482383ad61cc750bf35ee",
       "model_sha256": "85a76fe86dd8afe384648546b56a7a78580c7cb7b404fc595f97969322d502d5",
       "code_sha256": "39b87268ec1c12dcb4a0eb6bcb39d0f5ebe6bb624b063609b2ab1409fe8f01d2",
+      "code_files_sha256": {
+        "ml/configs/dental_v2_yolo_final.yaml": "ea2523ae8c1c96f4eefdfe9024cf0e682142822fb1fece2ba7f93bacea04cce4",
+        "scripts/dental/run_v2_yolo_challenges.py": "c917842e525346ebfc144c3cb943216461eac8c601995cba55b75871902ce453",
+        "ml/src/aidl_ml/detection/train.py": "131d6f5ee60acc70220eb5577bdc3222d70bec658869f20a2935f42c388fa8c0",
+        "ml/src/aidl_ml/detection/partial.py": "025ab32188264926db0d9ace79df3f9a1f64385870789e97f0b74e71f601d333",
+        "ml/src/aidl_ml/detection/label_view.py": "b3dd4a19bc3ea8da7dc213a23a9ef6a05f852bad3f4b529cf1dbb3400dba20b4",
+        "ml/src/aidl_ml/detection/dataset_export.py": "54b856e7b81b84bbc7eadd2abc80ff6c3f3b99dbd8aac92bf8402597dfae2703"
+      },
+      "code_revision": "1e3a840eb9a726af458249155cd50feb071bf629",
+      "training_environment": {
+        "python": "3.12.10 (tags/v3.12.10:0cc8128, Apr  8 2025, 12:21:36) [MSC v.1943 64 bit (AMD64)]",
+        "torch": "2.6.0+cu124",
+        "ultralytics": "8.4.245",
+        "gpu": "NVIDIA GeForce RTX 3060",
+        "free_disk_bytes_at_start": 196810670080
+      },
+      "device": "0",
+      "batch": 16,
       "screen_seed": 42,
       "test_policy": "not evaluated by this orchestrator",
+      "finished_utc": "2026-12-25T07:10:19.985100+00:00",
       "session": "v2_yolo_final_mosaic_s42",
       "arms": {
         "final-mosaic-100ep": {
@@ -2169,27 +2182,7 @@
           "promoted": true,
           "promotion_reason": "Final recipe selected after matched three-seed mosaic validation confirmation."
         }
-      },
-      "training_environment": {
-        "python": "3.12.10 (tags/v3.12.10:0cc8128, Apr  8 2025, 12:21:36) [MSC v.1943 64 bit (AMD64)]",
-        "torch": "2.6.0+cu124",
-        "ultralytics": "8.4.245",
-        "gpu": "NVIDIA GeForce RTX 3060",
-        "free_disk_bytes_at_start": 196810670080
-      },
-      "device": "0",
-      "batch": 16,
-      "code_revision": "1e3a840eb9a726af458249155cd50feb071bf629",
-      "code_files_sha256": {
-        "ml/configs/dental_v2_yolo_final.yaml": "ea2523ae8c1c96f4eefdfe9024cf0e682142822fb1fece2ba7f93bacea04cce4",
-        "scripts/dental/run_v2_yolo_challenges.py": "c917842e525346ebfc144c3cb943216461eac8c601995cba55b75871902ce453",
-        "ml/src/aidl_ml/detection/train.py": "131d6f5ee60acc70220eb5577bdc3222d70bec658869f20a2935f42c388fa8c0",
-        "ml/src/aidl_ml/detection/partial.py": "025ab32188264926db0d9ace79df3f9a1f64385870789e97f0b74e71f601d333",
-        "ml/src/aidl_ml/detection/label_view.py": "b3dd4a19bc3ea8da7dc213a23a9ef6a05f852bad3f4b529cf1dbb3400dba20b4",
-        "ml/src/aidl_ml/detection/dataset_export.py": "54b856e7b81b84bbc7eadd2abc80ff6c3f3b99dbd8aac92bf8402597dfae2703"
-      },
-      "finished_utc": "2026-12-25T07:10:19.985100+00:00",
-      "created_utc": "2026-12-25T06:23:59.709155+00:00"
+      }
     }
   ]
 }

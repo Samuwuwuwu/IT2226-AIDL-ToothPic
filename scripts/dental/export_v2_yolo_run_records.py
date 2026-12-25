@@ -1,0 +1,214 @@
+"""Export compact, shareable V2 YOLO experiment records from local run folders.
+
+Only sanitized metadata, metrics, and epoch CSVs are exported. Checkpoints,
+training logs, predictions, images, and contact sheets are intentionally left
+in the local ignored run directory.
+"""
+
+from __future__ import annotations
+
+import argparse
+import csv
+import json
+import shutil
+from pathlib import Path
+
+
+REPO = Path(__file__).resolve().parents[2]
+SESSION_FIELDS = (
+    "schema_version", "status", "plan_sha256", "dataset_lock_sha256",
+    "manifest_sha256", "provenance_sha256", "model_sha256", "code_sha256",
+    "code_files_sha256", "code_revision", "training_environment", "device",
+    "batch", "screen_seed", "test_policy", "abort_reason", "finished_utc",
+)
+ARM_FIELDS = (
+    "status", "arm_id", "recipe", "view_sha256", "started_utc", "finished_utc",
+    "exit_code", "best_epoch", "validation_map50_95", "validation_by_class",
+    "image_presence_at_best_box_epoch", "known_negative_confusion_counts",
+    "promoted", "promotion_reason",
+)
+
+
+def repo_path(path: Path) -> Path:
+    return (path if path.is_absolute() else REPO / path).resolve()
+
+
+def read_json(path: Path) -> dict:
+    with path.open(encoding="utf-8") as stream:
+        value = json.load(stream)
+    if not isinstance(value, dict):
+        raise ValueError(f"Expected a JSON object: {path}")
+    return value
+
+
+def metric_summary(arm: dict) -> tuple[object, object, object]:
+    classes = arm.get("validation_by_class", {})
+    return (
+        classes.get("map50"),
+        arm.get("validation_map50_95", classes.get("map50_95")),
+        arm.get("image_presence_at_best_box_epoch", {}).get("macro_f1"),
+    )
+
+
+def session_record(session_dir: Path) -> tuple[dict, list[dict], list[dict]]:
+    source = read_json(session_dir / "session.json")
+    seed = source.get("screen_seed")
+    record = {key: source[key] for key in SESSION_FIELDS if key in source}
+    record["session"] = session_dir.name
+    record["arms"] = {}
+    arm_rows: list[dict] = []
+    epoch_rows: list[dict] = []
+
+    for arm_id, arm in sorted(source.get("arms", {}).items()):
+        record["arms"][arm_id] = {key: arm[key] for key in ARM_FIELDS if key in arm}
+        map50, map50_95, image_f1 = metric_summary(arm)
+        arm_rows.append({
+            "session": session_dir.name,
+            "seed": seed,
+            "session_status": source.get("status"),
+            "arm": arm_id,
+            "status": arm.get("status"),
+            "best_epoch": arm.get("best_epoch"),
+            "val_map50": map50,
+            "val_map50_95": map50_95,
+            "image_presence_macro_f1": image_f1,
+            "promoted": arm.get("promoted"),
+            "promotion_reason": arm.get("promotion_reason"),
+        })
+
+        run_dir = Path(arm["run_dir"]) if arm.get("run_dir") else (
+            session_dir / "runs" / f"{arm_id}_s{seed}"
+        )
+        results = run_dir / "results.csv"
+        if results.is_file():
+            with results.open(newline="", encoding="utf-8-sig") as stream:
+                for row in csv.DictReader(stream):
+                    epoch_rows.append({
+                        "session": session_dir.name,
+                        "seed": seed,
+                        "arm": arm_id,
+                        "arm_status": arm.get("status"),
+                        **row,
+                    })
+    return record, arm_rows, epoch_rows
+
+
+def write_json(path: Path, value: object) -> None:
+    path.write_text(json.dumps(value, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+
+
+def write_csv(path: Path, rows: list[dict]) -> None:
+    if not rows:
+        path.write_text("", encoding="utf-8")
+        return
+    fields = list(dict.fromkeys(key for row in rows for key in row))
+    with path.open("w", newline="", encoding="utf-8") as stream:
+        writer = csv.DictWriter(stream, fieldnames=fields, extrasaction="ignore")
+        writer.writeheader()
+        writer.writerows(rows)
+
+
+def render_summary(records: list[dict], arm_rows: list[dict], test_metrics: dict | None) -> str:
+    lines = [
+        "# Exported V2 YOLO run summary", "",
+        "Generated from the local session records by `scripts/dental/export_v2_yolo_run_records.py`.",
+        "The full per-class metrics and recipe metadata are in `run_metrics.json`; epoch histories are in `epoch_metrics/`.",
+        "", "## Training arms", "",
+        "| Session | Seed | Arm | Status | Best epoch | Val AP50 | Val AP50-95 | Image macro F1 | Promoted |",
+        "|---|---:|---|---|---:|---:|---:|---:|---|",
+    ]
+    for row in arm_rows:
+        def val(key: str) -> str:
+            value = row.get(key)
+            return "" if value is None else f"{value:.4f}" if isinstance(value, (float, int)) else str(value)
+        lines.append(
+            f"| {row['session']} | {row.get('seed', '')} | {row['arm']} | {row.get('status', '')} "
+            f"| {row.get('best_epoch') or ''} | {val('val_map50')} | {val('val_map50_95')} "
+            f"| {val('image_presence_macro_f1')} | {'' if row.get('promoted') is None else row['promoted']} |"
+        )
+    lines.extend(["", "## Frozen test", ""])
+    if test_metrics:
+        overall = test_metrics.get("overall", {})
+        image = test_metrics.get("image_level_closed_world_proxy", {}).get("macro", {})
+        lines.extend([
+            f"Box AP50: {overall.get('map50', 'n/a')}; box AP50-95: {overall.get('map50_95', 'n/a')}.",
+            f"Closed-world image macro F1: {image.get('f1', 'n/a')}.",
+            "See `frozen_test_box_metrics.json` and `frozen_test_image_metrics.json` for per-class counts.",
+        ])
+    else:
+        lines.append("No frozen-test evaluation was supplied to this export.")
+    lines.extend([
+        "", "## Sessions", "",
+        "| Session | Status | Seed |", "|---|---|---:|",
+    ])
+    for record in records:
+        lines.append(f"| {record['session']} | {record.get('status', '')} | {record.get('screen_seed', '')} |")
+    return "\n".join(lines) + "\n"
+
+
+def main() -> int:
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--session", action="append", type=Path, required=True,
+                        help="Session directory containing session.json; repeat for each run session")
+    parser.add_argument("--output", type=Path, required=True, help="Shareable result bundle directory")
+    parser.add_argument("--test-evaluation", type=Path,
+                        help="Optional final test_evaluation directory with metrics.json and image_level/image_metrics.json")
+    args = parser.parse_args()
+
+    sessions = [repo_path(path) for path in args.session]
+    output = repo_path(args.output)
+    if len({path.name for path in sessions}) != len(sessions):
+        raise ValueError("Session directory names must be unique in one export")
+    for session in sessions:
+        if not (session / "session.json").is_file():
+            raise FileNotFoundError(f"Missing session.json: {session}")
+    output.mkdir(parents=True, exist_ok=True)
+    epoch_dir = output / "epoch_metrics"
+    epoch_dir.mkdir(exist_ok=True)
+
+    records, arm_rows, epoch_rows = [], [], []
+    for session in sessions:
+        record, rows, epochs = session_record(session)
+        records.append(record)
+        arm_rows.extend(rows)
+        epoch_rows.extend(epochs)
+        raw_session = read_json(session / "session.json")
+        for arm_id, raw_arm in raw_session.get("arms", {}).items():
+            run_dir = (Path(raw_arm["run_dir"]) if raw_arm.get("run_dir") else
+                       session / "runs" / f"{arm_id}_s{raw_session.get('screen_seed')}")
+            epoch_src = run_dir / "results.csv"
+            if epoch_src.is_file():
+                shutil.copyfile(epoch_src, epoch_dir / f"{session.name}__{arm_id}.csv")
+
+    manifests = {record.get("manifest_sha256") for record in records if record.get("manifest_sha256")}
+    if len(manifests) > 1:
+        raise ValueError("Sessions use different dataset manifests; export them to separate bundles")
+
+    write_json(output / "run_metrics.json", {"schema_version": 1, "sessions": records})
+    write_csv(output / "all_epoch_metrics.csv", epoch_rows)
+
+    test_metrics = None
+    if args.test_evaluation:
+        test_dir = repo_path(args.test_evaluation)
+        test_metrics = read_json(test_dir / "metrics.json")
+        if manifests and test_metrics.get("manifest_sha256") not in manifests:
+            raise ValueError("Frozen-test metrics use another dataset manifest than the training sessions")
+        image_metrics_path = test_dir / "image_level" / "image_metrics.json"
+        if not image_metrics_path.is_file():
+            raise FileNotFoundError(f"Missing image-level metrics: {image_metrics_path}")
+        shutil.copyfile(test_dir / "metrics.json", output / "frozen_test_box_metrics.json")
+        shutil.copyfile(image_metrics_path, output / "frozen_test_image_metrics.json")
+    elif (output / "frozen_test_box_metrics.json").is_file():
+        test_metrics = read_json(output / "frozen_test_box_metrics.json")
+        test_manifest = test_metrics.get("manifest_sha256")
+        if manifests and test_manifest not in manifests:
+            raise ValueError("Existing frozen-test metrics use another dataset manifest; supply matching test results")
+
+    (output / "run_summary.md").write_text(render_summary(records, arm_rows, test_metrics), encoding="utf-8")
+
+    print(f"Exported {len(records)} sessions, {len(arm_rows)} arms and {len(epoch_rows)} epoch rows to {output}")
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())
