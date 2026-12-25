@@ -46,3 +46,8 @@ A fresh pass evaluated all nine best checkpoints with the same validation popula
 - `screen_results.png` is the older history-based plot; `screen_results_corrected.svg` uses the common recheck for arm comparisons.
 
 The 50-epoch run selected epoch 48. The final validation pass reported mAP50 0.47566 and mAP50-95 0.28506; history selected 0.28395. This small pass-to-pass difference is normal. No test metrics are reported.
+
+
+## Follow-up: train-only CLAHE with raw validation
+
+The original CLAHE run already applied CLAHE to training images. This follow-up uses the same training recipe and explicitly leaves validation raw. Its fresh mAP50-95 is **0.24835**, compared with **0.26094** for the raw-validation cross-negative parent (-0.01259). The original CLAHE checkpoint had identical model parameter tensors; when that same checkpoint is scored on raw validation, it also gets 0.24835. The old 0.26285 CLAHE score came from transforming validation too. See the [follow-up report](clahe_train_only_comparison.md) and [raw-validation comparison plot](clahe_train_only_comparison.svg). Test was not evaluated.

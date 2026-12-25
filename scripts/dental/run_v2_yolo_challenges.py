@@ -96,6 +96,7 @@ def make_view(base: dict, active_classes: list[str], recipe: dict) -> dict:
     view["toothpic_negative_policy"] = recipe["negative_policy"]
     view["toothpic_family_sampling"] = recipe["family_sampling"]
     view["toothpic_preprocess"] = recipe["preprocess"]
+    view["toothpic_preprocess_scope"] = recipe.get("preprocess_scope", "train_val")
     view["toothpic_perspective"] = recipe["perspective"]
     view["toothpic_box_gain"] = recipe["box_gain"]
     view["toothpic_dfl_gain"] = recipe["dfl_gain"]
@@ -111,6 +112,8 @@ def apply_arm(recipe: dict, arm: dict) -> dict:
         updated["family_sampling"] = True
     if change.get("preprocessing"):
         updated["preprocess"] = change["preprocessing"]
+    if change.get("preprocessing_scope"):
+        updated["preprocess_scope"] = change["preprocessing_scope"]
     if "perspective" in change:
         updated["perspective"] = float(change["perspective"])
     if "box_loss_gain" in change:
@@ -131,7 +134,8 @@ def write_class_metrics(run: Path, view_path: Path, device: str, batch: int, out
     data = yaml.safe_load(view_path.read_text(encoding="utf8"))
     preprocess = data.get("toothpic_preprocess", "none")
     validator = None
-    if preprocess != "none":
+    preprocess_scope = data.get("toothpic_preprocess_scope", "train_val")
+    if preprocess != "none" and preprocess_scope == "train_val":
         from ultralytics.models.yolo.detect.val import DetectionValidator
         from aidl_ml.detection.partial import PhotometricView
 
@@ -358,7 +362,7 @@ def run(session: Path, device: str, seed: int, batch: int) -> int:
         write_json(session / "session.json", state)
 
     recipe = {"negative_policy": "positive_classes_only", "family_sampling": False,
-              "preprocess": "none", "perspective": 0.0, "box_gain": 7.5, "dfl_gain": 1.5,
+              "preprocess": "none", "preprocess_scope": "train_val", "perspective": 0.0, "box_gain": 7.5, "dfl_gain": 1.5,
               "epochs": int(plan["fixed_training"]["epochs"])}
     if state.get("champion"):
         recipe.update(state["champion"]["recipe"])

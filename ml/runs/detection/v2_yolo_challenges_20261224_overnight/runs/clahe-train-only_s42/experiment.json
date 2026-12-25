@@ -1,0 +1,44 @@
+{
+  "arguments": {
+    "data": "ml\\runs\\detection\\v2_yolo_challenges_20261224_overnight\\configs\\clahe-train-only_s42.yaml",
+    "model": "ml/checkpoints/yolo11/yolo11s.pt",
+    "mode": "partial",
+    "epochs": 10,
+    "batch": 8,
+    "imgsz": 640,
+    "device": "0",
+    "seed": 42,
+    "patience": 15,
+    "save_period": 10,
+    "project": "ml\\runs\\detection\\v2_yolo_challenges_20261224_overnight\\runs",
+    "name": "clahe-train-only_s42",
+    "resume": null
+  },
+  "dataset_sha256": "c0fe9d1e26ba74399ffc639de723f658d81669598fd617e3909735f59cad629b",
+  "export_sha256": "87e177f436872d9cfc32a8767fcbb95922afb710719b3b029297cf2023e72dd6",
+  "manifest_sha256": "b8b1e0d53068c29ff9cf2ee1a1e112b916a21895f6ddccabe7d557a78f43a044",
+  "dataset_policy": "dental-canonical-v2",
+  "provenance_sha256": "1bc8eb19a476b56141847843f48f529e7d0b9a941e9482383ad61cc750bf35ee",
+  "initial_checkpoint_sha256": "85a76fe86dd8afe384648546b56a7a78580c7cb7b404fc595f97969322d502d5",
+  "started_utc": "2026-12-25T02:16:11.807954+00:00",
+  "git": "627865ab46d40592159307e2b784278e077a983c",
+  "git_dirty": true,
+  "torch": "2.6.0+cu124",
+  "ultralytics": "8.4.245",
+  "hardware": "NVIDIA GeForce RTX 3060",
+  "cuda": "12.4",
+  "status": "completed",
+  "checkpoints": {
+    "best.pt": {
+      "policy": "dental-canonical-v2",
+      "manifest_sha256": "b8b1e0d53068c29ff9cf2ee1a1e112b916a21895f6ddccabe7d557a78f43a044",
+      "checkpoint_sha256": "c3b05e48f153d14bf483e0ab79db15fc36d0ea980e5f9ae3667c525dba342e1a"
+    },
+    "last.pt": {
+      "policy": "dental-canonical-v2",
+      "manifest_sha256": "b8b1e0d53068c29ff9cf2ee1a1e112b916a21895f6ddccabe7d557a78f43a044",
+      "checkpoint_sha256": "2c5e751b3ea21c3a0b46d4d927ec30ad7fd27640c1aa327e7f936e60746128fd"
+    }
+  },
+  "elapsed_seconds": 1511.14
+}

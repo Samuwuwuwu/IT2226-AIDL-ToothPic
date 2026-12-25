@@ -278,3 +278,8 @@ The contact sheet `augmentation_examples.png` in this run folder shows one annot
 - `runs/<arm>_s42/results.csv`: original per-epoch records; `experiment.json`: exact command, dataset/checkpoint hashes and runtime.
 - `final_validation/error_bank/`: selected longer-run checkpoint error counts and visual sheets. These are not per-arm contact sheets.
 - No test score is present. Seeds 43 and 44 remain unrun.
+
+
+## Follow-up: train-only CLAHE with raw validation
+
+See [the full follow-up comparison](clahe_train_only_comparison.md) and [raw-validation plot](clahe_train_only_comparison.svg). The separate 10-epoch seed-42 challenger uses the cross-class-negative parent recipe and applies CLAHE only to training images. Raw-validation mAP50-95 is 0.24835, -0.01259 versus the raw-validation parent. The model parameter tensors match the original CLAHE run exactly; the original run's higher CLAHE-validation score was caused by scoring transformed validation images. This is one seed and no test evaluation was run.

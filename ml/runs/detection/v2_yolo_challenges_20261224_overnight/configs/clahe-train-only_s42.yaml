@@ -1,0 +1,18 @@
+path: D:\Projects\IT2226-AIDL-ToothPic\data\detection\dental_canonical_v2
+train: train.txt
+val: valid.txt
+test: test.txt
+names:
+- caries
+- calculus
+- hypodontia
+- mouth_ulcer
+- tooth_discoloration
+- gingivitis
+toothpic_negative_policy: cross_class_closed_world
+toothpic_family_sampling: false
+toothpic_preprocess: clahe
+toothpic_preprocess_scope: train
+toothpic_perspective: 0.0
+toothpic_box_gain: 7.5
+toothpic_dfl_gain: 1.5

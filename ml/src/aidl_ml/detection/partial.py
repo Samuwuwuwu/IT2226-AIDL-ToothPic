@@ -94,6 +94,9 @@ class ScopeTrainer(DetectionTrainer):
         model.class_names = list(data["names"])
         model.negative_policy = data.get("toothpic_negative_policy", "positive_classes_only")
         model.preprocess = data.get("toothpic_preprocess", "none")
+        model.preprocess_scope = data.get("toothpic_preprocess_scope", "train_val")
+        if model.preprocess_scope not in {"train", "train_val"}:
+            raise ValueError(f"Unknown preprocessing scope: {model.preprocess_scope}")
         model.family_sampling = data.get("toothpic_family_sampling", False)
         provenance = json.loads((Path(data["path"]) / "provenance.json").read_text(encoding="utf8"))
         model.source_scopes = {}
@@ -121,7 +124,9 @@ class ScopeTrainer(DetectionTrainer):
     def build_dataset(self, img_path, mode="train", batch=None):
         dataset = super().build_dataset(img_path, mode, batch)
         preprocess = getattr(self.model, "preprocess", "none")
-        if preprocess != "none":
+        scope = getattr(self.model, "preprocess_scope", "train_val")
+        apply_preprocess = scope == "train_val" or (scope == "train" and mode == "train")
+        if preprocess != "none" and apply_preprocess:
             transforms = getattr(dataset, "transforms", None)
             if transforms is None or not hasattr(transforms, "transforms"):
                 raise RuntimeError("YOLO dataset transform pipeline changed; refusing silent preprocessing skip")
