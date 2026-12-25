@@ -17,7 +17,7 @@ from aidl_ml.detection.train import digest
 def predict(content, checkpoint, device="cpu"):
     from aidl_ml.detection.checkpoint_provenance import verify_checkpoint
     try:
-        verify_checkpoint(checkpoint)
+        provenance = verify_checkpoint(checkpoint)
     except (OSError, ValueError) as exc:
         raise RuntimeError("A verified official dental checkpoint is required") from exc
     from ultralytics import YOLO
@@ -30,6 +30,20 @@ def predict(content, checkpoint, device="cpu"):
             if image.format not in {"JPEG", "PNG", "WEBP"} or image.width * image.height > 25_000_000:
                 raise ValueError("Unsupported image")
             raster = ImageOps.exif_transpose(image).convert("RGB")
+    preprocess = provenance.get("inference_preprocess", {})
+    mode = preprocess.get("mode", "none")
+    if mode != "none":
+        import cv2
+        import numpy as np
+        from aidl_ml.detection.partial import PhotometricView
+
+        image_bgr = cv2.cvtColor(np.asarray(raster), cv2.COLOR_RGB2BGR)
+        image_bgr = PhotometricView(
+            mode,
+            clahe_clip_limit=float(preprocess.get("clahe_clip_limit", 2.0)),
+            clahe_tile_grid=preprocess.get("clahe_tile_grid", [8, 8]),
+        )({"img": image_bgr})["img"]
+        raster = Image.fromarray(cv2.cvtColor(image_bgr, cv2.COLOR_BGR2RGB))
     with contextlib.redirect_stdout(sys.stderr):
         model = YOLO(str(checkpoint))
         if list(model.names.values()) != list(CLASSES):

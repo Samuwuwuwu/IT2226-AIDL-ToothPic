@@ -13,31 +13,8 @@ active_classes:
 unsupported_classes:
   plaque: no_positive_supervision
 
-# Every arm starts from the same pretrained YOLO11s checkpoint and this recipe.
-# Challenger arms change only the named values in their own changes mapping.
-base_recipe:
-  negative_policy: cross_class_closed_world
-  family_sampling: false
-  preprocess: none
-  preprocess_scope: train_val
-  perspective: 0.0
-  box_gain: 7.5
-  dfl_gain: 1.5
-  epochs: 20
-  patience: 20
-  optimizer: AdamW
-  lr0: 0.001
-  lrf: 0.01
-  momentum: 0.9
-  weight_decay: 0.0005
-  cos_lr: false
-  warmup_epochs: 3.0
-  cls_pw: 0.0
-  mosaic: 0.0
-  close_mosaic: 0
-  plots: false
-  workers: 4
-  cache: ram
+# Historical fixed control. Each plan arm changes only its named settings.
+recipe_profile: v2_round2_control_20ep
 
 promotion:
   primary_metric: box_map50_95

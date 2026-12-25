@@ -174,17 +174,24 @@ def main():
                   name=args.name, workers=int(config.get("toothpic_workers", 0)),
                   cache=config.get("toothpic_cache", False),
                   save_period=args.save_period, mosaic=float(config.get("toothpic_mosaic", 0.0)),
-                  mixup=0.0, copy_paste=0.0,
                   close_mosaic=int(config.get("toothpic_close_mosaic", 0)),
                   plots=bool(config.get("toothpic_plots", False)), deterministic=True,
                   box=float(config.get("toothpic_box_gain", 7.5)),
                   dfl=float(config.get("toothpic_dfl_gain", 1.5)),
                   perspective=float(config.get("toothpic_perspective", 0.0)))
-    # Preserve color cues while transforming the image and its boxes together.
-    kwargs.update(hsv_h=0.0, hsv_s=0.0, hsv_v=0.0, degrees=0.0,
-                  translate=0.1, scale=0.5, shear=0.0,
-                  perspective=float(config.get("toothpic_perspective", 0.0)),
-                  flipud=0.0, fliplr=0.5)
+    # Recipe-controlled augmentation. Older inline plans retain their historical defaults.
+    augmentation = config.get("toothpic_augmentation", {
+        "hsv_h": 0.0, "hsv_s": 0.0, "hsv_v": 0.0, "degrees": 0.0,
+        "translate": 0.1, "scale": 0.5, "shear": 0.0,
+        "perspective": float(config.get("toothpic_perspective", 0.0)),
+        "flipud": 0.0, "fliplr": 0.5, "mixup": 0.0, "copy_paste": 0.0,
+    })
+    allowed_augmentation = {"hsv_h", "hsv_s", "hsv_v", "degrees", "translate", "scale",
+                            "shear", "perspective", "flipud", "fliplr", "mixup", "copy_paste"}
+    unknown_augmentation = set(augmentation) - allowed_augmentation
+    if unknown_augmentation:
+        parser.error(f"Unsupported recipe augmentation settings: {sorted(unknown_augmentation)}")
+    kwargs.update(augmentation)
     optional_training_settings = {
         "toothpic_optimizer": ("optimizer", str),
         "toothpic_lr0": ("lr0", float),
@@ -211,6 +218,9 @@ def main():
     metadata = {"arguments": {k: str(v) if isinstance(v, Path) else v for k, v in vars(args).items()},
                 "dataset_sha256": digest(dataset), "export_sha256": digest(data_root / "export.json"),
                 "manifest_sha256": export["files_sha256"]["manifest.jsonl"], "dataset_policy": policy,
+                "recipe_id": config.get("toothpic_recipe_id"),
+                "recipe_sha256": config.get("toothpic_recipe_sha256"),
+                "resolved_recipe": config.get("toothpic_resolved_recipe"),
                 "provenance_sha256": digest(data_root / "provenance.json"),
                 "initial_checkpoint_sha256": digest(checkpoint) if checkpoint.is_file() else None,
                 "started_utc": datetime.now(timezone.utc).isoformat(), "git": git, "git_dirty": dirty,
@@ -259,11 +269,18 @@ def main():
                     record = {"policy": "dental-canonical-v2-derived", "derived_from": export["derived_from"],
                               "manifest_sha256": metadata["manifest_sha256"],
                               "checkpoint_sha256": digest(path)}
-                    path.with_suffix(".provenance.json").write_text(json.dumps(record, indent=2) + "\n",
-                                                                      encoding="utf8")
-                    metadata["checkpoints"][path.name] = record
                 else:
-                    metadata["checkpoints"][path.name] = record_checkpoint(path, metadata["manifest_sha256"])
+                    record = record_checkpoint(path, metadata["manifest_sha256"])
+                recipe = metadata.get("resolved_recipe") or {}
+                record["inference_preprocess"] = {
+                    "mode": recipe.get("preprocess", "none"),
+                    "scope": recipe.get("preprocess_scope", "train_val"),
+                    "clahe_clip_limit": recipe.get("clahe_clip_limit", 2.0),
+                    "clahe_tile_grid": recipe.get("clahe_tile_grid", [8, 8]),
+                }
+                path.with_suffix(".provenance.json").write_text(json.dumps(record, indent=2) + "\n",
+                                                                  encoding="utf8")
+                metadata["checkpoints"][path.name] = record
         metadata["status"] = "completed"
     except BaseException:
         metadata["status"] = "interrupted_or_failed"

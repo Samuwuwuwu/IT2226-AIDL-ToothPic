@@ -19,10 +19,14 @@ SESSION_FIELDS = (
     "schema_version", "status", "plan_sha256", "dataset_lock_sha256",
     "manifest_sha256", "provenance_sha256", "model_sha256", "code_sha256",
     "code_files_sha256", "code_revision", "training_environment", "device",
-    "batch", "screen_seed", "test_policy", "abort_reason", "finished_utc",
+    "batch", "screen_seed", "recipe_profile", "resolved_recipe",
+    "resolved_recipe_sha256", "recipe_catalog_sha256", "dataset_yaml",
+    "test_policy", "abort_reason", "finished_utc",
 )
 ARM_FIELDS = (
-    "status", "arm_id", "recipe", "view_sha256", "started_utc", "finished_utc",
+    "status", "arm_id", "rank", "parent_champion", "parent_recipe_sha256", "parent_recipe",
+    "recipe_profile", "recipe_sha256", "recipe", "view_sha256",
+    "started_utc", "finished_utc",
     "exit_code", "best_epoch", "validation_map50_95", "validation_by_class",
     "image_presence_at_best_box_epoch", "known_negative_confusion_counts",
     "promoted", "promotion_reason",
@@ -67,6 +71,11 @@ def session_record(session_dir: Path) -> tuple[dict, list[dict], list[dict]]:
             "seed": seed,
             "session_status": source.get("status"),
             "arm": arm_id,
+            "rank": arm.get("rank"),
+            "parent_champion": arm.get("parent_champion"),
+            "parent_recipe_sha256": arm.get("parent_recipe_sha256"),
+            "recipe_sha256": arm.get("recipe_sha256"),
+            "recipe_profile": arm.get("recipe_profile", source.get("recipe_profile")),
             "status": arm.get("status"),
             "best_epoch": arm.get("best_epoch"),
             "val_map50": map50,
@@ -114,15 +123,16 @@ def render_summary(records: list[dict], arm_rows: list[dict], test_metrics: dict
         "Generated from the local session records by `scripts/dental/export_v2_yolo_run_records.py`.",
         "The full per-class metrics and recipe metadata are in `run_metrics.json`; epoch histories are in `epoch_metrics/`.",
         "", "## Training arms", "",
-        "| Session | Seed | Arm | Status | Best epoch | Val AP50 | Val AP50-95 | Image macro F1 | Promoted |",
-        "|---|---:|---|---|---:|---:|---:|---:|---|",
+        "| Session | Recipe profile | Seed | Arm | Status | Best epoch | Val AP50 | Val AP50-95 | Image macro F1 | Promoted |",
+        "|---|---|---:|---|---|---:|---:|---:|---:|---|",
     ]
     for row in arm_rows:
         def val(key: str) -> str:
             value = row.get(key)
             return "" if value is None else f"{value:.4f}" if isinstance(value, (float, int)) else str(value)
         lines.append(
-            f"| {row['session']} | {row.get('seed', '')} | {row['arm']} | {row.get('status', '')} "
+            f"| {row['session']} | {row.get('recipe_profile', '')} | {row.get('seed', '')} | "
+            f"{row['arm']} | {row.get('status', '')} "
             f"| {row.get('best_epoch') or ''} | {val('val_map50')} | {val('val_map50_95')} "
             f"| {val('image_presence_macro_f1')} | {'' if row.get('promoted') is None else row['promoted']} |"
         )
@@ -167,13 +177,68 @@ def main() -> int:
     epoch_dir.mkdir(exist_ok=True)
 
     records, arm_rows, epoch_rows = [], [], []
+    class_rows, ledger_rows = [], []
+    recipe_dir = output / "recipes"
+    recipe_dir.mkdir(exist_ok=True)
     for session in sessions:
         record, rows, epochs = session_record(session)
         records.append(record)
         arm_rows.extend(rows)
         epoch_rows.extend(epochs)
         raw_session = read_json(session / "session.json")
+        raw_arms = raw_session.get("arms", {})
         for arm_id, raw_arm in raw_session.get("arms", {}).items():
+            parent_id = raw_arm.get("parent_champion")
+            parent_arm = raw_arms.get(parent_id, {}) if parent_id else {}
+            parent_recipe = raw_arm.get("parent_recipe")
+            if parent_recipe is None and parent_id:
+                parent_recipe = parent_arm.get("recipe") or raw_session.get("resolved_recipe")
+            parent_hash = (raw_arm.get("parent_recipe_sha256") or parent_arm.get("recipe_sha256") or
+                           raw_session.get("resolved_recipe_sha256") if parent_id else None)
+            recipe_snapshot = {
+                "session": session.name,
+                "arm_id": arm_id,
+                "rank": raw_arm.get("rank"),
+                "parent_champion": parent_id,
+                "parent_recipe_sha256": parent_hash,
+                "parent_recipe": parent_recipe,
+                "recipe_profile": raw_arm.get("recipe_profile", raw_session.get("recipe_profile")),
+                "recipe_sha256": raw_arm.get("recipe_sha256"),
+                "resolved_recipe": raw_arm.get("recipe"),
+                "dataset_manifest_sha256": raw_session.get("manifest_sha256"),
+                "model_sha256": raw_session.get("model_sha256"),
+                "code_revision": raw_session.get("code_revision"),
+                "seed": raw_arm.get("seed", raw_session.get("screen_seed")),
+            }
+            write_json(recipe_dir / f"{session.name}__{arm_id}.json", recipe_snapshot)
+            validation = raw_arm.get("validation_by_class", {})
+            for class_name, metrics in validation.get("classes", {}).items():
+                class_rows.append({
+                    "session": session.name,
+                    "seed": raw_arm.get("seed", raw_session.get("screen_seed")),
+                    "arm": arm_id,
+                    "parent_champion": parent_id,
+                    "class": class_name,
+                    "precision": metrics.get("precision"),
+                    "recall": metrics.get("recall"),
+                    "ap50": metrics.get("ap50"),
+                    "ap50_95": metrics.get("ap50_95"),
+                    "reference_boxes": metrics.get("reference_boxes"),
+                })
+            if raw_arm.get("status") == "completed":
+                ledger_rows.append({
+                    "session": session.name,
+                    "seed": raw_arm.get("seed", raw_session.get("screen_seed")),
+                    "rank": raw_arm.get("rank"),
+                    "arm_id": arm_id,
+                    "parent_champion_id": parent_id,
+                    "parent_recipe_sha256": parent_hash,
+                    "recipe_sha256": raw_arm.get("recipe_sha256"),
+                    "validation_map50_95": raw_arm.get("validation_map50_95"),
+                    "promoted": raw_arm.get("promoted"),
+                    "reason": raw_arm.get("promotion_reason"),
+                    "finished_utc": raw_arm.get("finished_utc"),
+                })
             run_dir = (Path(raw_arm["run_dir"]) if raw_arm.get("run_dir") else
                        session / "runs" / f"{arm_id}_s{raw_session.get('screen_seed')}")
             epoch_src = run_dir / "results.csv"
@@ -186,6 +251,8 @@ def main() -> int:
 
     write_json(output / "run_metrics.json", {"schema_version": 1, "sessions": records})
     write_csv(output / "all_epoch_metrics.csv", epoch_rows)
+    write_csv(output / "per_class_metrics.csv", class_rows)
+    write_csv(output / "challenger_decisions.csv", ledger_rows)
 
     test_metrics = None
     if args.test_evaluation:

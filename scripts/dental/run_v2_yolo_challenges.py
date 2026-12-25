@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import argparse
 import csv
+import copy
 import hashlib
 import json
 import os
@@ -19,10 +20,12 @@ import yaml
 REPO = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(REPO / "ml/src"))
 from aidl_ml.detection.segmentation_view import build_segmentation_view
+from aidl_ml.detection.experiment_recipes import canonical_sha256, resolve_plan
 
-PLAN = REPO / "ml/configs/dental_v2_challenges.yaml"
+PLAN = REPO / "ml/configs/dental_v2_yolo_20ep_challenges.yaml"
 DATA = REPO / "data/detection/dental_canonical_v2/dataset.yaml"
 MODEL = REPO / "ml/checkpoints/yolo11/yolo11s.pt"
+RECIPE_CATALOG = REPO / "ml/configs/detection_recipes.yaml"
 
 
 def sha(path: Path) -> str:
@@ -35,6 +38,7 @@ def sha(path: Path) -> str:
 
 def code_fingerprint(plan_path: Path = PLAN) -> dict:
     paths = [plan_path, Path(__file__).resolve(), REPO / "ml/src/aidl_ml/detection/train.py",
+             REPO / "ml/src/aidl_ml/detection/experiment_recipes.py", RECIPE_CATALOG,
              REPO / "ml/src/aidl_ml/detection/partial.py",
              REPO / "ml/src/aidl_ml/detection/train_segmentation.py",
              REPO / "ml/src/aidl_ml/detection/segmentation_view.py",
@@ -50,6 +54,62 @@ def write_json(path: Path, payload: dict) -> None:
     temporary = path.with_suffix(path.suffix + ".tmp")
     temporary.write_text(json.dumps(payload, indent=2) + "\n", encoding="utf8")
     os.replace(temporary, path)
+
+
+def append_promotion_event(session: Path, arm: dict) -> None:
+    if arm.get("status") != "completed" or arm.get("promoted") is None:
+        return
+    ledger = session / "promotion_ledger.jsonl"
+    event_id = ":".join((str(arm.get("arm_id")), str(arm.get("recipe_sha256")),
+                         str(arm.get("seed", "")), str(bool(arm.get("promoted")))))
+    if ledger.is_file():
+        for line in ledger.read_text(encoding="utf8").splitlines():
+            if not line.strip():
+                continue
+            try:
+                if json.loads(line).get("event_id") == event_id:
+                    return
+            except json.JSONDecodeError as exc:
+                raise ValueError(f"Malformed promotion ledger line in {ledger}") from exc
+    event = {
+        "event_id": event_id,
+        "recorded_utc": datetime.now(timezone.utc).isoformat(),
+        "arm_id": arm.get("arm_id"),
+        "rank": arm.get("rank"),
+        "parent_champion_id": arm.get("parent_champion"),
+        "parent_recipe_sha256": arm.get("parent_recipe_sha256"),
+        "parent_recipe": arm.get("parent_recipe"),
+        "recipe_sha256": arm.get("recipe_sha256"),
+        "resolved_recipe": arm.get("recipe"),
+        "seed": arm.get("seed"),
+        "validation_map50_95": arm.get("validation_map50_95"),
+        "validation_by_class": arm.get("validation_by_class"),
+        "promoted": bool(arm.get("promoted")),
+        "reason": arm.get("promotion_reason"),
+        "run_dir": arm.get("run_dir"),
+    }
+    with ledger.open("a", encoding="utf8", newline="\n") as stream:
+        stream.write(json.dumps(event, sort_keys=True) + "\n")
+
+
+def backfill_promotion_ledger(session: Path, state: dict) -> None:
+    changed = False
+    for arm in state.get("arms", {}).values():
+        parent_id = arm.get("parent_champion")
+        if parent_id and arm.get("parent_recipe") is None:
+            parent = state.get("arms", {}).get(parent_id, {})
+            parent_recipe = parent.get("recipe") or state.get("resolved_recipe")
+            arm["parent_recipe"] = parent_recipe
+            arm["parent_recipe_sha256"] = canonical_sha256({
+                "profile": state.get("recipe_profile", "inline-legacy"), "values": parent_recipe,
+            })
+            changed = True
+        if arm.get("seed") is None and state.get("screen_seed") is not None:
+            arm["seed"] = state["screen_seed"]
+            changed = True
+        append_promotion_event(session, arm)
+    if changed:
+        write_json(session / "session.json", state)
 
 
 def process_is_alive(pid: int) -> bool:
@@ -94,13 +154,33 @@ def best_validation(run: Path) -> tuple[int, float]:
     return max(valid, key=lambda item: (item[1], -item[0]))
 
 
-def make_view(base: dict, active_classes: list[str], recipe: dict) -> dict:
+def make_view(base: dict, active_classes: list[str], recipe: dict,
+              recipe_id: str, recipe_sha256: str) -> dict:
     view = dict(base)
     view["names"] = active_classes
+    view["toothpic_recipe_id"] = recipe_id
+    view["toothpic_recipe_sha256"] = recipe_sha256
+    view["toothpic_resolved_recipe"] = copy.deepcopy(recipe)
+    view["toothpic_augmentation"] = copy.deepcopy(recipe.get("augmentation", {}))
     view["toothpic_negative_policy"] = recipe["negative_policy"]
     view["toothpic_family_sampling"] = recipe["family_sampling"]
     view["toothpic_preprocess"] = recipe["preprocess"]
     view["toothpic_preprocess_scope"] = recipe.get("preprocess_scope", "train_val")
+    view["toothpic_clahe_clip_limit"] = float(recipe.get("clahe_clip_limit", 2.0))
+    view["toothpic_clahe_tile_grid"] = list(recipe.get("clahe_tile_grid", [8, 8]))
+    view["toothpic_stochastic_clahe_probability"] = float(
+        recipe.get("stochastic_clahe_probability", 0.0))
+    view["toothpic_classification_loss"] = recipe.get("classification_loss", "bce")
+    view["toothpic_quality_focal_beta"] = float(recipe.get("quality_focal_beta", 2.0))
+    view["toothpic_varifocal_gamma"] = float(recipe.get("varifocal_gamma", 2.0))
+    view["toothpic_varifocal_alpha"] = float(recipe.get("varifocal_alpha", 0.75))
+    view["toothpic_box_regression_loss"] = recipe.get("box_regression_loss", "ciou")
+    view["toothpic_wiou_alpha"] = float(recipe.get("wiou_alpha", 1.7))
+    view["toothpic_wiou_delta"] = float(recipe.get("wiou_delta", 2.7))
+    view["toothpic_wiou_momentum"] = float(recipe.get("wiou_momentum", 0.01))
+    view["toothpic_mixstyle_probability"] = float(recipe.get("mixstyle_probability", 0.0))
+    view["toothpic_mixstyle_alpha"] = float(recipe.get("mixstyle_alpha", 0.1))
+    view["toothpic_mixstyle_stages"] = list(recipe.get("mixstyle_stages", []))
     view["toothpic_perspective"] = recipe["perspective"]
     view["toothpic_box_gain"] = recipe["box_gain"]
     view["toothpic_dfl_gain"] = recipe["dfl_gain"]
@@ -119,6 +199,7 @@ def make_view(base: dict, active_classes: list[str], recipe: dict) -> dict:
         "cls_pw": "toothpic_cls_pw",
         "mosaic": "toothpic_mosaic",
         "close_mosaic": "toothpic_close_mosaic",
+        "soft_dfl_sigma": "toothpic_soft_dfl_sigma",
         "plots": "toothpic_plots",
         "workers": "toothpic_workers",
         "cache": "toothpic_cache",
@@ -133,6 +214,24 @@ def make_view(base: dict, active_classes: list[str], recipe: dict) -> dict:
 def apply_arm(recipe: dict, arm: dict) -> dict:
     updated = dict(recipe)
     change = arm.get("changes", {})
+    supported_changes = {
+        "cross_class_unboxed_targets", "sampling", "preprocessing", "preprocessing_scope",
+        "perspective", "box_loss_gain", "dfl_loss_gain", "epochs", "target_jitter",
+        "center_jitter_fraction", "size_jitter_min", "size_jitter_max", "mao_refinement",
+        "mao_warmup_epochs", "mao_iou_threshold", "mao_update_fraction", "optimizer", "lr0",
+        "lrf", "momentum", "weight_decay", "cos_lr", "warmup_epochs", "cls_pw", "mosaic",
+        "close_mosaic", "plots", "workers", "cache", "minimum_epochs", "soft_dfl_sigma",
+        "box_regression_loss", "classification_loss", "quality_focal_beta", "varifocal_gamma",
+        "varifocal_alpha", "wiou_alpha", "wiou_delta", "wiou_momentum", "clahe_clip_limit",
+        "clahe_tile_grid", "stochastic_clahe_probability", "mixstyle_probability", "mixstyle_alpha",
+        "mixstyle_stages",
+    }
+    unknown = set(change) - supported_changes
+    if unknown:
+        raise ValueError(
+            f"Arm {arm.get('id', '<unnamed>')} requests unimplemented recipe changes: {sorted(unknown)}. "
+            "Refusing to run an arm that would silently become a different experiment."
+        )
     if "cross_class_unboxed_targets" in change:
         updated["negative_policy"] = "cross_class_closed_world"
     if "sampling" in change:
@@ -141,6 +240,12 @@ def apply_arm(recipe: dict, arm: dict) -> dict:
         updated["preprocess"] = change["preprocessing"]
     if change.get("preprocessing_scope"):
         updated["preprocess_scope"] = change["preprocessing_scope"]
+    for key in ("box_regression_loss", "classification_loss", "quality_focal_beta", "varifocal_gamma",
+                "varifocal_alpha", "wiou_alpha", "wiou_delta", "wiou_momentum", "clahe_clip_limit",
+                "clahe_tile_grid", "stochastic_clahe_probability", "mixstyle_probability", "mixstyle_alpha",
+                "mixstyle_stages"):
+        if key in change:
+            updated[key] = change[key]
     if "perspective" in change:
         updated["perspective"] = float(change["perspective"])
     if "box_loss_gain" in change:
@@ -155,13 +260,24 @@ def apply_arm(recipe: dict, arm: dict) -> dict:
             updated[key] = change[key]
     for key in ("optimizer", "lr0", "lrf", "momentum", "weight_decay", "cos_lr",
                 "warmup_epochs", "cls_pw", "mosaic", "close_mosaic", "plots", "workers", "cache",
-                "minimum_epochs"):
+                "minimum_epochs", "soft_dfl_sigma"):
         if key in change:
             updated[key] = change[key]
     return updated
 
 
-def write_class_metrics(run: Path, view_path: Path, device: str, batch: int, output: Path) -> dict:
+def validate_recipe_contract(recipe: dict, contract: dict | None) -> None:
+    if not contract:
+        return
+    expected = contract.get("assertions", {})
+    mismatches = {key: {"expected": value, "actual": recipe.get(key)}
+                  for key, value in expected.items() if recipe.get(key) != value}
+    if mismatches:
+        raise ValueError(f"Resolved recipe violates locked recipe contract: {mismatches}")
+
+
+def write_class_metrics(run: Path, view_path: Path, device: str, batch: int, output: Path,
+                        imgsz: int = 640) -> dict:
     # Re-evaluate validation only to save per-class metrics. The test split is never selected here.
     import torch
     from ultralytics import YOLO
@@ -181,7 +297,10 @@ def write_class_metrics(run: Path, view_path: Path, device: str, batch: int, out
                 transforms = getattr(dataset, "transforms", None)
                 if transforms is None or not hasattr(transforms, "transforms"):
                     raise RuntimeError("YOLO validation transform pipeline changed; refusing silent preprocessing skip")
-                transforms.transforms.insert(0, PhotometricView(preprocess))
+                transforms.transforms.insert(0, PhotometricView(
+                    preprocess,
+                    clahe_clip_limit=float(data.get("toothpic_clahe_clip_limit", 2.0)),
+                    clahe_tile_grid=data.get("toothpic_clahe_tile_grid", [8, 8])))
                 return dataset
 
         validator = PreprocessedDetectionValidator
@@ -192,7 +311,7 @@ def write_class_metrics(run: Path, view_path: Path, device: str, batch: int, out
     else:
         label_context = use_label_view(view_path)
     with label_context:
-        result = model.val(validator=validator, data=str(view_path.resolve()), split="val", imgsz=640, batch=batch,
+        result = model.val(validator=validator, data=str(view_path.resolve()), split="val", imgsz=imgsz, batch=batch,
                            device=device, workers=0, plots=False, project=str(output.resolve()),
                            name="validation_summary", exist_ok=False, verbose=False)
     rows = {}
@@ -222,7 +341,8 @@ def box_iou(left: list[float], right: list[float]) -> float:
     return intersection / union if union > 0 else 0.0
 
 
-def write_error_bank(checkpoint: Path, view_path: Path, device: str, batch: int, output: Path) -> dict:
+def write_error_bank(checkpoint: Path, view_path: Path, device: str, batch: int, output: Path,
+                     imgsz: int = 640) -> dict:
     """Save a validation-only FP/FN bank at conf=.25 and IoU=.50 for inspection."""
     import cv2
     from ultralytics import YOLO
@@ -259,7 +379,7 @@ def write_error_bank(checkpoint: Path, view_path: Path, device: str, batch: int,
     model = YOLO(str(checkpoint))
     counts = {name: {"tp": 0, "fp": 0, "fn": 0} for name in data["names"]}
     errors = {name: {"fp": [], "fn": []} for name in data["names"]}
-    predictions = model.predict(source=[str(p) for p in images], stream=True, imgsz=640,
+    predictions = model.predict(source=[str(p) for p in images], stream=True, imgsz=imgsz,
                                 batch=batch, device=device, conf=0.25, iou=0.7,
                                 workers=0, verbose=False, save=False)
     for result in predictions:
@@ -350,6 +470,8 @@ def write_summary(session: Path, state: dict, plan: dict) -> None:
         f"- Status: {state.get('status', 'running')}",
         f"- Seed: {state.get('screen_seed')}",
         f"- Dataset manifest SHA-256: {state.get('manifest_sha256')}",
+        f"- Recipe profile: {state.get('recipe_profile')}",
+        f"- Base recipe SHA-256: {state.get('resolved_recipe_sha256')}",
         "- Test split: not evaluated",
         f"- Control arm: {control_id}",
         "",
@@ -416,6 +538,8 @@ def write_summary(session: Path, state: dict, plan: dict) -> None:
         lines.extend([
             f"### {arm['id']}",
             "",
+            f"- Recipe profile: {result.get('recipe_profile', plan.get('recipe_profile', 'inline-legacy'))}",
+            f"- Effective recipe SHA-256: {result.get('recipe_sha256', 'not run')}",
             f"- Suspected: {arm.get('hypothesis', 'No hypothesis recorded.')}",
             f"- Changed: {json.dumps(arm.get('changes', {}), sort_keys=True)}",
             f"- Happened: status {result.get('status', 'not started')}, "
@@ -441,22 +565,46 @@ def write_summary(session: Path, state: dict, plan: dict) -> None:
 def preflight(session: Path, device: str, batch: int, plan_path: Path = PLAN) -> dict:
     import torch
     import ultralytics
-    from aidl_ml.detection.dataset_export import validate_export
+    from aidl_ml.detection.dataset_export import OFFICIAL_V2_ROOT, validate_export
 
-    plan = yaml.safe_load(plan_path.read_text(encoding="utf8"))
-    base = yaml.safe_load(DATA.read_text(encoding="utf8"))
-    export = json.loads((DATA.parent / "export.json").read_text(encoding="utf8"))
+    raw_plan = yaml.safe_load(plan_path.read_text(encoding="utf8"))
+    registry_path = REPO / raw_plan.get("recipe_registry", "ml/configs/detection_recipes.yaml")
+    plan, registry_hash = resolve_plan(raw_plan, registry_path)
+    dataset_yaml = REPO / plan.get("dataset", DATA.relative_to(REPO).as_posix())
+    dataset_yaml = dataset_yaml.resolve()
+    if not dataset_yaml.is_file():
+        raise FileNotFoundError(f"Experiment dataset YAML is missing: {dataset_yaml}")
+    base = yaml.safe_load(dataset_yaml.read_text(encoding="utf8"))
+    data_root = Path(base["path"]).resolve()
+    export_path = data_root / "export.json"
+    export = json.loads(export_path.read_text(encoding="utf8"))
     if export.get("policy") != "dental-canonical-v2":
-        raise ValueError("The frozen V2 export is not present")
-    checked = validate_export(DATA.parent)
+        raise ValueError(f"Unsupported detector export policy: {export.get('policy')}")
+    official_root = Path(OFFICIAL_V2_ROOT).resolve()
+    derived_v2 = (data_root != official_root and
+                  Path(str(export.get("derived_from", ""))).resolve() == official_root)
+    if data_root != official_root and not (plan.get("allow_derived_v2") and derived_v2):
+        raise ValueError("The plan points to a non-official export without explicit derived-V2 permission")
+    checked = validate_export(data_root)
     if checked["manifest_sha256"] != export["files_sha256"]["manifest.jsonl"]:
         raise ValueError("V2 manifest validation returned a different digest")
-    if not MODEL.is_file():
-        raise FileNotFoundError(f"Pinned YOLO11s initialization is missing: {MODEL}")
+    recipe = dict(plan["base_recipe"])
+    effective_batch = int(batch if batch is not None else recipe.get("batch", 8))
+    if effective_batch < 1:
+        raise ValueError("Batch size must be positive")
+    recipe["batch"] = effective_batch
+    plan["base_recipe"] = recipe
+    validate_recipe_contract(recipe, plan.get("recipe_contract"))
+    plan["resolved_recipe_sha256"] = canonical_sha256(
+        {"profile": plan["recipe_profile"], "values": recipe}
+    )
+    plan["recipe_catalog_sha256"] = registry_hash
+    model_path = REPO / recipe.get("model", MODEL.relative_to(REPO).as_posix())
+    model_path = model_path.resolve()
+    if not model_path.is_file():
+        raise FileNotFoundError(f"Pinned model initialization is missing: {model_path}")
     if device.lower() not in {"cpu", "-1"} and not torch.cuda.is_available():
         raise RuntimeError("CUDA was requested but PyTorch cannot see a CUDA device")
-    if batch < 1:
-        raise ValueError("Batch size must be positive")
     free_bytes = shutil.disk_usage(session.parent).free
     if free_bytes < 1024**3:
         raise RuntimeError(f"Only {free_bytes / 1024**3:.2f} GiB free; refusing a long run below 1 GiB")
@@ -464,6 +612,8 @@ def preflight(session: Path, device: str, batch: int, plan_path: Path = PLAN) ->
     if active != list(base["names"][:6]) or len(base["names"]) != 7:
         raise ValueError("Unexpected V2 class order; refusing to train a mismapped six-class head")
     return {"plan": plan, "plan_path": plan_path, "base": base, "export": export, "checked_export": checked,
+            "dataset_yaml": dataset_yaml, "data_root": data_root, "model_path": model_path,
+            "batch": effective_batch, "derived_v2": derived_v2,
             "environment": {"python": sys.version, "torch": torch.__version__,
                             "ultralytics": ultralytics.__version__,
                             "gpu": torch.cuda.get_device_name(0) if torch.cuda.is_available() else "CPU",
@@ -473,18 +623,26 @@ def preflight(session: Path, device: str, batch: int, plan_path: Path = PLAN) ->
 def run(session: Path, device: str, seed: int, batch: int, plan_path: Path = PLAN) -> int:
     check = preflight(session, device, batch, plan_path)
     plan, base, export = check["plan"], check["base"], check["export"]
+    dataset_yaml, data_root, model_path = check["dataset_yaml"], check["data_root"], check["model_path"]
+    batch = check["batch"]
     code_hashes = code_fingerprint(plan_path)
     active = list(plan["active_classes"])
-    lock_path = REPO / "docs/data/dental_canonical_v2.lock.json"
-    provenance_path = DATA.parent / "provenance.json"
+    lock_setting = plan.get("dataset_lock")
+    lock_path = (REPO / lock_setting).resolve() if lock_setting else (
+        REPO / "docs/data/dental_canonical_v2.lock.json"
+        if data_root == DATA.parent.resolve() else data_root / "dataset_lock.json"
+    )
+    provenance_path = data_root / "provenance.json"
     manifest_sha = export["files_sha256"]["manifest.jsonl"]
     state = None
     if session.exists() and any(session.iterdir()):
         state_path = session / "session.json"
         if state_path.is_file():
             state = json.loads(state_path.read_text(encoding="utf8"))
-            for key, expected in (("plan_sha256", sha(plan_path)), ("manifest_sha256", export["files_sha256"]["manifest.jsonl"]),
-                                  ("model_sha256", sha(MODEL)), ("code_sha256", code_hashes["sha256"])):
+            for key, expected in (("plan_sha256", sha(plan_path)), ("manifest_sha256", manifest_sha),
+                                  ("model_sha256", sha(model_path)), ("code_sha256", code_hashes["sha256"]),
+                                  ("dataset_yaml_sha256", sha(dataset_yaml)),
+                                  ("recipe_catalog_sha256", plan["recipe_catalog_sha256"])):
                 if state.get(key) != expected:
                     raise ValueError(f"Existing session {key} differs; refusing unsafe resume")
         else:
@@ -496,8 +654,14 @@ def run(session: Path, device: str, seed: int, batch: int, plan_path: Path = PLA
         session.mkdir(parents=True, exist_ok=True)
         state = {"schema_version": 1, "created_utc": datetime.now(timezone.utc).isoformat(),
                  "status": "running", "plan_sha256": sha(plan_path),
-                 "dataset_lock_sha256": sha(lock_path), "manifest_sha256": manifest_sha,
-                 "provenance_sha256": sha(provenance_path), "model_sha256": sha(MODEL),
+                 "dataset_lock_sha256": sha(lock_path) if lock_path.is_file() else None,
+                 "dataset_yaml": str(dataset_yaml), "dataset_yaml_sha256": sha(dataset_yaml),
+                 "dataset_root": str(data_root), "manifest_sha256": manifest_sha,
+                 "provenance_sha256": sha(provenance_path), "model_sha256": sha(model_path),
+                 "recipe_profile": plan["recipe_profile"],
+                 "resolved_recipe": plan["base_recipe"],
+                 "resolved_recipe_sha256": plan["resolved_recipe_sha256"],
+                 "recipe_catalog_sha256": plan["recipe_catalog_sha256"],
                  "code_sha256": code_hashes["sha256"], "code_files_sha256": code_hashes["files"],
                  "code_revision": subprocess.run(["git", "rev-parse", "HEAD"], cwd=REPO,
                      capture_output=True, text=True, check=True).stdout.strip(),
@@ -505,6 +669,8 @@ def run(session: Path, device: str, seed: int, batch: int, plan_path: Path = PLA
                  "device": device, "batch": batch, "screen_seed": seed,
                  "test_policy": "not evaluated by this orchestrator", "champion": None, "arms": {}}
         write_json(session / "session.json", state)
+
+    backfill_promotion_ledger(session, state)
 
     fixed_control = plan.get("comparison_mode") == "fixed_control"
     if fixed_control:
@@ -541,6 +707,20 @@ def run(session: Path, device: str, seed: int, batch: int, plan_path: Path = PLA
         candidate = (dict(parent_recipe) if arm["kind"] == "baseline" else
                      apply_arm(recipe if not fixed_control else plan["base_recipe"], arm))
         candidate = dict(candidate)
+        candidate["batch"] = batch
+        validate_recipe_contract(candidate, plan.get("recipe_contract"))
+        control_id = next((item["id"] for item in plan["arms"] if item["kind"] == "baseline"), None)
+        parent_id = (None if arm["kind"] == "baseline" else
+                     control_id if fixed_control else
+                     (state["champion"]["arm_id"] if state.get("champion") else None))
+        parent_snapshot = (None if arm["kind"] == "baseline" else
+                           dict(plan["base_recipe"]) if fixed_control else dict(recipe))
+        parent_recipe_sha = (canonical_sha256(
+            {"profile": plan.get("recipe_profile", "inline-legacy"), "values": parent_snapshot}
+        ) if parent_snapshot is not None else None)
+        candidate_recipe_sha = canonical_sha256(
+            {"profile": plan.get("recipe_profile", "inline-legacy"), "values": candidate}
+        )
         arm_state = state["arms"].get(arm_id, {})
         if arm_state.get("status") == "skipped":
             write_json(session / "session.json", state)
@@ -553,40 +733,45 @@ def run(session: Path, device: str, seed: int, batch: int, plan_path: Path = PLA
             shape_mode = arm["target_shape_mode"]
             if shape_mode not in segmentation_views:
                 segmentation_views[shape_mode] = build_segmentation_view(
-                    DATA.parent, session / "segmentation_views" / shape_mode,
+                    data_root, session / "segmentation_views" / shape_mode,
                     native_shapes=(shape_mode == "native_train_shapes"),
                 )
             view_path = Path(segmentation_views[shape_mode]["path"]) / "dataset.yaml"
             training_batch = int(plan.get("segmentation_batch", 8))
             command = [
                 sys.executable, "-u", "-m", "aidl_ml.detection.train_segmentation",
-                "--data", str(view_path), "--model", str(MODEL),
+                "--data", str(view_path), "--model", str(model_path),
                 "--epochs", str(candidate["epochs"]), "--batch", str(training_batch),
-                "--imgsz", "640", "--device", device, "--seed", str(seed),
+                "--imgsz", str(candidate.get("imgsz", 640)), "--device", device, "--seed", str(seed),
                 "--patience", str(int(candidate.get("patience", 20))),
                 "--project", str(run_root), "--name", arm_dir.name,
             ]
         else:
             view_path = config_dir / f"{arm_id}_s{seed}.yaml"
-            view = make_view(base, active, candidate)
+            view = make_view(base, active, candidate, plan.get("recipe_profile", "inline-legacy"),
+                             candidate_recipe_sha)
             view_path.write_text(yaml.safe_dump(view, sort_keys=False), encoding="utf8")
-            training_batch = batch
+            training_batch = int(candidate.get("batch", batch))
             command = [sys.executable, "-u", "-m", "aidl_ml.detection.train", "--data", str(view_path),
-                       "--model", str(MODEL), "--mode", "partial", "--epochs", str(candidate["epochs"]),
-                       "--batch", str(training_batch), "--imgsz", "640", "--device", device, "--seed", str(seed),
+                       "--model", str(model_path), "--mode", "partial", "--epochs", str(candidate["epochs"]),
+                       "--batch", str(training_batch), "--imgsz", str(candidate.get("imgsz", 640)),
+                       "--device", device, "--seed", str(seed),
                        "--patience", str(int(candidate.get("patience", 15))),
                        "--project", str(run_root), "--name", arm_dir.name]
+            if check["derived_v2"]:
+                command.append("--allow-derived-v2")
         if arm_state.get("status") in {"running", "failed"}:
             last = arm_dir / "weights/last.pt"
             if last.is_file() and segmentation_probe:
                 command.append("--resume")
             elif last.is_file():
                 command.extend(["--resume", str(last)])
-        control_id = next((item["id"] for item in plan["arms"] if item["kind"] == "baseline"), None)
-        arm_state.update({"status": "running", "arm_id": arm_id, "parent_champion":
-                          control_id if fixed_control and arm["kind"] != "baseline" else
-                          (state["champion"]["arm_id"] if state.get("champion") else None),
-                          "recipe": candidate, "view_sha256": sha(view_path), "command": command,
+        arm_state.update({"status": "running", "arm_id": arm_id, "parent_champion": parent_id,
+                          "rank": arm.get("rank"), "parent_recipe_sha256": parent_recipe_sha,
+                          "parent_recipe": parent_snapshot, "seed": seed,
+                          "recipe_profile": plan.get("recipe_profile", "inline-legacy"),
+                          "recipe_sha256": candidate_recipe_sha, "recipe": candidate,
+                          "view_sha256": sha(view_path), "command": command,
                           "training_task": "segment" if segmentation_probe else "detect",
                           "training_batch": training_batch,
                           "started_utc": datetime.now(timezone.utc).isoformat()})
@@ -613,7 +798,21 @@ def run(session: Path, device: str, seed: int, batch: int, plan_path: Path = PLA
             state["arms"][arm_id] = arm_state
             write_json(session / "session.json", state)
             write_summary(session, state, plan)
-            print(f"FAILED {arm_id}; see {log_path}; continuing with current champion", flush=True)
+            print(f"FAILED {arm_id}; see {log_path}", flush=True)
+            if arm["kind"] == "baseline":
+                state["status"] = "failed_control_aborted_challengers"
+                state["finished_utc"] = datetime.now(timezone.utc).isoformat()
+                write_json(session / "session.json", state)
+                write_summary(session, state, plan)
+                print("Baseline failed; challengers were not run without a valid control.", flush=True)
+                break
+            if plan.get("stop_on_failure", False):
+                state["status"] = "failed_challenger_aborted_queue"
+                state["finished_utc"] = datetime.now(timezone.utc).isoformat()
+                write_json(session / "session.json", state)
+                write_summary(session, state, plan)
+                print("Challenger failed; stop_on_failure is set, so the queue was not continued.", flush=True)
+                break
             continue
         try:
             epoch, score = best_validation(arm_dir)
@@ -624,12 +823,27 @@ def run(session: Path, device: str, seed: int, batch: int, plan_path: Path = PLA
             write_json(session / "session.json", state)
             write_summary(session, state, plan)
             print(f"FAILED {arm_id} metrics: {exc}; continuing", flush=True)
+            if arm["kind"] == "baseline":
+                state["status"] = "failed_control_aborted_challengers"
+                state["finished_utc"] = datetime.now(timezone.utc).isoformat()
+                write_json(session / "session.json", state)
+                write_summary(session, state, plan)
+                print("Baseline metrics failed; challengers were not run without a valid control.", flush=True)
+                break
+            if plan.get("stop_on_failure", False):
+                state["status"] = "failed_challenger_metrics_aborted_queue"
+                state["finished_utc"] = datetime.now(timezone.utc).isoformat()
+                write_json(session / "session.json", state)
+                write_summary(session, state, plan)
+                print("Challenger metric collection failed; stop_on_failure is set.", flush=True)
+                break
             continue
         arm_state.update({"status": "completed", "best_epoch": epoch, "validation_map50_95": score,
                           "finished_utc": datetime.now(timezone.utc).isoformat()})
         try:
             detailed = write_class_metrics(
-                arm_dir, view_path, device, training_batch, arm_dir / "detailed_validation"
+                arm_dir, view_path, device, training_batch, arm_dir / "detailed_validation",
+                imgsz=int(candidate.get("imgsz", 640)),
             )
             arm_state["validation_by_class"] = detailed
             presence_path = arm_dir / "image_presence_metrics.jsonl"
@@ -691,6 +905,7 @@ def run(session: Path, device: str, seed: int, batch: int, plan_path: Path = PLA
             )
         state["arms"][arm_id] = arm_state
         write_json(session / "session.json", state)
+        append_promotion_event(session, arm_state)
         write_summary(session, state, plan)
         print(f"DONE {arm_id}: val mAP50-95={score:.4f}, best epoch={epoch}, promoted={promoted}", flush=True)
 
@@ -700,11 +915,13 @@ def run(session: Path, device: str, seed: int, batch: int, plan_path: Path = PLA
             report_dir = session / "final_validation"
             if not (report_dir / "class_metrics.json").is_file():
                 report = write_class_metrics(Path(champ["checkpoint"]).parent.parent,
-                    config_dir / f"{champ['arm_id']}_s{seed}.yaml", device, batch, report_dir)
+                    config_dir / f"{champ['arm_id']}_s{seed}.yaml", device, batch, report_dir,
+                    imgsz=int(champ["recipe"].get("imgsz", 640)))
                 champ["validation_class_metrics"] = report
             if not (report_dir / "error_bank.json").is_file():
                 errors = write_error_bank(Path(champ["checkpoint"]),
-                    config_dir / f"{champ['arm_id']}_s{seed}.yaml", device, batch, report_dir / "error_bank")
+                    config_dir / f"{champ['arm_id']}_s{seed}.yaml", device, batch,
+                    report_dir / "error_bank", imgsz=int(champ["recipe"].get("imgsz", 640)))
                 champ["known_box_errors_at_conf_0_25_iou_0_50"] = errors["counts"]
                 champ["contact_sheet_paths"] = errors["contact_sheets"]
                 state["arms"][champ["arm_id"]]["known_box_errors_at_conf_0_25_iou_0_50"] = errors["counts"]
@@ -719,7 +936,8 @@ def run(session: Path, device: str, seed: int, batch: int, plan_path: Path = PLA
         write_summary(session, state, plan)
     else:
         state["finished_utc"] = datetime.now(timezone.utc).isoformat()
-        state["status"] = "failed_no_champion"
+        if state.get("status") != "failed_control_aborted_challengers":
+            state["status"] = "failed_no_champion"
         write_json(session / "session.json", state)
     print(f"Session state: {session / 'session.json'}", flush=True)
     return 0
@@ -731,7 +949,7 @@ def main() -> int:
     parser.add_argument("--plan", type=Path, default=PLAN, help="Challenge plan YAML")
     parser.add_argument("--device", default="0")
     parser.add_argument("--seed", type=int, default=42)
-    parser.add_argument("--batch", type=int, default=8)
+    parser.add_argument("--batch", type=int, help="Override the batch stored in the named recipe")
     parser.add_argument("--preflight-only", action="store_true", help="Validate data, model, GPU and disk without training")
     args = parser.parse_args()
     session = args.session if args.session.is_absolute() else REPO / args.session

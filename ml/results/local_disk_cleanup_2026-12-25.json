@@ -1,0 +1,44 @@
+{
+  "date_utc": "2026-12-25",
+  "policy": "Remove completed-run checkpoint binaries except the promoted V2 best; preserve experiment metadata, metrics, provenance sidecars, and the active V2.1 run.",
+  "completed_detection_checkpoint_files_removed": 150,
+  "reclaimed_space_estimate_gib": 14.5,
+  "reclaimed_space_note": "Approximate net gain; the active V2.1 run wrote checkpoints during cleanup.",
+  "model_files_removed": [
+    "ml/artifacts/teacher_checkpoints/toothvlm_dinov3.pth",
+    "ml/checkpoints/yolo11/yolo11m.pt",
+    "ml/checkpoints/yolo11/yolo11n.pt"
+  ],
+  "cache_and_duplicate_dirs_removed": [
+    "ml/artifacts/huggingface/hub/models--IDEA-Research--grounding-dino-base",
+    "ml/artifacts/huggingface/hub/models--microsoft--Florence-2-large",
+    "ml/artifacts/huggingface/modules/transformers_modules/_21a599d414c4d928c9032694c424fb94458e3594",
+    "ml/artifacts/huggingface/modules/transformers_modules/microsoft/Florence_hyphen_2_hyphen_large",
+    "ml/runs/detection/v2_annotation_robustness_s42/pseudo_free_view"
+  ],
+  "teacher_cache_revisions_removed": {
+    "grounding_dino_base": "12bdfa3120f3e7ec7b434d90674b3396eccf88eb",
+    "florence_2_large": "21a599d414c4d928c9032694c424fb94458e3594"
+  },
+  "teacher_code_and_reports_retained": [
+    "ml/artifacts/toothvlm_source",
+    "ml/artifacts/dinov3_source",
+    "docs/archive/teachers",
+    "data/annotations"
+  ],
+  "preserved": [
+    "ml/checkpoints/toothpic_detector/best.pt",
+    "ml/checkpoints/yolo11/yolo11s.pt",
+    "ml/runs/detection/v2_yolo_final_mosaic_s42/runs/final-mosaic-100ep_s42/weights/best.pt"
+  ],
+  "active_run_preserved": "ml/runs/detection/v2_1_soft_dfl_mosaic_s42_r2",
+  "pseudo_free_view_equivalence": {
+    "removed_path": "ml/runs/detection/v2_annotation_robustness_s42/pseudo_free_view",
+    "canonical_path": "data/detection/dental_canonical_v2_1",
+    "accepted_rows": 3589,
+    "matching_image_ids": 3589,
+    "matching_annotations_family_and_source": 3589,
+    "canonical_manifest_sha256": "c2e40ea6baaccaab73b5aeaad2d7d423add9d8b3556a4d1e6611b41c1ed35d68"
+  },
+  "run_provenance_retained": "session.json, experiment.json, results.csv, logs, metrics and all non-.pt provenance sidecars were not targeted."
+}

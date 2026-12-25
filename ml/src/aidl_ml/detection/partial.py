@@ -1,6 +1,7 @@
 """Conservative source-scope masking for Ultralytics 8.4.245."""
 
 import json
+import random
 from collections import Counter
 from copy import copy
 from pathlib import Path
@@ -15,6 +16,8 @@ from ultralytics.models.yolo.detect import DetectionTrainer, DetectionValidator
 from ultralytics.nn.tasks import DetectionModel
 from ultralytics.utils import RANK
 from ultralytics.utils.loss import v8DetectionLoss
+from ultralytics.utils.loss import BboxLoss
+from ultralytics.utils.tal import bbox2dist
 from ultralytics.utils.torch_utils import EarlyStopping
 
 from aidl_ml.detection import CLASSES
@@ -36,6 +39,110 @@ class MaskedBCE(torch.nn.Module):
         # Positive assignments always contribute. Unknown class negatives do not.
         mask = torch.maximum(self.coverage[:, None, :].to(loss), (targets > 0).to(loss))
         return loss * mask
+
+
+class MaskedQualityClassificationLoss(torch.nn.Module):
+    """QFL/VFL elementwise losses with the same per-image unknown-label mask as BCE."""
+
+    def __init__(self, mode: str, gamma: float = 2.0, alpha: float = 0.75, beta: float = 2.0):
+        super().__init__()
+        if mode not in {"quality_focal", "varifocal"}:
+            raise ValueError(f"Unsupported quality classification loss: {mode}")
+        self.mode = mode
+        self.gamma = float(gamma)
+        self.alpha = float(alpha)
+        self.beta = float(beta)
+        self.coverage = None
+
+    def forward(self, scores: torch.Tensor, targets: torch.Tensor) -> torch.Tensor:
+        if self.coverage is None:
+            raise RuntimeError("Missing source coverage")
+        probability = scores.sigmoid()
+        bce = torch.nn.functional.binary_cross_entropy_with_logits(scores, targets, reduction="none")
+        positive = targets > 0
+        if self.mode == "quality_focal":
+            loss = bce * (targets - probability).abs().pow(self.beta)
+        else:
+            weight = self.alpha * probability.pow(self.gamma) * (~positive).to(scores.dtype)
+            weight = weight + targets * positive.to(targets.dtype)
+            loss = bce * weight
+        mask = torch.maximum(self.coverage[:, None, :].to(loss), positive.to(loss))
+        return loss * mask
+
+
+class WiseIoUv3(torch.nn.Module):
+    """Author-code WIoU v3: distance attention plus non-monotonic outlier gain."""
+
+    def __init__(self, alpha: float = 1.7, delta: float = 2.7, momentum: float = 0.01):
+        super().__init__()
+        if alpha <= 1 or delta <= 0 or not 0 < momentum <= 1:
+            raise ValueError("Invalid Wise-IoU v3 alpha, delta or momentum")
+        self.alpha = float(alpha)
+        self.delta = float(delta)
+        self.momentum = float(momentum)
+        # This buffer is part of the detector state_dict so checkpoint/resume retains the EMA.
+        self.register_buffer("iou_mean", torch.tensor(1.0))
+
+    def forward(self, prediction: torch.Tensor, target: torch.Tensor) -> torch.Tensor:
+        intersection_lt = torch.maximum(prediction[..., :2], target[..., :2])
+        intersection_rb = torch.minimum(prediction[..., 2:4], target[..., 2:4])
+        intersection_wh = (intersection_rb - intersection_lt).clamp_min(0)
+        intersection = intersection_wh[..., 0] * intersection_wh[..., 1]
+        pred_wh = (prediction[..., 2:4] - prediction[..., :2]).clamp_min(0)
+        target_wh = (target[..., 2:4] - target[..., :2]).clamp_min(0)
+        union = pred_wh[..., 0] * pred_wh[..., 1] + target_wh[..., 0] * target_wh[..., 1] - intersection
+        iou_loss = 1.0 - intersection / union.clamp_min(1e-9)
+        if self.training:
+            with torch.no_grad():
+                self.iou_mean.mul_(1.0 - self.momentum).add_(self.momentum * iou_loss.detach().mean())
+
+        pred_center = (prediction[..., :2] + prediction[..., 2:4]) * 0.5
+        target_center = (target[..., :2] + target[..., 2:4]) * 0.5
+        center_distance = (pred_center - target_center).square().sum(-1)
+        outer_lt = torch.minimum(prediction[..., :2], target[..., :2])
+        outer_rb = torch.maximum(prediction[..., 2:4], target[..., 2:4])
+        outer_wh = (outer_rb - outer_lt).clamp_min(1e-9)
+        diagonal = outer_wh.square().sum(-1).detach().clamp_min(1e-9)
+        distance_attention = torch.exp((center_distance / diagonal).clamp(max=20.0))
+        beta = iou_loss.detach() / self.iou_mean.detach().clamp_min(1e-9)
+        dynamic_gain = beta / (self.delta * torch.pow(self.alpha, beta - self.delta))
+        return distance_attention * dynamic_gain * iou_loss
+
+
+class WiseIoUBboxLoss(BboxLoss):
+    """Keeps Ultralytics DFL intact while replacing only its overlap loss."""
+
+    def __init__(self, reg_max: int, wiou: WiseIoUv3):
+        super().__init__(reg_max)
+        self.wiou = wiou
+
+    def _iou_and_dist(self, pred, target, anchors):
+        return 1.0 - self.wiou(pred, target), bbox2dist(anchors, target)
+
+
+class FeatureStyleMix:
+    """Pickle-safe forward hook for training-only MixStyle feature statistics."""
+
+    def __init__(self, probability: float, alpha: float):
+        if not 0.0 <= probability <= 1.0 or alpha <= 0:
+            raise ValueError("Invalid MixStyle probability or beta alpha")
+        self.probability = float(probability)
+        self.alpha = float(alpha)
+
+    def __call__(self, module, inputs, output):
+        if not module.training or not isinstance(output, torch.Tensor) or output.ndim != 4:
+            return output
+        batch = int(output.shape[0])
+        if batch < 2 or random.random() >= self.probability:
+            return output
+        mean = output.mean(dim=(2, 3), keepdim=True).detach()
+        std = (output.var(dim=(2, 3), keepdim=True, unbiased=False) + 1e-6).sqrt().detach()
+        normalized = (output - mean) / std
+        lam = torch.distributions.Beta(self.alpha, self.alpha).sample((batch, 1, 1, 1)).to(output.device)
+        permutation = torch.randperm(batch, device=output.device)
+        mixed_mean = lam * mean + (1.0 - lam) * mean[permutation]
+        mixed_std = lam * std + (1.0 - lam) * std[permutation]
+        return normalized * mixed_std + mixed_mean
 
 
 class SoftDistributionDFL(torch.nn.Module):
@@ -60,10 +167,25 @@ class SoftDistributionDFL(torch.nn.Module):
 class ScopeLoss(v8DetectionLoss):
     def __init__(self, model):
         super().__init__(model)
+        classification_mode = getattr(model, "classification_loss", "bce")
+        if classification_mode == "quality_focal":
+            self.bce = MaskedQualityClassificationLoss(
+                "quality_focal", beta=float(getattr(model, "quality_focal_beta", 2.0)))
+        elif classification_mode == "varifocal":
+            self.bce = MaskedQualityClassificationLoss(
+                "varifocal", gamma=float(getattr(model, "varifocal_gamma", 2.0)),
+                alpha=float(getattr(model, "varifocal_alpha", 0.75)))
+        elif classification_mode == "bce":
+            self.bce = MaskedBCE()
+        else:
+            raise ValueError(f"Unknown classification loss: {classification_mode}")
+        if getattr(model, "box_regression_loss", "ciou") == "wiou_v3":
+            self.bbox_loss = WiseIoUBboxLoss(self.reg_max, model.toothpic_wiou_v3).to(self.device)
+        elif getattr(model, "box_regression_loss", "ciou") != "ciou":
+            raise ValueError(f"Unknown box regression loss: {model.box_regression_loss}")
         soft_sigma = float(getattr(model, "soft_dfl_sigma", 0.0))
         if soft_sigma > 0:
             self.bbox_loss.dfl_loss = SoftDistributionDFL(self.reg_max, soft_sigma).to(self.device)
-        self.bce = MaskedBCE()
         self.scopes = model.source_scopes
         self.class_names = model.class_names
 
@@ -106,11 +228,21 @@ class MinimumEpochEarlyStopping(EarlyStopping):
 
 class PhotometricView:
     """Deterministic image-only preprocessing; boxes and family IDs are untouched."""
-    def __init__(self, mode):
+    def __init__(self, mode, apply_probability: float = 1.0,
+                 clahe_clip_limit: float = 2.0, clahe_tile_grid=(8, 8)):
+        if not 0.0 <= apply_probability <= 1.0:
+            raise ValueError("Photometric apply probability must be in [0, 1]")
+        if clahe_clip_limit <= 0 or len(clahe_tile_grid) != 2 or min(clahe_tile_grid) < 1:
+            raise ValueError("Invalid CLAHE clip limit or tile grid")
         self.mode = mode
+        self.apply_probability = float(apply_probability)
+        self.clahe_clip_limit = float(clahe_clip_limit)
+        self.clahe_tile_grid = tuple(int(value) for value in clahe_tile_grid)
 
     def __call__(self, labels):
         if self.mode == "none":
+            return labels
+        if np.random.random() >= self.apply_probability:
             return labels
         image = labels["img"]
         # Ultralytics applies this before tensor formatting, in HWC BGR uint8.
@@ -119,7 +251,8 @@ class PhotometricView:
         lab = cv2.cvtColor(image, cv2.COLOR_BGR2LAB)
         light, a, b = cv2.split(lab)
         if self.mode == "clahe":
-            light = cv2.createCLAHE(clipLimit=2.0, tileGridSize=(8, 8)).apply(light)
+            light = cv2.createCLAHE(clipLimit=self.clahe_clip_limit,
+                                    tileGridSize=self.clahe_tile_grid).apply(light)
         elif self.mode == "illumination_normalization":
             field = cv2.GaussianBlur(light, (0, 0), sigmaX=31.0, sigmaY=31.0)
             corrected = light.astype(np.float32) * (128.0 / np.maximum(field.astype(np.float32), 16.0))
@@ -185,6 +318,23 @@ class ScopeTrainer(DetectionTrainer):
         model.negative_policy = data.get("toothpic_negative_policy", "positive_classes_only")
         model.preprocess = data.get("toothpic_preprocess", "none")
         model.preprocess_scope = data.get("toothpic_preprocess_scope", "train_val")
+        model.clahe_clip_limit = float(data.get("toothpic_clahe_clip_limit", 2.0))
+        model.clahe_tile_grid = tuple(int(value) for value in data.get("toothpic_clahe_tile_grid", [8, 8]))
+        model.classification_loss = data.get("toothpic_classification_loss", "bce")
+        model.quality_focal_beta = float(data.get("toothpic_quality_focal_beta", 2.0))
+        model.varifocal_gamma = float(data.get("toothpic_varifocal_gamma", 2.0))
+        model.varifocal_alpha = float(data.get("toothpic_varifocal_alpha", 0.75))
+        model.box_regression_loss = data.get("toothpic_box_regression_loss", "ciou")
+        if model.box_regression_loss == "wiou_v3":
+            model.toothpic_wiou_v3 = WiseIoUv3(
+                alpha=float(data.get("toothpic_wiou_alpha", 1.7)),
+                delta=float(data.get("toothpic_wiou_delta", 2.7)),
+                momentum=float(data.get("toothpic_wiou_momentum", 0.01)),
+            )
+        model.stochastic_clahe_probability = float(data.get("toothpic_stochastic_clahe_probability", 0.0))
+        model.mixstyle_probability = float(data.get("toothpic_mixstyle_probability", 0.0))
+        model.mixstyle_alpha = float(data.get("toothpic_mixstyle_alpha", 0.1))
+        model.mixstyle_stages = [int(index) for index in data.get("toothpic_mixstyle_stages", [])]
         self.toothpic_minimum_epochs = int(data.get("toothpic_minimum_epochs", 0))
         if self.toothpic_minimum_epochs < 0:
             raise ValueError("toothpic_minimum_epochs cannot be negative")
@@ -225,6 +375,18 @@ class ScopeTrainer(DetectionTrainer):
             model.source_scopes[ident] = sorted(scope)
         if weights:
             model.load(weights)
+        if model.mixstyle_probability > 0:
+            if not model.mixstyle_stages:
+                raise ValueError("MixStyle is enabled without backbone stages")
+            graph = model.model
+            for index in model.mixstyle_stages:
+                if not 0 <= index < len(graph) or type(graph[index]).__name__ != "C3k2":
+                    raise ValueError(f"MixStyle stage {index} is not a supported YOLO11 C3k2 stage")
+                hook_exists = any(isinstance(hook, FeatureStyleMix)
+                                  for hook in graph[index]._forward_hooks.values())
+                if not hook_exists:
+                    graph[index].register_forward_hook(
+                        FeatureStyleMix(model.mixstyle_probability, model.mixstyle_alpha))
         return model
 
     def _setup_train(self):
@@ -248,7 +410,18 @@ class ScopeTrainer(DetectionTrainer):
             transforms = getattr(dataset, "transforms", None)
             if transforms is None or not hasattr(transforms, "transforms"):
                 raise RuntimeError("YOLO dataset transform pipeline changed; refusing silent preprocessing skip")
-            transforms.transforms.insert(0, PhotometricView(preprocess))
+            transforms.transforms.insert(0, PhotometricView(
+                preprocess, clahe_clip_limit=float(self.model.clahe_clip_limit),
+                clahe_tile_grid=self.model.clahe_tile_grid))
+        stochastic_probability = float(getattr(self.model, "stochastic_clahe_probability", 0.0))
+        if mode == "train" and stochastic_probability > 0:
+            transforms = getattr(dataset, "transforms", None)
+            if transforms is None or not hasattr(transforms, "transforms"):
+                raise RuntimeError("YOLO train transform pipeline changed; refusing a silent stochastic CLAHE skip")
+            transforms.transforms.insert(0, PhotometricView(
+                "clahe", stochastic_probability,
+                clahe_clip_limit=float(self.model.clahe_clip_limit),
+                clahe_tile_grid=self.model.clahe_tile_grid))
         target_jitter = getattr(self.model, "target_jitter", "none")
         if mode == "train" and target_jitter != "none":
             transforms = getattr(dataset, "transforms", None)

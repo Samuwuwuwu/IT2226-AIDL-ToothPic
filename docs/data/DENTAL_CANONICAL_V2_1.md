@@ -40,9 +40,16 @@ V2 export interface.
 
 ## Soft box supervision screen
 
-The V2.1 exact-loss baseline scored 0.2673 validation mAP50-95 in one 20-epoch
-seed-42 screen. Gaussian-softened DFL edge targets at 0.5 and 1.0 bins scored
-0.2813 and 0.2845. This is promising but single-seed evidence, not a promoted
-checkpoint. The test set remains untouched. See
-[`V2.1 soft box results`](../../ml/results/dental_v2_1_soft_box/README.md) for
-per-class metrics, visual findings and research references.
+The first V2.1 exact-loss and soft-DFL screen scored 0.2673, 0.2813 and 0.2845
+validation mAP50-95 for exact, 0.5-bin and 1.0-bin DFL. Those arms were matched
+to each other but used cosine decay without mosaic. They are not recipe-matched
+to the promoted V2 model, which used non-cosine AdamW with mosaic 0.25. The old
+results remain in
+[`V2.1 soft box results`](../../ml/results/dental_v2_1_soft_box/README.md).
+
+A new matched screen uses the promoted mosaic recipe for the exact and both
+soft-DFL arms; only the DFL sigma changes. Its plan and run records are tracked
+separately. See the
+[`detection experiment recipe guide`](../ml/DETECTION_EXPERIMENT_RECIPES.md)
+for the profiles, runner and reusable export command. Neither screen uses the
+test split for selection.

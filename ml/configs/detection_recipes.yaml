@@ -1,0 +1,77 @@
+schema_version: 1
+description: Named detector recipes. Experiment plans reference these profiles and only state their actual changes.
+profiles:
+  v2_champion_mosaic_100ep:
+    description: Promoted V2 final recipe, with the 100 epoch cap and early stopping.
+    values:
+      model: ml/checkpoints/yolo11/yolo11s.pt
+      imgsz: 640
+      batch: 16
+      negative_policy: cross_class_closed_world
+      family_sampling: false
+      preprocess: none
+      preprocess_scope: train_val
+      perspective: 0.0
+      box_gain: 7.5
+      dfl_gain: 1.5
+      soft_dfl_sigma: 0.0
+      epochs: 100
+      minimum_epochs: 50
+      patience: 20
+      optimizer: AdamW
+      lr0: 0.001
+      lrf: 0.01
+      momentum: 0.9
+      weight_decay: 0.0005
+      cos_lr: false
+      warmup_epochs: 3.0
+      cls_pw: 0.0
+      mosaic: 0.25
+      close_mosaic: 5
+      plots: false
+      workers: 4
+      cache: ram
+      augmentation:
+        hsv_h: 0.0
+        hsv_s: 0.0
+        hsv_v: 0.0
+        degrees: 0.0
+        translate: 0.1
+        scale: 0.5
+        shear: 0.0
+        perspective: 0.0
+        flipud: 0.0
+        fliplr: 0.5
+        mixup: 0.0
+        copy_paste: 0.0
+
+  v2_champion_mosaic_20ep:
+    description: Short screening schedule using the promoted V2 recipe's settings.
+    extends: v2_champion_mosaic_100ep
+    values:
+      epochs: 20
+      minimum_epochs: 0
+      patience: 20
+
+  v2_round2_control_20ep:
+    description: Historical round-two no-mosaic fixed control.
+    extends: v2_champion_mosaic_20ep
+    values:
+      mosaic: 0.0
+      close_mosaic: 0
+
+  v2_round2_cosine_20ep:
+    description: Historical round-two cosine challenger base, before mosaic promotion.
+    extends: v2_round2_control_20ep
+    values:
+      cos_lr: true
+
+  v2_1_soft_dfl_mosaic_20ep:
+    description: V2.1 soft-DFL ablation aligned to the promoted mosaic settings.
+    extends: v2_champion_mosaic_20ep
+
+  v2_1_mosaic_100ep:
+    description: Single final V2.1 run after a recipe survives matched three-seed screening.
+    extends: v2_champion_mosaic_100ep
+    values:
+      soft_dfl_sigma: 0.0

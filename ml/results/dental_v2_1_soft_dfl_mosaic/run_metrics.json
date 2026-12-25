@@ -1,0 +1,766 @@
+{
+  "schema_version": 1,
+  "sessions": [
+    {
+      "schema_version": 1,
+      "status": "screen_complete_confirmation_pending",
+      "plan_sha256": "f87c323361603e0c2e31a82e043d6fe714eee3f9294ba0bb16c40ee3aed4f924",
+      "dataset_lock_sha256": "ecdb308c77c885610f428b1ee332e0d2273321d4cd72394b6ad314441e91a9e6",
+      "manifest_sha256": "c2e40ea6baaccaab73b5aeaad2d7d423add9d8b3556a4d1e6611b41c1ed35d68",
+      "provenance_sha256": "91969cfc5e7c73bfb942eaff901ba8cdbc234b4b0469df9ba7c9a4dfd7738347",
+      "model_sha256": "85a76fe86dd8afe384648546b56a7a78580c7cb7b404fc595f97969322d502d5",
+      "code_sha256": "2432d22ef0f67b75b1a013ae9e8ed883eef323f3512cc4b5e83d2f2baba4ef31",
+      "code_files_sha256": {
+        "ml/configs/dental_v2_1_soft_dfl.yaml": "f87c323361603e0c2e31a82e043d6fe714eee3f9294ba0bb16c40ee3aed4f924",
+        "scripts/dental/run_v2_yolo_challenges.py": "4c1ec352650164217fb15c86bfa9dd0df89b1cab332a3610027d85785b4676fd",
+        "ml/src/aidl_ml/detection/train.py": "1bab6555f40823094bcf95205d67d9ba9d4e6aff8ae28e93cc5f20dec312202f",
+        "ml/src/aidl_ml/detection/experiment_recipes.py": "b26a47dbcc28effb6f35479d79b842924cd00b24a9121aad6a516066f452773f",
+        "ml/configs/detection_recipes.yaml": "5536c8635372c85661a42efbba8abc08cdf24eba872a4bab00d86644a7096ced",
+        "ml/src/aidl_ml/detection/partial.py": "8d8b3188fe08b31c0f198624aa3774e62dec4d9b4d55b1cb4191e91b547e07ca",
+        "ml/src/aidl_ml/detection/train_segmentation.py": "2c719d782eade3ee4806b5bf59aeebd5af4fa674c7c35827fbf9fbd9479d5029",
+        "ml/src/aidl_ml/detection/segmentation_view.py": "e3847189e02dd841717745208a496dd3967b51915dce94c0f202e2df0917341e",
+        "ml/src/aidl_ml/detection/label_view.py": "b3dd4a19bc3ea8da7dc213a23a9ef6a05f852bad3f4b529cf1dbb3400dba20b4",
+        "ml/src/aidl_ml/detection/dataset_export.py": "54b856e7b81b84bbc7eadd2abc80ff6c3f3b99dbd8aac92bf8402597dfae2703"
+      },
+      "code_revision": "1148e00592e982c1fdf6498cd29afadd7ba2fc12",
+      "training_environment": {
+        "python": "3.12.10 (tags/v3.12.10:0cc8128, Apr  8 2025, 12:21:36) [MSC v.1943 64 bit (AMD64)]",
+        "torch": "2.6.0+cu124",
+        "ultralytics": "8.4.245",
+        "gpu": "NVIDIA GeForce RTX 3060",
+        "free_disk_bytes_at_start": 98570420224
+      },
+      "device": "0",
+      "batch": 16,
+      "screen_seed": 42,
+      "recipe_profile": "v2_1_soft_dfl_mosaic_20ep",
+      "resolved_recipe": {
+        "model": "ml/checkpoints/yolo11/yolo11s.pt",
+        "imgsz": 640,
+        "batch": 16,
+        "negative_policy": "cross_class_closed_world",
+        "family_sampling": false,
+        "preprocess": "none",
+        "preprocess_scope": "train_val",
+        "perspective": 0.0,
+        "box_gain": 7.5,
+        "dfl_gain": 1.5,
+        "soft_dfl_sigma": 0.0,
+        "epochs": 20,
+        "minimum_epochs": 0,
+        "patience": 20,
+        "optimizer": "AdamW",
+        "lr0": 0.001,
+        "lrf": 0.01,
+        "momentum": 0.9,
+        "weight_decay": 0.0005,
+        "cos_lr": false,
+        "warmup_epochs": 3.0,
+        "cls_pw": 0.0,
+        "mosaic": 0.25,
+        "close_mosaic": 5,
+        "plots": false,
+        "workers": 4,
+        "cache": "ram",
+        "augmentation": {
+          "hsv_h": 0.0,
+          "hsv_s": 0.0,
+          "hsv_v": 0.0,
+          "degrees": 0.0,
+          "translate": 0.1,
+          "scale": 0.5,
+          "shear": 0.0,
+          "perspective": 0.0,
+          "flipud": 0.0,
+          "fliplr": 0.5,
+          "mixup": 0.0,
+          "copy_paste": 0.0
+        }
+      },
+      "resolved_recipe_sha256": "e7e5d9bb7cb5af33fdf9dcc42e6157fafe59f0b8fff1b57beac7c8ecf7ad83b2",
+      "recipe_catalog_sha256": "5536c8635372c85661a42efbba8abc08cdf24eba872a4bab00d86644a7096ced",
+      "dataset_yaml": "D:\\Projects\\IT2226-AIDL-ToothPic\\data\\detection\\dental_canonical_v2_1\\dataset.yaml",
+      "test_policy": "not evaluated by this orchestrator",
+      "finished_utc": "2026-12-25T17:06:21.138211+00:00",
+      "session": "v2_1_soft_dfl_mosaic_s42_r2",
+      "arms": {
+        "exact-dfl-mosaic-control": {
+          "status": "completed",
+          "arm_id": "exact-dfl-mosaic-control",
+          "parent_champion": null,
+          "recipe_profile": "v2_1_soft_dfl_mosaic_20ep",
+          "recipe_sha256": "e7e5d9bb7cb5af33fdf9dcc42e6157fafe59f0b8fff1b57beac7c8ecf7ad83b2",
+          "recipe": {
+            "model": "ml/checkpoints/yolo11/yolo11s.pt",
+            "imgsz": 640,
+            "batch": 16,
+            "negative_policy": "cross_class_closed_world",
+            "family_sampling": false,
+            "preprocess": "none",
+            "preprocess_scope": "train_val",
+            "perspective": 0.0,
+            "box_gain": 7.5,
+            "dfl_gain": 1.5,
+            "soft_dfl_sigma": 0.0,
+            "epochs": 20,
+            "minimum_epochs": 0,
+            "patience": 20,
+            "optimizer": "AdamW",
+            "lr0": 0.001,
+            "lrf": 0.01,
+            "momentum": 0.9,
+            "weight_decay": 0.0005,
+            "cos_lr": false,
+            "warmup_epochs": 3.0,
+            "cls_pw": 0.0,
+            "mosaic": 0.25,
+            "close_mosaic": 5,
+            "plots": false,
+            "workers": 4,
+            "cache": "ram",
+            "augmentation": {
+              "hsv_h": 0.0,
+              "hsv_s": 0.0,
+              "hsv_v": 0.0,
+              "degrees": 0.0,
+              "translate": 0.1,
+              "scale": 0.5,
+              "shear": 0.0,
+              "perspective": 0.0,
+              "flipud": 0.0,
+              "fliplr": 0.5,
+              "mixup": 0.0,
+              "copy_paste": 0.0
+            }
+          },
+          "view_sha256": "5bb8a0477234d14051569a85f28147bfdd361285f217c9fb111e844129d004c9",
+          "started_utc": "2026-12-25T16:21:17.418524+00:00",
+          "finished_utc": "2026-12-25T16:35:13.883916+00:00",
+          "exit_code": 0,
+          "best_epoch": 20,
+          "validation_map50_95": 0.29496,
+          "validation_by_class": {
+            "split": "validation",
+            "images": 354,
+            "classes": {
+              "caries": {
+                "precision": 0.5755306290140452,
+                "recall": 0.6888890720708811,
+                "ap50": 0.699860393110654,
+                "ap50_95": 0.44978451706702716,
+                "reference_boxes": 124
+              },
+              "calculus": {
+                "precision": 0.580894385404757,
+                "recall": 0.6234817813765182,
+                "ap50": 0.6350826586475313,
+                "ap50_95": 0.46224672382851806,
+                "reference_boxes": 247
+              },
+              "hypodontia": {
+                "precision": 0.39403132697272825,
+                "recall": 0.2857142857142857,
+                "ap50": 0.21170413724007534,
+                "ap50_95": 0.08801436001461084,
+                "reference_boxes": 28
+              },
+              "mouth_ulcer": {
+                "precision": 0.6324604543452521,
+                "recall": 0.4857142857142857,
+                "ap50": 0.5283534082896464,
+                "ap50_95": 0.23506603674246254,
+                "reference_boxes": 245
+              },
+              "tooth_discoloration": {
+                "precision": 0.48705291197087486,
+                "recall": 0.4333498739203197,
+                "ap50": 0.4890229039736783,
+                "ap50_95": 0.2966136626358745,
+                "reference_boxes": 149
+              },
+              "gingivitis": {
+                "precision": 0.592416988401916,
+                "recall": 0.3838438631549869,
+                "ap50": 0.4402079674976236,
+                "ap50_95": 0.23628080148793246,
+                "reference_boxes": 284
+              }
+            },
+            "map50": 0.5007052447932016,
+            "map50_95": 0.29466768362940426
+          },
+          "image_presence_at_best_box_epoch": {
+            "classes": {
+              "calculus": {
+                "f1": 0.6355140186915887,
+                "fn": 17,
+                "fp": 22,
+                "precision": 0.6071428571428571,
+                "recall": 0.6666666666666666,
+                "tn": 281,
+                "tp": 34
+              },
+              "caries": {
+                "f1": 0.7833333333333332,
+                "fn": 8,
+                "fp": 18,
+                "precision": 0.7230769230769231,
+                "recall": 0.8545454545454545,
+                "tn": 281,
+                "tp": 47
+              },
+              "gingivitis": {
+                "f1": 0.8722466960352423,
+                "fn": 22,
+                "fp": 7,
+                "precision": 0.9339622641509434,
+                "recall": 0.8181818181818182,
+                "tn": 226,
+                "tp": 99
+              },
+              "hypodontia": {
+                "f1": 0.4864864864864865,
+                "fn": 10,
+                "fp": 9,
+                "precision": 0.5,
+                "recall": 0.47368421052631576,
+                "tn": 326,
+                "tp": 9
+              },
+              "mouth_ulcer": {
+                "f1": 0.9248554913294799,
+                "fn": 5,
+                "fp": 8,
+                "precision": 0.9090909090909091,
+                "recall": 0.9411764705882353,
+                "tn": 261,
+                "tp": 80
+              },
+              "tooth_discoloration": {
+                "f1": 0.4776119402985075,
+                "fn": 19,
+                "fp": 16,
+                "precision": 0.5,
+                "recall": 0.45714285714285713,
+                "tn": 303,
+                "tp": 16
+              }
+            },
+            "confidence": 0.25,
+            "epoch": 20,
+            "macro_classes": 6,
+            "macro_f1": 0.6966746610291064
+          },
+          "known_negative_confusion_counts": {
+            "calculus": {
+              "fp": 22,
+              "tn": 281
+            },
+            "caries": {
+              "fp": 18,
+              "tn": 281
+            },
+            "gingivitis": {
+              "fp": 7,
+              "tn": 226
+            },
+            "hypodontia": {
+              "fp": 9,
+              "tn": 326
+            },
+            "mouth_ulcer": {
+              "fp": 8,
+              "tn": 261
+            },
+            "tooth_discoloration": {
+              "fp": 16,
+              "tn": 303
+            }
+          },
+          "promoted": true,
+          "promotion_reason": "fixed 20-epoch reference control"
+        },
+        "soft-dfl-05bin-mosaic": {
+          "status": "completed",
+          "arm_id": "soft-dfl-05bin-mosaic",
+          "parent_champion": "exact-dfl-mosaic-control",
+          "parent_recipe_sha256": "e7e5d9bb7cb5af33fdf9dcc42e6157fafe59f0b8fff1b57beac7c8ecf7ad83b2",
+          "parent_recipe": {
+            "model": "ml/checkpoints/yolo11/yolo11s.pt",
+            "imgsz": 640,
+            "batch": 16,
+            "negative_policy": "cross_class_closed_world",
+            "family_sampling": false,
+            "preprocess": "none",
+            "preprocess_scope": "train_val",
+            "perspective": 0.0,
+            "box_gain": 7.5,
+            "dfl_gain": 1.5,
+            "soft_dfl_sigma": 0.0,
+            "epochs": 20,
+            "minimum_epochs": 0,
+            "patience": 20,
+            "optimizer": "AdamW",
+            "lr0": 0.001,
+            "lrf": 0.01,
+            "momentum": 0.9,
+            "weight_decay": 0.0005,
+            "cos_lr": false,
+            "warmup_epochs": 3.0,
+            "cls_pw": 0.0,
+            "mosaic": 0.25,
+            "close_mosaic": 5,
+            "plots": false,
+            "workers": 4,
+            "cache": "ram",
+            "augmentation": {
+              "hsv_h": 0.0,
+              "hsv_s": 0.0,
+              "hsv_v": 0.0,
+              "degrees": 0.0,
+              "translate": 0.1,
+              "scale": 0.5,
+              "shear": 0.0,
+              "perspective": 0.0,
+              "flipud": 0.0,
+              "fliplr": 0.5,
+              "mixup": 0.0,
+              "copy_paste": 0.0
+            }
+          },
+          "recipe_profile": "v2_1_soft_dfl_mosaic_20ep",
+          "recipe_sha256": "7767f6195ec86b2f38e327412ecc214e61bb52ce04ef012d275e63da6e351c93",
+          "recipe": {
+            "model": "ml/checkpoints/yolo11/yolo11s.pt",
+            "imgsz": 640,
+            "batch": 16,
+            "negative_policy": "cross_class_closed_world",
+            "family_sampling": false,
+            "preprocess": "none",
+            "preprocess_scope": "train_val",
+            "perspective": 0.0,
+            "box_gain": 7.5,
+            "dfl_gain": 1.5,
+            "soft_dfl_sigma": 0.5,
+            "epochs": 20,
+            "minimum_epochs": 0,
+            "patience": 20,
+            "optimizer": "AdamW",
+            "lr0": 0.001,
+            "lrf": 0.01,
+            "momentum": 0.9,
+            "weight_decay": 0.0005,
+            "cos_lr": false,
+            "warmup_epochs": 3.0,
+            "cls_pw": 0.0,
+            "mosaic": 0.25,
+            "close_mosaic": 5,
+            "plots": false,
+            "workers": 4,
+            "cache": "ram",
+            "augmentation": {
+              "hsv_h": 0.0,
+              "hsv_s": 0.0,
+              "hsv_v": 0.0,
+              "degrees": 0.0,
+              "translate": 0.1,
+              "scale": 0.5,
+              "shear": 0.0,
+              "perspective": 0.0,
+              "flipud": 0.0,
+              "fliplr": 0.5,
+              "mixup": 0.0,
+              "copy_paste": 0.0
+            }
+          },
+          "view_sha256": "f49d75fa9e2d12ee6b4766764ce46997eec418bc0b1c82b6973c01ca85fe9a28",
+          "started_utc": "2026-12-25T16:35:33.096438+00:00",
+          "finished_utc": "2026-12-25T16:49:16.525062+00:00",
+          "exit_code": 0,
+          "best_epoch": 20,
+          "validation_map50_95": 0.29621,
+          "validation_by_class": {
+            "split": "validation",
+            "images": 354,
+            "classes": {
+              "caries": {
+                "precision": 0.5884402644664364,
+                "recall": 0.7016129032258065,
+                "ap50": 0.6880190098636811,
+                "ap50_95": 0.4621808942993354,
+                "reference_boxes": 124
+              },
+              "calculus": {
+                "precision": 0.5548453216672566,
+                "recall": 0.6105918409588389,
+                "ap50": 0.6407694602093735,
+                "ap50_95": 0.4605461796642456,
+                "reference_boxes": 247
+              },
+              "hypodontia": {
+                "precision": 0.3207234814164356,
+                "recall": 0.21428571428571427,
+                "ap50": 0.22274911760474922,
+                "ap50_95": 0.13268518854603348,
+                "reference_boxes": 28
+              },
+              "mouth_ulcer": {
+                "precision": 0.6724770734366253,
+                "recall": 0.48607056127335097,
+                "ap50": 0.5311897582694516,
+                "ap50_95": 0.2347527495007517,
+                "reference_boxes": 245
+              },
+              "tooth_discoloration": {
+                "precision": 0.4212266647384393,
+                "recall": 0.48356848100379474,
+                "ap50": 0.4468586245013003,
+                "ap50_95": 0.25719721637794735,
+                "reference_boxes": 149
+              },
+              "gingivitis": {
+                "precision": 0.5874233404355954,
+                "recall": 0.3626760563380282,
+                "ap50": 0.4435357698172467,
+                "ap50_95": 0.23431851651286045,
+                "reference_boxes": 284
+              }
+            },
+            "map50": 0.4955202900443003,
+            "map50_95": 0.2969467908168623
+          },
+          "image_presence_at_best_box_epoch": {
+            "classes": {
+              "calculus": {
+                "f1": 0.6355140186915887,
+                "fn": 17,
+                "fp": 22,
+                "precision": 0.6071428571428571,
+                "recall": 0.6666666666666666,
+                "tn": 281,
+                "tp": 34
+              },
+              "caries": {
+                "f1": 0.8166666666666667,
+                "fn": 6,
+                "fp": 16,
+                "precision": 0.7538461538461538,
+                "recall": 0.8909090909090909,
+                "tn": 283,
+                "tp": 49
+              },
+              "gingivitis": {
+                "f1": 0.8849557522123893,
+                "fn": 21,
+                "fp": 5,
+                "precision": 0.9523809523809523,
+                "recall": 0.8264462809917356,
+                "tn": 228,
+                "tp": 100
+              },
+              "hypodontia": {
+                "f1": 0.4864864864864865,
+                "fn": 10,
+                "fp": 9,
+                "precision": 0.5,
+                "recall": 0.47368421052631576,
+                "tn": 326,
+                "tp": 9
+              },
+              "mouth_ulcer": {
+                "f1": 0.9294117647058824,
+                "fn": 6,
+                "fp": 6,
+                "precision": 0.9294117647058824,
+                "recall": 0.9294117647058824,
+                "tn": 263,
+                "tp": 79
+              },
+              "tooth_discoloration": {
+                "f1": 0.5079365079365079,
+                "fn": 19,
+                "fp": 12,
+                "precision": 0.5714285714285714,
+                "recall": 0.45714285714285713,
+                "tn": 307,
+                "tp": 16
+              }
+            },
+            "confidence": 0.25,
+            "epoch": 20,
+            "macro_classes": 6,
+            "macro_f1": 0.7101618661165868
+          },
+          "known_negative_confusion_counts": {
+            "calculus": {
+              "fp": 22,
+              "tn": 281
+            },
+            "caries": {
+              "fp": 16,
+              "tn": 283
+            },
+            "gingivitis": {
+              "fp": 5,
+              "tn": 228
+            },
+            "hypodontia": {
+              "fp": 9,
+              "tn": 326
+            },
+            "mouth_ulcer": {
+              "fp": 6,
+              "tn": 263
+            },
+            "tooth_discoloration": {
+              "fp": 12,
+              "tn": 307
+            }
+          },
+          "promoted": true,
+          "promotion_reason": "higher validation box mAP50-95 by more than 0.000 over fixed control; provisional one-seed screen"
+        },
+        "soft-dfl-10bin-mosaic": {
+          "status": "completed",
+          "arm_id": "soft-dfl-10bin-mosaic",
+          "parent_champion": "exact-dfl-mosaic-control",
+          "parent_recipe_sha256": "e7e5d9bb7cb5af33fdf9dcc42e6157fafe59f0b8fff1b57beac7c8ecf7ad83b2",
+          "parent_recipe": {
+            "model": "ml/checkpoints/yolo11/yolo11s.pt",
+            "imgsz": 640,
+            "batch": 16,
+            "negative_policy": "cross_class_closed_world",
+            "family_sampling": false,
+            "preprocess": "none",
+            "preprocess_scope": "train_val",
+            "perspective": 0.0,
+            "box_gain": 7.5,
+            "dfl_gain": 1.5,
+            "soft_dfl_sigma": 0.0,
+            "epochs": 20,
+            "minimum_epochs": 0,
+            "patience": 20,
+            "optimizer": "AdamW",
+            "lr0": 0.001,
+            "lrf": 0.01,
+            "momentum": 0.9,
+            "weight_decay": 0.0005,
+            "cos_lr": false,
+            "warmup_epochs": 3.0,
+            "cls_pw": 0.0,
+            "mosaic": 0.25,
+            "close_mosaic": 5,
+            "plots": false,
+            "workers": 4,
+            "cache": "ram",
+            "augmentation": {
+              "hsv_h": 0.0,
+              "hsv_s": 0.0,
+              "hsv_v": 0.0,
+              "degrees": 0.0,
+              "translate": 0.1,
+              "scale": 0.5,
+              "shear": 0.0,
+              "perspective": 0.0,
+              "flipud": 0.0,
+              "fliplr": 0.5,
+              "mixup": 0.0,
+              "copy_paste": 0.0
+            }
+          },
+          "recipe_profile": "v2_1_soft_dfl_mosaic_20ep",
+          "recipe_sha256": "b937d77d8d54477e2576a48b66ac31862ef40d7529c46acc9d5b5a454f1816f7",
+          "recipe": {
+            "model": "ml/checkpoints/yolo11/yolo11s.pt",
+            "imgsz": 640,
+            "batch": 16,
+            "negative_policy": "cross_class_closed_world",
+            "family_sampling": false,
+            "preprocess": "none",
+            "preprocess_scope": "train_val",
+            "perspective": 0.0,
+            "box_gain": 7.5,
+            "dfl_gain": 1.5,
+            "soft_dfl_sigma": 1.0,
+            "epochs": 20,
+            "minimum_epochs": 0,
+            "patience": 20,
+            "optimizer": "AdamW",
+            "lr0": 0.001,
+            "lrf": 0.01,
+            "momentum": 0.9,
+            "weight_decay": 0.0005,
+            "cos_lr": false,
+            "warmup_epochs": 3.0,
+            "cls_pw": 0.0,
+            "mosaic": 0.25,
+            "close_mosaic": 5,
+            "plots": false,
+            "workers": 4,
+            "cache": "ram",
+            "augmentation": {
+              "hsv_h": 0.0,
+              "hsv_s": 0.0,
+              "hsv_v": 0.0,
+              "degrees": 0.0,
+              "translate": 0.1,
+              "scale": 0.5,
+              "shear": 0.0,
+              "perspective": 0.0,
+              "flipud": 0.0,
+              "fliplr": 0.5,
+              "mixup": 0.0,
+              "copy_paste": 0.0
+            }
+          },
+          "view_sha256": "a91c7ce30281a4bf8b1839e01993ca414fabd87c84f508517c57371b3a717dc7",
+          "started_utc": "2026-12-25T16:49:34.748709+00:00",
+          "finished_utc": "2026-12-25T17:03:44.414479+00:00",
+          "exit_code": 0,
+          "best_epoch": 20,
+          "validation_map50_95": 0.28507,
+          "validation_by_class": {
+            "split": "validation",
+            "images": 354,
+            "classes": {
+              "caries": {
+                "precision": 0.6089135260345085,
+                "recall": 0.7016129032258065,
+                "ap50": 0.6574223340245516,
+                "ap50_95": 0.4122739499200299,
+                "reference_boxes": 124
+              },
+              "calculus": {
+                "precision": 0.5988061760544976,
+                "recall": 0.5141700404858299,
+                "ap50": 0.6195890580304225,
+                "ap50_95": 0.4416877200448429,
+                "reference_boxes": 247
+              },
+              "hypodontia": {
+                "precision": 0.3565474937840937,
+                "recall": 0.21428571428571427,
+                "ap50": 0.18832932653493653,
+                "ap50_95": 0.08748664802705454,
+                "reference_boxes": 28
+              },
+              "mouth_ulcer": {
+                "precision": 0.6752648751828455,
+                "recall": 0.49795918367346936,
+                "ap50": 0.5306721086159313,
+                "ap50_95": 0.22577273195441355,
+                "reference_boxes": 245
+              },
+              "tooth_discoloration": {
+                "precision": 0.5034730911826434,
+                "recall": 0.4899328859060403,
+                "ap50": 0.49651457946532784,
+                "ap50_95": 0.3092473614268434,
+                "reference_boxes": 149
+              },
+              "gingivitis": {
+                "precision": 0.6105715366100014,
+                "recall": 0.3588442111539794,
+                "ap50": 0.4339640365559539,
+                "ap50_95": 0.2271260631342745,
+                "reference_boxes": 284
+              }
+            },
+            "map50": 0.48774857387118725,
+            "map50_95": 0.2839324124179098
+          },
+          "image_presence_at_best_box_epoch": {
+            "classes": {
+              "calculus": {
+                "f1": 0.6213592233009709,
+                "fn": 19,
+                "fp": 20,
+                "precision": 0.6153846153846154,
+                "recall": 0.6274509803921569,
+                "tn": 283,
+                "tp": 32
+              },
+              "caries": {
+                "f1": 0.8067226890756303,
+                "fn": 7,
+                "fp": 16,
+                "precision": 0.75,
+                "recall": 0.8727272727272727,
+                "tn": 283,
+                "tp": 48
+              },
+              "gingivitis": {
+                "f1": 0.8851063829787233,
+                "fn": 17,
+                "fp": 10,
+                "precision": 0.9122807017543859,
+                "recall": 0.859504132231405,
+                "tn": 223,
+                "tp": 104
+              },
+              "hypodontia": {
+                "f1": 0.4375,
+                "fn": 12,
+                "fp": 6,
+                "precision": 0.5384615384615384,
+                "recall": 0.3684210526315789,
+                "tn": 329,
+                "tp": 7
+              },
+              "mouth_ulcer": {
+                "f1": 0.9341317365269461,
+                "fn": 7,
+                "fp": 4,
+                "precision": 0.9512195121951219,
+                "recall": 0.9176470588235294,
+                "tn": 265,
+                "tp": 78
+              },
+              "tooth_discoloration": {
+                "f1": 0.5,
+                "fn": 20,
+                "fp": 10,
+                "precision": 0.6,
+                "recall": 0.42857142857142855,
+                "tn": 309,
+                "tp": 15
+              }
+            },
+            "confidence": 0.25,
+            "epoch": 20,
+            "macro_classes": 6,
+            "macro_f1": 0.6974700053137117
+          },
+          "known_negative_confusion_counts": {
+            "calculus": {
+              "fp": 20,
+              "tn": 283
+            },
+            "caries": {
+              "fp": 16,
+              "tn": 283
+            },
+            "gingivitis": {
+              "fp": 10,
+              "tn": 223
+            },
+            "hypodontia": {
+              "fp": 6,
+              "tn": 329
+            },
+            "mouth_ulcer": {
+              "fp": 4,
+              "tn": 265
+            },
+            "tooth_discoloration": {
+              "fp": 10,
+              "tn": 309
+            }
+          },
+          "promoted": false,
+          "promotion_reason": "did not exceed fixed control by the 0.000 screening margin"
+        }
+      }
+    }
+  ]
+}

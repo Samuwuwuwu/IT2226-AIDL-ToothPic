@@ -1,0 +1,59 @@
+schema_version: 1
+name: dental-v2.1-soft-dfl-matched-mosaic
+dataset: data/detection/dental_canonical_v2_1/dataset.yaml
+dataset_lock: data/detection/dental_canonical_v2_1/dataset_lock.json
+allow_derived_v2: true
+dataset_policy: dental-canonical-v2-derived
+comparison_mode: fixed_control
+recipe_profile: v2_1_soft_dfl_mosaic_20ep
+active_classes:
+  - caries
+  - calculus
+  - hypodontia
+  - mouth_ulcer
+  - tooth_discoloration
+  - gingivitis
+unsupported_classes:
+  plaque: no_positive_supervision
+
+promotion:
+  primary_metric: box_map50_95
+  minimum_screen_improvement: 0.0
+  compare_each_challenger_to: exact-dfl-mosaic-control
+  test_used_for_selection: false
+  validation_population: frozen_v2_validation_354_images
+  report_also:
+    - per_class_box_ap50_95
+    - per_class_precision_recall
+    - image_presence_confusion_counts_at_0_25
+
+arms:
+  - id: exact-dfl-mosaic-control
+    kind: baseline
+    hypothesis: "Measure the pseudo-free V2.1 control using the promoted V2 mosaic recipe."
+    changes: {}
+  - id: soft-dfl-05bin-mosaic
+    kind: challenger
+    parent: exact-dfl-mosaic-control
+    hypothesis: "A 0.5-bin Gaussian DFL target may soften edge supervision without changing assignment or annotations."
+    changes:
+      soft_dfl_sigma: 0.5
+  - id: soft-dfl-10bin-mosaic
+    kind: challenger
+    parent: exact-dfl-mosaic-control
+    hypothesis: "A 1.0-bin Gaussian DFL target may improve tolerance to box-boundary disagreement."
+    changes:
+      soft_dfl_sigma: 1.0
+
+record_fields:
+  - recipe_profile
+  - resolved_recipe
+  - recipe_sha256
+  - dataset_manifest_sha256
+  - initial_checkpoint_sha256
+  - seed
+  - effective_training_arguments
+  - per_class_validation_metrics
+  - image_presence_metrics
+  - elapsed_seconds
+  - decision

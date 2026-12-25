@@ -1,5 +1,13 @@
 # ToothPic V2.1 and soft box supervision screen
 
+> Historical recipe correction: this screen used `cos_lr=true` and `mosaic=0`.
+> The promoted V2 final recipe used `cos_lr=false`, `mosaic=0.25`, and closed
+> mosaic for the final five epochs. The three arms below are matched to one
+> another, so their internal deltas remain useful. Their direct deltas against
+> the promoted V2 champion are not recipe-matched and must not be used to claim
+> that soft DFL beat or lost to that champion. The matched follow-up is recorded
+> separately under `ml/results/dental_v2_1_soft_dfl_mosaic/` when complete.
+
 ## Dataset decision
 
 V2.1 removes every school-teacher box. From V2 it removes 1,720 active teacher boxes and 15 pseudo-only training images; 148 affected images remain with their source-native boxes. The train split is 2,880 images. Validation (354) and test (355) image populations and targets are unchanged. The official V2 export remains frozen and untouched. The local V2.1 export is reproducible with `scripts/dental/build_dental_v2_1.py`; its portable lock is `docs/data/dental_canonical_v2_1.lock.json`.
