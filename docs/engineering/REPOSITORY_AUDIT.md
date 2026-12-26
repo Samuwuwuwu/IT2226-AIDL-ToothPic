@@ -1,9 +1,10 @@
-# Repository audit and handoff plan
+# Repository audit and implementation record
 
 Status: initial read-only audit, 2026-12-26. This is the gate for the staged
-handoff work; it is not a claim that every local artifact has been recovered.
+documentation and cleanup work; it is not a claim that every local artifact
+has been recovered.
 
-## Terms used in this handoff
+## Terms used here
 
 - A **photo family** is a set of files believed to show the same underlying
   photograph, including resized, padded, compressed or augmented copies. It is
@@ -47,12 +48,12 @@ handoff work; it is not a claim that every local artifact has been recovered.
   worker is documented in `docs/DETECTION_TRAINING.md`; training stays in the
   ML environment.
 
-### Problems that affect handoff
+### Problems that affect maintenance and reproduction
 
 1. **Current-state documents disagree.** `docs/data/DENTAL_CANONICAL.md` says
    V2 is current, then says V2.1 is the teacher-free training population.
    `docs/DETECTION_TRAINING.md` describes V2 and old V1 metrics as the primary
-   story. The experiment index has newer V2.1 evidence. A teammate can follow
+   story. The experiment index has newer V2.1 evidence. Readers could follow
    an obsolete command while believing it is current.
 2. **V2.1 test evaluation has a real entrypoint gap.** The experiment runner
    intentionally never scores test. `ml/src/aidl_ml/detection/evaluate.py`
@@ -64,7 +65,7 @@ handoff work; it is not a claim that every local artifact has been recovered.
    `data/detection/dental_canonical_v2_1/export.json` records source hashes but
    also a machine-specific `derived_from` path. The repo has source inventories
    and instructions, but it cannot supply all private/authenticated archives or
-   the trained checkpoint. The teammate guide must say exactly which inputs are
+   the trained checkpoint. The ML workflow guide must say exactly which inputs are
    absent and what is still locally reproducible.
 4. **Research records are split across documents, commits and ignored run
    folders.** The V2.1 summary exports are tracked, while detailed logs,
@@ -82,7 +83,7 @@ handoff work; it is not a claim that every local artifact has been recovered.
    rewrite working dataset or training code.
 7. **The worktree contains untracked generated result fragments and one local
    geometry-audit script.** These were present before this audit. They are not
-   part of the handoff commits and must not be staged or removed as “clutter.”
+   part of the documentation commits and must not be staged or removed as clutter.
 
 ## Implementation plan and commit boundaries
 
@@ -120,9 +121,9 @@ ignored research runs and untracked prior artifacts are preserved.
    metadata. Add only download/build steps that can be validated without
    access-control bypass or private redistribution. Make unavailable sources
    explicit.
-7. **Onboarding and handoff** (`docs(handoff): publish teammate reproduction
+7. **Setup and workflow guide** (`docs(handoff): publish teammate reproduction
    guide`). Reorganize the index around getting started, data, research,
-   development and handoff. Update root and ML readmes; include real commands,
+   development and setup. Update root and ML readmes; include real commands,
    hardware evidence, artifact availability, application integration and a
    claim-to-evidence table.
 
@@ -135,28 +136,27 @@ ignored research runs and untracked prior artifacts are preserved.
 - Compare exported checkpoint/config/dataset digests with the run session.
 - Do not run new exploratory training, alter dataset semantics, prune local
   outputs, or push the commits. The one authorized 100-epoch champion run is
-  the final handoff model run, not a research sweep.
+  the final model run recorded here, not a research sweep.
 
 ## Known audit limits
 
 This audit can inspect tracked Git history, repository documentation and files
 available on this machine. It cannot prove the full contents of prior chat
 sessions, recover ignored artifacts from another computer, establish a
-dataset's license beyond source documentation, or verify that a teammate can
-access credentials/private archives. Those limits will remain visible in the
-final handoff.
+dataset's license beyond source documentation, or verify access to credentials
+and private archives. Those limits remain visible in the final documentation.
 
 ## Phase status update
 
 The audit, chronology and decision records were committed separately as
 `e53899c`, `9e51f01` and `5d00285`. The narrow code fixes for locked V2.1
 evaluation and six-class Scan name mapping were committed as `f55fffa`.
-Dataset-input verification and the current acquisition guide are the next
-reviewable phase. The final V2.1 run and test report are complete and linked
-from the teammate guide. The full ML suite and documentation link checks still
-need a final post-fix rerun. A teammate can follow the documented code and
-commands, but cannot recreate the exact data or load the current checkpoint
-from a clean clone: one pinned visual-triage input has a changed hash, and the
-data and weights are local and not distributed. That is a concrete remaining
-reproducibility blocker, not a missing training instruction. This update
-supersedes the initial plan's pending items, not its audit findings.
+Dataset-input verification and the acquisition guide were committed as
+`0aa4e13`. The final V2.1 run and test report are complete and linked from the
+ML workflow guide. The full ML suite passes 229 tests, and links in the changed
+documents resolve. The documented commands explain how to run the code, but a
+clean clone cannot recreate the exact data or load the current checkpoint: one
+pinned visual-triage input has a changed hash, and the data and weights are
+local. That is a concrete reproduction blocker, not a missing instruction.
+This update supersedes the initial plan's pending items, not its audit
+findings.

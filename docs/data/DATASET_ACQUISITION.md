@@ -120,7 +120,7 @@ current export itself passes its V2.1 lock check.
 
 Some provenance still refers to the original developer's absolute path, and
 not every source has a verified direct archive URL, machine-readable license
-or public redistribution right. A new teammate can use a supplied copy of the
+or public redistribution right. A developer can use a supplied copy of the
 local dataset and verify its lock, but independent reconstruction from only
 this Git checkout is not yet fully demonstrated.
 

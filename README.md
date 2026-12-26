@@ -11,7 +11,7 @@ Tooth localization and structural assessment remain planned. See the
 [detection guide](docs/DETECTION_TRAINING.md), [dataset register](docs/DATASETS.md),
 [architecture](docs/ARCHITECTURE.md) and [ML guide](ml/README.md).
 
-The [ML handoff](docs/handoff/TEAMMATE_HANDOFF.md) gives the current model
+The [ML workflow and current status](docs/ml/WORKFLOW_AND_STATUS.md) gives the current model
 state, reproducibility limits, training and evaluation commands, and Scan
 integration path. The [research chronology](docs/research/CHRONOLOGY_AND_EXPERIMENT_REGISTRY.md)
 links historical experiments to their evidence.

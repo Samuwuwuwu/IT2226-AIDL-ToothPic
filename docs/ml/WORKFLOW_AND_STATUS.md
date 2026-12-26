@@ -1,10 +1,11 @@
-# ToothPic ML handoff
+# ML workflow and current status
 
-This is the short route for a teammate taking over the machine-learning work.
-The detailed history is in the [research chronology](../research/CHRONOLOGY_AND_EXPERIMENT_REGISTRY.md)
-and [decision and AI-use record](../research/DECISIONS_AND_AI_ORCHESTRATION.md).
-The [repository audit](REPOSITORY_AUDIT_AND_PLAN.md) records what was checked
-and what remains hard to reproduce.
+This document describes the current dataset, training, evaluation and Scan
+inference workflow. The development record is in the
+[research chronology](../research/CHRONOLOGY_AND_EXPERIMENT_REGISTRY.md) and
+[decision and AI-use record](../research/DECISIONS_AND_AI_ORCHESTRATION.md).
+The [repository audit](../engineering/REPOSITORY_AUDIT.md) records what was
+checked and what remains hard to reproduce.
 
 ## Current state
 
@@ -17,7 +18,7 @@ and what remains hard to reproduce.
   training images into one training example. Early stopping ended the run
   after 83 epochs. The selected checkpoint scored validation AP50 0.506 and
   AP50-95 0.301; test AP50 was 0.477 and AP50-95 was 0.259. Full results are
-  in the [final run report](../ml/results/dental_v2_1_final_champion/README.md).
+  in the [final run report](results/dental_v2_1_final_champion/README.md).
 - The current export passes its local V2.1 lock check. The source-input check
   currently finds 30/31 pinned inputs unchanged and 1,645/1,645 Sonata image
   and label pairs unchanged. One old visual-triage file differs from the hash
@@ -25,8 +26,8 @@ and what remains hard to reproduce.
   yet verified. Details and hashes are in the
   [acquisition guide](../data/DATASET_ACQUISITION.md).
 - Dataset files, archives, training logs and weights are local and ignored by
-  Git. The final checkpoint is not distributed to teammates yet. Do not assume
-  that cloning this repository supplies it.
+  Git. The final checkpoint is not in the repository. Cloning alone does not
+  provide it; use an approved shared copy or retrain.
 
 The local checkpoint is at
 `ml/runs/detection/dental_v2_1_final_champion/runs/final-exact-dfl-mosaic_s42/weights/best.pt`.
@@ -99,7 +100,7 @@ ml\.venv\Scripts\python.exe -m aidl_ml.detection.evaluate --checkpoint ml\runs\d
 The evaluator verifies the checkpoint sidecar and V2.1 lock. Keep validation
 and test outputs separate. Do not select a confidence threshold or model from
 the final test output. The completed run's compact metrics are in
-[`docs/ml/results/dental_v2_1_final_champion/`](../ml/results/dental_v2_1_final_champion/README.md).
+  [final V2.1 run report](results/dental_v2_1_final_champion/README.md).
 The test has 355 images and 1,189 boxes. Image F1 is 0.800 when negatives are
 limited to the 36 complete normal controls; it is 0.718 if every unlabelled
 condition is assumed absent. These scores answer different questions. The
@@ -162,7 +163,7 @@ exports out of Git.
 The current labels can omit a real condition, and different datasets draw
 boxes around different amounts of tooth or gum. A photo grouping cannot prove
 patient independence. Plaque is absent. Some source archives require accounts
-or have unclear reuse terms. The tracked run summaries do not replace the full
-local logs. The final V2.1 model result, test report and checkpoint hashes must
-be added after the authorized final run completes. A teammate still needs an
-approved shared location for data and model weights.
+or have unclear reuse terms. The tracked run summary does not replace the full
+local logs. The final V2.1 model result and checkpoint hash are in the
+[run report](results/dental_v2_1_final_champion/README.md). The data and model
+weights still need an approved shared location for independent reproduction.

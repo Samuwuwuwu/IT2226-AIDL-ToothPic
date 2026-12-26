@@ -1,6 +1,6 @@
 # ToothPic V2.1 final champion run
 
-This is the final handoff run requested after the experiment phase. It tested
+This is the final run requested after the experiment phase. It tested
 the existing best-supported recipe on the locked pseudo-free V2.1 dataset; it
 did not introduce a new training method.
 
@@ -25,7 +25,7 @@ path is `ml/runs/detection/dental_v2_1_final_champion/runs/final-exact-dfl-mosai
 Its SHA-256 is
 `c5b3cc6a8e0a6c7e362670c088fe82852e7f4991ea2c8c7024a137e76cb07a1a`.
 The `.provenance.json` sidecar beside it binds that checkpoint to the V2.1
-manifest. A teammate needs an approved shared copy of both files or must
+manifest. Another developer needs an approved shared copy of both files or must
 retrain.
 
 ## Results
@@ -68,7 +68,7 @@ the exported labels and boxes on those images; it is not a test of one source
 with every other source held out. Some photo families can appear in multiple
 source slices.
 
-## What happened during handoff
+## What happened after training
 
 The training reached early stopping, saved valid `best.pt` and `last.pt`, and
 printed its validation metrics. Then the trainer crashed while creating the
@@ -100,7 +100,8 @@ then run an evaluator check on validation before opening the frozen test split.
 
 - **Developer direction, supported by the conversation:** finish the current
   champion run; keep it aligned with the established mosaic recipe; preserve
-  results; complete the handoff; make documentation readable to a teammate;
+  results; complete the documentation; make the workflow readable to another
+  developer;
   and record decisions and AI-assisted work without inventing authorship or
   motivation.
 - **Measured finding:** the selected six-class run completed 83 epochs. Test
@@ -118,8 +119,8 @@ then run an evaluator check on validation before opening the frozen test split.
   independent reconstruction is currently blocked.
 - **Still unknown:** whether the final-test difference is noise, how well the
   model transfers to patients or clinics not represented by these sources,
-  and whether a teammate can obtain the missing source artifact. This handoff
-  does not guess.
+  and whether another developer can obtain the missing source artifact. This
+  record does not guess.
 
 ## Files
 
