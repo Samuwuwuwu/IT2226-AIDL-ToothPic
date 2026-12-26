@@ -244,6 +244,11 @@ def main():
         metadata["effective_training_arguments"] = {
             key: getattr(trainer.args, key) for key in selected if hasattr(trainer.args, key)
         }
+        metadata["active_loss_implementation"] = {
+            "bbox_loss": getattr(trainer, "active_bbox_loss", None),
+            "dfl_loss": getattr(trainer, "active_dfl_loss", None),
+        }
+        metadata["active_model_architecture"] = getattr(trainer, "active_model_architecture", None)
         optimizer = getattr(trainer, "optimizer", None)
         if optimizer is not None:
             metadata["resolved_optimizer"] = {

@@ -1,0 +1,5 @@
+arm,seed_count,seeds,control_mean,challenger_mean,paired_delta_mean,paired_delta_sample_sd,positive_seed_count
+box-guided-zoom-p025,1,42,0.29496,0.29498,2.0000000000020002e-05,,1
+capped-box-size-weight,1,42,0.29496,0.29496,0.0,,0
+mixstyle-mild-confirmation,1,42,0.29496,0.29297,-0.0019899999999999918,,0
+wiou-v3-shape-fixed,1,42,0.29496,0.28793,-0.007029999999999981,,0

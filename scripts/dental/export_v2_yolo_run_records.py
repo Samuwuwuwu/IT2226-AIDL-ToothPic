@@ -10,6 +10,7 @@ from __future__ import annotations
 import argparse
 import csv
 import json
+import statistics
 import shutil
 from pathlib import Path
 
@@ -29,6 +30,7 @@ ARM_FIELDS = (
     "started_utc", "finished_utc",
     "exit_code", "best_epoch", "validation_map50_95", "validation_by_class",
     "image_presence_at_best_box_epoch", "known_negative_confusion_counts",
+    "source_positive_slice_metrics",
     "promoted", "promotion_reason",
 )
 
@@ -122,6 +124,7 @@ def render_summary(records: list[dict], arm_rows: list[dict], test_metrics: dict
         "# Exported V2 YOLO run summary", "",
         "Generated from the local session records by `scripts/dental/export_v2_yolo_run_records.py`.",
         "The full per-class metrics and recipe metadata are in `run_metrics.json`; epoch histories are in `epoch_metrics/`.",
+        "Source-positive slice TP/FP/FN diagnostics are in `per_source_class_metrics.csv`; those slices do not contain source-negative-only images and are not held-source benchmarks.",
         "", "## Training arms", "",
         "| Session | Recipe profile | Seed | Arm | Status | Best epoch | Val AP50 | Val AP50-95 | Image macro F1 | Promoted |",
         "|---|---|---:|---|---|---:|---:|---:|---:|---|",
@@ -156,6 +159,70 @@ def render_summary(records: list[dict], arm_rows: list[dict], test_metrics: dict
     return "\n".join(lines) + "\n"
 
 
+def paired_seed_rows(sessions: list[Path]) -> tuple[list[dict], list[dict]]:
+    """Aggregate same-session challenger-minus-control deltas by seed."""
+    paired: dict[str, list[dict]] = {}
+    per_class: dict[tuple[str, str], list[dict]] = {}
+    for session in sessions:
+        source = read_json(session / "session.json")
+        arms = source.get("arms", {})
+        controls = [row for row in arms.values() if row.get("rank") == 0 and
+                    row.get("status") == "completed" and row.get("validation_map50_95") is not None]
+        if len(controls) != 1:
+            continue
+        control = controls[0]
+        control_score = float(control["validation_map50_95"])
+        seed = source.get("screen_seed")
+        for arm_id, arm in arms.items():
+            if arm_id == control.get("arm_id") or arm.get("status") != "completed":
+                continue
+            score = arm.get("validation_map50_95")
+            if score is None:
+                continue
+            row = {"arm": arm_id, "session": session.name, "seed": seed,
+                   "control": control_score, "challenger": float(score),
+                   "delta": float(score) - control_score}
+            paired.setdefault(arm_id, []).append(row)
+            control_classes = control.get("validation_by_class", {}).get("classes", {})
+            challenger_classes = arm.get("validation_by_class", {}).get("classes", {})
+            for class_name in sorted(set(control_classes) & set(challenger_classes)):
+                base_ap = control_classes[class_name].get("ap50_95")
+                challenger_ap = challenger_classes[class_name].get("ap50_95")
+                if base_ap is None or challenger_ap is None:
+                    continue
+                per_class.setdefault((arm_id, class_name), []).append({
+                    "session": session.name, "seed": seed,
+                    "control": float(base_ap), "challenger": float(challenger_ap),
+                    "delta": float(challenger_ap) - float(base_ap),
+                })
+
+    summary_rows = []
+    for arm_id, rows in sorted(paired.items()):
+        deltas = [row["delta"] for row in rows]
+        summary_rows.append({
+            "arm": arm_id, "seed_count": len(rows),
+            "seeds": ";".join(str(row["seed"]) for row in rows),
+            "control_mean": statistics.fmean(row["control"] for row in rows),
+            "challenger_mean": statistics.fmean(row["challenger"] for row in rows),
+            "paired_delta_mean": statistics.fmean(deltas),
+            "paired_delta_sample_sd": statistics.stdev(deltas) if len(deltas) > 1 else None,
+            "positive_seed_count": sum(delta > 0 for delta in deltas),
+        })
+    class_rows = []
+    for (arm_id, class_name), rows in sorted(per_class.items()):
+        deltas = [row["delta"] for row in rows]
+        class_rows.append({
+            "arm": arm_id, "class": class_name, "seed_count": len(rows),
+            "seeds": ";".join(str(row["seed"]) for row in rows),
+            "control_mean_ap50_95": statistics.fmean(row["control"] for row in rows),
+            "challenger_mean_ap50_95": statistics.fmean(row["challenger"] for row in rows),
+            "paired_delta_mean_ap50_95": statistics.fmean(deltas),
+            "paired_delta_sample_sd": statistics.stdev(deltas) if len(deltas) > 1 else None,
+            "positive_seed_count": sum(delta > 0 for delta in deltas),
+        })
+    return summary_rows, class_rows
+
+
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--session", action="append", type=Path, required=True,
@@ -177,7 +244,7 @@ def main() -> int:
     epoch_dir.mkdir(exist_ok=True)
 
     records, arm_rows, epoch_rows = [], [], []
-    class_rows, ledger_rows = [], []
+    class_rows, source_class_rows, ledger_rows = [], [], []
     recipe_dir = output / "recipes"
     recipe_dir.mkdir(exist_ok=True)
     for session in sessions:
@@ -188,6 +255,22 @@ def main() -> int:
         raw_session = read_json(session / "session.json")
         raw_arms = raw_session.get("arms", {})
         for arm_id, raw_arm in raw_session.get("arms", {}).items():
+            for metrics in raw_arm.get("source_positive_slice_metrics", []):
+                source_class_rows.append({
+                    "session": session.name,
+                    "seed": raw_session.get("screen_seed"),
+                    "arm": arm_id,
+                    "source": metrics.get("source"),
+                    "class": metrics.get("class"),
+                    "positive_images": metrics.get("positive_images"),
+                    "photo_families": metrics.get("photo_families"),
+                    "reference_boxes": metrics.get("reference_boxes"),
+                    "tp": metrics.get("tp"),
+                    "fp": metrics.get("fp"),
+                    "fn": metrics.get("fn"),
+                    "precision": metrics.get("precision"),
+                    "recall": metrics.get("recall"),
+                })
             parent_id = raw_arm.get("parent_champion")
             parent_arm = raw_arms.get(parent_id, {}) if parent_id else {}
             parent_recipe = raw_arm.get("parent_recipe")
@@ -252,7 +335,11 @@ def main() -> int:
     write_json(output / "run_metrics.json", {"schema_version": 1, "sessions": records})
     write_csv(output / "all_epoch_metrics.csv", epoch_rows)
     write_csv(output / "per_class_metrics.csv", class_rows)
+    write_csv(output / "per_source_class_metrics.csv", source_class_rows)
     write_csv(output / "challenger_decisions.csv", ledger_rows)
+    paired_rows, paired_class_rows = paired_seed_rows(sessions)
+    write_csv(output / "paired_seed_summary.csv", paired_rows)
+    write_csv(output / "paired_seed_per_class.csv", paired_class_rows)
 
     test_metrics = None
     if args.test_evaluation:

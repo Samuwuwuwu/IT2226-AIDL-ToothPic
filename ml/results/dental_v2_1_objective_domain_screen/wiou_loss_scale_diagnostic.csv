@@ -1,0 +1,4 @@
+checkpoint_epoch,train_images,ground_truth_boxes,wiou_iou_mean,ciou_box_loss,wiou_box_loss,wiou_over_ciou_box_loss,wiou_over_ciou_box_gradient_norm
+1,16,65,0.43750,34.67786,25.91247,0.7472,
+10,16,65,0.28418,23.75202,18.64395,0.7849,
+20,16,65,0.24072,21.30906,17.14923,0.8048,0.6692

@@ -1,0 +1,8 @@
+class,training_boxes,median_area_fraction,median_raw_factor,count_at_min_0_5,count_at_max_2_0
+all,9060,0.01931,1.000,2475,2628
+caries,932,0.02549,0.758,337,159
+calculus,1562,0.02076,0.930,310,193
+hypodontia,632,0.02198,0.878,177,144
+mouth_ulcer,1800,0.00431,2.000,174,1259
+tooth_discoloration,1629,0.01908,1.012,317,346
+gingivitis,2505,0.03438,0.562,1160,527

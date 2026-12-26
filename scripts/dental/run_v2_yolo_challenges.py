@@ -12,6 +12,7 @@ import shutil
 import subprocess
 import sys
 import time
+from collections import defaultdict
 from datetime import datetime, timezone
 from pathlib import Path
 
@@ -44,6 +45,12 @@ def code_fingerprint(plan_path: Path = PLAN) -> dict:
              REPO / "ml/src/aidl_ml/detection/segmentation_view.py",
              REPO / "ml/src/aidl_ml/detection/label_view.py",
              REPO / "ml/src/aidl_ml/detection/dataset_export.py"]
+    raw_plan = yaml.safe_load(plan_path.read_text(encoding="utf8"))
+    model_yaml_values = [raw_plan.get("recipe_overrides", {}).get("model_yaml")]
+    model_yaml_values.extend(arm.get("changes", {}).get("model_yaml") for arm in raw_plan.get("arms", []))
+    for value in filter(None, model_yaml_values):
+        model_yaml_path = Path(value)
+        paths.append((model_yaml_path if model_yaml_path.is_absolute() else REPO / model_yaml_path).resolve())
     rows = {path.relative_to(REPO).as_posix(): sha(path) for path in paths}
     digest = hashlib.sha256(json.dumps(rows, sort_keys=True).encode()).hexdigest()
     return {"files": rows, "sha256": digest}
@@ -164,6 +171,8 @@ def make_view(base: dict, active_classes: list[str], recipe: dict,
     view["toothpic_augmentation"] = copy.deepcopy(recipe.get("augmentation", {}))
     view["toothpic_negative_policy"] = recipe["negative_policy"]
     view["toothpic_family_sampling"] = recipe["family_sampling"]
+    view["toothpic_source_balanced_sampling"] = bool(recipe.get("source_balanced_sampling", False))
+    view["toothpic_source_balance_max_weight"] = float(recipe.get("source_balance_max_weight", 2.0))
     view["toothpic_preprocess"] = recipe["preprocess"]
     view["toothpic_preprocess_scope"] = recipe.get("preprocess_scope", "train_val")
     view["toothpic_clahe_clip_limit"] = float(recipe.get("clahe_clip_limit", 2.0))
@@ -181,6 +190,23 @@ def make_view(base: dict, active_classes: list[str], recipe: dict,
     view["toothpic_mixstyle_probability"] = float(recipe.get("mixstyle_probability", 0.0))
     view["toothpic_mixstyle_alpha"] = float(recipe.get("mixstyle_alpha", 0.1))
     view["toothpic_mixstyle_stages"] = list(recipe.get("mixstyle_stages", []))
+    view["toothpic_box_size_weight"] = bool(recipe.get("box_size_weight", False))
+    view["toothpic_box_size_min_weight"] = float(recipe.get("box_size_min_weight", 0.5))
+    view["toothpic_box_size_max_weight"] = float(recipe.get("box_size_max_weight", 2.0))
+    view["toothpic_box_guided_zoom_probability"] = float(recipe.get("box_guided_zoom_probability", 0.0))
+    view["toothpic_box_guided_zoom_max_area_fraction"] = float(
+        recipe.get("box_guided_zoom_max_area_fraction", 0.01))
+    view["toothpic_box_guided_zoom_factor"] = float(recipe.get("box_guided_zoom_factor", 2.0))
+    view["toothpic_box_guided_zoom_placement"] = recipe.get("box_guided_zoom_placement", "before_mosaic")
+    view["toothpic_box_guided_zoom_native_resolution"] = bool(
+        recipe.get("box_guided_zoom_native_resolution", False))
+    view["toothpic_box_guided_zoom_class_probabilities"] = recipe.get(
+        "box_guided_zoom_class_probabilities", {})
+    if recipe.get("model_yaml"):
+        model_yaml_path = Path(recipe["model_yaml"])
+        model_yaml_path = model_yaml_path if model_yaml_path.is_absolute() else REPO / model_yaml_path
+        view["toothpic_model_yaml"] = str(model_yaml_path.resolve())
+        view["toothpic_model_yaml_sha256"] = recipe.get("model_yaml_sha256")
     view["toothpic_perspective"] = recipe["perspective"]
     view["toothpic_box_gain"] = recipe["box_gain"]
     view["toothpic_dfl_gain"] = recipe["dfl_gain"]
@@ -215,7 +241,8 @@ def apply_arm(recipe: dict, arm: dict) -> dict:
     updated = dict(recipe)
     change = arm.get("changes", {})
     supported_changes = {
-        "cross_class_unboxed_targets", "sampling", "preprocessing", "preprocessing_scope",
+        "cross_class_unboxed_targets", "sampling", "source_balanced_sampling", "source_balance_max_weight",
+        "preprocessing", "preprocessing_scope",
         "perspective", "box_loss_gain", "dfl_loss_gain", "epochs", "target_jitter",
         "center_jitter_fraction", "size_jitter_min", "size_jitter_max", "mao_refinement",
         "mao_warmup_epochs", "mao_iou_threshold", "mao_update_fraction", "optimizer", "lr0",
@@ -224,7 +251,10 @@ def apply_arm(recipe: dict, arm: dict) -> dict:
         "box_regression_loss", "classification_loss", "quality_focal_beta", "varifocal_gamma",
         "varifocal_alpha", "wiou_alpha", "wiou_delta", "wiou_momentum", "clahe_clip_limit",
         "clahe_tile_grid", "stochastic_clahe_probability", "mixstyle_probability", "mixstyle_alpha",
-        "mixstyle_stages",
+        "mixstyle_stages", "box_size_weight", "box_size_min_weight", "box_size_max_weight",
+        "box_guided_zoom_probability", "box_guided_zoom_max_area_fraction", "box_guided_zoom_factor",
+        "box_guided_zoom_placement", "box_guided_zoom_native_resolution",
+        "box_guided_zoom_class_probabilities", "model_yaml",
     }
     unknown = set(change) - supported_changes
     if unknown:
@@ -236,6 +266,10 @@ def apply_arm(recipe: dict, arm: dict) -> dict:
         updated["negative_policy"] = "cross_class_closed_world"
     if "sampling" in change:
         updated["family_sampling"] = True
+    if change.get("source_balanced_sampling"):
+        updated["source_balanced_sampling"] = True
+    if "source_balance_max_weight" in change:
+        updated["source_balance_max_weight"] = float(change["source_balance_max_weight"])
     if change.get("preprocessing"):
         updated["preprocess"] = change["preprocessing"]
     if change.get("preprocessing_scope"):
@@ -243,9 +277,15 @@ def apply_arm(recipe: dict, arm: dict) -> dict:
     for key in ("box_regression_loss", "classification_loss", "quality_focal_beta", "varifocal_gamma",
                 "varifocal_alpha", "wiou_alpha", "wiou_delta", "wiou_momentum", "clahe_clip_limit",
                 "clahe_tile_grid", "stochastic_clahe_probability", "mixstyle_probability", "mixstyle_alpha",
-                "mixstyle_stages"):
+                "mixstyle_stages", "box_size_weight", "box_size_min_weight", "box_size_max_weight",
+                "box_guided_zoom_probability", "box_guided_zoom_max_area_fraction", "box_guided_zoom_factor",
+                "box_guided_zoom_native_resolution", "box_guided_zoom_class_probabilities"):
         if key in change:
             updated[key] = change[key]
+    if "box_guided_zoom_placement" in change:
+        updated["box_guided_zoom_placement"] = change["box_guided_zoom_placement"]
+    if "model_yaml" in change:
+        updated["model_yaml"] = change["model_yaml"]
     if "perspective" in change:
         updated["perspective"] = float(change["perspective"])
     if "box_loss_gain" in change:
@@ -342,13 +382,15 @@ def box_iou(left: list[float], right: list[float]) -> float:
 
 
 def write_error_bank(checkpoint: Path, view_path: Path, device: str, batch: int, output: Path,
-                     imgsz: int = 640) -> dict:
+                     imgsz: int = 640, augment: bool = False) -> dict:
     """Save a validation-only FP/FN bank at conf=.25 and IoU=.50 for inspection."""
     import cv2
     from ultralytics import YOLO
 
     data = yaml.safe_load(view_path.read_text(encoding="utf8"))
     root = Path(data["path"]).resolve()
+    provenance_path = root / "provenance.json"
+    provenance = json.loads(provenance_path.read_text(encoding="utf8")) if provenance_path.is_file() else {}
     val_path = Path(data["val"])
     if not val_path.is_absolute():
         val_path = root / val_path
@@ -379,11 +421,22 @@ def write_error_bank(checkpoint: Path, view_path: Path, device: str, batch: int,
     model = YOLO(str(checkpoint))
     counts = {name: {"tp": 0, "fp": 0, "fn": 0} for name in data["names"]}
     errors = {name: {"fp": [], "fn": []} for name in data["names"]}
+    source_stats = defaultdict(lambda: {"images": set(), "families": set(), "reference_boxes": 0,
+                                        "tp": 0, "fp": 0, "fn": 0})
     predictions = model.predict(source=[str(p) for p in images], stream=True, imgsz=imgsz,
                                 batch=batch, device=device, conf=0.25, iou=0.7,
-                                workers=0, verbose=False, save=False)
+                                workers=0, verbose=False, save=False, augment=augment)
     for result in predictions:
         image_path = Path(result.path).resolve()
+        image_id = image_path.stem
+        image_provenance = provenance.get(image_id, {})
+        family_id = image_provenance.get("photo_family_id") or image_provenance.get("split_group_id")
+        provenance_fields = {
+            "image_id": image_id,
+            "primary_source": image_provenance.get("primary_source", "unknown"),
+            "sources": image_provenance.get("sources", []),
+            "photo_family_id": family_id,
+        }
         image = cv2.imread(str(image_path))
         if image is None:
             raise ValueError(f"Unreadable validation image: {image_path}")
@@ -393,6 +446,34 @@ def write_error_bank(checkpoint: Path, view_path: Path, device: str, batch: int,
             for box in result.boxes:
                 pred.append({"class_id": int(box.cls.item()), "confidence": float(box.conf.item()),
                              "xyxy": [float(v) for v in box.xyxy[0].tolist()]})
+        source_gt = defaultdict(list)
+        for annotation in image_provenance.get("source_annotations", []):
+            source_name, class_name = annotation.get("source"), annotation.get("target")
+            box = annotation.get("box")
+            if source_name and class_name in data["names"] and isinstance(box, list) and len(box) == 4:
+                source_gt[(source_name, class_name)].append(
+                    [float(box[0]) * image.shape[1], float(box[1]) * image.shape[0],
+                     float(box[2]) * image.shape[1], float(box[3]) * image.shape[0]])
+        for (source_name, class_name), source_boxes in source_gt.items():
+            class_id = data["names"].index(class_name)
+            source_predictions = [row for row in pred if row["class_id"] == class_id]
+            matched_gt, matched_pred = set(), set()
+            pairs = sorted(((box_iou(candidate["xyxy"], reference), pi, gi)
+                            for pi, candidate in enumerate(source_predictions)
+                            for gi, reference in enumerate(source_boxes)), reverse=True)
+            for overlap, pi, gi in pairs:
+                if overlap < 0.5:
+                    break
+                if pi not in matched_pred and gi not in matched_gt:
+                    matched_pred.add(pi)
+                    matched_gt.add(gi)
+            stats = source_stats[(source_name, class_name)]
+            stats["images"].add(image_id)
+            stats["families"].add(family_id or image_id)
+            stats["reference_boxes"] += len(source_boxes)
+            stats["tp"] += len(matched_pred)
+            stats["fp"] += len(source_predictions) - len(matched_pred)
+            stats["fn"] += len(source_boxes) - len(matched_gt)
         for class_id, name in enumerate(data["names"]):
             gt_indices = [i for i, row in enumerate(gt) if row["class_id"] == class_id]
             pred_indices = [i for i, row in enumerate(pred) if row["class_id"] == class_id]
@@ -413,10 +494,12 @@ def write_error_bank(checkpoint: Path, view_path: Path, device: str, batch: int,
             counts[name]["fn"] += len(false_negatives)
             for p in false_positives:
                 errors[name]["fp"].append({"image": str(image_path), "focus": pred[p]["xyxy"],
-                                           "confidence": pred[p]["confidence"], "gt": gt, "pred": pred})
+                                           "confidence": pred[p]["confidence"], "gt": gt, "pred": pred,
+                                           **provenance_fields})
             for g in false_negatives:
                 errors[name]["fn"].append({"image": str(image_path), "focus": gt[g]["xyxy"],
-                                           "confidence": None, "gt": gt, "pred": pred})
+                                           "confidence": None, "gt": gt, "pred": pred,
+                                           **provenance_fields})
 
     output.mkdir(parents=True, exist_ok=True)
     sheets = []
@@ -439,7 +522,8 @@ def write_error_bank(checkpoint: Path, view_path: Path, device: str, batch: int,
                     ox = (index % cols) * cell_w + (cell_w - resized.shape[1]) // 2
                     oy = (index // cols) * cell_h + 28
                     sheet[oy:oy + resized.shape[0], ox:ox + resized.shape[1]] = resized
-                    cv2.putText(sheet, f"{kind.upper()} {name} {index + sheet_index + 1}",
+                    source = item.get("primary_source", "unknown")
+                    cv2.putText(sheet, f"{kind.upper()} {name} | {source} | {index + sheet_index + 1}",
                                 ((index % cols) * cell_w + 6, (index // cols) * cell_h + 18),
                                 cv2.FONT_HERSHEY_SIMPLEX, 0.48, (20, 20, 20), 1, cv2.LINE_AA)
                     for row in item["gt"]:
@@ -453,8 +537,43 @@ def write_error_bank(checkpoint: Path, view_path: Path, device: str, batch: int,
                 if not cv2.imwrite(str(destination), sheet):
                     raise OSError(f"Could not write contact sheet: {destination}")
                 sheets.append(str(destination))
+    records_path = output / "error_records.jsonl"
+    with records_path.open("w", encoding="utf8") as stream:
+        for name, groups in errors.items():
+            for kind, rows in groups.items():
+                for item in rows:
+                    same_class_gt = [row for row in item["gt"] if row["class_id"] == data["names"].index(name)]
+                    same_class_pred = [row for row in item["pred"]
+                                       if row["class_id"] == data["names"].index(name)]
+                    stream.write(json.dumps({
+                        "error_type": kind,
+                        "class": name,
+                        "image": item["image"],
+                        "focus_box_xyxy": item["focus"],
+                        "confidence": item["confidence"],
+                        "primary_source": item["primary_source"],
+                        "sources": item["sources"],
+                        "photo_family_id": item["photo_family_id"],
+                        "same_class_ground_truth": same_class_gt,
+                        "same_class_predictions": same_class_pred,
+                    }) + "\n")
     report = {"split": "validation", "confidence_threshold": 0.25, "iou_threshold": 0.5,
-              "counts": counts, "contact_sheets": sheets}
+              "test_time_augmentation": bool(augment),
+              "counts": counts, "contact_sheets": sheets,
+              "error_records": str(records_path),
+              "source_positive_slice_metrics": [
+                  {"source": source, "class": class_name,
+                   "positive_images": len(stats["images"]), "photo_families": len(stats["families"]),
+                   "reference_boxes": stats["reference_boxes"], "tp": stats["tp"],
+                   "fp": stats["fp"], "fn": stats["fn"],
+                   "precision": stats["tp"] / max(stats["tp"] + stats["fp"], 1),
+                   "recall": stats["tp"] / max(stats["tp"] + stats["fn"], 1)}
+                  for (source, class_name), stats in sorted(source_stats.items())
+              ],
+              "source_slice_policy": (
+                  "source-annotated positive images only; same-class FP/FN at confidence 0.25 and IoU 0.50; "
+                  "not a held-source benchmark and includes no source-negative-only images"
+              )}
     write_json(output / "error_bank.json", report)
     return report
 
@@ -603,6 +722,14 @@ def preflight(session: Path, device: str, batch: int, plan_path: Path = PLAN) ->
     model_path = model_path.resolve()
     if not model_path.is_file():
         raise FileNotFoundError(f"Pinned model initialization is missing: {model_path}")
+    for arm in plan["arms"]:
+        candidate = dict(recipe) if arm["kind"] == "baseline" else apply_arm(recipe, arm)
+        if candidate.get("model_yaml"):
+            model_yaml = Path(candidate["model_yaml"])
+            model_yaml = model_yaml if model_yaml.is_absolute() else REPO / model_yaml
+            model_yaml = model_yaml.resolve()
+            if not model_yaml.is_file():
+                raise FileNotFoundError(f"Configured model YAML is missing: {model_yaml}")
     if device.lower() not in {"cpu", "-1"} and not torch.cuda.is_available():
         raise RuntimeError("CUDA was requested but PyTorch cannot see a CUDA device")
     free_bytes = shutil.disk_usage(session.parent).free
@@ -708,6 +835,14 @@ def run(session: Path, device: str, seed: int, batch: int, plan_path: Path = PLA
                      apply_arm(recipe if not fixed_control else plan["base_recipe"], arm))
         candidate = dict(candidate)
         candidate["batch"] = batch
+        if candidate.get("model_yaml"):
+            model_yaml = Path(candidate["model_yaml"])
+            model_yaml = model_yaml if model_yaml.is_absolute() else REPO / model_yaml
+            model_yaml = model_yaml.resolve()
+            if not model_yaml.is_file():
+                raise FileNotFoundError(f"Configured model YAML is missing: {model_yaml}")
+            candidate["model_yaml"] = model_yaml.relative_to(REPO).as_posix()
+            candidate["model_yaml_sha256"] = sha(model_yaml)
         validate_recipe_contract(candidate, plan.get("recipe_contract"))
         control_id = next((item["id"] for item in plan["arms"] if item["kind"] == "baseline"), None)
         parent_id = (None if arm["kind"] == "baseline" else
@@ -918,13 +1053,19 @@ def run(session: Path, device: str, seed: int, batch: int, plan_path: Path = PLA
                     config_dir / f"{champ['arm_id']}_s{seed}.yaml", device, batch, report_dir,
                     imgsz=int(champ["recipe"].get("imgsz", 640)))
                 champ["validation_class_metrics"] = report
-            if not (report_dir / "error_bank.json").is_file():
+            error_bank_path = report_dir / "error_bank" / "error_bank.json"
+            existing_error_bank = (json.loads(error_bank_path.read_text(encoding="utf8"))
+                                   if error_bank_path.is_file() else {})
+            if "source_positive_slice_metrics" not in existing_error_bank:
                 errors = write_error_bank(Path(champ["checkpoint"]),
                     config_dir / f"{champ['arm_id']}_s{seed}.yaml", device, batch,
                     report_dir / "error_bank", imgsz=int(champ["recipe"].get("imgsz", 640)))
                 champ["known_box_errors_at_conf_0_25_iou_0_50"] = errors["counts"]
+                champ["source_positive_slice_metrics"] = errors["source_positive_slice_metrics"]
                 champ["contact_sheet_paths"] = errors["contact_sheets"]
                 state["arms"][champ["arm_id"]]["known_box_errors_at_conf_0_25_iou_0_50"] = errors["counts"]
+                state["arms"][champ["arm_id"]]["source_positive_slice_metrics"] = (
+                    errors["source_positive_slice_metrics"])
                 state["arms"][champ["arm_id"]]["contact_sheet_paths"] = errors["contact_sheets"]
             state["champion"] = champ
         except Exception as exc:

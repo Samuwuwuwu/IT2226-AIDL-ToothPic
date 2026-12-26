@@ -1,0 +1,3 @@
+session,seed,rank,arm_id,parent_champion_id,parent_recipe_sha256,recipe_sha256,validation_map50_95,promoted,reason,finished_utc
+v2_1_p2_small_box_head_s42_b16,42,0,exact-dfl-mosaic-control,,,e7e5d9bb7cb5af33fdf9dcc42e6157fafe59f0b8fff1b57beac7c8ecf7ad83b2,0.29496,True,fixed 20-epoch reference control,2026-12-26T01:52:50.973465+00:00
+v2_1_p2_small_box_head_s42_b16,42,1,yolo11s-p2-small-box-head,exact-dfl-mosaic-control,e7e5d9bb7cb5af33fdf9dcc42e6157fafe59f0b8fff1b57beac7c8ecf7ad83b2,e6aff4968386e254bb8b043b89eaa81e6b95dbafc910acca3f6e5695238eb101,0.29337,False,did not exceed fixed control by the 0.010 screening margin,2026-12-26T02:10:39.990094+00:00

@@ -1,0 +1,7 @@
+arm,class,seed_count,seeds,control_mean_ap50_95,challenger_mean_ap50_95,paired_delta_mean_ap50_95,paired_delta_sample_sd,positive_seed_count
+pixel-area-capped-box-size-weight-amp-safe,calculus,1,42,0.46224672382851806,0.4304403757018239,-0.03180634812669414,,0
+pixel-area-capped-box-size-weight-amp-safe,caries,1,42,0.44978451706702716,0.4489349682649082,-0.0008495488021189601,,0
+pixel-area-capped-box-size-weight-amp-safe,gingivitis,1,42,0.23628080148793246,0.22026707030471449,-0.016013731183217972,,0
+pixel-area-capped-box-size-weight-amp-safe,hypodontia,1,42,0.08801436001461084,0.08613113292214011,-0.0018832270924707267,,0
+pixel-area-capped-box-size-weight-amp-safe,mouth_ulcer,1,42,0.23506603674246254,0.23618364528633404,0.0011176085438714956,,1
+pixel-area-capped-box-size-weight-amp-safe,tooth_discoloration,1,42,0.2966136626358745,0.28165294382775274,-0.014960718808121776,,0

@@ -1,0 +1,80 @@
+schema_version: 1
+name: dental-v2.1-p2-small-box-head
+status: ready_for_preflight
+dataset: data/detection/dental_canonical_v2_1/dataset.yaml
+dataset_lock: data/detection/dental_canonical_v2_1/dataset_lock.json
+allow_derived_v2: true
+dataset_policy: dental-canonical-v2-derived
+comparison_mode: fixed_control
+recipe_profile: v2_1_soft_dfl_mosaic_20ep
+recipe_overrides:
+  soft_dfl_sigma: 0.0
+  batch: 16
+active_classes: [caries, calculus, hypodontia, mouth_ulcer, tooth_discoloration, gingivitis]
+unsupported_classes:
+  plaque: no_positive_supervision
+
+recipe_contract:
+  assertions:
+    imgsz: 640
+    batch: 16
+    optimizer: AdamW
+    mosaic: 0.25
+    close_mosaic: 5
+    soft_dfl_sigma: 0.0
+    negative_policy: cross_class_closed_world
+
+screen:
+  epochs: 20
+  seed: 42
+
+promotion:
+  primary_metric: box_map50_95
+  minimum_screen_improvement: 0.01
+  compare_each_challenger_to: exact-dfl-mosaic-control
+  test_used_for_selection: false
+  validation_population: frozen_v2_1_validation_354_images
+  report_also:
+    - per_class_ap50_ap75_ap50_95
+    - per_class_precision_recall
+    - image_presence_confusion_counts_at_0_25
+    - source_stratified_metrics
+    - best_epoch_and_learning_rate
+    - pretrained_detect_branch_transfer_counts
+
+stop_on_failure: true
+arms:
+  - id: exact-dfl-mosaic-control
+    kind: baseline
+    rank: 0
+    hypothesis: Same batch-8 reference as the P2 architecture challenger.
+    changes: {}
+
+  - id: yolo11s-p2-small-box-head
+    kind: challenger
+    rank: 1
+    parent: exact-dfl-mosaic-control
+    hypothesis: >-
+      About 30% of validation boxes occupy less than 1% of the image. A stride-4
+      P2 detection scale may recover small-lesion detail lost at the stock P3
+      stride-8 scale. Keep the six-class ontology, labels, optimizer, exact DFL,
+      Mosaic, input size and all transforms fixed. Initialize the added branch
+      randomly while shifting stock P3-P5 detection weights into P3-P5.
+    changes:
+      model_yaml: ml/configs/yolo11s_p2.yaml
+
+tracking:
+  immutable_arm_config_snapshot: true
+  resolved_recipe_sha256: true
+  parent_recipe_and_hash: true
+  append_only_promotion_ledger: true
+  record_each_seed_and_effective_training_arguments: true
+  preserve_every_winner_and_loser_recipe: true
+
+selection_protocol:
+  one_seed_20_epoch_screen: true
+  if_promising_or_close: matched_20_epoch_runs_at_seeds_42_43_44
+  promotion_report: paired_mean_sample_standard_deviation_and_per_class_changes
+  after_recipe_confirmation: one_100_epoch_run_with_minimum_50_and_patience_20
+  no_three_seed_100_epoch_runs: true
+  test_policy: evaluate_once_after_final_recipe_selection

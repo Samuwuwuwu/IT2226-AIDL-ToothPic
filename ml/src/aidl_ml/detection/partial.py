@@ -2,7 +2,7 @@
 
 import json
 import random
-from collections import Counter
+from collections import Counter, defaultdict
 from copy import copy
 from pathlib import Path
 
@@ -117,7 +117,54 @@ class WiseIoUBboxLoss(BboxLoss):
         self.wiou = wiou
 
     def _iou_and_dist(self, pred, target, anchors):
-        return 1.0 - self.wiou(pred, target), bbox2dist(anchors, target)
+        # BboxLoss expects one overlap value per positive as [N, 1]. Returning
+        # [N] broadcasts against its [N, 1] assignment weights into [N, N].
+        return 1.0 - self.wiou(pred, target).unsqueeze(-1), bbox2dist(anchors, target)
+
+
+class SizeWeightedBboxLoss(BboxLoss):
+    """Capped inverse-area weighting for IoU and exact DFL contributions."""
+
+    def __init__(self, reg_max: int, reference_area: float, min_weight: float = 0.5,
+                 max_weight: float = 2.0):
+        super().__init__(reg_max)
+        if reference_area <= 0 or not 0 < min_weight <= 1 <= max_weight:
+            raise ValueError("Invalid box-size reference or weight caps")
+        self.reference_area = float(reference_area)
+        self.min_weight = float(min_weight)
+        self.max_weight = float(max_weight)
+
+    def forward(self, pred_dist, pred_bboxes, anchor_points, target_bboxes,
+                target_scores, target_scores_sum, fg_mask, imgsz, stride):
+        if not bool(fg_mask.any()):
+            return super().forward(pred_dist, pred_bboxes, anchor_points, target_bboxes,
+                                   target_scores, target_scores_sum, fg_mask, imgsz, stride)
+        # The loss runs under AMP, where imgsz is commonly float16. The product
+        # 640 * 640 overflows float16 to infinity, silently making every area
+        # fraction zero and every capped weight identical. Keep this small
+        # geometry calculation in float32; cast only the final factors back.
+        boxes32 = target_bboxes.float()
+        area = ((boxes32[..., 2] - boxes32[..., 0]).clamp_min(0)
+                * (boxes32[..., 3] - boxes32[..., 1]).clamp_min(0))
+        image_area = (imgsz.float()[0] * imgsz.float()[1]).clamp_min(1.0)
+        # BboxLoss receives boxes in feature-grid coordinates (the caller has
+        # divided target_bboxes by stride_tensor). Restore pixel-space area
+        # before comparing it with the image-normalized reference area.
+        stride_scale = stride.float()[..., 0]
+        area_fraction = (area * stride_scale.square() / image_area).clamp_min(1e-8)
+        factors = (self.reference_area / area_fraction).clamp(self.min_weight, self.max_weight)
+        assignment_weight = target_scores.float().sum(-1)
+        weighted_mean = ((factors * assignment_weight)[fg_mask].sum()
+                         / assignment_weight[fg_mask].sum().clamp_min(1e-9))
+        # Normalize away the common scale, then retain the promised caps. The
+        # inherited BboxLoss also divides by the weighted score sum, so clipping
+        # here keeps the reweighting bounded without changing the loss's global
+        # scale by an uncontrolled amount.
+        factors = (factors / weighted_mean.clamp_min(1e-9)).clamp(self.min_weight, self.max_weight)
+        weighted_scores = target_scores * factors.to(target_scores.dtype).unsqueeze(-1)
+        weighted_score_sum = weighted_scores.float().sum().clamp_min(1.0)
+        return super().forward(pred_dist, pred_bboxes, anchor_points, target_bboxes,
+                               weighted_scores, weighted_score_sum, fg_mask, imgsz, stride)
 
 
 class FeatureStyleMix:
@@ -179,9 +226,20 @@ class ScopeLoss(v8DetectionLoss):
             self.bce = MaskedBCE()
         else:
             raise ValueError(f"Unknown classification loss: {classification_mode}")
-        if getattr(model, "box_regression_loss", "ciou") == "wiou_v3":
+        box_regression_loss = getattr(model, "box_regression_loss", "ciou")
+        size_weighted = bool(getattr(model, "box_size_weight", False))
+        if size_weighted and box_regression_loss != "ciou":
+            raise ValueError("Size weighting and alternate IoU losses are separate ablations")
+        if size_weighted:
+            self.bbox_loss = SizeWeightedBboxLoss(
+                self.reg_max,
+                model.box_size_reference_area,
+                float(model.box_size_min_weight),
+                float(model.box_size_max_weight),
+            ).to(self.device)
+        elif box_regression_loss == "wiou_v3":
             self.bbox_loss = WiseIoUBboxLoss(self.reg_max, model.toothpic_wiou_v3).to(self.device)
-        elif getattr(model, "box_regression_loss", "ciou") != "ciou":
+        elif box_regression_loss != "ciou":
             raise ValueError(f"Unknown box regression loss: {model.box_regression_loss}")
         soft_sigma = float(getattr(model, "soft_dfl_sigma", 0.0))
         if soft_sigma > 0:
@@ -203,6 +261,71 @@ class ScopeLoss(v8DetectionLoss):
 class ScopeModel(DetectionModel):
     def init_criterion(self):
         return ScopeLoss(self)
+
+
+def _load_yolo11_p2_pretrained_head(model: ScopeModel, source_model: torch.nn.Module) -> dict:
+    """Shift stock P3-P5 Detect branches into P2 model's P3-P5 branches."""
+    source_head = getattr(source_model, "model", [None])[-1]
+    target_head = model.model[-1]
+    if not all(hasattr(head, attr) for head in (source_head, target_head) for attr in ("cv2", "cv3")):
+        raise RuntimeError("P2 weight transfer expected YOLO detection heads with cv2/cv3 branches")
+    if len(target_head.cv2) != len(source_head.cv2) + 1 or len(target_head.cv3) != len(source_head.cv3) + 1:
+        raise RuntimeError("P2 pretrained transfer requires exactly one added detection scale")
+
+    source_index = len(source_model.model) - 1
+    target_index = len(model.model) - 1
+    source_state = source_model.float().state_dict()
+    target_state = model.state_dict()
+    mapped: dict[str, torch.Tensor] = {}
+    mapped_box = 0
+    expected_box = 0
+
+    for source_key, value in source_state.items():
+        prefix = f"model.{source_index}."
+        if not source_key.startswith(prefix):
+            continue
+        suffix = source_key[len(prefix):]
+        target_key = None
+        for attribute in ("cv2", "cv3"):
+            branch_prefix = f"{attribute}."
+            if suffix.startswith(branch_prefix):
+                rest = suffix[len(branch_prefix):]
+                source_branch, separator, tail = rest.partition(".")
+                if not separator or not source_branch.isdigit():
+                    continue
+                target_key = f"model.{target_index}.{attribute}.{int(source_branch) + 1}.{tail}"
+                if attribute == "cv2":
+                    expected_box += 1
+                break
+        if suffix.startswith("dfl."):
+            target_key = f"model.{target_index}.{suffix}"
+        if target_key is None or target_key not in target_state:
+            continue
+        if target_state[target_key].shape != value.shape:
+            continue  # Class predictor output width differs from the 80-class source.
+        mapped[target_key] = value
+        if suffix.startswith("cv2."):
+            mapped_box += 1
+
+    if mapped_box != expected_box or mapped_box == 0:
+        raise RuntimeError(
+            f"P2 transfer only mapped {mapped_box}/{expected_box} stock box-head tensors; refusing partial transfer"
+        )
+    model.load_state_dict(mapped, strict=False)
+    loaded_state = model.state_dict()
+    if any(not torch.equal(loaded_state[key].detach().cpu(), value.detach().cpu())
+           for key, value in mapped.items()):
+        raise RuntimeError("P2 pretrained Detect branch transfer did not preserve mapped tensor values")
+    return {
+        "source_detect_layer": source_index,
+        "target_detect_layer": target_index,
+        "source_scales": len(source_head.cv2),
+        "target_scales": len(target_head.cv2),
+        "mapped_stock_box_head_tensors": mapped_box,
+        "mapped_detect_tensors": len(mapped),
+        "new_p2_branch": "randomly initialized",
+        "class_output_tensors": "retained from normal YOLO class-count mismatch initialization",
+    }
 
 
 class MinimumEpochEarlyStopping(EarlyStopping):
@@ -309,11 +432,121 @@ class BoxTargetJitter:
         return labels
 
 
+class BoxGuidedZoom:
+    """Training-only crop around a small box; optionally crop before downsampling."""
+
+    def __init__(self, probability: float = 0.25, max_area_fraction: float = 0.01,
+                 zoom_factor: float = 2.0, crop_native_resolution: bool = False,
+                 class_probabilities: dict[int, float] | None = None):
+        if not 0 <= probability <= 1 or not 0 < max_area_fraction < 1 or zoom_factor <= 1:
+            raise ValueError("Invalid box-guided zoom probability, area or factor")
+        self.probability = float(probability)
+        self.max_area_fraction = float(max_area_fraction)
+        self.zoom_factor = float(zoom_factor)
+        self.crop_native_resolution = bool(crop_native_resolution)
+        self.class_probabilities = {int(key): float(value)
+                                    for key, value in (class_probabilities or {}).items()}
+        if any(key < 0 or not 0 <= value <= 1 for key, value in self.class_probabilities.items()):
+            raise ValueError("Class-specific box-guided zoom probabilities must be in [0, 1]")
+
+    def __call__(self, labels):
+        image = labels.get("img")
+        instances = labels.get("instances")
+        if not isinstance(image, np.ndarray) or instances is None or len(instances) == 0:
+            return labels
+        if len(instances.segments):
+            raise RuntimeError("Box-guided zoom only supports the V2.1 box-label view")
+        height, width = image.shape[:2]
+        native_image = image
+        geometry_height, geometry_width = height, width
+
+        original_format = instances._bboxes.format
+        was_normalized = bool(instances.normalized)
+        # Work on a private copy: all rejected/no-op crop paths must leave the
+        # input Instances in its original format and coordinate system.
+        instances = instances.__class__(
+            bboxes=instances.bboxes.copy(),
+            segments=instances.segments.copy(),
+            keypoints=None if instances.keypoints is None else instances.keypoints.copy(),
+            bbox_format=original_format,
+            normalized=was_normalized,
+        )
+        instances.convert_bbox("xyxy")
+        if was_normalized:
+            instances.denormalize(width, height)
+        boxes = instances.bboxes.copy()
+        areas = ((boxes[:, 2] - boxes[:, 0]).clip(min=0)
+                 * (boxes[:, 3] - boxes[:, 1]).clip(min=0)) / float(width * height)
+        eligible = np.flatnonzero(areas <= self.max_area_fraction)
+        if not len(eligible):
+            return labels
+
+        classes = np.asarray(labels["cls"]).reshape(-1)
+        eligible = np.asarray([
+            index for index in eligible
+            if self.class_probabilities.get(int(classes[index]), self.probability) > 0
+        ], dtype=np.int64)
+        if not len(eligible):
+            return labels
+        selected = int(np.random.choice(eligible))
+        probability = self.class_probabilities.get(int(classes[selected]), self.probability)
+        if random.random() >= probability:
+            return labels
+
+        if self.crop_native_resolution:
+            image_path = labels.get("im_file")
+            if not image_path:
+                raise RuntimeError("Native-resolution box-guided zoom requires the source image path")
+            native_image = cv2.imread(str(Path(image_path)), cv2.IMREAD_COLOR)
+            if native_image is None:
+                raise RuntimeError(f"Could not reload source image for native-resolution zoom: {image_path}")
+            geometry_height, geometry_width = native_image.shape[:2]
+            boxes[:, [0, 2]] *= geometry_width / width
+            boxes[:, [1, 3]] *= geometry_height / height
+
+        crop_w = max(2, int(round(geometry_width / self.zoom_factor)))
+        crop_h = max(2, int(round(geometry_height / self.zoom_factor)))
+        x1, y1, x2, y2 = boxes[selected]
+        if x2 - x1 > crop_w or y2 - y1 > crop_h:
+            return labels
+        cx, cy = (x1 + x2) / 2, (y1 + y2) / 2
+        left = int(np.clip(round(cx - crop_w / 2), 0, geometry_width - crop_w))
+        top = int(np.clip(round(cy - crop_h / 2), 0, geometry_height - crop_h))
+        right, bottom = left + crop_w, top + crop_h
+        intersects = ((boxes[:, 0] < right) & (boxes[:, 2] > left)
+                      & (boxes[:, 1] < bottom) & (boxes[:, 3] > top))
+        inside = ((boxes[:, 0] >= left) & (boxes[:, 1] >= top)
+                  & (boxes[:, 2] <= right) & (boxes[:, 3] <= bottom))
+        # An annotation may be wholly retained or wholly cropped away, never cut.
+        if np.any(intersects & ~inside) or not inside[selected]:
+            return labels
+        keep = np.flatnonzero(inside)
+        crop = native_image[top:bottom, left:right]
+        labels["img"] = cv2.resize(crop, (width, height), interpolation=cv2.INTER_LINEAR)
+        transformed = boxes[keep].copy()
+        transformed[:, [0, 2]] = (transformed[:, [0, 2]] - left) * (width / crop_w)
+        transformed[:, [1, 3]] = (transformed[:, [1, 3]] - top) * (height / crop_h)
+        instances.update(transformed)
+        instances.normalized = False
+        instances.convert_bbox(original_format)
+        if was_normalized:
+            instances.normalize(width, height)
+        labels["cls"] = labels["cls"][keep]
+        labels["instances"] = instances
+        return labels
+
+
 class ScopeTrainer(DetectionTrainer):
     def get_model(self, cfg=None, weights=None, verbose=True):
+        data = yaml.safe_load(Path(self.args.data).read_text(encoding="utf8"))
+        model_yaml = data.get("toothpic_model_yaml")
+        if model_yaml:
+            model_yaml_path = Path(model_yaml).resolve()
+            if not model_yaml_path.is_file():
+                raise FileNotFoundError(f"Configured model YAML does not exist: {model_yaml_path}")
+            cfg = str(model_yaml_path)
         model = self.set_model_names_for_load(
             ScopeModel(cfg, nc=self.data["nc"], ch=self.data["channels"], verbose=verbose and RANK == -1))
-        data = yaml.safe_load(Path(self.args.data).read_text(encoding="utf8"))
         model.class_names = list(data["names"])
         model.negative_policy = data.get("toothpic_negative_policy", "positive_classes_only")
         model.preprocess = data.get("toothpic_preprocess", "none")
@@ -335,12 +568,32 @@ class ScopeTrainer(DetectionTrainer):
         model.mixstyle_probability = float(data.get("toothpic_mixstyle_probability", 0.0))
         model.mixstyle_alpha = float(data.get("toothpic_mixstyle_alpha", 0.1))
         model.mixstyle_stages = [int(index) for index in data.get("toothpic_mixstyle_stages", [])]
+        model.box_size_weight = bool(data.get("toothpic_box_size_weight", False))
+        model.box_size_min_weight = float(data.get("toothpic_box_size_min_weight", 0.5))
+        model.box_size_max_weight = float(data.get("toothpic_box_size_max_weight", 2.0))
+        model.box_guided_zoom_probability = float(data.get("toothpic_box_guided_zoom_probability", 0.0))
+        model.box_guided_zoom_max_area_fraction = float(
+            data.get("toothpic_box_guided_zoom_max_area_fraction", 0.01))
+        model.box_guided_zoom_factor = float(data.get("toothpic_box_guided_zoom_factor", 2.0))
+        model.box_guided_zoom_placement = data.get("toothpic_box_guided_zoom_placement", "before_mosaic")
+        model.box_guided_zoom_native_resolution = bool(
+            data.get("toothpic_box_guided_zoom_native_resolution", False))
+        model.box_guided_zoom_class_probabilities = data.get(
+            "toothpic_box_guided_zoom_class_probabilities", {})
+        if model.box_guided_zoom_placement not in {"before_mosaic", "after_mosaic"}:
+            raise ValueError(f"Unknown box-guided zoom placement: {model.box_guided_zoom_placement}")
+        if model.box_guided_zoom_native_resolution and model.box_guided_zoom_placement != "before_mosaic":
+            raise ValueError("Native-resolution box-guided zoom must run before Mosaic")
         self.toothpic_minimum_epochs = int(data.get("toothpic_minimum_epochs", 0))
         if self.toothpic_minimum_epochs < 0:
             raise ValueError("toothpic_minimum_epochs cannot be negative")
         if model.preprocess_scope not in {"train", "train_val"}:
             raise ValueError(f"Unknown preprocessing scope: {model.preprocess_scope}")
         model.family_sampling = data.get("toothpic_family_sampling", False)
+        model.source_balanced_sampling = data.get("toothpic_source_balanced_sampling", False)
+        model.source_balance_max_weight = float(data.get("toothpic_source_balance_max_weight", 2.0))
+        if model.source_balance_max_weight < 1.0:
+            raise ValueError("Source-balance maximum weight must be at least 1.0")
         model.soft_dfl_sigma = float(data.get("toothpic_soft_dfl_sigma", 0.0))
         model.target_jitter = data.get("toothpic_target_jitter", "none")
         model.center_jitter_fraction = float(data.get("toothpic_center_jitter_fraction", 0.10))
@@ -356,6 +609,7 @@ class ScopeTrainer(DetectionTrainer):
             raise ValueError("Mao update fraction must be in (0, 1]")
         provenance = json.loads((Path(data["path"]) / "provenance.json").read_text(encoding="utf8"))
         model.source_scopes = {}
+        train_area_fractions = []
         for ident, row in provenance.items():
             if row["split"] not in {"train", "valid"}:
                 continue
@@ -363,7 +617,10 @@ class ScopeTrainer(DetectionTrainer):
             positives = set()
             for line in label.read_text(encoding="utf8").splitlines():
                 if line.strip():
-                    class_id = int(float(line.split()[0]))
+                    values = line.split()
+                    class_id = int(float(values[0]))
+                    if row["split"] == "train" and len(values) == 5:
+                        train_area_fractions.append(float(values[3]) * float(values[4]))
                     if class_id < len(model.class_names):
                         positives.add(model.class_names[class_id])
             if model.negative_policy == "cross_class_closed_world" and not row.get("normal_control"):
@@ -373,8 +630,21 @@ class ScopeTrainer(DetectionTrainer):
             if row.get("normal_control"):
                 scope = set(model.class_names)
             model.source_scopes[ident] = sorted(scope)
+        if not train_area_fractions:
+            raise ValueError("Training labels contain no boxes for localization loss setup")
+        model.box_size_reference_area = float(np.median(np.asarray(train_area_fractions, dtype=np.float64)))
         if weights:
             model.load(weights)
+        elif model_yaml:
+            raise RuntimeError("A custom detector architecture requires pretrained weights for this experiment")
+        self.active_model_architecture = {
+            "model_yaml": str(Path(model_yaml).resolve()) if model_yaml else None,
+            "model_yaml_sha256": data.get("toothpic_model_yaml_sha256"),
+            "pretrained_head_transfer": None,
+        }
+        if model_yaml:
+            self.active_model_architecture["pretrained_head_transfer"] = _load_yolo11_p2_pretrained_head(
+                model, weights)
         if model.mixstyle_probability > 0:
             if not model.mixstyle_stages:
                 raise ValueError("MixStyle is enabled without backbone stages")
@@ -391,6 +661,23 @@ class ScopeTrainer(DetectionTrainer):
 
     def _setup_train(self):
         super()._setup_train()
+        # Initialize the criterion only after the final model has been loaded,
+        # moved to its training device, and given the per-arm loss settings.
+        # A stale criterion here would make a challenger silently train with
+        # the control loss while its checkpoint still advertises the challenger
+        # flag. This also makes the selected loss inspectable in run metadata.
+        model = self.model
+        while hasattr(model, "module"):
+            model = model.module
+        if not isinstance(model, ScopeModel):
+            raise RuntimeError(f"Expected ScopeModel, got {type(model).__name__}")
+        model.criterion = model.init_criterion()
+        if model.box_size_weight and not isinstance(model.criterion.bbox_loss, SizeWeightedBboxLoss):
+            raise RuntimeError("Box-size weighting is enabled but its bbox loss is not active")
+        if model.box_regression_loss == "wiou_v3" and not isinstance(model.criterion.bbox_loss, WiseIoUBboxLoss):
+            raise RuntimeError("WIoU is enabled but its bbox loss is not active")
+        self.active_bbox_loss = type(model.criterion.bbox_loss).__name__
+        self.active_dfl_loss = type(model.criterion.bbox_loss.dfl_loss).__name__
         minimum_epochs = self.toothpic_minimum_epochs
         if minimum_epochs:
             if minimum_epochs > self.args.epochs:
@@ -400,6 +687,62 @@ class ScopeTrainer(DetectionTrainer):
             if self.world_size > 1:
                 raise RuntimeError("Mao refinement is currently single-process only")
             self.callbacks["on_fit_epoch_end"].append(self._refine_training_boxes)
+
+    def _install_box_guided_zoom(self, dataset):
+        probability = float(getattr(self.model, "box_guided_zoom_probability", 0.0))
+        configured_class_probabilities = getattr(
+            self.model, "box_guided_zoom_class_probabilities", {}) or {}
+        if probability <= 0 and not configured_class_probabilities:
+            return
+        placement = getattr(self.model, "box_guided_zoom_placement", "before_mosaic")
+        transforms = getattr(dataset, "transforms", None)
+        if transforms is None or not hasattr(transforms, "transforms") or not transforms.transforms:
+            raise RuntimeError("YOLO transform pipeline is unavailable; refusing a silent zoom skip")
+        pre_transform = next((item for item in transforms.transforms
+                              if getattr(item, "transforms", None)
+                              and type(item.transforms[0]).__name__ == "Mosaic"), None)
+        inner = getattr(pre_transform, "transforms", None)
+        if not inner:
+            raise RuntimeError("YOLO mosaic pre-transform changed; refusing unsafe box-guided zoom placement")
+        mosaic = inner[0]
+        existing = next((index for index, item in enumerate(transforms.transforms)
+                         if isinstance(item, BoxGuidedZoom)), None)
+        if existing is not None:
+            return
+        name_to_id = {str(name): index for index, name in enumerate(self.model.class_names)}
+        class_probabilities = {}
+        for key, value in configured_class_probabilities.items():
+            try:
+                class_id = int(key)
+            except (TypeError, ValueError):
+                if str(key) not in name_to_id:
+                    raise ValueError(f"Unknown class in box-guided zoom settings: {key}")
+                class_id = name_to_id[str(key)]
+            class_probabilities[class_id] = float(value)
+        zoom = BoxGuidedZoom(
+            probability,
+            float(self.model.box_guided_zoom_max_area_fraction),
+            float(self.model.box_guided_zoom_factor),
+            bool(getattr(self.model, "box_guided_zoom_native_resolution", False)),
+            class_probabilities,
+        )
+        if placement == "before_mosaic":
+            if getattr(mosaic, "pre_transform", None) is not None:
+                raise RuntimeError("Mosaic already has a pre-transform; refusing to overwrite it")
+            # Historical placement: crop each source image before Mosaic.
+            transforms.transforms.insert(0, zoom)
+            mosaic.pre_transform = zoom
+        else:
+            # Put the crop after Mosaic + affine. Otherwise a 2x crop is reduced
+            # back to its original scale when Mosaic downsizes each source to a
+            # quadrant, throwing away most of the intended tiny-box magnification.
+            index = transforms.transforms.index(pre_transform)
+            transforms.transforms.insert(index + 1, zoom)
+
+    def _close_dataloader_mosaic(self):
+        super()._close_dataloader_mosaic()
+        if getattr(self.model, "box_guided_zoom_probability", 0.0) > 0 and self.train_loader:
+            self._install_box_guided_zoom(self.train_loader.dataset)
 
     def build_dataset(self, img_path, mode="train", batch=None):
         dataset = super().build_dataset(img_path, mode, batch)
@@ -433,6 +776,8 @@ class ScopeTrainer(DetectionTrainer):
                 float(self.model.size_jitter_min),
                 float(self.model.size_jitter_max),
             ))
+        if mode == "train":
+            self._install_box_guided_zoom(dataset)
         return dataset
 
     @staticmethod
@@ -529,7 +874,9 @@ class ScopeTrainer(DetectionTrainer):
         print(f"Mao box refinement after epoch {completed_epoch}: updated {changed} training boxes", flush=True)
 
     def get_dataloader(self, dataset_path, batch_size=16, rank=0, mode="train"):
-        if mode != "train" or not getattr(self.model, "family_sampling", False):
+        family_sampling = getattr(self.model, "family_sampling", False)
+        source_balanced_sampling = getattr(self.model, "source_balanced_sampling", False)
+        if mode != "train" or not (family_sampling or source_balanced_sampling):
             return super().get_dataloader(dataset_path, batch_size, rank, mode)
         if rank != -1:
             raise RuntimeError("Family sampling currently requires a single-process device")
@@ -537,7 +884,6 @@ class ScopeTrainer(DetectionTrainer):
         data = yaml.safe_load(Path(self.args.data).read_text(encoding="utf8"))
         provenance = json.loads((Path(data["path"]) / "provenance.json").read_text(encoding="utf8"))
         classes = list(data["names"])
-        counts = Counter()
         image_rows = []
         for file in dataset.im_files:
             row = provenance[Path(file).stem]
@@ -548,21 +894,80 @@ class ScopeTrainer(DetectionTrainer):
                     class_id = int(float(line.split()[0]))
                     if class_id < len(classes):
                         positives.add(classes[class_id])
+            source_pairs = {(annotation.get("target"), annotation.get("source"))
+                            for annotation in row.get("source_annotations", [])
+                            if annotation.get("target") in positives and annotation.get("source")}
             image_rows.append((row.get("photo_family_id") or row.get("split_group_id") or Path(file).stem,
-                               positives))
+                               positives, source_pairs))
         family_classes = {}
-        family_sizes = Counter(family for family, _ in image_rows)
-        for family, positives in image_rows:
+        family_source_pairs = {}
+        family_sizes = Counter(family for family, _, _ in image_rows)
+        for family, positives, source_pairs in image_rows:
             family_classes.setdefault(family, set()).update(positives)
-        for positives in family_classes.values():
-            counts.update(positives)
-        maximum = max(counts.values(), default=1)
-        family_weights = {}
-        for family, positives in family_classes.items():
-            ratios = [np.sqrt(maximum / max(counts[name], 1)) for name in positives]
-            family_weights[family] = min(3.0, float(np.mean(ratios))) if ratios else 1.0
-        weights = torch.as_tensor([family_weights[family] / family_sizes[family]
-                                   for family, _ in image_rows], dtype=torch.double)
+            family_source_pairs.setdefault(family, set()).update(source_pairs)
+        if source_balanced_sampling:
+            max_source_weight = float(getattr(self.model, "source_balance_max_weight", 2.0))
+            pair_counts = Counter(pair for pairs in family_source_pairs.values() for pair in pairs)
+            sources_by_class = defaultdict(list)
+            for (class_name, _source), count in pair_counts.items():
+                sources_by_class[class_name].append(count)
+            class_source_means = {name: float(np.mean(values)) for name, values in sources_by_class.items()}
+            family_weights = {}
+            for family, pairs in family_source_pairs.items():
+                ratios = []
+                for pair in pairs:
+                    class_name = pair[0]
+                    if class_name in class_source_means:
+                        ratios.append(min(
+                            max_source_weight,
+                            float(np.sqrt(class_source_means[class_name] / max(pair_counts[pair], 1))),
+                        ))
+                family_weights[family] = float(np.mean(ratios)) if ratios else 1.0
+            row_weights = [family_weights[family] / family_sizes[family]
+                           for family, _positives, _source_pairs in image_rows]
+            weights = torch.as_tensor(row_weights, dtype=torch.double)
+
+            weighted_pair_mass = Counter()
+            for weight, (_family, _positives, source_pairs) in zip(row_weights, image_rows):
+                weighted_pair_mass.update({pair: float(weight) for pair in source_pairs})
+            source_summary = {}
+            for class_name, counts_by_source in sources_by_class.items():
+                class_pairs = [(name, source) for name, source in pair_counts if name == class_name]
+                total_mass = sum(weighted_pair_mass[pair] for pair in class_pairs)
+                rows = []
+                for (name, source), count in sorted(pair_counts.items()):
+                    if name != class_name:
+                        continue
+                    mass = weighted_pair_mass[(name, source)]
+                    factor = min(max_source_weight,
+                                 float(np.sqrt(class_source_means[name] / max(count, 1))))
+                    rows.append({"source": source, "train_families": count,
+                                 "unweighted_share": count / max(sum(counts_by_source), 1),
+                                 "weighted_draw_share": mass / max(total_mass, 1e-12),
+                                 "weight_factor": factor})
+                source_summary[class_name] = rows
+            summary = {
+                "policy": "capped-inverse-square-root-class-source-family-v1",
+                "source_annotation_basis": "final exported positive targets joined to provenance source_annotations",
+                "maximum_source_factor": max_source_weight,
+                "train_images": len(image_rows),
+                "train_families": len(family_source_pairs),
+                "class_source_exposure": source_summary,
+            }
+            summary_path = Path(self.save_dir) / "source_sampling_summary.json"
+            summary_path.parent.mkdir(parents=True, exist_ok=True)
+            summary_path.write_text(json.dumps(summary, indent=2), encoding="utf8")
+        else:
+            counts = Counter()
+            for positives in family_classes.values():
+                counts.update(positives)
+            maximum = max(counts.values(), default=1)
+            family_weights = {}
+            for family, positives in family_classes.items():
+                ratios = [np.sqrt(maximum / max(counts[name], 1)) for name in positives]
+                family_weights[family] = min(3.0, float(np.mean(ratios))) if ratios else 1.0
+            weights = torch.as_tensor([family_weights[family] / family_sizes[family]
+                                       for family, _positives, _source_pairs in image_rows], dtype=torch.double)
         sampler = WeightedRandomSampler(weights, num_samples=len(dataset), replacement=True,
                                         generator=torch.Generator().manual_seed(int(self.args.seed)))
         return InfiniteDataLoader(dataset=dataset, batch_size=min(batch_size, len(dataset)),

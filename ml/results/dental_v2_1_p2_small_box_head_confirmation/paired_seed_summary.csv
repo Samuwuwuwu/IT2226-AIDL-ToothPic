@@ -1,0 +1,2 @@
+arm,seed_count,seeds,control_mean,challenger_mean,paired_delta_mean,paired_delta_sample_sd,positive_seed_count
+yolo11s-p2-small-box-head,3,42;43;44,0.2923766666666667,0.2917133333333333,-0.0006633333333333121,0.0009785874173181162,1

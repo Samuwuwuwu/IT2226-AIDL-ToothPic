@@ -1,0 +1,76 @@
+schema_version: 1
+name: dental-v2.1-cosine-lr-with-mosaic
+status: queued_after_amp_safe_size_weight_screen
+dataset: data/detection/dental_canonical_v2_1/dataset.yaml
+dataset_lock: data/detection/dental_canonical_v2_1/dataset_lock.json
+allow_derived_v2: true
+dataset_policy: dental-canonical-v2-derived
+comparison_mode: fixed_control
+recipe_profile: v2_1_soft_dfl_mosaic_20ep
+recipe_overrides:
+  soft_dfl_sigma: 0.0
+active_classes: [caries, calculus, hypodontia, mouth_ulcer, tooth_discoloration, gingivitis]
+unsupported_classes:
+  plaque: no_positive_supervision
+
+recipe_contract:
+  assertions:
+    imgsz: 640
+    batch: 16
+    optimizer: AdamW
+    mosaic: 0.25
+    close_mosaic: 5
+    soft_dfl_sigma: 0.0
+    negative_policy: cross_class_closed_world
+
+screen:
+  epochs: 20
+  seed: 42
+
+promotion:
+  primary_metric: box_map50_95
+  minimum_screen_improvement: 0.01
+  compare_each_challenger_to: exact-dfl-mosaic-control
+  test_used_for_selection: false
+  validation_population: frozen_v2_1_validation_354_images
+  report_also:
+    - per_class_ap50_ap75_ap50_95
+    - per_class_precision_recall
+    - image_presence_confusion_counts_at_0_25
+    - source_stratified_metrics
+    - best_epoch_and_learning_rate
+
+stop_on_failure: true
+arms:
+  - id: exact-dfl-mosaic-control
+    kind: baseline
+    rank: 0
+    hypothesis: Fixed reference for the 20-epoch learning-rate schedule ablation.
+    changes: {}
+
+  - id: cosine-lr-with-promoted-mosaic
+    kind: challenger
+    rank: 1
+    parent: exact-dfl-mosaic-control
+    hypothesis: >-
+      Cosine decay may use the fixed 20-epoch budget more effectively than the
+      current non-cosine schedule while leaving the promoted mosaic recipe,
+      optimizer, warmup and all other settings unchanged.
+    changes:
+      cos_lr: true
+
+tracking:
+  immutable_arm_config_snapshot: true
+  resolved_recipe_sha256: true
+  parent_recipe_and_hash: true
+  append_only_promotion_ledger: true
+  record_each_seed_and_effective_training_arguments: true
+  preserve_every_winner_and_loser_recipe: true
+
+selection_protocol:
+  one_seed_20_epoch_screen: true
+  if_promising_or_close: matched_20_epoch_runs_at_seeds_42_43_44
+  promotion_report: paired_mean_sample_standard_deviation_and_per_class_changes
+  after_recipe_confirmation: one_100_epoch_run_with_minimum_50_and_patience_20
+  no_three_seed_100_epoch_runs: true
+  test_policy: evaluate_once_after_final_recipe_selection

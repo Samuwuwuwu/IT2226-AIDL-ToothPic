@@ -1,0 +1,98 @@
+{
+  "method": "100 repeated randomized 5-fold family-grouped CV; each tuned class threshold fit on four folds and scored on held fold; 354 validation families, no test data",
+  "model_view": "raw 640; exact ImagePresenceValidator class-max scores",
+  "fixed_threshold": 0.25,
+  "threshold_grid": "0.01..1.00 step 0.01; high threshold wins ties",
+  "tuned_classes": [
+    "calculus",
+    "mouth_ulcer",
+    "gingivitis"
+  ],
+  "unchanged_classes": [
+    "caries",
+    "hypodontia",
+    "tooth_discoloration"
+  ],
+  "overall": {
+    "fixed_macro_f1": 0.6946036430906891,
+    "selective_threshold_cv_mean_macro_f1": 0.7079635547479683,
+    "split_assignment_sd": 0.0028293227197077418,
+    "q05": 0.7031593914684321,
+    "median": 0.7082367796363327,
+    "q95": 0.7119818412234424,
+    "mean_delta": 0.013359911657279233
+  },
+  "classes": [
+    {
+      "class": "caries",
+      "fixed_0_25": 0.7833333333333333,
+      "repeated_group_cv_mean": 0.7833333333333333,
+      "repeated_group_cv_sd": 0.0,
+      "delta_mean": 0.0,
+      "thresholds_tuned": false
+    },
+    {
+      "class": "calculus",
+      "fixed_0_25": 0.6355140186915887,
+      "repeated_group_cv_mean": 0.6439001706892397,
+      "repeated_group_cv_sd": 0.014710745123756301,
+      "delta_mean": 0.008386151997650915,
+      "thresholds_tuned": true
+    },
+    {
+      "class": "hypodontia",
+      "fixed_0_25": 0.4864864864864865,
+      "repeated_group_cv_mean": 0.48648648648648646,
+      "repeated_group_cv_sd": 5.579080615598709e-17,
+      "delta_mean": -5.551115123125783e-17,
+      "thresholds_tuned": false
+    },
+    {
+      "class": "mouth_ulcer",
+      "fixed_0_25": 0.9186046511627907,
+      "repeated_group_cv_mean": 0.9273538354074313,
+      "repeated_group_cv_sd": 0.010856024357813177,
+      "delta_mean": 0.008749184244640662,
+      "thresholds_tuned": true
+    },
+    {
+      "class": "tooth_discoloration",
+      "fixed_0_25": 0.47761194029850745,
+      "repeated_group_cv_mean": 0.4776119402985074,
+      "repeated_group_cv_sd": 5.579080615598709e-17,
+      "delta_mean": -5.551115123125783e-17,
+      "thresholds_tuned": false
+    },
+    {
+      "class": "gingivitis",
+      "fixed_0_25": 0.8660714285714286,
+      "repeated_group_cv_mean": 0.9290955622728104,
+      "repeated_group_cv_sd": 0.006747660343592549,
+      "delta_mean": 0.06302413370138182,
+      "thresholds_tuned": true
+    }
+  ],
+  "thresholds": {
+    "calculus": {
+      "mean": 0.41598,
+      "sd": 0.06478915703834616,
+      "q10": 0.33,
+      "median": 0.46,
+      "q90": 0.46
+    },
+    "mouth_ulcer": {
+      "mean": 0.20932,
+      "sd": 0.0381004052703318,
+      "q10": 0.19,
+      "median": 0.19,
+      "q90": 0.23
+    },
+    "gingivitis": {
+      "mean": 0.10214000000000001,
+      "sd": 0.010782064079369187,
+      "q10": 0.09999999999999999,
+      "median": 0.09999999999999999,
+      "q90": 0.09999999999999999
+    }
+  }
+}
