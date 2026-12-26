@@ -3,11 +3,12 @@
 ToothPic is a local IT2226 dental-health prototype for Singapore. Its conversation assistant looks up the team's oral-health materials and explains supported findings from an attached text-based PDF. Conversations, sources and run traces can be reopened and deleted.
 
 The ML direction is multi-condition dental analysis. The original six-class
-image classifier remains a baseline in `ml/`. Teacher experiments and automated
-school pseudo-label selection are available locally. The detection pipeline
-uses the [canonical dental dataset](docs/data/DENTAL_CANONICAL.md) and supports an optional local
-checkpoint in Scan. Tooth localization and structural assessment remain
-planned. See the [detection guide](docs/DETECTION_TRAINING.md), [dataset register](docs/DATASETS.md),
+image classifier remains a separate baseline in `ml/`. The current detector
+uses the six-class, teacher-free [ToothPic V2.1 dataset](docs/data/DENTAL_CANONICAL_V2_1.md);
+its source access and rebuild status are in the [dataset guide](docs/data/DATASET_ACQUISITION.md).
+The detector can be used through Scan when a local checkpoint is available.
+Tooth localization and structural assessment remain planned. See the
+[detection guide](docs/DETECTION_TRAINING.md), [dataset register](docs/DATASETS.md),
 [architecture](docs/ARCHITECTURE.md) and [ML guide](ml/README.md).
 
 Read the [product goal and main UX principle](PRODUCT.md), [target user experience](docs/product/PRODUCT_EXPERIENCE.md), and [dated capability and limitations register](docs/PRODUCT_STATUS.md).

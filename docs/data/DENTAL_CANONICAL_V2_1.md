@@ -1,9 +1,12 @@
 # ToothPic V2.1 dataset
 
-ToothPic V2.1 is the V2 photo-family split with **all school-teacher boxes
-removed**. It is the current training dataset policy for experiments that
-should not use teacher pseudo-labels. The frozen V2 export remains unchanged
-for historical comparisons.
+ToothPic V2.1 keeps the V2 split and removes **all school-teacher boxes**.
+Here, a **photo family** means files believed to show the same underlying
+photograph; the files are kept in one split to reduce known duplicate leakage.
+It does not mean the files show the same patient. A **source annotation** is
+the box or other label supplied with an original dataset, before ToothPic
+converts or filters it. V2.1 is the current six-class training dataset. The
+frozen V2 export remains unchanged for historical comparisons.
 
 The V2.1 build removes 1,720 active teacher boxes and omits 15 training images
 that had no native annotations after removal. It retains native source boxes on
@@ -28,8 +31,8 @@ directory is committed. The portable dataset lock is
 [`dental_canonical_v2_1.lock.json`](dental_canonical_v2_1.lock.json).
 
 The V2.1 manifest is derived from the locked V2 export. It keeps the same
-family IDs, split assignments, original raster choices and source-native
-annotations. Teacher evidence is removed from the active annotation list. A
+duplicate-group IDs, split assignments, selected original images and labels
+from the source datasets. Teacher evidence is removed from the active labels. A
 row with no remaining native annotation is omitted rather than silently
 turning a disease-folder pseudo-positive into an all-zero negative.
 

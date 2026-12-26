@@ -1,9 +1,15 @@
 # ML and teacher annotations
 
-The [canonical dental dataset](../docs/data/DENTAL_CANONICAL.md) covers the current
-build. The [detection guide](../docs/DETECTION_TRAINING.md) covers
-YOLO11 training, evaluation and optional Scan inference. The six-class CNN
-remains a separate baseline.
+The current detector uses the six-class, teacher-free [ToothPic V2.1 dataset](../docs/data/DENTAL_CANONICAL_V2_1.md).
+Its source links, access limits and current rebuild status are in the
+[dataset acquisition guide](../docs/data/DATASET_ACQUISITION.md). The
+[detection guide](../docs/DETECTION_TRAINING.md) covers YOLO11 training,
+evaluation and optional Scan inference. The final 100-epoch V2.1 run is still
+in progress; its validated result will be added when it has finished.
+
+The six-class image classifier remains a separate earlier baseline. V1, V2
+and V2.1 are different datasets; compare results only when the dataset version
+and test population match.
 
 The [dental image and local-box pilots](../docs/ml/DENTAL_IMAGE_MODELS.md)
 compare a seven-label classifier with the selected detector and test source rules.

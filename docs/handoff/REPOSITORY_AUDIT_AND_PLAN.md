@@ -145,3 +145,13 @@ sessions, recover ignored artifacts from another computer, establish a
 dataset's license beyond source documentation, or verify that a teammate can
 access credentials/private archives. Those limits will remain visible in the
 final handoff.
+
+## Phase status update
+
+The audit, chronology and decision records were committed separately as
+`e53899c`, `9e51f01` and `5d00285`. The narrow code fixes for locked V2.1
+evaluation and six-class Scan name mapping were committed as `f55fffa`.
+Dataset-input verification and the current acquisition guide are the next
+reviewable phase. The final V2.1 run is still in progress; its result and the
+teammate handoff remain pending. This update supersedes the initial plan's
+status, not its audit findings.

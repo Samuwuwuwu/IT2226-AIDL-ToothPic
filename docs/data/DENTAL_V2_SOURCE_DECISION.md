@@ -1,4 +1,10 @@
-# ToothPic V2 source-selection decision
+# Historical ToothPic V2 source-selection decision
+
+> Historical proposal and decision record. V2 was built from this source
+> policy, then V2.1 removed the school-teacher boxes. Current use, counts and
+> rebuild instructions are in [the V2.1 guide](DENTAL_CANONICAL_V2_1.md) and
+> [the acquisition guide](DATASET_ACQUISITION.md). Do not follow statements
+> below that say the V2 export has not yet been built as current status.
 
 **This revised source policy is materialized as official V2.** V1 remains
 frozen and untouched. V2's manifest hash is

@@ -1,17 +1,24 @@
 # Canonical dental detection dataset
 
-## Current official dataset: V2
+## Current dataset: V2.1
 
-V2 is the current official training/evaluation export at
+[ToothPic V2.1](DENTAL_CANONICAL_V2_1.md) is the current six-class training
+population. It uses the V2 split, removes every school-teacher box and omits
+15 training images that had no source box after removal. The current export
+contains 2,880 training, 354 validation and 355 test images. The test split
+remains reserved for final evaluation.
+
+V2 remains frozen for comparison with earlier runs. V1 remains frozen as the
+older dataset. Their manifests and scores must not be mixed with V2.1 results.
+
+V2 is the earlier training/evaluation export at
 `data/detection/dental_canonical_v2/`, with lock
 [`dental_canonical_v2.lock.json`](dental_canonical_v2.lock.json). V1 is frozen
 and retained separately at `data/detection/dental_canonical/` with its own
 lock and historical runs.
 
-The teacher-free training population is now locked as
-[ToothPic V2.1](DENTAL_CANONICAL_V2_1.md). V2 remains immutable for historical
-comparisons; V2.1 is a derived view with the same validation/test families and
-source-native labels.
+V2's export is preserved unchanged for historical comparisons. V2.1 is a
+derived view with the same validation and test images and source annotations.
 
 V2 has 3,604 images: 2,895 train, 354 validation and 355 test. Its source
 ownership, family split, quality decisions and actual class counts are in the

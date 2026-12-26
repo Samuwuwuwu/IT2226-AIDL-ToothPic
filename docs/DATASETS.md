@@ -1,15 +1,21 @@
 # Dataset register
 
-## Current protocol
+## Current dataset
 
-The [canonical dental pipeline](data/DENTAL_CANONICAL.md) builds a
-quality-screened dataset with a new family-aware split. The
-[registry](data/DENTAL_REGISTRY.md) preserves source labels, geometry and
-provenance. The [detection guide](DETECTION_TRAINING.md) covers training and
-evaluation. Patient independence remains unverified.
+[ToothPic V2.1](data/DENTAL_CANONICAL_V2_1.md) is the current six-class
+detection dataset. It keeps the V2 split and source annotations but removes
+all school-teacher boxes. It has 2,880 training, 354 validation and 355 test
+images. V2 and V1 remain separate frozen datasets for historical comparisons.
+Do not use their scores as if the training populations were identical.
 
-The [v1 freeze and v2 candidate audit](data/DENTAL_V2_WORKING.md) records
-the current source comparisons. V2 has no official split or training export yet.
+The [dataset acquisition guide](data/DATASET_ACQUISITION.md) lists the source
+pages, known access and license limits, local inputs, rebuild commands and the
+current input-integrity result. A **photo family** means files believed to
+show the same underlying photograph; grouping these files helps prevent known
+photo copies from crossing splits, but it does not prove patient independence.
+The [registry](data/DENTAL_REGISTRY.md) preserves original labels, geometry
+and provenance. The [detection guide](DETECTION_TRAINING.md) covers training,
+evaluation and Scan inference.
 
 Active classes are caries, calculus, hypodontia including missing tooth,
 mouth ulcer, tooth discoloration, gingivitis and plaque. Erythroplakia,

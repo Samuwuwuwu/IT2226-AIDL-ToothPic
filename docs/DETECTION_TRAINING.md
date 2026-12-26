@@ -1,14 +1,21 @@
 # Dental detection training
 
-V2 is the current official dataset; V1 remains frozen for historical comparison.
-V2 is locked by [the V2 dataset lock](data/dental_canonical_v2.lock.json) and
-has six classes with positive supervision. Plaque has zero positive families,
-so do not describe a V2 model as a complete seven-condition detector. V2 uses
-the partial-label trainer because absent source labels are unknown. Its 119
-school-normal and 198 MIO healthy-gingiva controls (317 total) are complete
-all-zero examples.
-See the [canonical dataset guide](data/DENTAL_CANONICAL.md) and
-[V2 source decision](data/DENTAL_V2_SOURCE_DECISION.md).
+## Current detector: ToothPic V2.1
+
+V2.1 is the current six-class detection population. It has 2,880 training,
+354 validation and 355 test images; all school-teacher boxes are removed.
+Plaque has no positive examples and is not a model output. Validation selects
+the checkpoint. The test split is scored only once after selection. The
+[V2.1 guide](data/DENTAL_CANONICAL_V2_1.md) and [dataset acquisition guide](data/DATASET_ACQUISITION.md)
+describe the dataset, locks and current rebuild limits. A **photo family** is
+a group of files that appear to show the same underlying photograph; keeping
+its members in one split reduces known duplicate leakage, but does not prove
+that two different photos show different patients.
+
+An exact-DFL mosaic recipe is the current best-supported V2.1 recipe. **This
+status is provisional until the final 100-epoch run and its one-time test
+evaluation finish.** Do not interpret that run's interim validation score as
+the final result.
 
 ## Verify and train
 
