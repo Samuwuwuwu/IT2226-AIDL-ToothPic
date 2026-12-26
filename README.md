@@ -11,6 +11,11 @@ Tooth localization and structural assessment remain planned. See the
 [detection guide](docs/DETECTION_TRAINING.md), [dataset register](docs/DATASETS.md),
 [architecture](docs/ARCHITECTURE.md) and [ML guide](ml/README.md).
 
+The [ML handoff](docs/handoff/TEAMMATE_HANDOFF.md) gives the current model
+state, reproducibility limits, training and evaluation commands, and Scan
+integration path. The [research chronology](docs/research/CHRONOLOGY_AND_EXPERIMENT_REGISTRY.md)
+links historical experiments to their evidence.
+
 Read the [product goal and main UX principle](PRODUCT.md), [target user experience](docs/product/PRODUCT_EXPERIENCE.md), and [dated capability and limitations register](docs/PRODUCT_STATUS.md).
 
 ## Start on Windows

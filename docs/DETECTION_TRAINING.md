@@ -17,32 +17,32 @@ status is provisional until the final 100-epoch run and its one-time test
 evaluation finish.** Do not interpret that run's interim validation score as
 the final result.
 
-## Verify and train
+## Verify and train V2.1
 
-Run from the repository root with the ML environment installed. The V2 data
-build is frozen before training; training outputs stay in local run folders.
+Run from the repository root. The commands below check the existing local
+export and the supported training plan. Do not rebuild over an existing
+export; its builder refuses replacement.
 
 ```powershell
 $env:PYTHONPATH = "$PWD\ml\src"
-ml\.venv\Scripts\python.exe -B scripts\build_dental_dataset.py --verify --v2
-ml\.venv\Scripts\python.exe -m aidl_ml.detection.train --data data\detection\dental_canonical_v2\dataset.yaml --mode partial --model ml\checkpoints\yolo11\yolo11s.pt --epochs 50 --batch 8 --imgsz 640 --seed 42 --name dental_v2_yolo11s_partial_s42_labelroutefix --device 0
+ml\.venv\Scripts\python.exe -B scripts\dental\build_dental_v2_1.py --verify
+ml\.venv\Scripts\python.exe -B scripts\dental\verify_dental_source_inputs.py --export data\detection\dental_canonical_v2_1\export.json
+ml\.venv\Scripts\python.exe scripts\dental\run_v2_yolo_challenges.py --plan ml\configs\dental_v2_1_champion_final.yaml --session ml\runs\detection\new_v2_1_champion_run --device 0 --preflight-only
+ml\.venv\Scripts\python.exe scripts\dental\run_v2_yolo_challenges.py --plan ml\configs\dental_v2_1_champion_final.yaml --session ml\runs\detection\new_v2_1_champion_run --device 0
 ```
 
-The V2 command uses source-scope masked loss, seed 42 and training-only geometric
-augmentation. The CLI defaults to standard loss when `--mode` is omitted.
-School teacher boxes are included in training only. Use `--device cpu` for CPU execution. Choose a fresh run name for
-each experiment. Training records the manifest hash and writes a provenance
-sidecar beside each final `best.pt` and `last.pt` checkpoint. V2 training also
-writes `image_presence_metrics.jsonl` in the run directory, with per-class
-image-presence counts and F1 plus macro F1 for each validation epoch at
-confidence 0.25. The macro includes only classes with positive validation
-examples; negatives are the complete normal controls, and unlabeled
-disease-image/class pairs remain unknown.
+The `--preflight-only` command checks the named plan without training. Use a
+new session directory for a new run. The plan uses YOLO11s, seed 42, 640px
+input, batch 16, AdamW, exact DFL and mosaic probability 0.25, closed for the
+last five epochs. It allows 100 epochs, does not stop before epoch 50, and
+uses patience 20. Training and checkpoint selection use validation only.
+Training writes its full session record, run config, metrics and checkpoint
+sidecars under the session directory. Weights and image predictions stay local.
 
 ## Evaluate
 
 ```powershell
-ml\.venv\Scripts\python.exe -m aidl_ml.detection.evaluate --checkpoint ml\runs\detection\dental_v2_yolo11s_partial_s42_labelroutefix\weights\best.pt --data data\detection\dental_canonical_v2\dataset.yaml --by-source --output ml\runs\detection\dental_v2_yolo11s_partial_s42_labelroutefix_val
+ml\.venv\Scripts\python.exe -m aidl_ml.detection.evaluate --checkpoint ml\runs\detection\dental_v2_1_final_champion\runs\final-exact-dfl-mosaic_s42\weights\best.pt --data data\detection\dental_canonical_v2_1\dataset.yaml --split val --by-source --output ml\runs\detection\dental_v2_1_final_champion\final_validation --device 0
 ```
 
 The evaluator checks checkpoint provenance and the frozen dataset. Box metrics
@@ -70,7 +70,7 @@ class scope comes from that source's exported boxes in the selected split.
 Box evaluation uses the merged labels on those images. The report records the
 scope and any requested sources without boxes in the split.
 
-## V2 YOLO11s run
+## Earlier V2 and V1 results (historical)
 
 Run `dental_v2_yolo11s_partial_s42_labelroutefix` used YOLO11s, partial-label
 loss, seed 42, 640px inputs, batch 8 and 50 epochs on the locked V2 export.

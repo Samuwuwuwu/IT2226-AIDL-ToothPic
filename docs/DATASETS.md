@@ -13,6 +13,8 @@ pages, known access and license limits, local inputs, rebuild commands and the
 current input-integrity result. A **photo family** means files believed to
 show the same underlying photograph; grouping these files helps prevent known
 photo copies from crossing splits, but it does not prove patient independence.
+Some older tables use **source-native boxes** for rectangles supplied by the
+original dataset before ToothPic changed them.
 The [registry](data/DENTAL_REGISTRY.md) preserves original labels, geometry
 and provenance. The [detection guide](DETECTION_TRAINING.md) covers training,
 evaluation and Scan inference.

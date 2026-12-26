@@ -11,8 +11,8 @@ different training populations.
 |---|---|---|---|
 | Does stronger appearance augmentation help beyond seed noise? | V2.1, manifest `c2e40ea6baaccaab73b5aeaad2d7d423add9d8b3556a4d1e6611b41c1ed35d68`; matched 20-epoch mosaic recipe; seeds 42-44; validation only | Exact-DFL mosaic control vs stronger HSV augmentation (h=.02, s=.35, v=.25) | Three matched seeds complete. Mean AP50-95 delta +0.00327 +/- 0.00731; not promoted. No test evaluation. |
 
-The separate negative-policy and sampler ablation has completed. Its report is at
-[`ml/results/dental_v2_1_failure_mode_ablation/README.md`](../../ml/results/dental_v2_1_failure_mode_ablation/README.md)
+The separate negative-policy and sampler ablation has completed. Its summary
+is recorded below. Detailed run logs are local and are not in Git.
 Image-level metrics were recomputed on the same population for every arm; the
 trainer's logged F1 denominator changes when the negative policy changes. The
 test split was not used for selection.
@@ -96,7 +96,7 @@ AP collapse in the short control run.
 
 | Study | Question | Record |
 |---|---|---|
-| V2 schedule and class-weight screens | Mosaic, cosine schedule, longer training and loss weighting | [`DENTAL_V2_TRAINING_ROUND2.md`](DENTAL_V2_TRAINING_ROUND2.md) and [`V2 YOLO run records`](../../ml/results/v2_yolo_training_round2/README.md) |
+| V2 schedule and class-weight screens | Mosaic, cosine schedule, longer training and loss weighting | [`DENTAL_V2_TRAINING_ROUND2.md`](DENTAL_V2_TRAINING_ROUND2.md) and [`V2 YOLO run records`](results/v2_yolo_training_round2/README.md) |
 | Matched soft-DFL | Does smoothing the box-distance targets help with the promoted mosaic recipe? | [`DETECTION_EXPERIMENT_RECIPES.md`](DETECTION_EXPERIMENT_RECIPES.md), plan [`dental_v2_1_soft_dfl.yaml`](../../ml/configs/dental_v2_1_soft_dfl.yaml), local run `ml/runs/detection/v2_1_soft_dfl_mosaic_s42_r2/` |
 | Loss and domain | QFL/VFL, WIoU v3, deterministic/stochastic CLAHE, mild/strong MixStyle | Plan [`dental_v2_1_next_study.yaml`](../../ml/configs/dental_v2_1_next_study.yaml), local run `ml/runs/detection/v2_1_objective_domain_s42/` |
 | Appearance augmentation | Mild and stronger HSV augmentation, matched seeds 42-44 | [`appearance run summary`](../../ml/results/dental_v2_1_appearance_augmentation/run_summary.md) and paired CSVs in `ml/results/dental_v2_1_appearance_augmentation/` |
