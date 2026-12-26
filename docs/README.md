@@ -37,6 +37,8 @@ preserves earlier experiments and audits for reference.
 - [V2 YOLO run records](ml/results/v2_yolo_training_round2/README.md) - sanitized per-run metrics and reusable export command
 - [Detection experiment recipes](ml/DETECTION_EXPERIMENT_RECIPES.md) - named recipes, matched V2.1 DFL plan and reusable run-record export
 - [Detection experiment index](ml/DETECTION_EXPERIMENT_INDEX.md) - prior and active detector studies, datasets, result links and duplicate checks
+- [Final V2.1 champion report](ml/results/dental_v2_1_final_champion/README.md) - final run, per-class test results and evaluation limits
+- [Final V2.1 champion report](ml/results/dental_v2_1_final_champion/README.md) - final run, per-class test results and evaluation limits
 - [Research chronology](research/CHRONOLOGY_AND_EXPERIMENT_REGISTRY.md) - evidence-linked history and experiment register
 - [Engineering decisions and AI orchestration](research/DECISIONS_AND_AI_ORCHESTRATION.md) - accepted decisions, implementation roles and evidence
 - [School teacher pipeline](ml/SCHOOL_TEACHER_PIPELINE.md) - local processing

@@ -196,7 +196,22 @@ source annotated every condition.
   of the newest champion. The choice is grounded in the paired experiment
   records, not a claim that a single validation run has already proved it best.
 - **Implementation/outcome:** Current final plan is
-  `ml/configs/dental_v2_1_champion_final.yaml`; results are pending.
+  `ml/configs/dental_v2_1_champion_final.yaml`. The run stopped at epoch 83;
+  validation recheck AP50-95 was 0.3004 and held-out test AP50-95 was 0.2594.
+  The detailed scores and evaluation corrections are in the
+  [final run report](../ml/results/dental_v2_1_final_champion/README.md).
+
+### Why the test command ran more than once
+
+The plan expected one held-out evaluation after checkpoint selection. The
+first command wrote box metrics but failed while formatting the report; the
+next uncovered an incorrect attempt to create the same output directory; the
+completed command then revealed that normal controls were being treated as
+box-source slices. These are execution facts in the local logs. The developer
+had not asked to use test results for model selection, and no model or
+threshold was changed. The same checkpoint was rerun to repair evaluation
+software and produce the required report. That is a deviation from the
+one-invocation plan and is recorded plainly rather than calling it “one test.”
 
 ## How the developer directed AI-assisted work
 

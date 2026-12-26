@@ -78,13 +78,18 @@ instead of presenting them as teammate-reproducible.
 
 The most recent recipe to survive the available evidence is the six-class
 YOLO11s exact-DFL, mosaic-0.25 V2.1 control. It is not a seven-class model:
-V2.1 has no plaque-positive training images. The current 100-epoch run is the
-first full-length run on the pseudo-free V2.1 population. The previous full
-V2 test score is not a substitute.
+V2.1 has no plaque-positive training images. Its final run stopped at epoch
+83. The selected checkpoint rechecked at validation AP50 0.5050 / AP50-95
+0.3004 and scored test AP50 0.4771 / AP50-95 0.2594. The detailed class,
+source and image-level results are in the
+[final champion report](../ml/results/dental_v2_1_final_champion/README.md).
+The earlier V2 test score is 0.2619 AP50-95; this one-seed difference of
+-0.0025 is too small to call an improvement or regression.
 
 Open limitations are concrete: no independently collected patient-held test
 set; patient identity is not verified; source labels may omit co-occurring
 conditions; box target meanings differ by source; validation/test contain only
-354/355 images; and V2.1 final test has not yet been evaluated. Local runs and
-private datasets are not recoverable from Git alone. These facts constrain
+354/355 images; and one pinned source input no longer matches its build hash.
+Local weights and complete run artifacts are not recoverable from Git alone.
+These facts constrain
 claims about general dental use and reproducibility.

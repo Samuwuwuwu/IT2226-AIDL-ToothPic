@@ -152,6 +152,11 @@ The audit, chronology and decision records were committed separately as
 `e53899c`, `9e51f01` and `5d00285`. The narrow code fixes for locked V2.1
 evaluation and six-class Scan name mapping were committed as `f55fffa`.
 Dataset-input verification and the current acquisition guide are the next
-reviewable phase. The final V2.1 run is still in progress; its result and the
-teammate handoff remain pending. This update supersedes the initial plan's
-status, not its audit findings.
+reviewable phase. The final V2.1 run and test report are complete and linked
+from the teammate guide. The full ML suite and documentation link checks still
+need a final post-fix rerun. A teammate can follow the documented code and
+commands, but cannot recreate the exact data or load the current checkpoint
+from a clean clone: one pinned visual-triage input has a changed hash, and the
+data and weights are local and not distributed. That is a concrete remaining
+reproducibility blocker, not a missing training instruction. This update
+supersedes the initial plan's pending items, not its audit findings.

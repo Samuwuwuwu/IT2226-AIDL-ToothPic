@@ -5,17 +5,19 @@
 V2.1 is the current six-class detection population. It has 2,880 training,
 354 validation and 355 test images; all school-teacher boxes are removed.
 Plaque has no positive examples and is not a model output. Validation selects
-the checkpoint. The test split is scored only once after selection. The
+the checkpoint. The test split is reserved for the selected checkpoint and is
+not used to tune the model or threshold. The
 [V2.1 guide](data/DENTAL_CANONICAL_V2_1.md) and [dataset acquisition guide](data/DATASET_ACQUISITION.md)
 describe the dataset, locks and current rebuild limits. A **photo family** is
 a group of files that appear to show the same underlying photograph; keeping
 its members in one split reduces known duplicate leakage, but does not prove
 that two different photos show different patients.
 
-An exact-DFL mosaic recipe is the current best-supported V2.1 recipe. **This
-status is provisional until the final 100-epoch run and its one-time test
-evaluation finish.** Do not interpret that run's interim validation score as
-the final result.
+The current best-supported recipe is YOLO11s with exact DFL and mosaic. Its
+100-epoch cap and 20-epoch early-stopping patience ended at epoch 83. The
+selected checkpoint reached validation AP50 0.506 and AP50-95 0.301; its test
+scores were 0.477 and 0.259. It is a six-class research model, not a clinically
+validated detector. See the [complete V2.1 run report](ml/results/dental_v2_1_final_champion/README.md).
 
 ## Verify and train V2.1
 
@@ -51,7 +53,7 @@ counts are reported separately. Missing annotations are unknown, so image-level
 precision and F1 remain unset in the positive-only report. The separate
 `image_level_closed_world_proxy` treats every unlabelled class as absent and
 reports F1 for comparison. It can count real unlabelled findings as errors.
-The V2 report also counts disease predictions on the complete all-zero normal
+The report also counts disease predictions on the complete all-zero normal
 control set at the requested image confidence. It reports
 `normal_control_scoped_image_classification`, which computes per-class and
 macro F1 from annotated positive images plus these normal controls as negatives.

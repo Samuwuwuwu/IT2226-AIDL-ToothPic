@@ -13,9 +13,11 @@ and what remains hard to reproduce.
   school-teacher boxes. Plaque is unsupported because there are no plaque
   positives in this dataset.
 - The selected recipe is YOLO11s, 640px, batch 16, AdamW, exact DFL, mosaic
-  probability 0.25, seed 42 and a 100-epoch cap. The current final run uses
-  validation for checkpoint choice and is in progress. **Do not cite a final
-  V2.1 score until the run stops and the held-out test command below finishes.**
+  probability 0.25, seed 42 and a 100-epoch cap. Mosaic combines several
+  training images into one training example. Early stopping ended the run
+  after 83 epochs. The selected checkpoint scored validation AP50 0.506 and
+  AP50-95 0.301; test AP50 was 0.477 and AP50-95 was 0.259. Full results are
+  in the [final run report](../ml/results/dental_v2_1_final_champion/README.md).
 - The current export passes its local V2.1 lock check. The source-input check
   currently finds 30/31 pinned inputs unchanged and 1,645/1,645 Sonata image
   and label pairs unchanged. One old visual-triage file differs from the hash
@@ -25,6 +27,13 @@ and what remains hard to reproduce.
 - Dataset files, archives, training logs and weights are local and ignored by
   Git. The final checkpoint is not distributed to teammates yet. Do not assume
   that cloning this repository supplies it.
+
+The local checkpoint is at
+`ml/runs/detection/dental_v2_1_final_champion/runs/final-exact-dfl-mosaic_s42/weights/best.pt`.
+Its SHA-256 is `c5b3cc6a8e0a6c7e362670c088fe82852e7f4991ea2c8c7024a137e76cb07a1a`.
+The matching `.provenance.json` file is required by Scan and the evaluator.
+Another developer needs the checkpoint through an approved team storage
+location or must retrain it.
 
 ## Set up and verify
 
@@ -80,8 +89,8 @@ ml\.venv\Scripts\python.exe scripts\dental\run_v2_yolo_challenges.py --plan ml\c
 ```
 
 After training, choose the best checkpoint by validation fitness. Run
-validation metrics as needed. Only after the checkpoint is fixed, run the
-test once with a new output directory:
+validation metrics as needed. Once the checkpoint is fixed, use a new output
+directory for its test report:
 
 ```powershell
 ml\.venv\Scripts\python.exe -m aidl_ml.detection.evaluate --checkpoint ml\runs\detection\new_v2_1_champion_run\runs\final-exact-dfl-mosaic_s42\weights\best.pt --data data\detection\dental_canonical_v2_1\dataset.yaml --split test --confirm-final-test --by-source --output ml\runs\detection\new_v2_1_champion_run\final_test --device 0
@@ -89,7 +98,20 @@ ml\.venv\Scripts\python.exe -m aidl_ml.detection.evaluate --checkpoint ml\runs\d
 
 The evaluator verifies the checkpoint sidecar and V2.1 lock. Keep validation
 and test outputs separate. Do not select a confidence threshold or model from
-the final test output.
+the final test output. The completed run's compact metrics are in
+[`docs/ml/results/dental_v2_1_final_champion/`](../ml/results/dental_v2_1_final_champion/README.md).
+The test has 355 images and 1,189 boxes. Image F1 is 0.800 when negatives are
+limited to the 36 complete normal controls; it is 0.718 if every unlabelled
+condition is assumed absent. These scores answer different questions. The
+second can count a real but unrecorded condition as a false alarm.
+
+The report needed two evaluator fixes after training: the training process hit
+an old checkpoint-provenance import after saving valid weights; a later report
+attempt exposed a missing policy import and healthy-control images being
+reported as box sources. The saved checkpoint was verified, then the identical
+model and test split were rerun to complete the report. No model or threshold
+was selected from those test results. The final report records the exact
+corrections and artifact hashes.
 
 ## Use Scan
 
