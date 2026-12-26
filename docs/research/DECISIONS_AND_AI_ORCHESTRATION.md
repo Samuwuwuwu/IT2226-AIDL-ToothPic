@@ -72,9 +72,11 @@ source annotated every condition.
   it does not merge boxes from competing sources. Distinct boxes from the
   selected source remain separate.
 - **Developer rationale:** The user's available request said to avoid
-  indiscriminate annotation unions and source mixing. The detailed original
-  reasoning for every source priority is in the source decision document, not
-  a complete portable chat record.
+  indiscriminate annotation unions and source mixing, and to choose by
+  distinct photographs and compatible boxes instead of raw file count. The
+  user specifically approved Sonata after inspecting its box quality and
+  noting its use in ToothVLM training. OralScan, BMC and V1 sources were
+  evaluated in the source decision document.
 - **Implementation/outcome:**
   [`DENTAL_V2_SOURCE_DECISION.md`](../data/DENTAL_V2_SOURCE_DECISION.md) and
   the V2 builder. V1 remains preserved for comparison.
@@ -190,8 +192,7 @@ source annotated every condition.
   0.01033. P2 averaged slightly below control. No challenger supplied a
   consistent all-class improvement.
 - **Decision/status:** The exact-DFL mosaic control remains the best-supported
-  V2.1 recipe. “Best-supported” means supported by the recorded comparisons,
-  not clinically best or guaranteed to beat every seed.
+  V2.1 recipe based on the recorded comparisons.
 - **Developer direction:** The current request directs one final 100-epoch run
   of the newest champion. The choice is grounded in the paired experiment
   records, not a claim that a single validation run has already proved it best.
@@ -200,6 +201,113 @@ source annotated every condition.
   validation recheck AP50-95 was 0.3004 and held-out test AP50-95 was 0.2594.
   The detailed scores and evaluation corrections are in the
   [final run report](../ml/results/dental_v2_1_final_champion/README.md).
+
+### D-11: Use automated image acceptance; do not create a manual review queue
+
+- **Developer direction:** The user explicitly rejected asking people to
+  inspect questionable teeth. The requested policy was to reject confirmed
+  severe image failures and keep images that are imperfect but still usable.
+- **Reason stated by the developer:** Manual inspection was not an acceptable
+  operating step for this project. “Maybe review it” was not to become a
+  hidden third outcome between accept and reject.
+- **Implementation and evidence:** Existing quality audits and the locked
+  dataset record media rejection reasons. The current data policy is described
+  in [`DENTAL_CANONICAL_V2_1.md`](../data/DENTAL_CANONICAL_V2_1.md) and
+  [`DATASET_ACQUISITION.md`](../data/DATASET_ACQUISITION.md). They do not
+  require a person to approve individual rows.
+
+### D-12: Treat healthy photographs as controls, not as another box class
+
+- **Conversation and correction:** The user first asked to treat normal and
+  healthy-gingiva photos as another class, then clarified the question was
+  whether the healthy-gingiva collection itself contained other diseases. The
+  user concluded that its inspected images were normal teeth and said to use
+  them as healthy teeth.
+- **Meaning in the current data:** School-normal and MIO healthy-gingiva
+  images are all-zero disease controls. `normal` is an image-level manifest
+  label; it is not a YOLO box output. The detector has six disease outputs.
+- **Evidence:** The V2 source decision records 119 school-normal plus 198
+  MIO controls, 317 total; V2.1 preserves the split and the final test report
+  evaluates 36 normal controls. See
+  [`DENTAL_V2_SOURCE_DECISION.md`](../data/DENTAL_V2_SOURCE_DECISION.md) and
+  the [final run report](../ml/results/dental_v2_1_final_champion/README.md).
+
+### D-13: Test closed-world negatives directly, while exposing the assumption
+
+- **Developer direction and reason:** The user rejected waiting for proof that
+  each source had marked every absent disease. The request was to treat
+  unboxed active classes as negatives and see what the detector learned,
+  including using MIO healthy images as all-class negatives.
+- **Decision/status:** The selected V2.1 objective is closed-world: an active
+  class without an exported box is treated as absent for that training image.
+  Matched V2 and V2.1 comparisons scored this policy above positive-only
+  supervision.
+- **Evaluation consequence:** A prediction on an unlabelled class may be
+  counted as a false positive even if the source simply omitted that disease.
+  The final report therefore shows both F1 against the 36 explicit normal
+  controls and an all-unlabelled-negative proxy. The populations and
+  assumptions are labelled separately rather than quietly changing the score.
+- **Evidence:** D-06, `image_metrics.py`, `evaluate.py`, the V2.1 experiment
+  index and `test_metrics.json` in the final run report.
+
+### D-14: Do not add a separate normal-only ResNet to the selected Scan model
+
+- **Developer direction:** The user explicitly said not to train a separate
+  ResNet-based “normal” model. The requested system remains the YOLO detector;
+  image-level class presence is measured from its detections.
+- **Reason supported by the conversation:** The user objected to turning the
+  normal-control question into a second model and wanted the detector trained
+  with normal photographs instead.
+- **Implementation/status:** V1 image-classifier pilots remain documented as
+  research. V2.1's Scan checkpoint is six-output YOLO11s. The image-level
+  precision/recall/F1 report takes the strongest detection confidence for
+  each class in an image; it is not a separately trained classifier.
+- **Evidence:** `worker.py`, `evaluate.py`, `image_metrics.py`, and
+  [`DENTAL_IMAGE_MODELS.md`](../ml/DENTAL_IMAGE_MODELS.md).
+
+### D-15: Make visual error review and class/source breakdown part of model review
+
+- **Developer direction:** The user repeatedly asked to inspect overlays and
+  large samples of true positives, false positives and false negatives, and
+  asked for per-class and per-source results instead of only a macro score.
+  The user also challenged “wrong box” judgments when the prediction found
+  the right general region. They pointed out that overall source-classifier
+  accuracy is confounded when the classes themselves come from different
+  datasets, and asked for source probes within each condition.
+- **Reason:** Overall AP or F1 alone cannot show whether a miss is a missed
+  condition, a box-placement disagreement, or an annotation that failed to
+  include a finding.
+- **Implementation/evidence:** V1 failure maps and contact sheets, the V2.1
+  source/error reports and `evaluate.py` preserve separate box, image-level,
+  source and class results. Shortcut studies use within-condition and
+  source-held comparisons; the final report includes source slices and the
+  confusion matrix.
+
+### D-16: Use matched, one-change-at-a-time experiments before changing the champion
+
+- **Developer direction:** The user asked for one-variable comparisons, a
+  champion/challenger sequence, 20-epoch screens, paired-seed confirmation of
+  promising results, and a longer final run with early stopping. The user
+  rejected 960-pixel training as too slow and dropped shear.
+- **Implementation:** Named recipes and `run_v2_yolo_challenges.py` record
+  settings, seed, hashes, order and promotion state. The final recipe uses the
+  already-selected 640-pixel, mosaic-enabled baseline and does not combine
+  unpromoted experimental changes. Deterministic CLAHE is evaluated with the
+  same preprocessing used during training; stochastic CLAHE is training-only.
+  The developer caught and corrected an earlier scorer mismatch between those
+  two setups.
+- **Outcome:** Mosaic survived paired seeds. Class/source balancing, P2,
+  stronger HSV, zoom and alternative losses did not earn promotion under
+  their recorded comparisons. The final 83-epoch run is a confirmation of the
+  current champion recipe, not another ablation.
+- **Evidence:** `ml/configs/dental_v2_1_champion_final.yaml`,
+  `ml/configs/detection_recipes.yaml`, the experiment index and the final run
+  report.
+
+## Scope
+
+This file records the major project decisions and their stated reasons. The
+experiment register contains the smaller comparisons and measured outcomes.
 
 ### Why the test command ran more than once
 
@@ -242,10 +350,9 @@ authorship.
    rejecting the invalid first WIoU/box-size runs, and asking for per-class
    results rather than a macro score alone. Some examples come from the
    available conversation and are not logged as Git issue threads.
-4. The code records exact configurations, hashes, seeds, class metrics and
-   decision records so later developers can verify the result instead of
-   trusting a narrative. The final training run does the same and is selected
-   on validation; its test report will be a separate one-time evaluation.
+4. The code records configurations, hashes, seeds and class metrics. The
+   final checkpoint was selected on validation; its test and evaluation-wrapper
+   corrections are recorded in the linked final run report.
 
 ### What this record does not claim
 
