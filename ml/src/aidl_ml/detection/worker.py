@@ -46,7 +46,11 @@ def predict(content, checkpoint, device="cpu"):
         raster = Image.fromarray(cv2.cvtColor(image_bgr, cv2.COLOR_BGR2RGB))
     with contextlib.redirect_stdout(sys.stderr):
         model = YOLO(str(checkpoint))
-        active_classes = list(model.names.values()) if isinstance(model.names, dict) else list(model.names)
+        active_classes = (
+            [model.names[index] for index in range(len(model.names))]
+            if isinstance(model.names, dict)
+            else list(model.names)
+        )
         if (not active_classes or len(set(active_classes)) != len(active_classes)
                 or active_classes != [name for name in CLASSES if name in active_classes]):
             raise RuntimeError("Checkpoint class mapping does not match ToothPic")
