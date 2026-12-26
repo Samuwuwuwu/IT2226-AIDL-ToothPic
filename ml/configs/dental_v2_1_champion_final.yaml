@@ -1,0 +1,29 @@
+schema_version: 1
+name: dental-v2.1-final-champion
+dataset: data/detection/dental_canonical_v2_1/dataset.yaml
+dataset_lock: data/detection/dental_canonical_v2_1/dataset_lock.json
+allow_derived_v2: true
+dataset_policy: dental-canonical-v2-derived
+comparison_mode: fixed_control
+recipe_profile: v2_1_mosaic_100ep
+active_classes:
+  - caries
+  - calculus
+  - hypodontia
+  - mouth_ulcer
+  - tooth_discoloration
+  - gingivitis
+unsupported_classes:
+  plaque: no_positive_supervision
+
+promotion:
+  primary_metric: box_map50_95
+  validation_selects_checkpoint: true
+  test_used_for_selection: false
+  validation_population: frozen_v2_1_validation_354_images
+
+arms:
+  - id: final-exact-dfl-mosaic
+    kind: baseline
+    hypothesis: "Train the three-seed-supported V2.1 control to the full 100-epoch cap; validation chooses the checkpoint."
+    changes: {}
