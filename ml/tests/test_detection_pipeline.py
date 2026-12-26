@@ -59,7 +59,7 @@ def test_partial_loss_masks_unknown_negatives():
 
 def test_resume_rejects_changed_configuration(tmp_path):
     dataset = tmp_path / "dataset.yaml"
-    dataset.write_text("data", encoding="utf8")
+    dataset.write_text(yaml.safe_dump({"path": str(tmp_path)}), encoding="utf8")
     weights = tmp_path / "weights"
     weights.mkdir()
     args = SimpleNamespace(mode="partial", epochs=15, batch=16, imgsz=640, seed=42,
