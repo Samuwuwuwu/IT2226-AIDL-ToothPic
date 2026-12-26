@@ -19,6 +19,7 @@ OFFICIAL_ROOT = REPOSITORY / "data/detection/dental_canonical"
 OFFICIAL_LOCK = REPOSITORY / "docs/data/dental_canonical_v1.lock.json"
 OFFICIAL_V2_ROOT = REPOSITORY / "data/detection/dental_canonical_v2"
 OFFICIAL_V2_LOCK = REPOSITORY / "docs/data/dental_canonical_v2.lock.json"
+OFFICIAL_V2_1_ROOT = REPOSITORY / "data/detection/dental_canonical_v2_1"
 
 
 def portable_provenance_sha256(provenance):

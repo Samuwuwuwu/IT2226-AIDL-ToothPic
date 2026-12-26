@@ -46,14 +46,16 @@ def predict(content, checkpoint, device="cpu"):
         raster = Image.fromarray(cv2.cvtColor(image_bgr, cv2.COLOR_BGR2RGB))
     with contextlib.redirect_stdout(sys.stderr):
         model = YOLO(str(checkpoint))
-        if list(model.names.values()) != list(CLASSES):
+        active_classes = list(model.names.values()) if isinstance(model.names, dict) else list(model.names)
+        if (not active_classes or len(set(active_classes)) != len(active_classes)
+                or active_classes != [name for name in CLASSES if name in active_classes]):
             raise RuntimeError("Checkpoint class mapping does not match ToothPic")
         result = model.predict(raster, device=device, conf=0.25, verbose=False)[0]
     boxes = result.boxes
     findings = []
     if boxes is not None:
         for cls, score, box in zip(boxes.cls.tolist(), boxes.conf.tolist(), boxes.xyxyn.tolist()):
-            findings.append({"class_name": CLASSES[int(cls)], "confidence": score,
+            findings.append({"class_name": active_classes[int(cls)], "confidence": score,
                              "box": [max(0.0, min(1.0, x)) for x in box]})
     sha = digest(checkpoint)
     return {"findings": findings, "model_version": "yolo11-" + sha[:12],

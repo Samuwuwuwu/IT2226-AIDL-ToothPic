@@ -101,18 +101,19 @@ ignored research runs and untracked prior artifacts are preserved.
    execution record. Attribute only actions supported by user prompts,
    committed changes, logs or documented outcomes. Do not edit another
    contributor's individual AI-use log.
-4. **Reproducible final V2.1 model** (`feat(ml): record final V2.1 champion
+4. **Small code and workflow consolidation** (`refactor(ml): support locked
+   V2.1 evaluation and Scan inference`). Add explicit V2.1 lock checks to
+   checkpoint verification and final evaluation. Make Scan map the selected
+   six checkpoint outputs by their recorded names instead of assuming all
+   seven output slots exist. Add focused tests. This fixes a real handoff
+   blocker without changing training or dataset behavior. Only consolidate
+   other code when a duplicate is demonstrated and equivalence is tested.
+5. **Reproducible final V2.1 model** (`feat(ml): record final V2.1 champion
    training and held-out evaluation`). Train the confirmed exact-DFL mosaic
    control on locked pseudo-free V2.1 with a 100-epoch cap, minimum 50 and
    patience 20. Select on validation only; evaluate test once after selection
    using the V2.1 lock. Store code/config/dataset/model hashes and a compact
    tracked metadata report; keep weights and image outputs local.
-5. **Small code and workflow consolidation** (`refactor(ml): make V2.1
-   evaluation and run entrypoints reproducible`). First fix the evaluator's
-   explicit V2.1 locked-derived-dataset support and add focused regression
-   coverage. Then consolidate only demonstrably duplicated path/config logic;
-   preserve historical scripts and all model behavior. If a proposed removal
-   cannot be shown equivalent, leave it and document the overlap.
 6. **Dataset registry and acquisition guide** (`docs(data): document dataset
    acquisition and canonical rebuild inputs`). Record verified official URLs,
    licensing/access blockers, expected local files and hashes from existing

@@ -37,3 +37,26 @@ def test_checkpoint_requires_official_manifest_and_matching_weights(tmp_path):
     checkpoint.write_bytes(b"changed")
     with pytest.raises(ValueError, match="provenance"):
         verify_checkpoint(checkpoint)
+
+
+def test_v2_1_checkpoint_provenance_is_checked_against_derived_lock(tmp_path, monkeypatch):
+    import aidl_ml.detection.checkpoint_provenance as provenance
+
+    dataset = tmp_path / "dental_canonical_v2_1"
+    dataset.mkdir()
+    checkpoint = tmp_path / "best.pt"
+    checkpoint.write_bytes(b"v2.1 test checkpoint")
+    manifest = "a" * 64
+    (dataset / "dataset_lock.json").write_text(json.dumps({"manifest_sha256": manifest}))
+    (dataset / "export.json").write_text(json.dumps({"derived_from": "D:/frozen/v2"}))
+    monkeypatch.setattr(provenance, "OFFICIAL_V2_1_ROOT", dataset)
+    monkeypatch.setattr(provenance, "_verify_v2_1_lock", lambda: {"verified": True})
+
+    record = provenance.record_checkpoint(checkpoint, manifest)
+    assert record["policy"] == provenance.V2_1_POLICY
+    assert provenance.verify_checkpoint(checkpoint) == record
+
+    changed = dict(record, derived_from="D:/some/other/export")
+    provenance.sidecar_path(checkpoint).write_text(json.dumps(changed))
+    with pytest.raises(ValueError, match="provenance"):
+        provenance.verify_checkpoint(checkpoint)

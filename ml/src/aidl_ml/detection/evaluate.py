@@ -21,32 +21,45 @@ def summarize(metrics, class_names=CLASSES):
             "f1": 2 * precision * recall / (precision + recall) if precision + recall else 0.0,
             "ap50": float(box.ap50[pos]), "ap50_95": float(box.ap[pos])}
         if metrics.nt_per_class is not None:
-            rows[CLASSES[int(index)]]["reference_boxes"] = int(metrics.nt_per_class[int(index)])
+            rows[class_names[int(index)]]["reference_boxes"] = int(metrics.nt_per_class[int(index)])
     return {"precision": float(box.mp), "recall": float(box.mr),
             "macro_f1": sum(r["f1"] for r in rows.values()) / len(rows) if rows else 0.0,
             "f1_operating_point": "Ultralytics validation operating point",
             "map50": float(box.map50), "map50_95": float(box.map), "classes": rows}
 
 
+def load_frozen_dataset(dataset):
+    """Load only a dataset whose path and lock identify an official frozen view."""
+    config = yaml.safe_load(dataset.read_text(encoding="utf8"))
+    root = Path(config["path"]).resolve()
+    export_path = root / "export.json"
+    from aidl_ml.detection.dataset_export import (
+        OFFICIAL_ROOT, OFFICIAL_V2_ROOT, OFFICIAL_V2_1_ROOT, POLICY, V2_POLICY, validate_export,
+    )
+    from aidl_ml.detection.checkpoint_provenance import V2_1_POLICY, _verify_v2_1_lock
+
+    export = json.loads(export_path.read_text(encoding="utf8")) if export_path.exists() else {}
+    policy = export.get("policy")
+    expected_root = (OFFICIAL_ROOT if policy == POLICY else
+                     OFFICIAL_V2_1_ROOT if policy == V2_POLICY and export.get("dataset_version") == "2.1" else
+                     OFFICIAL_V2_ROOT if policy == V2_POLICY else
+                     OFFICIAL_V2_1_ROOT if policy == V2_1_POLICY else None)
+    if (expected_root is None or root != expected_root.resolve()
+            or dataset.resolve() != root / "dataset.yaml"):
+        raise ValueError("Use the exact frozen V1, V2 or locked V2.1 dataset.yaml")
+    validate_export(root)
+    if policy == V2_1_POLICY or (policy == V2_POLICY and export.get("dataset_version") == "2.1"):
+        _verify_v2_1_lock()
+    provenance = json.loads((root / "provenance.json").read_text(encoding="utf8"))
+    return config, root, export, provenance
+
+
 def evaluate(checkpoint, dataset, split, output, device, imgsz, batch, by_source,
              image_level=True, image_confidence=0.25):
     from ultralytics import YOLO
 
-    config = yaml.safe_load(dataset.read_text(encoding="utf8"))
-    root = Path(config["path"]).resolve()
-    provenance = json.loads((root / "provenance.json").read_text(encoding="utf8"))
-    export_path = root / "export.json"
-    from aidl_ml.detection.dataset_export import (
-        OFFICIAL_ROOT, OFFICIAL_V2_ROOT, POLICY, V2_POLICY, validate_export,
-    )
-    export = json.loads(export_path.read_text(encoding="utf8")) if export_path.exists() else {}
-    policy = export.get("policy")
-    expected_root = (OFFICIAL_ROOT if policy == POLICY else
-                     OFFICIAL_V2_ROOT if policy == V2_POLICY else None)
-    if (expected_root is None or root != expected_root.resolve()
-            or dataset.resolve() != root / "dataset.yaml"):
-        raise ValueError("Use the frozen canonical dataset.yaml")
-    validate_export(root)
+    config, root, export, provenance = load_frozen_dataset(dataset)
+    policy = export["policy"]
     if by_source and by_source is not True:
         known = {source for row in provenance.values() for source in row["sources"]}
         if set(by_source) - known:
