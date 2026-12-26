@@ -1,9 +1,11 @@
 import json
+from types import SimpleNamespace
 
 import pytest
 import yaml
 
 from aidl_ml.detection import checkpoint_provenance, dataset_export, evaluate
+from aidl_ml.detection.image_metrics import observed_source_scopes
 
 
 def test_metrics_use_checkpoint_class_names_for_reference_counts():
@@ -49,3 +51,57 @@ def test_evaluator_accepts_only_locked_v2_1_dataset_path(tmp_path, monkeypatch):
     other_dataset.write_text(yaml.safe_dump({"path": str(other_root)}))
     with pytest.raises(ValueError, match="exact frozen"):
         evaluate.load_frozen_dataset(other_dataset)
+
+
+def test_detector_source_scopes_do_not_treat_normal_controls_as_box_sources():
+    provenance = {
+        "normal-1": {"split": "test", "source_annotations": [],
+                     "normal_control": True, "sources": ["school_normal"]},
+        "caries-1": {"split": "test", "source_annotations": [
+            {"source": "sonata", "target": "caries"}], "normal_control": False,
+                     "sources": ["sonata"]},
+    }
+
+    assert observed_source_scopes(provenance, "test", ["caries"]) == {"sonata": ["caries"]}
+
+
+def test_evaluate_accepts_six_output_checkpoint_on_seven_class_v2_1_schema(tmp_path, monkeypatch):
+    names = ["caries", "calculus", "hypodontia", "mouth_ulcer",
+             "tooth_discoloration", "gingivitis", "plaque"]
+    root = tmp_path / "export"
+    root.mkdir()
+    dataset = root / "dataset.yaml"
+    dataset.write_text(yaml.safe_dump({"path": str(root), "names": names}))
+    (root / "export.json").write_text(json.dumps({
+        "policy": dataset_export.V2_POLICY, "dataset_version": "2.1"}))
+    (root / "provenance.json").write_text("{}")
+    checkpoint = tmp_path / "best.pt"
+    checkpoint.write_bytes(b"checkpoint")
+    export = {"policy": dataset_export.V2_POLICY, "dataset_version": "2.1",
+              "files_sha256": {"manifest.jsonl": "manifest", "provenance.json": "provenance"}}
+    config = {"path": str(root), "names": names, "val": "valid.txt"}
+    box = SimpleNamespace(ap_class_index=[0], p=[0.5], r=[0.25], ap50=[0.4], ap=[0.2],
+                          mp=0.5, mr=0.25, map50=0.4, map=0.2)
+    metrics = SimpleNamespace(box=box, nt_per_class=[1] * 6,
+                              confusion_matrix=SimpleNamespace(matrix=None))
+
+    class FakeYOLO:
+        def __init__(self, _path):
+            pass
+
+        def val(self, **_kwargs):
+            return metrics
+
+    FakeYOLO.names = dict(enumerate(names[:6]))
+
+    import ultralytics
+    monkeypatch.setattr(ultralytics, "YOLO", FakeYOLO)
+    monkeypatch.setattr(evaluate, "load_frozen_dataset",
+                        lambda _dataset: (config, root, export, {}))
+    monkeypatch.setattr(checkpoint_provenance, "verify_checkpoint", lambda _checkpoint: {})
+
+    result = evaluate.evaluate(checkpoint, dataset, "val", tmp_path / "report", "cpu", 640,
+                               2, False, image_level=False)
+
+    assert result["active_classes"] == names[:6]
+    assert result["manifest_sha256"] == "manifest"

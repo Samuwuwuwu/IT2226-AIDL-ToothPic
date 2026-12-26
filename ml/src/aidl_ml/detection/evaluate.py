@@ -60,6 +60,7 @@ def evaluate(checkpoint, dataset, split, output, device, imgsz, batch, by_source
 
     config, root, export, provenance = load_frozen_dataset(dataset)
     policy = export["policy"]
+    from aidl_ml.detection.dataset_export import POLICY, V2_POLICY
     if by_source and by_source is not True:
         known = {source for row in provenance.values() for source in row["sources"]}
         if set(by_source) - known:
@@ -67,7 +68,7 @@ def evaluate(checkpoint, dataset, split, output, device, imgsz, batch, by_source
     from aidl_ml.detection.checkpoint_provenance import verify_checkpoint
     verify_checkpoint(checkpoint)
     if list(config["names"]) != list(CLASSES):
-        raise ValueError("Unexpected class order")
+        raise ValueError("Unexpected frozen dataset class order")
     output.mkdir(parents=True, exist_ok=False)
     model = YOLO(str(checkpoint))
     active_classes = [model.names[index] for index in range(len(model.names))]

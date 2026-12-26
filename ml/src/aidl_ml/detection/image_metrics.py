@@ -19,9 +19,6 @@ def observed_source_scopes(provenance, split, class_names=None):
         if row["split"] == split:
             for annotation in row["source_annotations"]:
                 observed[annotation["source"]].add(annotation["target"])
-            if row.get("normal_control"):
-                for source in row["sources"]:
-                    observed[source].update(CLASSES)
     return {source: [c for c in class_names if c in targets] for source, targets in sorted(observed.items())}
 
 
