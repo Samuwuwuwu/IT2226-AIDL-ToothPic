@@ -34,6 +34,7 @@ preserves earlier experiments and audits for reference.
 - [V2 YOLO training round 2](ml/DENTAL_V2_TRAINING_ROUND2.md) - fixed-control 20-epoch schedule, class-weight and mosaic screen
 - [V2 YOLO run records](ml/results/v2_yolo_training_round2/README.md) - sanitized per-run metrics and reusable export command
 - [Detection experiment recipes](ml/DETECTION_EXPERIMENT_RECIPES.md) - named recipes, matched V2.1 DFL plan and reusable run-record export
+- [Detection experiment index](ml/DETECTION_EXPERIMENT_INDEX.md) - prior and active detector studies, datasets, result links and duplicate checks
 - [School teacher pipeline](ml/SCHOOL_TEACHER_PIPELINE.md) - local processing
 - [School teacher experiments](ml/SCHOOL_TEACHER_EXPERIMENTS.md) - results and limits
 - [HI BOGI evaluation](ml/HIBOGI_TEACHER_EVALUATION.md) - caries benchmark

@@ -119,7 +119,10 @@ def write_csv(path: Path, rows: list[dict]) -> None:
         writer.writerows(rows)
 
 
-def render_summary(records: list[dict], arm_rows: list[dict], test_metrics: dict | None) -> str:
+def render_summary(
+    records: list[dict], arm_rows: list[dict], test_metrics: dict | None,
+    paired_rows: list[dict], paired_class_rows: list[dict],
+) -> str:
     lines = [
         "# Exported V2 YOLO run summary", "",
         "Generated from the local session records by `scripts/dental/export_v2_yolo_run_records.py`.",
@@ -139,6 +142,40 @@ def render_summary(records: list[dict], arm_rows: list[dict], test_metrics: dict
             f"| {row.get('best_epoch') or ''} | {val('val_map50')} | {val('val_map50_95')} "
             f"| {val('image_presence_macro_f1')} | {'' if row.get('promoted') is None else row['promoted']} |"
         )
+    lines.extend([
+        "", "## Matched-seed confirmation", "",
+        "The `Promoted` column above records a session-level screen decision. It is",
+        "provisional when a challenger has multiple paired seeds; use these aggregate",
+        "rows for the final comparison.",
+        "",
+    ])
+    if paired_rows:
+        lines.extend([
+            "| Arm | Seeds | Control mean AP50-95 | Challenger mean AP50-95 | Paired delta mean | Paired delta sample SD | Positive seeds |",
+            "|---|---|---:|---:|---:|---:|---:|",
+        ])
+        for row in paired_rows:
+            lines.append(
+                f"| {row['arm']} | {row['seeds']} | {row['control_mean']:.5f} | "
+                f"{row['challenger_mean']:.5f} | {row['paired_delta_mean']:+.5f} | "
+                f"{row['paired_delta_sample_sd']:.5f} | {row['positive_seed_count']}/{row['seed_count']} |"
+            )
+    else:
+        lines.append("No matched challenger/control seed pairs were available.")
+    if paired_class_rows:
+        lines.extend([
+            "", "### Per-class paired AP50-95 deltas", "",
+            "| Arm | Class | Seeds | Mean delta | Sample SD | Positive seeds |",
+            "|---|---|---:|---:|---:|---:|",
+        ])
+        for row in paired_class_rows:
+            sd = ("n/a" if row["paired_delta_sample_sd"] is None
+                  else f"{row['paired_delta_sample_sd']:.5f}")
+            lines.append(
+                f"| {row['arm']} | {row['class']} | {row['seeds']} | "
+                f"{row['paired_delta_mean_ap50_95']:+.5f} | {sd} | "
+                f"{row['positive_seed_count']}/{row['seed_count']} |"
+            )
     lines.extend(["", "## Frozen test", ""])
     if test_metrics:
         overall = test_metrics.get("overall", {})
@@ -358,7 +395,9 @@ def main() -> int:
         if manifests and test_manifest not in manifests:
             raise ValueError("Existing frozen-test metrics use another dataset manifest; supply matching test results")
 
-    (output / "run_summary.md").write_text(render_summary(records, arm_rows, test_metrics), encoding="utf-8")
+    (output / "run_summary.md").write_text(
+        render_summary(records, arm_rows, test_metrics, paired_rows, paired_class_rows), encoding="utf-8"
+    )
 
     print(f"Exported {len(records)} sessions, {len(arm_rows)} arms and {len(epoch_rows)} epoch rows to {output}")
     return 0

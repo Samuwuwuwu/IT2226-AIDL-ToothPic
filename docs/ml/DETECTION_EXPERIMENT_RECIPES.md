@@ -1,6 +1,9 @@
 # Detection experiment recipes
 
 Training plans should name a recipe and list only the changes being tested.
+Check the [detection experiment index](DETECTION_EXPERIMENT_INDEX.md) before
+starting a run, then record its dataset manifest, resolved recipe, seed,
+comparable metrics and decision there when it finishes.
 Shared settings live in [`ml/configs/detection_recipes.yaml`](../../ml/configs/detection_recipes.yaml)
 and are resolved by [`experiment_recipes.py`](../../ml/src/aidl_ml/detection/experiment_recipes.py).
 The runner writes the resolved recipe, its SHA-256, the recipe-catalog SHA-256,

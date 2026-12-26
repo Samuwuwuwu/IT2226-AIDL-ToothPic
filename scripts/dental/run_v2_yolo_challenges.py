@@ -241,7 +241,7 @@ def apply_arm(recipe: dict, arm: dict) -> dict:
     updated = dict(recipe)
     change = arm.get("changes", {})
     supported_changes = {
-        "cross_class_unboxed_targets", "sampling", "source_balanced_sampling", "source_balance_max_weight",
+        "negative_policy", "cross_class_unboxed_targets", "sampling", "source_balanced_sampling", "source_balance_max_weight",
         "preprocessing", "preprocessing_scope",
         "perspective", "box_loss_gain", "dfl_loss_gain", "epochs", "target_jitter",
         "center_jitter_fraction", "size_jitter_min", "size_jitter_max", "mao_refinement",
@@ -254,7 +254,7 @@ def apply_arm(recipe: dict, arm: dict) -> dict:
         "mixstyle_stages", "box_size_weight", "box_size_min_weight", "box_size_max_weight",
         "box_guided_zoom_probability", "box_guided_zoom_max_area_fraction", "box_guided_zoom_factor",
         "box_guided_zoom_placement", "box_guided_zoom_native_resolution",
-        "box_guided_zoom_class_probabilities", "model_yaml",
+        "box_guided_zoom_class_probabilities", "augmentation_overrides", "model_yaml",
     }
     unknown = set(change) - supported_changes
     if unknown:
@@ -262,6 +262,10 @@ def apply_arm(recipe: dict, arm: dict) -> dict:
             f"Arm {arm.get('id', '<unnamed>')} requests unimplemented recipe changes: {sorted(unknown)}. "
             "Refusing to run an arm that would silently become a different experiment."
         )
+    if "negative_policy" in change:
+        if change["negative_policy"] not in {"positive_classes_only", "cross_class_closed_world"}:
+            raise ValueError(f"Unsupported negative policy: {change['negative_policy']}")
+        updated["negative_policy"] = change["negative_policy"]
     if "cross_class_unboxed_targets" in change:
         updated["negative_policy"] = "cross_class_closed_world"
     if "sampling" in change:
@@ -286,6 +290,11 @@ def apply_arm(recipe: dict, arm: dict) -> dict:
         updated["box_guided_zoom_placement"] = change["box_guided_zoom_placement"]
     if "model_yaml" in change:
         updated["model_yaml"] = change["model_yaml"]
+    if "augmentation_overrides" in change:
+        overrides = change["augmentation_overrides"]
+        if not isinstance(overrides, dict):
+            raise ValueError("augmentation_overrides must be a mapping of YOLO augmentation names to values")
+        updated["augmentation"] = {**updated.get("augmentation", {}), **overrides}
     if "perspective" in change:
         updated["perspective"] = float(change["perspective"])
     if "box_loss_gain" in change:

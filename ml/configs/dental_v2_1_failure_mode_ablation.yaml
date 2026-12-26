@@ -1,0 +1,89 @@
+schema_version: 1
+name: dental-v2.1-failure-mode-ablation
+status: ready_for_screen
+dataset: data/detection/dental_canonical_v2_1/dataset.yaml
+dataset_lock: data/detection/dental_canonical_v2_1/dataset_lock.json
+allow_derived_v2: true
+dataset_policy: dental-canonical-v2-derived
+comparison_mode: fixed_control
+recipe_profile: v2_1_soft_dfl_mosaic_20ep
+recipe_overrides:
+  soft_dfl_sigma: 0.0
+active_classes: [caries, calculus, hypodontia, mouth_ulcer, tooth_discoloration, gingivitis]
+unsupported_classes:
+  plaque: no_positive_supervision
+
+recipe_contract:
+  assertions:
+    imgsz: 640
+    batch: 16
+    optimizer: AdamW
+    cos_lr: false
+    mosaic: 0.25
+    close_mosaic: 5
+    soft_dfl_sigma: 0.0
+
+screen:
+  epochs: 20
+  seed: 42
+
+promotion:
+  primary_metric: box_map50_95
+  minimum_screen_improvement: 0.01
+  compare_each_challenger_to: exact-dfl-mosaic-control
+  test_used_for_selection: false
+  validation_population: frozen_v2_1_validation_354_images
+  report_also:
+    - per_class_ap50_ap75_ap50_95
+    - per_class_precision_recall
+    - image_presence_confusion_counts_at_0_25_closed_world
+    - image_presence_confusion_counts_at_0_25_source_scoped
+    - source_class_positive_and_error_counts
+
+stop_on_failure: true
+arms:
+  - id: exact-dfl-mosaic-control
+    kind: baseline
+    rank: 0
+    hypothesis: Fresh same-seed control for the failure-mode ablation.
+    changes: {}
+
+  - id: source-positive-only-negative-supervision
+    kind: challenger
+    rank: 1
+    parent: exact-dfl-mosaic-control
+    hypothesis: >-
+      Cross-class false calls are often on pairs outside recorded source coverage.
+      Ignore those pairs during training and test whether valid positive recognition
+      improves, while still scoring against the same closed-world and source-scoped
+      validation populations.
+    changes:
+      negative_policy: positive_classes_only
+
+  - id: source-class-balanced-family-sampling
+    kind: challenger
+    rank: 2
+    parent: exact-dfl-mosaic-control
+    hypothesis: >-
+      Hypodontia and discoloration positives are concentrated in a small number of
+      annotation sources. Tempered inverse-square-root sampling by class-source
+      family may help without changing images, labels, or split membership.
+    changes:
+      source_balanced_sampling: true
+      source_balance_max_weight: 2.0
+
+tracking:
+  immutable_arm_config_snapshot: true
+  resolved_recipe_sha256: true
+  parent_recipe_and_hash: true
+  append_only_promotion_ledger: true
+  record_each_seed_and_effective_training_arguments: true
+  preserve_every_winner_and_loser_recipe: true
+
+selection_protocol:
+  one_seed_20_epoch_screen: true
+  if_promising_or_close: matched_20_epoch_runs_at_seeds_42_43_44
+  promotion_report: paired_mean_sample_standard_deviation_and_per_class_changes
+  after_recipe_confirmation: one_100_epoch_run_with_minimum_50_and_patience_20
+  no_three_seed_100_epoch_runs: true
+  test_policy: evaluate_once_after_final_recipe_selection
